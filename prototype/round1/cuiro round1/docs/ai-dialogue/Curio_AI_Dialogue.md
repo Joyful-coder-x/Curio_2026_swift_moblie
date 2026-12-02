@@ -360,6 +360,19 @@
 
 **Assistant response summary (English):** Confirmed the repository paths for the progress dialogue, current UI audit and saved simulator screenshots and included them in the pending checkpoint.
 
+### 2026-12-01 — Fix the physical-iPhone camera save black screen
+
+**User instruction (verbatim)**
+> currently the app have a bug when I take a photo on iphone when I try to save, it went to this black screen
+>
+> (remenber to record our convcerstion(my oringnal text+what you need to do/plan/proble you find + solution/what you changed(if you made any) in the repo AI dialogo
+
+**Assistant plan / required work (English):** Trace the camera-sheet and crop-cover presentation lifecycle, keep the captured image alive until dismissal finishes, build the app, and verify the closest photo-library crop/save path in the simulator because camera capture requires physical hardware.
+
+**Problem found (English):** Camera capture called the crop transition before the camera sheet finished dismissing, while the boolean crop cover conditionally rendered no content after its source image was cleared, creating two presentation races that could leave a black full-screen surface.
+
+**Solution / change made (English):** Camera JPEG data is now held until the camera sheet's `onDismiss`, then an item-driven crop session presents `SquareCropView`; dismissing the cropper clears the session only after its stable item supplied the presented content. Compiler diagnostics and the full Xcode build pass, and the simulator Photo Library → square crop → save flow returned to a visible cropped preview without a black screen; physical-camera confirmation remains for the user's iPhone.
+
 ### 2026-11-19 — Confirm completion status
 
 **User instruction (verbatim)**

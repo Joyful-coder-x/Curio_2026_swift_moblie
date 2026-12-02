@@ -201,6 +201,26 @@ The first retained-history capture used a stale build and showed an empty conver
 
 Rea opens the active `Show me a rainy-day color.` thread at 3/9 and can read Eli's earlier message, “I noticed the color before the rain started.”
 
+### 2026-12-01 — Physical-iPhone camera save black-screen fix
+
+**User command (verbatim)**
+
+> currently the app have a bug when I take a photo on iphone when I try to save, it went to this black screen
+>
+> (remenber to record our convcerstion(my oringnal text+what you need to do/plan/proble you find + solution/what you changed(if you made any) in the repo AI dialogo
+
+**Plan:** Inspect the UIKit camera delegate, SwiftUI sheet dismissal, crop-cover state, and crop-save callback; remove overlapping presentations and nil-content cover states; build and test the closest simulator flow.
+
+**Problem found:** `CameraPicker` delivered the captured JPEG before dismissing its sheet, so `PhotoFormView` attempted to present the crop full-screen cover during the camera dismissal. The boolean cover also depended on an optional image that was cleared immediately when dismissing, allowing the still-visible cover to briefly render no content as a black screen.
+
+**Solution / changes:** The camera callback now stores pending JPEG data only. `PhotoFormView` starts cropping from the camera sheet's `onDismiss`. The cropper uses an identifiable `CropSession` item, which provides stable image content for the full presentation lifetime. Xcode diagnostics and the full build pass.
+
+**Simulator verification:** **Pass.** Photo Library contained six images; selecting one opened a 370 × 370 crop view, and “Use square crop” returned to the invitation form with the cropped flower preview. The app remained running and no black screen appeared. The camera-sheet portion still requires confirmation on a physical iPhone.
+
+| Before crop save | After crop save |
+|---|---|
+| ![Square crop screen before save](../progress/screenshots/2026-12-01-before-square-crop-save.png) | ![Invitation form after successful crop save](../progress/screenshots/2026-12-01-after-square-crop-save.png) |
+
 #### Completion status check
 
 **User command (verbatim)**

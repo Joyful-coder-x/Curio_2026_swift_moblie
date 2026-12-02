@@ -7,6 +7,11 @@ enum PhotoFormMode: Hashable {
     case join(String)
 }
 
+private struct CropSession: Identifiable {
+    let id = UUID()
+    let image: UIImage
+}
+
 struct PhotoFormView: View {
     let store: CurioStore
     let mode: PhotoFormMode
@@ -16,8 +21,8 @@ struct PhotoFormView: View {
     @State private var selectedSymbol = "camera.macro"
     @State private var selectedColor = "orange"
     @State private var imageData: Data?
-    @State private var cropSourceImage: UIImage?
-    @State private var showsCropper = false
+    @State private var cropSession: CropSession?
+    @State private var pendingCameraData: Data?
     @State private var photoItem: PhotosPickerItem?
     @State private var isLoadingPhoto = false
     @State private var photoError: String?
@@ -110,28 +115,24 @@ struct PhotoFormView: View {
         }
         .navigationTitle(modeTitle)
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $showsCamera) {
+        .sheet(isPresented: $showsCamera, onDismiss: finishCameraCapture) {
             CameraPicker { data in
-                beginCropping(data)
+                pendingCameraData = data
             }
         }
-        .fullScreenCover(isPresented: $showsCropper) {
-            if let cropSourceImage {
-                SquareCropView(
-                    image: cropSourceImage,
-                    onCancel: {
-                        showsCropper = false
-                        self.cropSourceImage = nil
-                    },
-                    onUse: { croppedData in
-                        imageData = croppedData
-                        selectedColor = "gray"
-                        photoError = nil
-                        showsCropper = false
-                        self.cropSourceImage = nil
-                    }
-                )
-            }
+        .fullScreenCover(item: $cropSession) { session in
+            SquareCropView(
+                image: session.image,
+                onCancel: {
+                    cropSession = nil
+                },
+                onUse: { croppedData in
+                    imageData = croppedData
+                    selectedColor = "gray"
+                    photoError = nil
+                    cropSession = nil
+                }
+            )
         }
         .onChange(of: photoItem) {
             loadSelectedPhoto()
@@ -168,8 +169,13 @@ struct PhotoFormView: View {
             photoError = "The selected file is not a supported image."
             return
         }
-        cropSourceImage = image
-        showsCropper = true
+        cropSession = CropSession(image: image)
+    }
+
+    private func finishCameraCapture() {
+        guard let pendingCameraData else { return }
+        self.pendingCameraData = nil
+        beginCropping(pendingCameraData)
     }
 
     private func submit() {
