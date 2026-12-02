@@ -423,3 +423,10 @@
 **Problem found (English):** Local `main` was three commits ahead and two commits behind `origin/main`; authentication was working, but Git correctly rejected overwriting newer remote history.
 
 **Solution / change made (English):** Fetched the remote history and successfully rebased the three local commits over the two remote commits using automatic stashing for the uncommitted Xcode user-state file, preparing a fast-forward-safe push.
+
+### 2026-12-02 — Confirm push access
+
+**User instruction (verbatim)**
+> so you can push?
+
+**Assistant response summary (English):** Confirmed that GitHub authentication and push access are working, as demonstrated by the successful `main` push, and pushed this confirmation to the repository.
