@@ -412,3 +412,14 @@
 > are you done?
 
 **Assistant response summary (English):** Confirmed the focused retained-history retry passed, saved the simulator screenshot, updated the progress and UI audit records, and prepared the verified checkpoint for commit and push.
+
+### 2026-12-01 — Resolve non-fast-forward push
+
+**User instruction (verbatim)**
+> [Attached screenshot showing that GitHub authentication succeeded, followed by `main -> main (non-fast-forward)` because the local branch was behind its remote counterpart.]
+
+**Assistant plan / required work (English):** Inspect the local and remote branch difference, preserve uncommitted Xcode UI state, integrate the remote commits safely, and push the combined history.
+
+**Problem found (English):** Local `main` was three commits ahead and two commits behind `origin/main`; authentication was working, but Git correctly rejected overwriting newer remote history.
+
+**Solution / change made (English):** Fetched the remote history and successfully rebased the three local commits over the two remote commits using automatic stashing for the uncommitted Xcode user-state file, preparing a fast-forward-safe push.
