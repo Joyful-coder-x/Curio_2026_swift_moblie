@@ -221,6 +221,14 @@ Rea opens the active `Show me a rainy-day color.` thread at 3/9 and can read Eli
 |---|---|
 | ![Square crop screen before save](../progress/screenshots/2026-12-01-before-square-crop-save.png) | ![Invitation form after successful crop save](../progress/screenshots/2026-12-01-after-square-crop-save.png) |
 
+### 2026-12-01 — GitHub credential repair guidance
+
+**User command (verbatim)**
+
+> itHub credentials how to fix this
+
+**Assistant response/action summary:** Explained how to authenticate the HTTPS remote using GitHub CLI web login and Git credential setup, with a fine-grained token stored in macOS Keychain as a fallback, while explicitly keeping secrets out of the repository and dialogue.
+
 #### Completion status check
 
 **User command (verbatim)**

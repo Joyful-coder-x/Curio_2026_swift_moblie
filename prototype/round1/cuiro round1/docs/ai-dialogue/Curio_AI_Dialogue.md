@@ -373,6 +373,17 @@
 
 **Solution / change made (English):** Camera JPEG data is now held until the camera sheet's `onDismiss`, then an item-driven crop session presents `SquareCropView`; dismissing the cropper clears the session only after its stable item supplied the presented content. Compiler diagnostics and the full Xcode build pass, and the simulator Photo Library → square crop → save flow returned to a visible cropped preview without a black screen; physical-camera confirmation remains for the user's iPhone.
 
+### 2026-12-01 — Repair GitHub authentication
+
+**User instruction (verbatim)**
+> itHub credentials how to fix this
+
+**Assistant plan / required work (English):** Explain how to authenticate the repository's HTTPS remote through GitHub CLI or macOS Keychain/Xcode without storing credentials in the repository.
+
+**Problem found (English):** Git commits succeed locally, but `git push origin main` cannot open an interactive username prompt in the current environment and no reusable GitHub HTTPS credential is available.
+
+**Solution / guidance (English):** Recommend GitHub CLI web authentication followed by Git credential setup, with a fine-grained personal access token stored in macOS Keychain as the fallback; never place a token in the remote URL, source files or dialogue log.
+
 ### 2026-11-19 — Confirm completion status
 
 **User instruction (verbatim)**
