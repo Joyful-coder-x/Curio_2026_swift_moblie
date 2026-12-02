@@ -384,6 +384,28 @@
 
 **Solution / guidance (English):** Recommend GitHub CLI web authentication followed by Git credential setup, with a fine-grained personal access token stored in macOS Keychain as the fallback; never place a token in the remote URL, source files or dialogue log.
 
+### 2026-12-01 — Protect an exposed GitHub credential
+
+**User instruction (redacted for security)**
+> [REDACTED — a GitHub personal access token was pasted into the conversation.]
+
+**Assistant plan / required work (English):** Refuse to use or store the exposed credential, direct the user to revoke it immediately, and provide a safer browser or Keychain authentication path.
+
+**Problem found (English):** The credential became compromised when it was pasted into chat and therefore must not be reused, committed, or added to project documentation.
+
+**Solution / guidance (English):** Revoke and replace the token in GitHub settings, grant the replacement access only to this repository with Contents read/write permission, and authenticate without sharing the replacement in chat.
+
+### 2026-12-01 — Diagnose GitHub push 403
+
+**User instruction (verbatim)**
+> [Attached screenshot showing `gh: command not found`, followed by an HTTPS Git authentication failure and HTTP 403 while pushing `main`.]
+
+**Assistant plan / required work (English):** Separate the missing GitHub CLI issue from the token authorization failure and give commands that work with the software currently installed.
+
+**Problem found (English):** GitHub CLI is not installed, and the HTTPS credential supplied to Git either did not have access to the repository or lacked the required repository Contents write permission.
+
+**Solution / guidance (English):** Revoke the exposed token, create a correctly scoped fine-grained replacement, remove the rejected Keychain credential, and let a normal `git push origin main` securely prompt for the username and replacement token.
+
 ### 2026-11-19 — Confirm completion status
 
 **User instruction (verbatim)**
