@@ -1,6 +1,17 @@
 # Curio Round 1 — Progress Dialogue
 
-Updated: November 19, 2026 (America/New_York)
+Updated: December 2, 2026 (America/New_York)
+
+## Current checkpoint — December 2, 2026
+
+Source review baseline: `6e4ca647cd1fed7e017fa470209c8b8e7f3ad585`. [Current code/record reconciliation](../../../../../docs/progress/Curio_Current_Checkpoint_2026-12-02.md) supersedes stale current-status wording below; older sections remain historical evidence. December 1 crop black-screen fixes are in source. No simulator, build, physical-device, Firebase or stress tests were run in this documentation review.
+
+Next: [AI non-database tests](../../../../../docs/testing/Curio_AI_NonDatabase_Test_List.md), [owner iPhone checks](../../../../../docs/testing/Curio_User_iPhone_Test_List.md), [style/Firebase decisions](../../../../../docs/plans/Curio_Next_Decisions_Questionnaire.md). All new tests are NOT RUN. Resolve Inbox delivery-versus-member-activity semantics before backend schema finalization. Curio is the only project in scope.
+
+**New user instructions:** recorded verbatim with English summaries in the [canonical root dialogue](../../../../../docs/ai-dialogue/Curio_AI_Dialogue.md), entries dated December 2. This record does not assert new runtime passes.
+
+## Historical checkpoints (preserved)
+
 
 ## Current redesign in progress — Discover visual standard
 

@@ -430,3 +430,8 @@
 > so you can push?
 
 **Assistant response summary (English):** Confirmed that GitHub authentication and push access are working, as demonstrated by the successful `main` push, and pushed this confirmation to the repository.
+
+
+### 2026-12-02 — Current Curio-only documentation review
+
+The complete original user instructions and English action summaries for the latest review are in the [canonical root dialogue](../../../../../docs/ai-dialogue/Curio_AI_Dialogue.md). Preserve this Xcode-session history; do not treat its historical simulator results as a run against the new documentation checkpoint. See the [source audit](../../../../../docs/progress/Curio_Current_Checkpoint_2026-12-02.md). New test plans are NOT RUN.

@@ -57,4 +57,15 @@ A runnable SwiftUI Round One simulator app now lives in `prototype/round1/cuiro 
 
 The app still uses in-memory fixtures. Firebase packages resolve, and emulator configuration, rules and callable-function starters are present, but Auth/Firestore/Storage/Functions are not yet connected end to end from the iOS repository. Private access, real cross-device synchronization, transaction-safe ninth-slot acceptance and server-enforced expiry therefore remain incomplete. See the [current UI audit](prototype/round1/cuiro%20round1/docs/progress/Curio_UI_Flow_Audit_2026-11-19.md) and [progress dialogue](prototype/round1/cuiro%20round1/docs/ai-dialogue/Curio_Progress_Dialogue.md).
 
-Exercising Companion is a separate project with its own [repository, proposal and plan](https://github.com/Joyful-coder-x/exercise_companion_2026_swift_moblie).
+Current work is exclusively Curio. Earlier alternative-project comparison text is historical and does not define the next steps.
+
+
+## Current review and next decisions — December 2, 2026
+
+Source baseline `6e4ca64`: [code/record checkpoint](docs/progress/Curio_Current_Checkpoint_2026-12-02.md). Current code uses in-memory fixtures, not an end-to-end Firebase service. The December 1 crop fix has historical simulator evidence; physical camera remains unverified.
+
+- [AI / Simulator test list — no database stress](docs/testing/Curio_AI_NonDatabase_Test_List.md)
+- [Owner physical iPhone and usability checks](docs/testing/Curio_User_iPhone_Test_List.md)
+- [Style and Firebase decision questionnaire](docs/plans/Curio_Next_Decisions_Questionnaire.md)
+
+These are test plans, not executed passes. The root dialogue contains the latest original instructions and the correction of the earlier wrong-project review.

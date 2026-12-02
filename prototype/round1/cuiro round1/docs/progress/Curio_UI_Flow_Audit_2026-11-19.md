@@ -1,6 +1,8 @@
 # Curio current UI flow audit — November 19, 2026
 
-Scope: the current local SwiftUI simulator build. This report distinguishes visible fixture behavior from Firebase-backed Round One acceptance.
+Historical audit: these are November 19 observations, not a fresh latest-build pass. For current source reconciliation and December 1 crop changes, see [December 2 checkpoint](../../../../../docs/progress/Curio_Current_Checkpoint_2026-12-02.md).
+
+Scope: the local SwiftUI simulator build recorded below. This report distinguishes visible fixture behavior from Firebase-backed Round One acceptance.
 
 ## Build status
 

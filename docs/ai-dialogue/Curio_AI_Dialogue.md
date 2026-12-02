@@ -391,3 +391,24 @@ The earlier companion-only dialogue and its documentation requests are kept in t
 **User request summary (English):** Write this week's report in the format of the supplied course wiki.
 
 **Assistant response summary (English):** Drafted a first-person Week 11 report covering the choice of Curio, native simulator progress, remaining limitations, next steps and questions for class.
+
+
+### 2026-12-02 — Review latest progress before database and style work
+
+**User instruction (verbatim)**
+> 你现在能够进入我的这个，你现在能够进入我的rapo吗？然后看一下它现在最新的进展。理论上来说现在有一个 workflow了，然后现在下一步我认为需要两件事，一件事是把这个 database连好，并让它能够运转。另一件事是我需要把它的 style取在 narrow down一下。我现在不是很喜欢它这个APP的风格。你帮我看一下在这两步以前有没有什么其他的需要做的。然后如果没有其他要做的话，这两步具体应该怎么做？就是我需要看哪些去做一个调研，然后我去决定应该怎么做？
+
+**User request summary (English):** Inspect the latest app and identify prerequisites and research decisions before connecting Firebase and narrowing the visual style.
+
+**Assistant response summary (English):** Initially reviewed the wrong homework/vocabulary repository; that review is not Curio evidence and is superseded by the following scope correction and Curio-only checkpoint.
+
+### 2026-12-02 — Curio-only audit, split test lists and decision questionnaire
+
+**User instruction (verbatim)**
+> 这个另一个完整迁移项目这个东西给我删了。咱现在在说的只有 curl C-U-R-I-O这一个 repo。只在说这一个 APP 然后你应该能找到就这个 repository叫 Drivecoder X C U R I O 2026 Swift mobile。然后你看一下它的最新版本，然后基于它的最新版本去给我写一个写两样东西。一个是确保它现在的版本和它的那个就是 dialog记录和它的 progress check记录都是相对的。然后还有一个是基于现在的版本和现在这一步应该达成的效果，去做一个 test list。这个 test list要分两个。一个是 AI可以确认它这个能够运行的。就比如说让 AI写 code或者是什么，写这个 stress test这类的。这个 stress test不要包括 database的问题啊，就其他的 stress test。然后还有 edge case什么的。然后还有就是我以一个 user我需要去测试哪些东西。就是 AI可能 Codex可能测不了的。我现在用，我现在把 Codex装在了这个 Xcode里面。它可以直接改动这个，就是它可以直接看得见 Xcode run的那个手机的 simulation，但是它不能看见实体手机。然后还有一个就是下一步计划就是类似一个问卷，我确定风格我需要哪些 checklist。我确定就是 Firebase，database需要，就是我需要做哪些决定去给我写一堆问题，然后一个个去 tackle它。全部都直接放在 repository里。然后把咱们的，别忘了把咱们的这些 conversation放到那个 dialog里
+
+**User request summary (English):** Work only in Curio, reconcile code and dialogue/progress records, write separate AI non-database stress/edge tests and owner physical-iPhone checks, add a style/Firebase decision questionnaire, and save the conversation in the repository.
+
+**Assistant response summary (English):** Reviewed Curio main at 6e4ca64, prepared a source-evidence checkpoint and two unexecuted test worksheets plus a decision questionnaire, linked the current records and removed cross-project next-step framing; this is documentation work, not a new simulator/backend verification or deletion of any other repository.
+
+Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-02.md), [AI tests](../testing/Curio_AI_NonDatabase_Test_List.md), [owner iPhone tests](../testing/Curio_User_iPhone_Test_List.md), [decision questionnaire](../plans/Curio_Next_Decisions_Questionnaire.md).
