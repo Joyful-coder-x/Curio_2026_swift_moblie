@@ -377,15 +377,59 @@ struct ConversationView: View {
                     .foregroundStyle(.secondary)
             }
             ForEach(messages) { message in
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(store.name(for: message.userID))
-                        .font(.caption.bold())
-                    Text(message.body)
-                }
-                .padding(12)
-                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+                ConversationMessageBubble(
+                    authorName: store.name(for: message.userID),
+                    messageText: message.body,
+                    sentAt: message.sentAt,
+                    isCurrentUser: message.userID == store.selectedUserID
+                )
             }
         }
+    }
+}
+
+struct ConversationMessageBubble: View {
+    let authorName: String
+    let messageText: String
+    let sentAt: Date
+    let isCurrentUser: Bool
+
+    var body: some View {
+        HStack {
+            if isCurrentUser {
+                Spacer(minLength: 44)
+            }
+
+            VStack(alignment: isCurrentUser ? .trailing : .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Text(isCurrentUser ? "You" : authorName)
+                        .font(.caption.bold())
+                    Text(sentAt, style: .time)
+                        .font(.caption2)
+                        .foregroundStyle(Color.curioSecondary)
+                }
+                Text(messageText)
+                    .multilineTextAlignment(isCurrentUser ? .trailing : .leading)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .foregroundStyle(Color.curioInk)
+            .background(
+                isCurrentUser ? Color.curioSent : Color.curioReceived,
+                in: RoundedRectangle(cornerRadius: 14)
+            )
+
+            if !isCurrentUser {
+                Spacer(minLength: 44)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(
+            isCurrentUser
+                ? "You said: \(messageText)"
+                : "\(authorName) said: \(messageText)"
+        )
     }
 }
 

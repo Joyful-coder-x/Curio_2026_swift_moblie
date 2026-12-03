@@ -53,7 +53,7 @@ Scope: native Round One LOCAL client only. No Firebase calls were made. This is 
 | A22 | Inspect square output implementation | 1200×1200 correct region | Renderer explicitly creates 1200×1200 JPEG; region/orientation tolerance was not pixel-tested | BLOCKED | Add labeled checkerboard fixture test |
 | A23 | Inspect full-size image surfaces | Clip inside tiles | `PhotoTile` and collage images use `scaledToFill` plus clipping; no visual run on large fixture | BLOCKED | Add large-image UI/snapshot test |
 | A24 | Narrow/wide, accessibility, appearance, keyboard, Reduce Motion | Reachable and adaptive | Not run because simulator UI events require explicit delegated testing | BLOCKED | Run device matrix and accessibility specialists |
-| A25 | Inspect Inbox and conversation layout | No center stripe; own/right, other/left | Inbox divider is bottom-only, removing the earlier center stripe; all conversation bubbles currently share leading alignment | FAIL | Add sender-aware alignment and timestamp context |
+| A25 | Inspect Inbox and conversation layout; implement sender-aware bubble and rebuild | No center stripe; own/right, other/left | Inbox divider remains bottom-only; current-user bubbles now use trailing alignment and sent color, other-user bubbles use leading alignment and received color, and both show sender/time context; Xcode diagnostics and full build pass | PASS | Source/build verified in the focused A25 fix; simulator screenshot confirmation still requires delegated UI interaction |
 | A26 | Inspect reset implementation | Honest in-memory reset | Reset restores local fixtures, clears path, returns Discover, and explicitly labels sample restoration | PASS | Source-backed; restart persistence remains intentionally absent |
 | A27 | Inspect simulator camera state | Disabled camera with explanation; alternatives work | Camera button disables when unavailable and explanatory library/sample text is present; current alternative paths were not re-driven | PASS | Source plus prior library/crop screenshot evidence |
 
@@ -73,4 +73,4 @@ Scope: native Round One LOCAL client only. No Firebase calls were made. This is 
 
 ## Outcome
 
-Counts: 7 PASS, 1 FAIL, 10 KNOWN GAP, 9 BLOCKED across A01–A27; all nine stress cases BLOCKED. The highest-confidence immediate defects are A25 sender alignment and store-boundary validation/cancellation/idempotency gaps. No product code was changed during this evidence-only run.
+Updated after the focused A25 fix: 8 PASS, 0 FAIL, 10 KNOWN GAP, 9 BLOCKED across A01–A27; all nine stress cases remain BLOCKED. A25 now passes source/build verification. Store-boundary validation, cancellation, idempotency and the other listed known gaps were not changed by this focused fix.

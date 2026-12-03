@@ -449,6 +449,17 @@
 
 **Solution / change made (English):** Verified a successful Xcode build and iPhone 17 simulator install/launch, completed a source-backed evidence pass for A01–A27, documented seven passes, one failure, ten known gaps and nine blocked cases, and marked all stress tests blocked with concrete next actions in the authoritative checklist results.
 
+### 2026-12-02 — Fix the failing AI checklist item
+
+**User instruction (verbatim)**
+> fix
+
+**Assistant plan / required work (English):** Treat “fix” as the concrete A25 failure from the immediately preceding report, add sender-aware chat alignment and time context, compile, and update the recorded result without changing unrelated known gaps.
+
+**Problem found (English):** Every chat message used the same leading-aligned bubble, so the UI did not distinguish the current user's messages from other participants; the first implementation also produced a compiler error because a message property was named `body`, conflicting with SwiftUI's required `body` property.
+
+**Solution / change made (English):** Added a focused `ConversationMessageBubble` with current-user trailing alignment, other-user leading alignment, distinct sent/received colors, sender and localized time context, renamed the text input to `messageText`, cleared Xcode diagnostics, passed the full build, and updated A25 from FAIL to PASS for source/build verification with visual confirmation still pending delegated simulator interaction.
+
 
 ### 2026-12-02 — Current Curio-only documentation review
 

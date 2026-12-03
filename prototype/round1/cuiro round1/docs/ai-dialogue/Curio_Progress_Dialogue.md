@@ -410,3 +410,12 @@ The following pieces are demonstrations and must be replaced or completed before
 - Documented missing store validation, live expiry refresh, async cancellation, stable mixed timeline, and idempotency as known gaps.
 - Saved the full run at repository root: `docs/testing/results/2026-12-02/Curio_AI_Test_Results.md`.
 - No product behavior was changed during this evidence-only pass.
+
+## A25 chat alignment fix
+
+- Replaced the single leading-aligned message layout with a dedicated sender-aware bubble.
+- Current-user messages align to the trailing edge with `curioSent`; other messages align leading with `curioReceived`.
+- Added “You”/author labels and locale-aware message times.
+- Fixed the initial `body` property naming collision by renaming the message input to `messageText`.
+- Xcode file diagnostics: zero issues. Full application build: PASS.
+- Updated A25 to PASS for source/build verification; simulator screenshot verification remains pending explicit UI-test delegation.
