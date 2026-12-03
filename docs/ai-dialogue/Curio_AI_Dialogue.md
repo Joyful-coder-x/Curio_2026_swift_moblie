@@ -567,3 +567,12 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Give a quick update on what is happening now.
 
 **Assistant response summary (English):** Confirmed that the 81 illustrations and seven review images were ready, the browser checks passed and the GitHub upload was still in progress.
+
+### 2026-12-03 — Status after publication
+
+**User instruction (verbatim)**
+> Give我update一下你现在在干嘛？
+
+**User request summary (English):** Give a fresh status update after delivery.
+
+**Assistant response summary (English):** Confirmed the theme package was on main, linked the comparison and identified Swift integration and device testing as pending.
