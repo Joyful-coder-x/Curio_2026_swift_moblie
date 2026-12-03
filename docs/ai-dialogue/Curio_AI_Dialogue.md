@@ -492,3 +492,13 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Confirm whether the assistant can collect existing scrapbook assets and package a ZIP per style, honestly stating tool limitations without generating assets now.
 
 **Assistant response summary (English):** Verified local HTTP-download and ZIP-packaging modules are available, distinguished packaging existing licensed files from AI image generation, and clarified that source-specific download access is not yet verified; no asset was downloaded and no ZIP or new image was generated.
+
+
+### 2026-12-03 — Visual-design terminology and templates
+
+**User instruction (verbatim)**
+> 再整理素材以前也先告诉我现在整理的这个东西 keyword应该叫什么？是不是我感觉这是一个UI的活儿，就是视觉素材整理，有没有一个更专业一点的词语？然后最好是有没有行业内的标准的 template
+
+**User request summary (English):** Identify professional terminology and common industry templates for the visual-style and asset-curation work before collecting materials.
+
+**Assistant response summary (English):** Distinguished visual direction, mood boards, style tiles, theme asset kits and UI specifications, researched template references and added docs/design/Curio_Visual_Style_Workflow_and_Template.md with a CURIO-specific style-tile checklist; no asset download, image generation or ZIP creation was performed.
