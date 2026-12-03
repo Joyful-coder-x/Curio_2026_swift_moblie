@@ -462,3 +462,23 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Explain element storage, asset reuse, viewport loading, coalesced autosave and safeguards; confirm vertical scroll growth, fixed-position rotatable photos, owner-only edits without creator privilege, overlays with stable insertion order, cover-only visitor access, contributor exports, nine participants and immutable finalized text stickers; defer Inbox.
 
 **Assistant response summary (English):** Explained these concepts using sticker examples, updated the decisions/progress records and added a plain-language storage note; separated immediate local interaction from network autosave, preserved open timing/Inbox questions and flagged own finalized-decoration deletion as requiring clarification; no app code or test execution was claimed.
+
+
+### 2026-12-03 — Scrapbook asset-library research
+
+**User instruction (verbatim)**
+> 你帮我做一项调研，就是按我现在这个图手杖的这个风格的这个方案的话，你帮我找一下有没有现成的素材库那种 public 可以随便用的。然后最好是标明风格的，就是最好适合我现在的这个需求。你帮我看一下，看一下 Pinterest呀还是 GitHub呀还是什么地方。你先列出哪里有可能会出现，然后再去那些地方找有没有合适的。给我至少五到十个方案。就是这些方案不一定，就是不一定每一个都有那么多风格，可能一个方案只有一个风格也可以。但是呢，就是最好是比较丰富的，有图片的，有这个色彩code的，然后有那个字体的
+
+**User request summary (English):** Research 5–10 publicly reusable asset sources for CURIO, starting with candidate platforms and preferring styles, images, color codes and fonts.
+
+**Assistant response summary (English):** Researched ten asset candidates, distinguished CC0 sources from a conditional-license candidate, proposed three palettes/font combinations and documented results in docs/research/Curio_Scrapbook_Asset_Libraries_2026-12-03.md; no assets were imported.
+
+
+### 2026-12-03 — Firebase versus Supabase
+
+**User instruction (verbatim)**
+> 这是下一个 好像一个任务基于现在的需求，你给我推荐 Firebase和 Supabase的区别，我就是什么情况下我应该用哪一个会更好，具体一点。我现在是 Swift Codable Xcode 然后基于我的需求哪个可能更符合一点？然后更适合就是我现在想要做一个 sample不想交钱，然后后面如果就是我想把这个 app真正上线，比较好转成一个更复杂的就是安全的就是可以保存很多东西的这个环境
+
+**User request summary (English):** Compare Firebase and Supabase for Swift/Codable/Xcode, a free CURIO sample and a secure scalable production path.
+
+**Assistant response summary (English):** Documented current official pricing and Swift support, recommended evaluating Supabase Free subject to course requirements and existing integration, and specified realtime, permissions, testing and production steps in docs/research/Curio_Firebase_vs_Supabase_2026-12-03.md; no provider change or backend deployment was performed.
