@@ -6,19 +6,19 @@ The newest inspected commit is “Fix sender-aware chat bubble alignment.” The
 Do not keep repeating the older statement that no tests/checks have occurred. Native XCTest target was still reported absent. No evidence here establishes Firebase end-to-end acceptance.
 
 ## Product direction now confirmed
-Curio remains photo-led, but becomes a template-based collaborative journal with freeform text boxes, doodles and style-matching sticker/line/color elements. Creator selects one of three initial templates with prompt/photo. Photos follow left-to-right chronological acceptance ordering; no mandatory nine-grid. Accepted original photo content immutable; decorative presentation separate. Noncontributors see creator-centered styled invitation cover. Standalone chat is removed from FUTURE design. Server acceptance decides deadlines; countdown warning requested.
+Curio remains photo-led, but becomes a template-based collaborative journal with freeform text boxes, doodles and style-matching sticker/line/color elements. Creator selects one of three initial templates with prompt/photo. Photos now append top-to-bottom in a vertically scrolling journal; the newer clarification supersedes earlier left-to-right placement; no mandatory nine-grid. Accepted original photo content immutable; decorative presentation separate. Noncontributors see creator-centered styled invitation cover. Standalone chat is removed from FUTURE design. Server acceptance decides deadlines; countdown warning requested.
 See [decision specification](../design/Curio_Collaborative_Journal_Decisions_2026-12-03.md) for precise scope and ambiguity.
 
 ## Not implemented / not decided
 - No canvas editor/template kit or element persistence is implemented by this update.
 - Old chat bubble work is valid old-flow history, not evidence the new writing canvas is complete.
 - Joining throughout 12h versus a separate join phase (example 1h) then decoration phase (example 5–6h) remains an explicit TODO. No reminder automation was requested.
-- Page size/overflow, photo insertion reflow, editing ownership, undo, visitor interior rights, participant cap confirmation and resource safeguards remain OPEN.
+- RESOLVED in follow-up: vertical growing journal; photo anchors fixed, owner rotation/border allowed; owner-only edits/no creator privilege; overlay permitted; stable insertion paint order; visitor cover-only; nine people/one photo; text becomes immutable-content/style sticker after finalization. OPEN: deletion of finalized own decorations, precise decoration anchors/extent, scaling, private-draft finalization, template lock, export detail, undo and resource safeguards.
 - The previous nine-person cap is not the same as a nine-grid. Do not silently remove it.
 - Uncapped layering is desired; physical unlimited bytes/writes/memory cannot be promised.
 
 ## Next sequence
-1. Ask Q01–Q03 (page model, arrival behavior, edit ownership) from the decision specification.
+1. Use the latest Remaining questions in the decision specification; page model and ownership have been answered. Define deletion, draft finalization and cross-section anchoring next.
 2. Revisit timing TODO before finalizing lifecycle and auto-layout; show alternative state diagrams/mockups only after timing preference is clearer.
 3. Choose three comparable template directions; lock down style/font/asset licenses.
 4. Implement a LOCAL canvas spike behind explicit demo configuration, retaining current runnable app/history.
@@ -26,3 +26,7 @@ See [decision specification](../design/Curio_Collaborative_Journal_Decisions_202
 6. Re-scope old tests: camera/crop/input/navigation robustness still relevant; old chat/centered-nine-grid acceptance is historical; use J01–J12 for new requirements.
 
 Research: [co-editing comparison](../research/Curio_Coediting_Research_2026-12-03.md).
+
+
+## Follow-up: vertical journal and object permissions
+See the [latest decision record](../design/Curio_Collaborative_Journal_Decisions_2026-12-03.md) and [plain-language storage explanation](../design/Curio_Canvas_Storage_Plain_Language.md). This is a product/documentation clarification only. No canvas implementation, server integration or new test run occurred. Inbox and lifecycle split remain TODOs. Real-time prototype functionality is the next goal; production-scale engineering is not a prerequisite, but basic correct saves/permissions are.

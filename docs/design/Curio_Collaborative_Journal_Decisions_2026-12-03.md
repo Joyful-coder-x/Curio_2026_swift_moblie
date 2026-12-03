@@ -2,16 +2,49 @@
 Status: product direction recorded, NOT implemented. Scope only Joyful-coder-x/Curio_2026_swift_moblie.
 This document supersedes conflicting old design/round-one requirements for FUTURE collaborative-journal work. Old code, screenshots, test passes and dialogue remain historical. Do not claim the existing app is a canvas editor.
 
+## Latest owner clarification — vertical journal and immutable sticker objects
+This section supersedes conflicting earlier wording in this document.
+- A single vertically scrolling journal grows downward as contributors join. Top: creator prompt and photo; then accepted photos in chronological order. Earlier “left-to-right” and multi-slide alternatives are superseded.
+- Only an element's owner may edit its allowed presentation; creator has NO special editing privilege after publication. Overlaying another person's content with one's own decoration IS allowed; modifying their underlying object is not.
+- Photo anchors are fixed: no horizontal/vertical dragging; owner may rotate and add frame/overlay decoration. No replacement, recrop, filters or pixel-content changes. Scaling has not been approved.
+- No user-facing layer controls. New elements appear above older elements by immutable insertion order. Moving/rotating an existing element must NOT bring it forward, change creation time or reinsert it as a new element. Internal paint order is still required to render overlaps.
+- Noncontributors see ONLY styled invitation cover, not journal interior through the app. Contributors may save/share an image or PDF so an external recipient can view a read-only copy. Export does not grant in-app membership/edit rights.
+- Nine contributors including creator; one photo each are confirmed.
+- Text creation: choose a sticker style → compose → finish → immutable sticker content/style. It may then move/rotate; no text/font/style replacement. Exact finalization affordance and autosave of unfinished draft are still to specify.
+- Ordinary presentation changes auto-save; immediate responsive add/remove/move is desired for the prototype. Do not defer basic functionality until scale, and do not imply that coalescing saves means waiting until journal close.
+- Inbox remains deferred. Separate join/edit windows remain the earlier explicit TODO; no new time values approved.
+- Deletion is ambiguous: the owner asks for real-time add/remove generally, but has not explicitly settled whether a finalized text sticker or accepted photo can be deleted. Ask before implementing destructive deletion.
+- Infinite scroll describes navigation/growth, not literally infinite bytes. With nine photos the photo spine is finite; growth from decorations/overflow still needs precise anchoring and extent rules.
+
+### Remaining questions to ask next
+1. Can users delete their OWN finalized text/decorations, or only move/rotate? Accepted photo deletion remains prohibited under the existing immutable-photo rule unless explicitly changed.
+2. Can decorations cross contribution sections freely and extend the journal length? Anchor to photo/section to avoid viewport-dependent positions.
+3. Is text sticker “Done” an explicit button, and is unfinished typing private until that action? Auto-save can preserve drafts without publishing them.
+4. Are sticker scaling and photo scaling allowed? Neither should be silently inferred from move/rotate.
+5. When is a journal template/style locked, and which exact three templates? No owner-only privilege may be inferred.
+6. Export formats/quality and whether other contributors' photos/writings are always included; acknowledge that exported copies cannot be recalled.
+7. Existing public/private/link/follow identity rules, technical resource protections, timing TODO and Inbox still need finalization.
+
+### Additional acceptance cases (NOT RUN)
+J13: ninth contributor appends downward without shifting existing contribution anchors/attached decoration; tenth cannot join.
+J14: photo drag is disabled, rotation permitted to owner; no recrop/filter/content replacement.
+J15: moving/rotating an old sticker preserves immutable paint order; cross-user accepted ordering uses stable server sequence, not client wall-clock timestamps.
+J16: creator cannot modify anyone else's element; own overlay may visually cover another person's content without mutating it.
+J17: after Done, text/style immutable, move/rotate still work; cancelled/private drafts never appear as accepted stickers.
+J18: nonmember cannot read interior records/media; contributor export yields read-only copy and grants no app rights.
+J19: local gesture responds immediately; fake delayed save exposes pending/saved state and preserves latest placement, insertion order and unsaved draft.
+J20: out-of-order save responses cannot replace a newer placement; final pending edit rejected at freeze is retained as draft with clear feedback.
+
 ## Confirmed by the owner
 | ID | Decision | Meaning |
 | --- | --- | --- |
 | C01 | Photo remains the entry medium | Creator posts a photo + prompt + one journal style. A contribution photo remains the participation gateway |
-| C02 | Timeline/template order | Photos follow template placement in chronological order left-to-right, earlier first. Use server acceptance ordering with a stable tie-break. Exact page overflow/reflow remains Q01/Q02 |
+| C02 | Timeline/template order | One downward-growing scroll journal: creator prompt/photo then earlier accepted photos above later ones. Use server acceptance ordering with a stable tie-break; no automatic reorder of existing anchors. |
 | C03 | Drop mandatory nine-grid | Do not preserve 3x3, fifth-cell centering or nine-slot layout as future canvas requirements. This does NOT silently remove the previous nine-person membership cap |
 | C04 | Immutable accepted photo content | After final accepted upload, underlying photo content cannot be replaced/edited through normal author actions. Decorative presentation is separate |
-| C05 | Editable presentation | Add borders, stickers, marks and drawings around/on photos without changing the immutable source asset. Who can modify whose presentation is OPEN |
-| C06 | Visitor invitation cover | Noncontributors see creator photo centered, matching style frame and prompt typography, clearly expressing theme/style. No old chat UI. Access to full journal remains OPEN, do not infer it from this cover |
-| C07 | Freeform writing elements | Text boxes, little notes, doodles, stickers, lines and color blocks; writing may be conversation or independent expression. No imposed dialogue/reply structure |
+| C05 | Editable presentation | Add borders, stickers, marks and drawings around/on photos without changing the immutable source asset. Owners only; creator has no additional privilege. Photos rotate in place, never translate; no recrop/filter changes. |
+| C06 | Visitor invitation cover | Noncontributors see creator photo centered, matching style frame and prompt typography, clearly expressing theme/style. No old chat UI. Noncontributors cannot view interior in-app. Contributors may share a read-only image/PDF externally. |
+| C07 | Freeform writing elements | Text/doodle/sticker elements; text is composed in a selected sticker style then finalized with immutable content/style, movable and rotatable. No imposed dialogue/reply structure. |
 | C08 | Remove standalone chat | Canvas writing replaces the chat feature in future direction. Do not add a hidden chat/comments fallback without owner approval |
 | C09 | Three initial templates | Begin with three style systems, exact palettes/type/assets TBD. Style-matching sticker/line/color kits provided by the app |
 | C10 | Server acceptance time | Deadlines judged by server acceptance, not when the client started. Show countdown warning; owner suggested red emphasis near expiry |
@@ -26,7 +59,8 @@ Examples are not approved durations. Do not implement one-hour/five-hour/six-hou
 Represent potential joinDeadline and editDeadline independently in a proposed model, but do not finalize behavior.
 Return to this TODO before defining auto-reflow or implementing the lifecycle. This is a repository TODO, not a scheduled reminder.
 
-## Questions requiring owner input (prioritized)
+## Earlier question inventory (historical; latest clarification above resolves Q01/Q03/Q04/Q06/Q07 and part of Q05/Q11/Q12)
+Do not ask these resolved questions again. Q02 is now downward append; exact decoration anchors/extent remain open. Other unresolved items carry forward.
 | ID | Ask | Why / recommendation (proposal only) |
 | --- | --- | --- |
 | Q01 | One fixed page, a long horizontal canvas, or ordered multiple pages like slides? | Determines coordinates, paging, loading/export and space for later photos. “Like slideshow” is not yet a page-count decision |
@@ -44,7 +78,7 @@ Return to this TODO before defining auto-reflow or implementing the lifecycle. T
 | Q13 | How should Inbox work now that chat is removed? | Recommend invitation/activity entries opening the journal; owner has not settled old invitation-vs-member-activity conflict |
 | Q14 | Which three template directions, fonts, sticker kit and strength of texture? | Agree representative five-screen mockups before asset implementation |
 
-Defaults NOT approved: only-edit-own enforcement, per-person decoration quotas, real-time character merging, unlimited pages, visitor interior access, automatic filters, one-hour join period, global object locking.
+Current resolved: only-edit-own, creator has no extra privilege, visitor cover-only, nine contributors/one photo, vertical appended photo spine. NOT approved: arbitrary creative quotas, literal unlimited resources, simultaneous character merging, auto filters, one-hour join schedule, global object locks, deletion of finalized content or scaling.
 Existing rules not changed by this message remain provisional carry-forward: public/private follower/link access, one publication/UTC day, accepted-photo membership, nine contributors, one photo/person. Confirm against Q06/Q07 and timing TODO before reusing old backend tests.
 
 ## Technical interpretation of uncapped layering (design proposal)
@@ -74,4 +108,4 @@ J11: template background/main photo cannot be unintentionally selected or overwr
 J12: cancelled/late uploads cannot create invisible memberships or empty placeholders.
 
 ## Next deliverable
-Discuss Q01–Q03 first. Make a local canvas interaction spike with fixture photos and only necessary text/sticker/stroke controls after the owner answers editing scope. Keep current app runnable; do not overwrite existing chat/history data or silently deploy a new Firestore schema. This commit documents decisions/research, not canvas implementation.
+Use the Remaining questions to ask next above; do not repeat resolved Q01–Q03. Make a local canvas interaction spike with fixture photos and only necessary text/sticker/stroke controls after the owner answers editing scope. Keep current app runnable; do not overwrite existing chat/history data or silently deploy a new Firestore schema. This commit documents decisions/research, not canvas implementation.

@@ -452,3 +452,13 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **Assistant response summary (English):** Reviewed current repository and its newer December 2 test evidence, documented confirmed versus open decisions and an unscheduled timing TODO, researched official Canva/Google Slides/Photoshop collaboration and Firestore constraints, and updated progress/README/questionnaire links without claiming canvas implementation or new test execution.
 
 **Decisions and pending questions:** [current collaborative-journal specification](../design/Curio_Collaborative_Journal_Decisions_2026-12-03.md). **Research:** [co-editing and resource analysis](../research/Curio_Coediting_Research_2026-12-03.md). The one-hour joining / five-or-six-hour decoration example is not an approved duration. Do not impose a nine-grid or independent chat on the new direction. A nine-person cap, visitor interior access, edit ownership, page model and unlimited resource safeguards still need explicit answers.
+
+
+### 2026-12-03 — Vertical canvas, owner-only edits and finalized text stickers
+
+**User instruction (verbatim)**
+> 你能给我解释一下同时采用分元素存储素材复用分块加载合并保存和合理的技术保护这些都是什么意思吗？ 就假设我就想要实时的可以加可以减，可以挪动 要不然转期内先这样，然后等人多了再说 然后现在看一下问题，首章是什么尺寸结构？因为是手机就上下那种叫什么 infinite scroll，反正就是可以往下滑的那种吧。最上面会是发起者的那个问题，然后发起者的照片，然后再往下按照顺序不同的人的照片每多一个人这个页会稍微延长一点可以改别人的东西吗？可以哦不可以，这样，不可以更改别人的东西，发起者可以不可以更改别人的东西，但可以覆盖别人的东西。发起者也没有额外权限。发起者发起了以后他就没有任何额外权限了。原照片可以动，就是照片内容可以动，然后照片内容不可以改动。然后照片的位置，照片可以旋转，但是不可以挪动。就它不能上下左右挪动，但是可以转圈。它只要在原地就行。然后可以加那个叫什么？可以加那个边框。剪切和滤镜什么都不可以改动。就是只能在外面或上面加装饰。然后咱们这个没有图层的说法，只是就是越新的就越往上。就是按添加的时间，然后你就算是挪动了，它也还是不会往前挪，能懂我意思吗？就是你放的时候是在哪个图的下面，它就是在哪个图下面。它不会改变图层未贡献者只能看首章邀请封面，不可以看首章内页。但是就是贡献者可以发就是把这个内页保存成照片或PDF或者是就是反正share出去，就可以给别人看。但是就是未贡献者在首页是看不见的就是我那个就只能是只读。保留九个人，每人一张照片嘛，对。上限九个人。写完怎么保存？请比自动保存对其他写字的时候有点像就是你在create一个 sticker，就是你选择一个 sticker样式，然后你去写字。然后你去写字，然后写完了以后断，它就会成为一个 sticker。然后这个 sticker就不能改了，它就像照片一样，就不能改，但是可以挪动，可以旋转。但是也不能换风格，不能怎么样，它就是一张，一个 sticker了原来的 inbox暂定吧
+
+**User request summary (English):** Explain element storage, asset reuse, viewport loading, coalesced autosave and safeguards; confirm vertical scroll growth, fixed-position rotatable photos, owner-only edits without creator privilege, overlays with stable insertion order, cover-only visitor access, contributor exports, nine participants and immutable finalized text stickers; defer Inbox.
+
+**Assistant response summary (English):** Explained these concepts using sticker examples, updated the decisions/progress records and added a plain-language storage note; separated immediate local interaction from network autosave, preserved open timing/Inbox questions and flagged own finalized-decoration deletion as requiring clarification; no app code or test execution was claimed.
