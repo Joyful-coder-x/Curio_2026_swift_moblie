@@ -412,3 +412,17 @@ The earlier companion-only dialogue and its documentation requests are kept in t
 **Assistant response summary (English):** Reviewed Curio main at 6e4ca64, prepared a source-evidence checkpoint and two unexecuted test worksheets plus a decision questionnaire, linked the current records and removed cross-project next-step framing; this is documentation work, not a new simulator/backend verification or deletion of any other repository.
 
 Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-02.md), [AI tests](../testing/Curio_AI_NonDatabase_Test_List.md), [owner iPhone tests](../testing/Curio_User_iPhone_Test_List.md), [decision questionnaire](../plans/Curio_Next_Decisions_Questionnaire.md).
+
+
+### 2026-12-03 — Everyday scrapbook and handmade journal style exploration
+
+**User instruction (verbatim)**
+> 呃，咱们先这样，一个个弄，先弄这个风格的这个问题 我现在想让他有一种手帐风应该算，就是像做手帐这种日常的journal。然后有一些比如说剪贴的感觉啊，或者是什么的。就是要日常一些，然后这种手工感一些。你帮我基于我的描述去扩充一些 keyword ，就是我可能在找哪些 feeling的 keyword。因为我感觉我的用词不是很准确。然后还有一些就是 artist的风格，给我一些在这个方面比较出名的 artist或者是 product或者是品牌，然后给我一些他们的代表作的照片。我去 narrow down一下我到底想要什么
+
+**User request summary (English):** Focus first on Curio's visual style, expand everyday handmade/scrapbook journal feeling keywords, and show artist/product/brand references with images to narrow the direction.
+
+**Assistant response summary (English):** Researched TRAVELER'S notebook, Hobonichi, Sabrina Ward Harrison, Teesha Moore and Maira Kalman, prepared image-reference groups and bilingual style vocabulary; these are exploratory references, not an approved visual specification or an implemented redesign.
+
+**Exploration notes:** everyday scrapbook; tactile paper; collected ephemera; intimate visual diary; imperfect but intentional; light layering; warm analog; handwritten accents. Distinguish clean daily journaling, collected paper scraps, expressive mixed-media layering and illustrated everyday observation. Compare photo dominance, collage density, saturation, texture and handwriting amount before choosing. Keep Curio's current workflow and native controls; no backend decisions or other-app mechanics are implied.
+
+**Primary reference links:** https://www.travelers-company.com/products/customize ; https://www.1101.com/store/techo/en/howtouse/ ; https://www.sabrinawardharrison.info/retreats1.html ; https://blog.stampington.com/2013/07/15/artist-insights-remarkable-art-journaling-tips-from-teesha-moore/ ; https://mairakalman.com/the-principles-of-uncertainty . Images shown in chat are visual search references; attribution follows the linked artists/brands and no image assets were copied into Curio.
