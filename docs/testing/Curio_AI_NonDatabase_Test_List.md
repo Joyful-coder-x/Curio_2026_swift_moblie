@@ -1,7 +1,10 @@
 # Curio — AI and simulator acceptance / stress tests
 Baseline: 6e4ca647cd1fed7e017fa470209c8b8e7f3ad585. Scope: native Round One LOCAL client only.
-ALL items below are NOT RUN in this review. Codex in Xcode may edit code, run builds/tests and inspect Simulator. Real camera/physical-phone assessment belongs in the companion owner list.
+The checklist was initially NOT RUN. Recorded partial runs are linked below; unexecuted items remain BLOCKED rather than being inferred as passing. Real camera/physical-phone assessment belongs in the companion owner list.
 EXCLUDED: database queries, Firestore/Storage/rules load, cloud concurrency, remote permissions, Firebase/network stress. Local tests do not establish those properties.
+
+## Recorded runs
+- [2026-12-02 — Xcode build, launch and source-risk pass](results/2026-12-02/Curio_AI_Test_Results.md): A01 passed; source-backed gaps and environment-blocked cases are recorded individually. This is a partial run, not suite completion.
 
 ## Test-first procedure
 1. Record Xcode/SDK/device/commit. Inspect project scheme and add a native XCTest target if absent.

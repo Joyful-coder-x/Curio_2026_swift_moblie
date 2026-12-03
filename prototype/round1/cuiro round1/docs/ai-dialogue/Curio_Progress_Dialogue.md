@@ -401,3 +401,12 @@ The following pieces are demonstrations and must be replaced or completed before
 - The active Xcode project builds successfully.
 - Simulator checks passed for the redesigned photo screen, prompt suggestions, continuous typing, contributor Inbox activity, the 3×3 chat grid, square crop behavior, and bounded Home photo cards.
 - The accidental-publish regression passed: a lower-edge tap opened “Ready to send?” without publishing or returning Home.
+# December 2, 2026 — AI checklist evidence pass
+
+- Followed the repository-root `Curio_AI_NonDatabase_Test_List.md` on commit `6a32faf`.
+- Xcode 27 build passed with no reported errors; the app installed and launched on iPhone 17 / iOS 27 Simulator.
+- Recorded A01–A27 individually: 7 PASS, 1 FAIL, 10 KNOWN GAP, 9 BLOCKED; all S01–S09 remain BLOCKED.
+- Confirmed A25 as a current source-level failure because conversation bubbles do not distinguish own/right from other/left.
+- Documented missing store validation, live expiry refresh, async cancellation, stable mixed timeline, and idempotency as known gaps.
+- Saved the full run at repository root: `docs/testing/results/2026-12-02/Curio_AI_Test_Results.md`.
+- No product behavior was changed during this evidence-only pass.

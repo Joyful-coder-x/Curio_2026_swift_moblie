@@ -438,6 +438,17 @@
 
 **Assistant response summary (English):** Fetched GitHub `main`, found the newer `2cd6f03` checkpoint and testing-documentation commit, inspected its file summary, and fast-forwarded the local branch to that version while preserving Xcode's uncommitted user-interface state.
 
+### 2026-12-02 — Run the AI test list
+
+**User instruction (verbatim)**
+> follow AI testlst and ducument any result on the list
+
+**Assistant plan / required work (English):** Follow the repository AI non-database checklist, build and launch the local app, run feasible deterministic checks, inspect source risks, and record every PASS, FAIL, KNOWN GAP, or BLOCKED result without claiming unexecuted coverage.
+
+**Problem found (English):** The application has no native XCTest/XCUITest target; simulator UI events require explicitly authorized subagent delegation; Xcode's snippet runner hit Firebase artifact-cache conflicts; and the standalone probe was blocked by macro plug-in sandboxing.
+
+**Solution / change made (English):** Verified a successful Xcode build and iPhone 17 simulator install/launch, completed a source-backed evidence pass for A01–A27, documented seven passes, one failure, ten known gaps and nine blocked cases, and marked all stress tests blocked with concrete next actions in the authoritative checklist results.
+
 
 ### 2026-12-02 — Current Curio-only documentation review
 
