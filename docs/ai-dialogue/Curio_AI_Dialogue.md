@@ -576,3 +576,12 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Give a fresh status update after delivery.
 
 **Assistant response summary (English):** Confirmed the theme package was on main, linked the comparison and identified Swift integration and device testing as pending.
+
+### 2026-12-03 — Find existing journals in the three visual styles
+
+**User instruction (verbatim)**
+> 根据现在三个手账主题的关键词，你帮我再网上搜已有的相似风格的手账
+
+**User request summary (English):** Find existing journal spreads matching the three CURIO themes.
+
+**Assistant response summary (English):** Found six real-world examples, linked original pages and identified specific paper, photo and annotation treatments to compare.
