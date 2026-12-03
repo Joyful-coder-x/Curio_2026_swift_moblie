@@ -1,0 +1,2 @@
+# Shared typography
+Caveat.ttf is the unmodified variable font from google/fonts, with OFL-Caveat.txt. Do not duplicate it into each theme. Register the bundled font in the iOS target and verify its actual PostScript name before using it. Chinese display recommendation: LXGW WenKai, not bundled in this starter; source https://github.com/lxgw/LxgwWenKai and OFL https://github.com/lxgw/LxgwWenKai/blob/main/OFL.txt. Current preview uses the browser/system CJK fallback. Use iOS system fonts through OS APIs; do not copy Apple font binaries.

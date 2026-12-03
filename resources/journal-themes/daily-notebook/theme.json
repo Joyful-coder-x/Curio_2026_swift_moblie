@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "themeID": "daily-notebook",
+  "displayName": {
+    "en": "Everyday Notebook",
+    "zh": "日常线稿"
+  },
+  "status": "draft-visual-defaults",
+  "palette": {
+    "paper": "#F6F1E7",
+    "ink": "#302D29",
+    "accent1": "#9BA98A",
+    "accent2": "#D6A184"
+  },
+  "typography": {
+    "englishDisplay": "Caveat",
+    "body": "iOS system",
+    "chineseDisplayPreferred": "LXGW WenKai (not bundled)",
+    "chineseFallback": "iOS system",
+    "latinFontPath": "../../journal-shared/fonts/Caveat.ttf"
+  },
+  "defaults": {
+    "baseColor": "#F6F1E7",
+    "pattern": "horizontal-lines",
+    "patternColor": "#302D29",
+    "patternOpacity": 0.075,
+    "layout": "alternating",
+    "texture": {
+      "path": "backgrounds/paper-grain.png",
+      "tileSizePoints": 256,
+      "kind": "procedural-periodic",
+      "opacity": 1
+    }
+  },
+  "allowedLayouts": [
+    "alternating",
+    "left-aligned",
+    "right-aligned",
+    "two-column",
+    "organic"
+  ],
+  "allowedPatterns": [
+    "none",
+    "dots",
+    "grid",
+    "horizontal-lines",
+    "diagonal-lines"
+  ],
+  "resources": {
+    "photoFrames": [
+      "frames/photo-frame.svg"
+    ],
+    "noteShapes": [
+      "notes/note-shape.svg"
+    ],
+    "assetManifest": "asset-manifest.json"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "themeID": "playful-doodle",
+  "displayName": {
+    "en": "Playful Doodle",
+    "zh": "明亮随性涂鸦"
+  },
+  "status": "draft-visual-defaults",
+  "palette": {
+    "paper": "#FFF8EA",
+    "ink": "#242424",
+    "accent1": "#F29B91",
+    "accent2": "#87B8D5",
+    "accent3": "#F2CB61"
+  },
+  "typography": {
+    "englishDisplay": "Caveat",
+    "body": "iOS system",
+    "chineseDisplayPreferred": "LXGW WenKai (not bundled)",
+    "chineseFallback": "iOS system",
+    "latinFontPath": "../../journal-shared/fonts/Caveat.ttf"
+  },
+  "defaults": {
+    "baseColor": "#FFF8EA",
+    "pattern": "none",
+    "patternColor": "#242424",
+    "patternOpacity": 0.075,
+    "layout": "organic",
+    "texture": {
+      "path": "backgrounds/watercolor-wash.png",
+      "tileSizePoints": 256,
+      "kind": "procedural-periodic",
+      "opacity": 1
+    }
+  },
+  "allowedLayouts": [
+    "alternating",
+    "left-aligned",
+    "right-aligned",
+    "two-column",
+    "organic"
+  ],
+  "allowedPatterns": [
+    "none",
+    "dots",
+    "grid",
+    "horizontal-lines",
+    "diagonal-lines"
+  ],
+  "resources": {
+    "photoFrames": [
+      "frames/photo-frame.svg"
+    ],
+    "noteShapes": [
+      "notes/note-shape.svg"
+    ],
+    "assetManifest": "asset-manifest.json"
+  }
+}

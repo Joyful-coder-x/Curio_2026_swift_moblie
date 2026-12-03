@@ -1,0 +1,2 @@
+# Preview fixture images
+The sample journal uses the same coffee, park and botanical images across themes, with contain-fit and without filters; names, prompt, captions and editing status are fictional design fixtures. These are not the user's own contributions . Source and license records are in resources/journal-shared/source-download-report.json (repository root). The botanical contribution reuses the public-domain Didelta plate to show another accepted image aspect ratio.

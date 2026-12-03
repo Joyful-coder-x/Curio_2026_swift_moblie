@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "themeID": "botanical-scrapbook",
+  "assets": [
+    {
+      "path": "illustrations/didelta.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Didelta_tetragoniaefolia_Redout%C3%A9.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Didelta_tetragoniaefolia_Redout%C3%A9.jpg",
+      "author": "Pierre-Joseph Redouté; digital enhancement rawpixel; original BHL",
+      "license": "Public-Domain-Mark-1.0",
+      "downloadDate": "2026-12-03",
+      "modifications": "WebP quality 88, aspect-preserving resize original source dimensions to (1049, 1600); no crop, cutout or color edit",
+      "originalPathNotCommitted": "resources/journal-themes/botanical-scrapbook/illustrations/didelta.jpg",
+      "originalSHA256": "3511daed0f9087d9ceb6eb8378a57299ed9534dc037f4615a104854fd6b86439",
+      "originalBytes": 3368054,
+      "sha256": "e966a948f2f5e7ab435fcb6ce98012d21eff1e1c3a3f55b09793d12b6a234f42",
+      "bytes": 198848
+    },
+    {
+      "path": "illustrations/spanish-jasmine.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Image-from-rawpixel-id-263765-jpeg.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Image-from-rawpixel-id-263765-jpeg.jpg",
+      "author": "Pierre-Joseph Redouté; digital version credited to rawpixel / BHL",
+      "license": "Public-Domain-Mark-1.0",
+      "downloadDate": "2026-12-03",
+      "modifications": "WebP quality 88, aspect-preserving resize original source dimensions to (1383, 1600); no crop, cutout or color edit",
+      "originalPathNotCommitted": "resources/journal-themes/botanical-scrapbook/illustrations/spanish-jasmine.jpg",
+      "originalSHA256": "579eb0191b603cb1c0fbea689f02a39bbca4fbb80338e2dce0be0347c771a8e2",
+      "originalBytes": 5061358,
+      "sha256": "e30d690a6e468fe8c1ba6bade8f46c95dd992ea2b6c4001a78d014e96713fead",
+      "bytes": 144234
+    },
+    {
+      "path": "illustrations/commons-126246930.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Craspedia_glauca_Labillardi%C3%A8re.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Craspedia_glauca_Labillardi%C3%A8re.jpg",
+      "author": "Pierre-Joseph Redouté",
+      "license": "Public-Domain-Mark-1.0",
+      "title": "Craspedia glauca Labillardière.jpg",
+      "rightsEvidence": {
+        "LicenseShortName": "Public domain",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false"
+      },
+      "downloadDate": "2026-12-03",
+      "originalSHA256": "caf4501be293fe90a61e3cc05c9c40851b6440513dfd28589c9e656fb25a8682",
+      "originalBytes": 303434,
+      "modifications": "Format/size derivative only: (873, 1510) to (873, 1510), WebP quality 88; original paper background preserved; no cutout/filter",
+      "sha256": "75cd180a4a221805994c1b8ecc3d13ae12a8a075656bbdee6be765e282aedb1d",
+      "bytes": 116574
+    },
+    {
+      "path": "illustrations/commons-125619694.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Anigozanthos_rufus_Labillardi%C3%A8re.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Anigozanthos_rufus_Labillardi%C3%A8re.jpg",
+      "author": "Pierre-Joseph Redouté",
+      "license": "Public-Domain-Mark-1.0",
+      "title": "Anigozanthos rufus Labillardière.jpg",
+      "rightsEvidence": {
+        "LicenseShortName": "Public domain",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false"
+      },
+      "downloadDate": "2026-12-03",
+      "originalSHA256": "1262049e7af71e570d222fcd73f8f13c72104f80bcf754d143d6484838dc40d7",
+      "originalBytes": 379206,
+      "modifications": "Format/size derivative only: (864, 1514) to (864, 1514), WebP quality 88; original paper background preserved; no cutout/filter",
+      "sha256": "db120ae6972a87699e899302aa7087474513ab6a5a3373adfc4dbbd83c107910",
+      "bytes": 162108
+    },
+    {
+      "path": "illustrations/commons-125966425.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Chorizema_ilicifolium_Labillardi%C3%A8re.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Chorizema_ilicifolium_Labillardi%C3%A8re.jpg",
+      "author": "Pierre-Joseph Redouté",
+      "license": "Public-Domain-Mark-1.0",
+      "title": "Chorizema ilicifolium Labillardière.jpg",
+      "rightsEvidence": {
+        "LicenseShortName": "Public domain",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false"
+      },
+      "downloadDate": "2026-12-03",
+      "originalSHA256": "e6a7fab035287300f5b2bf347d88a94b70c6f299f4d1828420d46c1ef4fe8a0f",
+      "originalBytes": 325994,
+      "modifications": "Format/size derivative only: (989, 1537) to (989, 1537), WebP quality 88; original paper background preserved; no cutout/filter",
+      "sha256": "73c5ff8cc33f9995e2cf0681ba69cae8a11b4039672fc772b2d1f77424994853",
+      "bytes": 121650
+    },
+    {
+      "path": "illustrations/commons-125357782.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Banksia_nivea_Labillardi%C3%A8re.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Banksia_nivea_Labillardi%C3%A8re.jpg",
+      "author": "Pierre-Joseph Redouté",
+      "license": "Public-Domain-Mark-1.0",
+      "title": "Banksia nivea Labillardière.jpg",
+      "rightsEvidence": {
+        "LicenseShortName": "Public domain",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false"
+      },
+      "downloadDate": "2026-12-03",
+      "originalSHA256": "32fcb864c9d69f4f5a1f396cd5d9c76f86202600fbb9800557b6db893dd374d8",
+      "originalBytes": 394086,
+      "modifications": "Format/size derivative only: (877, 1507) to (877, 1507), WebP quality 88; original paper background preserved; no cutout/filter",
+      "sha256": "234647676346bed1d13b2f57fac1f9766a293bf9391e8d2aa0065508cbf2681a",
+      "bytes": 174702
+    },
+    {
+      "path": "illustrations/commons-131882094.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Antholoma_montana.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Antholoma_montana.jpg",
+      "author": "Pierre-Joseph Redouté",
+      "license": "Public-Domain-Mark-1.0",
+      "title": "Antholoma montana.jpg",
+      "rightsEvidence": {
+        "LicenseShortName": "Public domain",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false"
+      },
+      "downloadDate": "2026-12-03",
+      "originalSHA256": "048ff3f6fb64bdbe4269bb99e069b6581c4abafe47a927d0de0899ed6aa05cf0",
+      "originalBytes": 756623,
+      "modifications": "Format/size derivative only: (958, 1489) to (958, 1489), WebP quality 88; original paper background preserved; no cutout/filter",
+      "sha256": "e3c36b452ea57de69d1d87988b90a21d6f50fb788900499b5d714af59bd81878",
+      "bytes": 313948
+    },
+    {
+      "path": "illustrations/commons-125350637.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Banksia_repens_Labillardi%C3%A8re.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Banksia_repens_Labillardi%C3%A8re.jpg",
+      "author": "Pierre-Joseph Redouté",
+      "license": "Public-Domain-Mark-1.0",
+      "title": "Banksia repens Labillardière.jpg",
+      "rightsEvidence": {
+        "LicenseShortName": "Public domain",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false"
+      },
+      "downloadDate": "2026-12-03",
+      "originalSHA256": "64adca2745d61cbe7489d657d3888be75f253167133f7d60fe6bd616976103b7",
+      "originalBytes": 889451,
+      "modifications": "Format/size derivative only: (969, 1591) to (969, 1591), WebP quality 88; original paper background preserved; no cutout/filter",
+      "sha256": "44e38d7941d92a068340be47b688ccccdada98f8b1a9526ddde8551295948192",
+      "bytes": 478866
+    },
+    {
+      "path": "illustrations/commons-125982129.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Eucalyptus_cornuta_Labillardi%C3%A8re.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Eucalyptus_cornuta_Labillardi%C3%A8re.jpg",
+      "author": "Pierre-Joseph Redouté",
+      "license": "Public-Domain-Mark-1.0",
+      "title": "Eucalyptus cornuta Labillardière.jpg",
+      "rightsEvidence": {
+        "LicenseShortName": "Public domain",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false"
+      },
+      "downloadDate": "2026-12-03",
+      "originalSHA256": "673fdb458247fb4550f277662f373ca63875e5426efbce6de16e586b691af616",
+      "originalBytes": 595745,
+      "modifications": "Format/size derivative only: (886, 1493) to (886, 1493), WebP quality 88; original paper background preserved; no cutout/filter",
+      "sha256": "50b24c7291539f7b5ab636107ba0f8f76a4215ec075f487813a43915b50f4ecb",
+      "bytes": 282350
+    },
+    {
+      "path": "illustrations/commons-126503261.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Eucalyptus_globulus_Labillardi%C3%A8re.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Eucalyptus_globulus_Labillardi%C3%A8re.jpg",
+      "author": "Pierre-Joseph Redouté",
+      "license": "Public-Domain-Mark-1.0",
+      "title": "Eucalyptus globulus Labillardière.jpg",
+      "rightsEvidence": {
+        "LicenseShortName": "Public domain",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false"
+      },
+      "downloadDate": "2026-12-03",
+      "originalSHA256": "0e0944785801a15a9206ebac702167ac0da30a132cba8e167b0e14dbad56a9b1",
+      "originalBytes": 490092,
+      "modifications": "Format/size derivative only: (864, 1500) to (864, 1500), WebP quality 88; original paper background preserved; no cutout/filter",
+      "sha256": "106002728309925bed562f74dbb50cc290977cbc8471e961db18b027193fc28b",
+      "bytes": 241302
+    },
+    {
+      "path": "illustrations/commons-131287479.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Dracophyllum_verticillatum.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Dracophyllum_verticillatum.jpg",
+      "author": "Pierre-Joseph Redouté",
+      "license": "Public-Domain-Mark-1.0",
+      "title": "Dracophyllum verticillatum.jpg",
+      "rightsEvidence": {
+        "LicenseShortName": "Public domain",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false"
+      },
+      "downloadDate": "2026-12-03",
+      "originalSHA256": "b5e8bc252e4b75333082233f17d9f472ca252f16e2e1c45c97f3906292aafb78",
+      "originalBytes": 638866,
+      "modifications": "Format/size derivative only: (969, 1585) to (969, 1585), WebP quality 88; original paper background preserved; no cutout/filter",
+      "sha256": "361ae705027bc43809f3d09dd721511b8fe05b8637215e55458e9f1850567bce",
+      "bytes": 245792
+    },
+    {
+      "path": "illustrations/commons-126479770.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Exocarpos_cupressiformis_Labillardi%C3%A8re.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Exocarpos_cupressiformis_Labillardi%C3%A8re.jpg",
+      "author": "Pierre-Joseph Redouté",
+      "license": "Public-Domain-Mark-1.0",
+      "title": "Exocarpos cupressiformis Labillardière.jpg",
+      "rightsEvidence": {
+        "LicenseShortName": "Public domain",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false"
+      },
+      "downloadDate": "2026-12-03",
+      "originalSHA256": "ef3ebdb041d8ab029b08985890d18215cf6bd37c00effd46ba04cd3504c99391",
+      "originalBytes": 519020,
+      "modifications": "Format/size derivative only: (862, 1507) to (862, 1507), WebP quality 88; original paper background preserved; no cutout/filter",
+      "sha256": "6056969f53d1216a38fa5eecd0e72aa8ea67987005e0f3777f6acad33df37bae",
+      "bytes": 216496
+    },
+    {
+      "path": "backgrounds/kraft-grain.png",
+      "author": "CURIO project-authored procedural/vector design",
+      "license": "project-authored",
+      "sourceURL": null,
+      "sha256": "a1ffcbef860ab6331d4003857b368d67c9dbb3193eb8bb6d7ae8cfacab219070",
+      "bytes": 17186,
+      "modifications": "new code-authored source; not a third-party illustration",
+      "downloadDate": null
+    },
+    {
+      "path": "frames/photo-frame.svg",
+      "author": "CURIO project-authored procedural/vector design",
+      "license": "project-authored",
+      "sourceURL": null,
+      "sha256": "e2418dab31d87e4fda9579eae8d1cdc16ef24c1d2eaa01f7c0a728172598e04f",
+      "bytes": 250,
+      "modifications": "new code-authored source; not a third-party illustration",
+      "downloadDate": null
+    },
+    {
+      "path": "notes/note-shape.svg",
+      "author": "CURIO project-authored procedural/vector design",
+      "license": "project-authored",
+      "sourceURL": null,
+      "sha256": "94fe86b9c9e605698b214392c19b8666c71b5dcb50007f616cdb3c118af7c4e5",
+      "bytes": 184,
+      "modifications": "new code-authored source; not a third-party illustration",
+      "downloadDate": null
+    }
+  ]
+}

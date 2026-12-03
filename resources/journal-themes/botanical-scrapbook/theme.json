@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "themeID": "botanical-scrapbook",
+  "displayName": {
+    "en": "Botanical Scrapbook",
+    "zh": "复古植物剪贴"
+  },
+  "status": "draft-visual-defaults",
+  "palette": {
+    "paper": "#F1E6D2",
+    "ink": "#3B332B",
+    "accent1": "#71816A",
+    "accent2": "#B67870"
+  },
+  "typography": {
+    "englishDisplay": "Georgia",
+    "body": "iOS system",
+    "chineseDisplayPreferred": "LXGW WenKai (not bundled)",
+    "chineseFallback": "iOS system",
+    "latinFontPath": null
+  },
+  "defaults": {
+    "baseColor": "#F1E6D2",
+    "pattern": "dots",
+    "patternColor": "#3B332B",
+    "patternOpacity": 0.075,
+    "layout": "left-aligned",
+    "texture": {
+      "path": "backgrounds/kraft-grain.png",
+      "tileSizePoints": 256,
+      "kind": "procedural-periodic",
+      "opacity": 1
+    }
+  },
+  "allowedLayouts": [
+    "alternating",
+    "left-aligned",
+    "right-aligned",
+    "two-column",
+    "organic"
+  ],
+  "allowedPatterns": [
+    "none",
+    "dots",
+    "grid",
+    "horizontal-lines",
+    "diagonal-lines"
+  ],
+  "resources": {
+    "photoFrames": [
+      "frames/photo-frame.svg"
+    ],
+    "noteShapes": [
+      "notes/note-shape.svg"
+    ],
+    "assetManifest": "asset-manifest.json"
+  }
+}

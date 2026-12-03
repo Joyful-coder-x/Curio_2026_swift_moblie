@@ -30,3 +30,7 @@ Research: [co-editing comparison](../research/Curio_Coediting_Research_2026-12-0
 
 ## Follow-up: vertical journal and object permissions
 See the [latest decision record](../design/Curio_Collaborative_Journal_Decisions_2026-12-03.md) and [plain-language storage explanation](../design/Curio_Canvas_Storage_Plain_Language.md). This is a product/documentation clarification only. No canvas implementation, server integration or new test run occurred. Inbox and lifecycle split remain TODOs. Real-time prototype functionality is the next goal; production-scale engineering is not a prerequisite, but basic correct saves/permissions are.
+
+## Theme resource and preview checkpoint
+
+The three style candidates now have bundled offline assets and draft appearance settings. The [theme packages](../../resources/journal-themes/) contain 38 everyday line drawings, 12 botanical plates and 31 doodles. Review the [sample interiors and asset sheets](../design/journal-previews/README.md) before approving the palettes, typography or paper treatment. The [implementation specification](../design/JOURNAL_THEME_IMPLEMENTATION.md) defines the independent five-layout and background controls. Browser and resource [checks](../design/journal-previews/validation-results.json) passed. Swift integration, simulator/device review and database work remain open.
