@@ -621,3 +621,12 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Check whether the work is in progress.
 
 **Assistant response summary (English):** Reported the first checked jasmine sticker, the Swift implementation and the pending verification and publication.
+
+### 2026-12-03 — Xcode implementation and deployment prompt
+
+**User instruction (verbatim)**
+> 你给我一个AI指令来完成就是现在这个，这叫什么？手杖这一个功能的部署，就是给那个 Codex告诉它怎么把这个用 Swift来把你现在已有的素材模式实现和部署
+
+**User request summary (English):** Write an instruction for Xcode Codex to implement the current journal design and assets in Swift and deploy them.
+
+**Assistant response summary (English):** Added a standalone implementation work order with repository entry points, acceptance tests, simulator and device deployment steps, and a copyable launch prompt.
