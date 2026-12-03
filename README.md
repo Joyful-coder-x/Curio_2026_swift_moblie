@@ -1,5 +1,17 @@
 # Curio
 
+## Current product direction — December 3, 2026
+
+Curio is evolving into a photo-entry, template-based collaborative journal: chronological photos, freeform text/doodles and style-matching decorations, frozen at a server-enforced deadline. Three templates are approved as the starting scope. Standalone chat and mandatory nine-grid layout are superseded for future work. The joining/editing phase duration, page model and collaboration permissions remain open.
+
+- [Confirmed rules, timing TODO and implementation questions](docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md)
+- [Current product/implementation progress](docs/progress/Curio_Product_Checkpoint_2026-12-03.md)
+- [Canva / Slides / Photoshop research and storage analysis](docs/research/Curio_Coediting_Research_2026-12-03.md)
+
+**Implementation distinction:** the runnable Round One prototype below still contains the older local chat/photo-journal workflow. This documentation update does not implement the new canvas. Earlier chat/nine-grid requirements below are historical wherever they conflict with the December 3 decision record.
+
+## Earlier Round One reference and implementation
+
 [Color palette and iOS dimensions](docs/design/Curio_Visual_Guide.md) · [Current Discover preview](prototype/round1/ui/Discover.jpg) · [Page decisions and open questions](prototype/round1/UI_INVENTORY.md) · [AI dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md)
 
 [Start here to build the four-screen prototype](prototype/round1/START_HERE.md) · [View the four screens](prototype/round1/ui/Four_Screens.jpg)

@@ -1,4 +1,6 @@
 # Curio — style and Firebase decision worksheet
+
+> December 3 update: use the [collaborative-journal decision record](../design/Curio_Collaborative_Journal_Decisions_2026-12-03.md) for current confirmed rules and Q01–Q14. Earlier requirements to preserve independent chat, centered contributor photos and nine-grid are superseded. Keep this table as history/background; do not ask already answered questions as if unanswered. D11 (chat timeline) is replaced by freeform canvas, F12 (chat history) needs canvas-view rights, F13 server acceptance is confirmed, and D10 nine-grid placeholders no longer constrain the design. Joining/editing windows remain a TODO, not an approved schedule.
 Based on main 6e4ca647cd1fed7e017fa470209c8b8e7f3ad585, reviewed 2026-12-02. ONLY Curio.
 Status of every unanswered question: OPEN. Recommendations below are proposals, not owner approvals.
 Work one question at a time. Record: answer / rationale / source / date / impacted files / acceptance test / OPEN or DECIDED. Do not recreate a broad app concept: retain the photo invitation → contribution → conversation → shared journal structure.

@@ -1,5 +1,11 @@
 # Curio Round 1 — Progress Dialogue
 
+## December 3 — Collaborative journal product update
+
+[Latest progress](../../../../../docs/progress/Curio_Product_Checkpoint_2026-12-03.md) and [owner decisions / timing TODO](../../../../../docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md) now govern future work. Photos become chronological within templates; independent chat is replaced by text/doodle/sticker elements; no mandatory nine-grid. The choice between a single window and separate joining/decorating windows is deliberately OPEN. Three templates approved; free layering desired with technical safeguards still to decide.
+
+The December 2 build/test and sender-aware chat changes below remain historical implementation evidence. No new canvas, build or test was delivered by this documentation/research update. Full original instruction and English summaries are in the [root dialogue](../../../../../docs/ai-dialogue/Curio_AI_Dialogue.md).
+
 Updated: December 2, 2026 (America/New_York)
 
 ## Current checkpoint — December 2, 2026
