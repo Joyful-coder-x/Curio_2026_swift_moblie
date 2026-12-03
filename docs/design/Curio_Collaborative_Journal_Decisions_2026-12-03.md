@@ -7,10 +7,11 @@ This section supersedes conflicting earlier wording in this document.
 - A single vertically scrolling journal grows downward as contributors join. Top: creator prompt and photo; then accepted photos in chronological order. Earlier “left-to-right” and multi-slide alternatives are superseded.
 - Only an element's owner may edit its allowed presentation; creator has NO special editing privilege after publication. Overlaying another person's content with one's own decoration IS allowed; modifying their underlying object is not.
 - Photo anchors are fixed: no horizontal/vertical dragging; owner may rotate and add frame/overlay decoration. No replacement, recrop, filters or pixel-content changes. Scaling has not been approved.
+- Owners may resize their placed stickers, including finalized text stickers. Resizing preserves the artwork, text, style and original insertion order and auto-saves the instance scale.
 - No user-facing layer controls. New elements appear above older elements by immutable insertion order. Moving/rotating an existing element must NOT bring it forward, change creation time or reinsert it as a new element. Internal paint order is still required to render overlaps.
 - Noncontributors see ONLY styled invitation cover, not journal interior through the app. Contributors may save/share an image or PDF so an external recipient can view a read-only copy. Export does not grant in-app membership/edit rights.
 - Nine contributors including creator; one photo each are confirmed.
-- Text creation: choose a sticker style → compose → finish → immutable sticker content/style. It may then move/rotate; no text/font/style replacement. Exact finalization affordance and autosave of unfinished draft are still to specify.
+- Text creation: choose a sticker style → compose → finish → immutable sticker content/style. It may then move, rotate or resize; no text/font/style replacement. Exact finalization affordance and autosave of unfinished draft are still to specify.
 - Ordinary presentation changes auto-save; immediate responsive add/remove/move is desired for the prototype. Do not defer basic functionality until scale, and do not imply that coalescing saves means waiting until journal close.
 - Inbox remains deferred. Separate join/edit windows remain the earlier explicit TODO; no new time values approved.
 - Deletion is ambiguous: the owner asks for real-time add/remove generally, but has not explicitly settled whether a finalized text sticker or accepted photo can be deleted. Ask before implementing destructive deletion.
@@ -20,7 +21,7 @@ This section supersedes conflicting earlier wording in this document.
 1. Can users delete their OWN finalized text/decorations, or only move/rotate? Accepted photo deletion remains prohibited under the existing immutable-photo rule unless explicitly changed.
 2. Can decorations cross contribution sections freely and extend the journal length? Anchor to photo/section to avoid viewport-dependent positions.
 3. Is text sticker “Done” an explicit button, and is unfinished typing private until that action? Auto-save can preserve drafts without publishing them.
-4. Are sticker scaling and photo scaling allowed? Neither should be silently inferred from move/rotate.
+4. Is photo scaling allowed? Sticker resizing is approved.
 5. When is a journal template/style locked, and which exact three templates? No owner-only privilege may be inferred.
 6. Export formats/quality and whether other contributors' photos/writings are always included; acknowledge that exported copies cannot be recalled.
 7. Existing public/private/link/follow identity rules, technical resource protections, timing TODO and Inbox still need finalization.
@@ -78,7 +79,7 @@ Do not ask these resolved questions again. Q02 is now downward append; exact dec
 | Q13 | How should Inbox work now that chat is removed? | Recommend invitation/activity entries opening the journal; owner has not settled old invitation-vs-member-activity conflict |
 | Q14 | Which three template directions, fonts, sticker kit and strength of texture? | Agree representative five-screen mockups before asset implementation |
 
-Current resolved: only-edit-own, creator has no extra privilege, visitor cover-only, nine contributors/one photo, vertical appended photo spine. NOT approved: arbitrary creative quotas, literal unlimited resources, simultaneous character merging, auto filters, one-hour join schedule, global object locks, deletion of finalized content or scaling.
+Current resolved: only-edit-own, creator has no extra privilege, visitor cover-only, nine contributors/one photo, vertical appended photo spine. NOT approved: arbitrary creative quotas, literal unlimited resources, simultaneous character merging, auto filters, one-hour join schedule, global object locks, deletion of finalized content or photo scaling.
 Existing rules not changed by this message remain provisional carry-forward: public/private follower/link access, one publication/UTC day, accepted-photo membership, nine contributors, one photo/person. Confirm against Q06/Q07 and timing TODO before reusing old backend tests.
 
 ## Technical interpretation of uncapped layering (design proposal)

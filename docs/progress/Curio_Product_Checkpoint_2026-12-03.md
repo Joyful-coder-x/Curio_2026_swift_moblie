@@ -13,7 +13,7 @@ See [decision specification](../design/Curio_Collaborative_Journal_Decisions_202
 - No canvas editor/template kit or element persistence is implemented by this update.
 - Old chat bubble work is valid old-flow history, not evidence the new writing canvas is complete.
 - Joining throughout 12h versus a separate join phase (example 1h) then decoration phase (example 5–6h) remains an explicit TODO. No reminder automation was requested.
-- RESOLVED in follow-up: vertical growing journal; photo anchors fixed, owner rotation/border allowed; owner-only edits/no creator privilege; overlay permitted; stable insertion paint order; visitor cover-only; nine people/one photo; text becomes immutable-content/style sticker after finalization. OPEN: deletion of finalized own decorations, precise decoration anchors/extent, scaling, private-draft finalization, template lock, export detail, undo and resource safeguards.
+- RESOLVED in follow-up: vertical growing journal; photo anchors fixed, owner rotation/border allowed; owner-only edits/no creator privilege; overlay permitted; stable insertion paint order; visitor cover-only; nine people/one photo; owners may resize stickers; text becomes immutable-content/style sticker after finalization. OPEN: deletion of finalized own decorations, precise decoration anchors/extent, photo scaling, private-draft finalization, template lock, export detail, undo and resource safeguards.
 - The previous nine-person cap is not the same as a nine-grid. Do not silently remove it.
 - Uncapped layering is desired; physical unlimited bytes/writes/memory cannot be promised.
 

@@ -585,3 +585,12 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Find existing journal spreads matching the three CURIO themes.
 
 **Assistant response summary (English):** Found six real-world examples, linked original pages and identified specific paper, photo and annotation treatments to compare.
+
+### 2026-12-03 — Sticker size and transparency
+
+**User instruction (verbatim)**
+> 现在贴纸的大小是可以改变的。然后贴纸都是透明背景的吗？因为那个植物的那个看起来不像透明背景的。
+
+**User request summary (English):** Confirm sticker resizing and clarify whether the current botanical and other stickers have transparent backgrounds.
+
+**Assistant response summary (English):** Recorded owner resizing as a product rule and verified transparent pixels in 69 SVG assets and opaque RGB paper backgrounds in all 12 botanical WebPs.
