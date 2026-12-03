@@ -482,3 +482,13 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Compare Firebase and Supabase for Swift/Codable/Xcode, a free CURIO sample and a secure scalable production path.
 
 **Assistant response summary (English):** Documented current official pricing and Swift support, recommended evaluating Supabase Free subject to course requirements and existing integration, and specified realtime, permissions, testing and production steps in docs/research/Curio_Firebase_vs_Supabase_2026-12-03.md; no provider change or backend deployment was performed.
+
+
+### 2026-12-03 — Asset download and ZIP capability check
+
+**User instruction (verbatim)**
+> OK,几件事：一个是你这个首唱素材来源，你可以自己扒吗？就是我如果让你直接生成这个一个风格和一个风格所需要的zip，你可以做到吗？你有合适的工具吗？如果不可以就告诉我，不要那个，就是不要那个什么，不要generate或者什么的
+
+**User request summary (English):** Confirm whether the assistant can collect existing scrapbook assets and package a ZIP per style, honestly stating tool limitations without generating assets now.
+
+**Assistant response summary (English):** Verified local HTTP-download and ZIP-packaging modules are available, distinguished packaging existing licensed files from AI image generation, and clarified that source-specific download access is not yet verified; no asset was downloaded and no ZIP or new image was generated.
