@@ -245,7 +245,7 @@
       "author": "CURIO project-authored procedural/vector design",
       "license": "project-authored",
       "sourceURL": null,
-      "sha256": "e2418dab31d87e4fda9579eae8d1cdc16ef24c1d2eaa01f7c0a728172598e04f",
+      "sha256": "bbd83962012c4465c52ff2824cd12e38e465d1cd4b4d7c6680c81a647e9eaa98",
       "bytes": 250,
       "modifications": "new code-authored source; not a third-party illustration",
       "downloadDate": null
@@ -255,10 +255,130 @@
       "author": "CURIO project-authored procedural/vector design",
       "license": "project-authored",
       "sourceURL": null,
-      "sha256": "94fe86b9c9e605698b214392c19b8666c71b5dcb50007f616cdb3c118af7c4e5",
+      "sha256": "06d14bdc0c699297ed551f197514aa9dc65d079c92c35462336e5c9663173532",
       "bytes": 184,
       "modifications": "new code-authored source; not a third-party illustration",
       "downloadDate": null
+    },
+    {
+      "path": "stickers/commons-125350637.png",
+      "role": "transparent-die-cut-sticker",
+      "author": "CURIO project, AI-assisted illustration",
+      "referencePath": "illustrations/commons-125350637.webp",
+      "referenceSHA256": "44e38d7941d92a068340be47b688ccccdada98f8b1a9526ddde8551295948192",
+      "modifications": "Generated interpretation using the corresponding historic plate as a visual reference. Transparent white contour, gently aged pigments. Resized for iOS.",
+      "sha256": "24914774fcf7062b883df8f6e1b26f7c863209167e6b1a6b7a62b9f70d4b3910",
+      "bytes": 750372
+    },
+    {
+      "path": "stickers/commons-125357782.png",
+      "role": "transparent-die-cut-sticker",
+      "author": "CURIO project, AI-assisted illustration",
+      "referencePath": "illustrations/commons-125357782.webp",
+      "referenceSHA256": "234647676346bed1d13b2f57fac1f9766a293bf9391e8d2aa0065508cbf2681a",
+      "modifications": "Generated interpretation using the corresponding historic plate as a visual reference. Transparent white contour, gently aged pigments. Resized for iOS.",
+      "sha256": "3fc960246e34a81e2ee6739fda632e456c6acf33d3913b2a5d44c2eaa8e5101f",
+      "bytes": 768505
+    },
+    {
+      "path": "stickers/commons-125619694.png",
+      "role": "transparent-die-cut-sticker",
+      "author": "CURIO project, AI-assisted illustration",
+      "referencePath": "illustrations/commons-125619694.webp",
+      "referenceSHA256": "db120ae6972a87699e899302aa7087474513ab6a5a3373adfc4dbbd83c107910",
+      "modifications": "Generated interpretation using the corresponding historic plate as a visual reference. Transparent white contour, gently aged pigments. Resized for iOS.",
+      "sha256": "0e05ea634713e9192b7ea7398e02f6d8b00075c495c630c566c7304ecfe84f33",
+      "bytes": 449732
+    },
+    {
+      "path": "stickers/commons-125966425.png",
+      "role": "transparent-die-cut-sticker",
+      "author": "CURIO project, AI-assisted illustration",
+      "referencePath": "illustrations/commons-125966425.webp",
+      "referenceSHA256": "73c5ff8cc33f9995e2cf0681ba69cae8a11b4039672fc772b2d1f77424994853",
+      "modifications": "Generated interpretation using the corresponding historic plate as a visual reference. Transparent white contour, gently aged pigments. Resized for iOS.",
+      "sha256": "b1d8dfadc546c725b0a0c61397448f4acd5e9d6da52fd1ec23a7f6b649be7cf6",
+      "bytes": 413477
+    },
+    {
+      "path": "stickers/commons-125982129.png",
+      "role": "transparent-die-cut-sticker",
+      "author": "CURIO project, AI-assisted illustration",
+      "referencePath": "illustrations/commons-125982129.webp",
+      "referenceSHA256": "50b24c7291539f7b5ab636107ba0f8f76a4215ec075f487813a43915b50f4ecb",
+      "modifications": "Generated interpretation using the corresponding historic plate as a visual reference. Transparent white contour, gently aged pigments. Resized for iOS.",
+      "sha256": "d44f80b831607dccccc232d9b1fcfedccf241aac0b88c9806859f596b3edacd1",
+      "bytes": 611596
+    },
+    {
+      "path": "stickers/commons-126246930.png",
+      "role": "transparent-die-cut-sticker",
+      "author": "CURIO project, AI-assisted illustration",
+      "referencePath": "illustrations/commons-126246930.webp",
+      "referenceSHA256": "75cd180a4a221805994c1b8ecc3d13ae12a8a075656bbdee6be765e282aedb1d",
+      "modifications": "Generated interpretation using the corresponding historic plate as a visual reference. Transparent white contour, gently aged pigments. Resized for iOS.",
+      "sha256": "fcce187fa1b517c9db8a68bedf9e06b258e92e15ede81f93d7c78501863aaf15",
+      "bytes": 282901
+    },
+    {
+      "path": "stickers/commons-126479770.png",
+      "role": "transparent-die-cut-sticker",
+      "author": "CURIO project, AI-assisted illustration",
+      "referencePath": "illustrations/commons-126479770.webp",
+      "referenceSHA256": "6056969f53d1216a38fa5eecd0e72aa8ea67987005e0f3777f6acad33df37bae",
+      "modifications": "Generated interpretation using the corresponding historic plate as a visual reference. Transparent white contour, gently aged pigments. Resized for iOS.",
+      "sha256": "fa677e1bddb5979d81350df1a7b5128eef567fc2722f4aaabb9cf20172f06cb6",
+      "bytes": 612088
+    },
+    {
+      "path": "stickers/commons-126503261.png",
+      "role": "transparent-die-cut-sticker",
+      "author": "CURIO project, AI-assisted illustration",
+      "referencePath": "illustrations/commons-126503261.webp",
+      "referenceSHA256": "106002728309925bed562f74dbb50cc290977cbc8471e961db18b027193fc28b",
+      "modifications": "Generated interpretation using the corresponding historic plate as a visual reference. Transparent white contour, gently aged pigments. Resized for iOS.",
+      "sha256": "4ed10bd95fa6743543c74f45452bbc5fe150cd9dbc737bed5b36b23be0d10dcb",
+      "bytes": 515062
+    },
+    {
+      "path": "stickers/commons-131287479.png",
+      "role": "transparent-die-cut-sticker",
+      "author": "CURIO project, AI-assisted illustration",
+      "referencePath": "illustrations/commons-131287479.webp",
+      "referenceSHA256": "361ae705027bc43809f3d09dd721511b8fe05b8637215e55458e9f1850567bce",
+      "modifications": "Generated interpretation using the corresponding historic plate as a visual reference. Transparent white contour, gently aged pigments. Resized for iOS.",
+      "sha256": "0940567d1f1d3db7bb9753d3475477256f685904a835099fad65b36cdda4e370",
+      "bytes": 449072
+    },
+    {
+      "path": "stickers/commons-131882094.png",
+      "role": "transparent-die-cut-sticker",
+      "author": "CURIO project, AI-assisted illustration",
+      "referencePath": "illustrations/commons-131882094.webp",
+      "referenceSHA256": "e3c36b452ea57de69d1d87988b90a21d6f50fb788900499b5d714af59bd81878",
+      "modifications": "Generated interpretation using the corresponding historic plate as a visual reference. Transparent white contour, gently aged pigments. Resized for iOS.",
+      "sha256": "d3d17b26af8540b6cc8bf15e5bb0178bc0f804549ff308c94cfbcbb9b0f9f423",
+      "bytes": 564806
+    },
+    {
+      "path": "stickers/didelta.png",
+      "role": "transparent-die-cut-sticker",
+      "author": "CURIO project, AI-assisted illustration",
+      "referencePath": "illustrations/didelta.webp",
+      "referenceSHA256": "e966a948f2f5e7ab435fcb6ce98012d21eff1e1c3a3f55b09793d12b6a234f42",
+      "modifications": "Generated interpretation using the corresponding historic plate as a visual reference. Transparent white contour, gently aged pigments. Resized for iOS.",
+      "sha256": "2235f5494fdd46518f356d8c281f296d06558ee9890dfdb5b6a96e2b4c83bf3f",
+      "bytes": 494691
+    },
+    {
+      "path": "stickers/spanish-jasmine.png",
+      "role": "transparent-die-cut-sticker",
+      "author": "CURIO project, AI-assisted illustration",
+      "referencePath": "illustrations/spanish-jasmine.webp",
+      "referenceSHA256": "e30d690a6e468fe8c1ba6bade8f46c95dd992ea2b6c4001a78d014e96713fead",
+      "modifications": "Generated interpretation using the corresponding historic plate as a visual reference. Transparent white contour, gently aged pigments. Resized for iOS.",
+      "sha256": "ef00e17deeba1eb8759040e96ef364421d9e299c20e546dc3276e3c05851efe0",
+      "bytes": 347778
     }
   ]
 }

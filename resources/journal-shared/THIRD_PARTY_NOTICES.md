@@ -10,3 +10,5 @@ Verified 2026-12-03. This is a rights inventory, not a change to the repository-
 - Design-preview coffee photograph: Javier Molina (2016), old Unsplash CC0 version archived by Commons, https://commons.wikimedia.org/wiki/File:Coffee_cup_(Unsplash).jpg . This does not imply all current Unsplash images are CC0.
 
 Preserve these records and each source link when repackaging. Project-authored frames/textures/preview code are identified separately and are not third-party CC0 assets. Only the downloaded image files are imported from Commons; website prose is not copied as project documentation.
+
+The twelve botanical sticker PNGs are AI-assisted interpretations commissioned for this project using the corresponding historical plates as references. Each sticker record links to its source plate by path and checksum. The public-domain status recorded for the source scan describes that scan.

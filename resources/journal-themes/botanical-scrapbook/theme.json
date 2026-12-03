@@ -7,10 +7,10 @@
   },
   "status": "draft-visual-defaults",
   "palette": {
-    "paper": "#F1E6D2",
-    "ink": "#3B332B",
-    "accent1": "#71816A",
-    "accent2": "#B67870"
+    "paper": "#ECDEBF",
+    "ink": "#483A2C",
+    "accent1": "#788065",
+    "accent2": "#AB7967"
   },
   "typography": {
     "englishDisplay": "Georgia",
@@ -20,9 +20,9 @@
     "latinFontPath": null
   },
   "defaults": {
-    "baseColor": "#F1E6D2",
+    "baseColor": "#ECDEBF",
     "pattern": "dots",
-    "patternColor": "#3B332B",
+    "patternColor": "#483A2C",
     "patternOpacity": 0.075,
     "layout": "left-aligned",
     "texture": {
@@ -53,6 +53,21 @@
     "noteShapes": [
       "notes/note-shape.svg"
     ],
-    "assetManifest": "asset-manifest.json"
-  }
+    "assetManifest": "asset-manifest.json",
+    "stickers": [
+      "stickers/commons-125350637.png",
+      "stickers/commons-125357782.png",
+      "stickers/commons-125619694.png",
+      "stickers/commons-125966425.png",
+      "stickers/commons-125982129.png",
+      "stickers/commons-126246930.png",
+      "stickers/commons-126479770.png",
+      "stickers/commons-126503261.png",
+      "stickers/commons-131287479.png",
+      "stickers/commons-131882094.png",
+      "stickers/didelta.png",
+      "stickers/spanish-jasmine.png"
+    ]
+  },
+  "themeVersion": 2
 }

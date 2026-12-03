@@ -17,6 +17,11 @@ struct JournalView: View {
                     JournalCover(store: store, thread: thread)
                     ContributorList(store: store, photos: thread.photos)
                     if store.isMember(of: thread) {
+                        NavigationLink {
+                            JournalArtView(store: store, threadID: thread.id)
+                        } label: {
+                            Label("Journal canvas", systemImage: "pencil.and.outline")
+                        }
                         DisclosureGroup("Conversation history", isExpanded: $showsConversation) {
                             ConversationView(store: store, messages: thread.messages)
                                 .padding(.top)

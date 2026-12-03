@@ -29,3 +29,5 @@ python scripts/journal-themes/render_and_check.py
 For an existing Chromium executable, set `CHROMIUM_PATH` to its absolute path. The script checks image integrity and layout behavior, renders the local HTML and writes the PNGs and [validation results](validation-results.json). Font rendering and antialiasing may vary by platform. Native iOS testing remains a separate milestone.
 
 [Implementation specification](../JOURNAL_THEME_IMPLEMENTATION.md) · [Photo credits](PREVIEW_PHOTO_SOURCES.md) · [Theme files](../../../resources/journal-themes/)
+
+The botanical interior uses the v2 wheat-paper palette and transparent die-cut stickers. [See all twelve stickers over dark paper](botanical-sticker-review.png). The separate botanical asset sheet above identifies the historical source plates. The third example contribution remains an original plate photograph.

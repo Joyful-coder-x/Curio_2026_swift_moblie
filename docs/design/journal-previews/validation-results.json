@@ -9,6 +9,7 @@
     "botanical-scrapbook: paths, SHA256, decode, SVG active-content check, no exact duplicate images, tile alpha seam OK",
     "daily-notebook: paths, SHA256, decode, SVG active-content check, no exact duplicate images, tile alpha seam OK",
     "playful-doodle: paths, SHA256, decode, SVG active-content check, no exact duplicate images, tile alpha seam OK",
+    "12 transparent white-edge PNGs decoded, inspected on dark paper, matched to iOS catalog by SHA256",
     "5 layouts × contributor counts 1–9: stable append anchors, chronological rows and horizontal bounds",
     "5 patterns × 4 base colors: render and foreground contrast >=4.5:1",
     "3 theme pages and 3 complete contact sheets loaded every referenced image",

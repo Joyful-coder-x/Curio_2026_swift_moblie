@@ -137,6 +137,38 @@ final class CurioStore {
     var path: [CurioRoute] = []
     var threads: [CurioThread] = CurioStore.fixtures()
     var notice: String?
+    private(set) var journalMarks: [String: [JournalMark]] = Self.readMarks()
+
+    private static var marksFile: URL {
+        URL.applicationSupportDirectory.appending(path: "curio-demo-art-v1.json")
+    }
+
+    private static func readMarks() -> [String: [JournalMark]] {
+        guard let data = try? Data(contentsOf: marksFile) else { return [:] }
+        return (try? JSONDecoder().decode([String: [JournalMark]].self, from: data)) ?? [:]
+    }
+
+    func saveMark(_ mark: JournalMark, threadID: String) {
+        guard let thread = thread(id: threadID), !thread.isExpired, isMember(of: thread),
+              mark.author == selectedUserID, thread.photos.contains(where: { $0.userID == mark.photoOwner }) else { return }
+        var marks = journalMarks[threadID] ?? []
+        if let index = marks.firstIndex(where: { $0.id == mark.id }) {
+            guard marks[index].author == selectedUserID, marks[index].photoOwner == mark.photoOwner else { return }
+            marks[index] = mark
+        } else {
+            marks.append(mark)
+        }
+        var updated = journalMarks
+        updated[threadID] = marks
+        do {
+            try FileManager.default.createDirectory(at: Self.marksFile.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try JSONEncoder().encode(updated).write(to: Self.marksFile, options: .atomic)
+            journalMarks = updated
+        } catch {
+            notice = "Could not save this drawing on this device."
+        }
+    }
+
 
     private let followingByUser: [String: Set<String>] = [
         "A": ["D", "I"],
@@ -275,6 +307,13 @@ final class CurioStore {
     }
 
     func resetFixtures() {
+        do {
+            if FileManager.default.fileExists(atPath: Self.marksFile.path) { try FileManager.default.removeItem(at: Self.marksFile) }
+            journalMarks = [:]
+        } catch {
+            notice = "Could not reset the saved journal art."
+            return
+        }
         threads = Self.fixtures()
         path.removeAll()
         selectedSection = .discover

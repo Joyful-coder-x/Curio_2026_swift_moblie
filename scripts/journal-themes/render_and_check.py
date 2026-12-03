@@ -76,6 +76,26 @@ with sync_playwright() as pw:
  page.select_option('#theme','playful-doodle')
  for control,expected in {'layout':'right-aligned','pattern':'diagonal-lines','base':'#ffc0cb','patternColor':'#4488cc'}.items():
   assert page.locator('#'+control).input_value()==expected,(control,expected)
+ # Review the actual iOS PNGs on contrasting, opaque paper.
+ botanical=THEMES/'botanical-scrapbook'
+ catalog=next((ROOT/'prototype').rglob('Assets.xcassets'))
+ config=json.loads((botanical/'theme.json').read_text())
+ cards=[]
+ for relative in config['resources']['stickers']:
+  asset=botanical/relative
+  with Image.open(asset) as im:
+   alpha=im.getchannel('A')
+   assert alpha.getextrema()==(0,255)
+   assert alpha.histogram()[0] > im.width*im.height*0.10
+   assert any(min(r,g,b)>=240 and a>=245 for r,g,b,a in im.getdata())
+  assert sha(asset)==sha(catalog/('plant-'+asset.stem+'.imageset')/'sticker.png')
+  cards.append(f'<figure><img src="{asset.as_uri()}" alt="{asset.stem}"></figure>')
+ assert len(cards)==12
+ page.set_viewport_size({'width':840,'height':640})
+ page.set_content('<style>*{box-sizing:border-box}body{margin:0;background:#433c33;display:grid;grid-template-columns:repeat(4,1fr);padding:15px;gap:10px}figure{margin:0;height:190px;background:#51493c;display:grid;place-items:center}img{width:96%;height:182px;object-fit:contain}</style>'+''.join(cards))
+ page.wait_for_function('Array.from(document.images).every(x=>x.complete&&x.naturalWidth>0)')
+ page.screenshot(path=str(OUT/'botanical-sticker-review.png'),scale='css')
+ checks.append('12 transparent white-edge PNGs decoded, inspected on dark paper, matched to iOS catalog by SHA256')
  assert not errors,errors
  browser.close()
 

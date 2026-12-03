@@ -594,3 +594,30 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Confirm sticker resizing and clarify whether the current botanical and other stickers have transparent backgrounds.
 
 **Assistant response summary (English):** Recorded owner resizing as a product rule and verified transparent pixels in 69 SVG assets and opaque RGB paper backgrounds in all 12 botanical WebPs.
+
+### 2026-12-03 — Transparent die-cut stickers and drawing tools
+
+**User instruction (verbatim)**
+> 你能不能是这样的把那些还是全部抠成透明的，就是有点像贴纸，有留一层白边的那种可以做吗？或者你直接生成透明的也可以。然后呢允许创作者自己可以 freehand，就是像苹果最基础的那种画画的那一套工具,就苹果的那个像拍照功能所有的那个画画的那几个工具。然后还有就是可以画格子，就是方块啊，长方形啊。然后是纯色的
+
+**User request summary (English):** Turn the plants into transparent white-edged stickers and allow freehand drawing plus solid squares and rectangles.
+
+**Assistant response summary (English):** Created twelve generated cutouts and added a local Swift drawing surface with PencilKit, opaque colored shapes and botanical placement.
+
+### 2026-12-03 — Gently age the botanical theme
+
+**User instruction (verbatim)**
+> 这个就是植物的那一个风格的要有一股中复古感，就是色彩比你这个再发黄发旧一点点。
+
+**User request summary (English):** Make the botanical theme feel a little older and more yellow.
+
+**Assistant response summary (English):** Changed the paper, ink and accent tones and used gently faded pigments for the new sticker illustrations.
+
+### 2026-12-03 — Drawing and cutout status
+
+**User instruction (verbatim)**
+> 你在干活吗？
+
+**User request summary (English):** Check whether the work is in progress.
+
+**Assistant response summary (English):** Reported the first checked jasmine sticker, the Swift implementation and the pending verification and publication.

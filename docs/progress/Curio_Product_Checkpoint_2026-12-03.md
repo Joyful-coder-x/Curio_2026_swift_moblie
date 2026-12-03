@@ -34,3 +34,9 @@ See the [latest decision record](../design/Curio_Collaborative_Journal_Decisions
 ## Theme resource and preview checkpoint
 
 The three style candidates now have bundled offline assets and draft appearance settings. The [theme packages](../../resources/journal-themes/) contain 38 everyday line drawings, 12 botanical plates and 31 doodles. Review the [sample interiors and asset sheets](../design/journal-previews/README.md) before approving the palettes, typography or paper treatment. The [implementation specification](../design/JOURNAL_THEME_IMPLEMENTATION.md) defines the independent five-layout and background controls. Browser and resource [checks](../design/journal-previews/validation-results.json) passed. Swift integration, simulator/device review and database work remain open.
+
+## Local drawing prototype and botanical revision
+
+Live member threads and archived member journals link to Journal canvas. Choose a photo slot, then use Draw for PencilKit, Square or Rectangle for a solid fill, or Sticker for a botanical cutout. The prototype saves ordered decorations to a local demo file. Expired journals expose read-only art. The original round-one invitation list is still an in-memory demo. Cross-device editing and Xcode/device validation are pending.
+
+Botanical v2 uses wheat paper, faded olive foliage and warm ink. Its twelve transparent white-edged stickers are generated interpretations of the twelve source plates. The comparison sheet tests white outlines on dark paper. Inspect the [botanical review](../design/journal-previews/botanical-sticker-review.png).

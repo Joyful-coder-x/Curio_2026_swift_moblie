@@ -301,6 +301,11 @@ struct ThreadView: View {
                     ThreadSummary(store: store, thread: thread)
                     PhotoStrip(store: store, photos: thread.photos)
                     if store.isMember(of: thread) {
+                        NavigationLink {
+                            JournalArtView(store: store, threadID: thread.id)
+                        } label: {
+                            Label("Journal canvas", systemImage: "pencil.and.outline")
+                        }
                         ConversationView(store: store, messages: thread.messages)
                         MessageComposer(message: $message) {
                             store.sendMessage(message, threadID: threadID)
