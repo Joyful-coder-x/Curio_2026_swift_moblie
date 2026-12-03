@@ -426,3 +426,17 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **Exploration notes:** everyday scrapbook; tactile paper; collected ephemera; intimate visual diary; imperfect but intentional; light layering; warm analog; handwritten accents. Distinguish clean daily journaling, collected paper scraps, expressive mixed-media layering and illustrated everyday observation. Compare photo dominance, collage density, saturation, texture and handwriting amount before choosing. Keep Curio's current workflow and native controls; no backend decisions or other-app mechanics are implied.
 
 **Primary reference links:** https://www.travelers-company.com/products/customize ; https://www.1101.com/store/techo/en/howtouse/ ; https://www.sabrinawardharrison.info/retreats1.html ; https://blog.stampington.com/2013/07/15/artist-insights-remarkable-art-journaling-tips-from-teesha-moore/ ; https://mairakalman.com/the-principles-of-uncertainty . Images shown in chat are visual search references; attribution follows the linked artists/brands and no image assets were copied into Curio.
+
+
+### 2026-12-03 — Explore time-limited collaborative scrapbooking
+
+**User instruction (verbatim)**
+> 두고马修从一个橡照级改成一个多人一起做手帐的APP呢？就是前面的逻辑不变，你还是要拍一张照，然后你还是要以照片为这个怎么说进入的媒介。然后这个照片会以不同的格式，就是在创建者创建的同时在选择这个prompt的同时你还要选择一个手帐的风格。就你现在提到的这些风格。然后基于不同的风格，这个照片会放在不同的地方呀，会放在不同，然后会做一些不同的处理。比如说明艳我们可能会把这照片的颜色调得更鲜艳一些。然后呢会，就是我们会provide一些 sticker来用于这些使用者在这个手帐上，就是做这个手帐。然后你也可以写字，就是把chat的功能改成你就直接在这个手帐上写。然后最后十分钟或者十二个小时后就定格。你觉得这个想法和会有什么问题吗？或者和就是前面有的想法的冲突在哪里？或者和现有的其他的APP有什么相似或不同的地方？
+
+**User request summary (English):** Evaluate changing Curio into a photo-entry collaborative scrapbook with creator-selected styles, photo treatments, stickers and writing directly on the journal instead of chat, frozen after the time limit; identify problems, conflicts with existing rules and comparable products.
+
+**Assistant response summary (English):** Compared the proposal with Freeform, Canva Whiteboards and Pinterest Shuffles and evaluated conflicts with personalized center layouts, immutable photos, member-only chat, fixed capacity and expiry; recommended exploring constrained templates and owner-editable contributions before a fully shared freeform editor. This is concept exploration, not approval to replace current rules or implementation.
+
+**Open decisions:** canonical shared layout vs viewer-personalized center; public scrapbook writing vs private member conversation; immutable photo content vs editable transforms; per-element ownership/undo; canvas/page growth and contribution limits; deadline acceptance and archive snapshot; filter consent/original retention. Preserve photo-gated participation, nine contributors and test/normal deadlines unless explicitly changed. Prefer app-owned style presets, original assets with non-destructive rendering, typed text first and finite sticker sets for an exploratory prototype.
+
+**Comparison sources:** https://www.apple.com/newsroom/2022/12/apple-launches-freeform-a-powerful-new-app-designed-for-creative-collaboration/ ; https://www.canva.com/online-whiteboard/ ; https://help.pinterest.com/en/article/shuffles . Similarity does not establish that an identical product does or does not exist.
