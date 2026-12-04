@@ -200,3 +200,7 @@ No external references used. Checked Git status, diff and ancestry for the migra
 ### 2026-12-04 — Check whether main is current
 
 Compared local Git status and history with GitHub's live main ref. No external reference material was used. [Version](VERSION_HISTORY.md#2026-12-04--check-whether-main-is-current) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--check-whether-main-is-current).
+
+### 2026-12-04 — Distinguish iPhone integration from two-phone testing
+
+No external references used. Checked [Swift persistence](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>), [backend implementation scope](supabase/README.md) and the [current decision](README.md).

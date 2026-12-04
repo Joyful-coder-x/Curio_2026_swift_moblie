@@ -168,3 +168,7 @@ Round 2.6 documentation-only. Verified the migration and deployment-record commi
 ### 2026-12-04 — Check whether main is current
 
 Documentation-only under Round 2.6. Local and remote main matched at `a51f09c` before this entry and include the full sticker and shape update. The only local modification was Xcode’s per-user workspace state. [References](SOURCES.md#2026-12-04--check-whether-main-is-current) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--check-whether-main-is-current).
+
+### 2026-12-04 — Distinguish iPhone integration from two-phone testing
+
+Round 2.6 documentation-only. Confirmed the app still saves locally and requires cloud integration before the two-phone test. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--distinguish-iphone-integration-from-two-phone-testing) · [Sources](SOURCES.md#2026-12-04--distinguish-iphone-integration-from-two-phone-testing).

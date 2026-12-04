@@ -1470,3 +1470,10 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 > are you fully commit? is main the newest version?
 
 **Assistant response summary (English):** Verified that local main and GitHub main matched at a51f09c before logging the check, with only Xcode’s per-user workspace state modified locally.
+
+### 2026-12-04 — Distinguish iPhone integration from two-phone testing
+
+**User instruction (verbatim)**
+> Phone app to Supabase is still pending. is this something to fix or are you talking about testing multi
+
+**Assistant response summary (English):** Checked the Swift store and backend notes and confirmed that cloud integration requires implementation before two-phone testing.
