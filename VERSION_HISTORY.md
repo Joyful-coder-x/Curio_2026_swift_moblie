@@ -98,3 +98,7 @@ Documentation-only. Reviewed the cloud rollout steps and remaining shared-phone 
 ### 2026-12-04 — Detailed Supabase test project setup
 
 Documentation-only dialogue record. Verified official Dashboard settings and detailed the test project creation and deployment handoff. Hosted setup remains pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--detailed-supabase-test-project-setup) · [Sources](SOURCES.md#2026-12-04--detailed-supabase-test-project-setup).
+
+### 2026-12-04 — Check hosted project and anonymous test sign-in
+
+Documentation-only. Confirmed the hosted endpoint responds. Auth settings were reported by the owner and were not modified or independently tested; CLI deployment authorization and app integration remain outstanding. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--check-hosted-project-and-anonymous-test-sign-in) · [Sources](SOURCES.md#2026-12-04--check-hosted-project-and-anonymous-test-sign-in).

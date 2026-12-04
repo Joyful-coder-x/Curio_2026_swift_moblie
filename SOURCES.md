@@ -150,3 +150,7 @@ The [Supabase local and hosted CLI guide](https://supabase.com/docs/guides/local
 ### 2026-12-04 — Detailed Supabase test project setup
 
 Supabase [regions](https://supabase.com/docs/guides/platform/regions), [billing](https://supabase.com/docs/guides/platform/billing-on-supabase), [Auth configuration](https://supabase.com/docs/guides/auth/general-configuration), [Data API security](https://supabase.com/docs/guides/api/securing-your-api), [database connections](https://supabase.com/docs/guides/database/connecting-to-postgres) and [hosted CLI workflow](https://supabase.com/docs/guides/local-development/local-and-hosted-projects) informed the setup instructions. Internal evidence: [rollout instructions](supabase/README.md) and [migration](supabase/migrations/20261204050903_curio_initial.sql).
+
+### 2026-12-04 — Check hosted project and anonymous test sign-in
+
+Read-only HTTPS checks returned 404 for the API root and 401 for REST and Auth requests without an API key. The [anonymous sign-in guide](https://supabase.com/docs/guides/auth/auth-anonymous) and [migration](supabase/migrations/20261204050903_curio_initial.sql) informed the distinction between a signed-in anonymous session and Curio membership.

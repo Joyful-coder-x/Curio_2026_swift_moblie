@@ -1366,3 +1366,12 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** Give detailed Dashboard instructions and recommended settings for creating an independent Supabase cloud test project.
 
 **Assistant response summary (English):** Verified official Dashboard, region, billing, Auth, Data API and CLI guidance and supplied a detailed project creation, settings and deployment handoff walkthrough; no cloud settings were changed.
+
+### 2026-12-04 — Check hosted project and anonymous test sign-in
+
+**User instruction (verbatim)**
+> [https://tblnqmeofofpuargdjmh.supabase.co](https://tblnqmeofofpuargdjmh.supabase.co) 我现在暂时设置的是不需要 email authorization和可以让 anonymous这样子在测试期间会就是更简单一点。我不用 debug，不用 debug这一部分了。然后你看一下你现在打不打得开。然后还需要干什么
+
+**User request summary (English):** Check whether the hosted Supabase endpoint is reachable, accept the simplified anonymous/no-email-verification test setup without debugging it, and identify remaining work.
+
+**Assistant response summary (English):** Verified that the root, REST and Auth endpoints respond, kept the reported authentication settings as given, and identified project authorization, migration and app-side test identity as remaining steps.
