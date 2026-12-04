@@ -162,3 +162,7 @@ No new external references used. Relied on the prior local CLI authentication ch
 ### 2026-12-04 — Supabase deployment status check
 
 No external references used. Checked local CLI authentication, recent Git history and [local acceptance instructions](supabase/README.md).
+
+### 2026-12-04 — Deploy the first migration to the hosted test project
+
+No new external references used. Evidence came from the official Supabase CLI project list, dry run, deployment result, remote migration history and read-only catalog checks for the [first migration](supabase/migrations/20261204050903_curio_initial.sql).

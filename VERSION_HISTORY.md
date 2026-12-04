@@ -110,3 +110,7 @@ Documentation-only dialogue entry clarifying the owner authorization step. Hoste
 ### 2026-12-04 — Supabase deployment status check
 
 Documentation-only. Rechecked local CLI authorization and confirmed hosted deployment remains pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--supabase-deployment-status-check) · [Sources](SOURCES.md#2026-12-04--supabase-deployment-status-check).
+
+### 2026-12-04 — Deploy the first migration to the hosted test project
+
+Applied migration 20261204050903 to the owner-designated hosted test project, using its default branch. Verified local and remote migration IDs match, nine Curio tables exist, the media bucket is private, authenticated users can execute the invitation RPC, and the unsigned role cannot execute the interior RPC. No seed data was applied. Hosted session and media end-to-end checks and iOS integration remain pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--deploy-the-first-migration-to-the-hosted-test-project) · [Sources](SOURCES.md#2026-12-04--deploy-the-first-migration-to-the-hosted-test-project).

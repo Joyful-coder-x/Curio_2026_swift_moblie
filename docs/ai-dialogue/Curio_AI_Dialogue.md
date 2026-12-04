@@ -1393,3 +1393,12 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** Ask what the assistant is currently doing and for the current project status.
 
 **Assistant response summary (English):** Rechecked CLI authorization and confirmed the hosted migration is pending while local acceptance is complete; no deployment is running.
+
+### 2026-12-04 — Deploy the first migration to the hosted test project
+
+**User instruction (verbatim)**
+> 那您可以开始干活了吗？
+
+**User request summary (English):** Start the pending Supabase authorization and hosted deployment.
+
+**Assistant response summary (English):** Completed owner-authorized CLI sign-in, previewed and applied only migration 20261204050903 to the designated test project, and verified hosted migration history, nine Curio tables, private Storage and RPC privileges; the one-time login code was omitted.
