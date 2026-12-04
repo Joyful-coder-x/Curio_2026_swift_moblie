@@ -1105,3 +1105,10 @@ Attachment: Photo 1.jpg, an iPhone screenshot showing yellow ink cut off at the 
 **User request summary (English):** Investigate why the creator still encounters a box boundary immediately after creating a journal even though a joining contributor can edit outside it.
 
 **Assistant response summary (English):** Traced both entry paths to the same journal editor, made its paper and input surface at least viewport-height even with a single photo, moved new text boxes to page coordinates, and recorded a creator-before-join iPhone retest.
+
+### 2026-12-03 — Pull repository after UI-state clarification
+
+**User instruction (verbatim)**
+> pull
+
+**Assistant response summary (English):** Pulled origin/main with rebase and automatic stashing enabled; Git reported the branch was current at commit 9a14ed0, while preserving the uncommitted Xcode UI-state file.

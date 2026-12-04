@@ -599,3 +599,10 @@ The complete original user instructions and English action summaries for the lat
 > pull
 
 **Assistant response summary (English):** Pulled origin/main with rebase and automatic stashing enabled; Git reported the branch was already current, with the local Xcode UI-state change preserved.
+
+### 2026-12-03 — Pull repository after UI-state clarification
+
+**User instruction (verbatim)**
+> pull
+
+**Assistant response summary (English):** Pulled origin/main with rebase and automatic stashing enabled; Git reported the branch was current at commit 9a14ed0, while preserving the uncommitted Xcode UI-state file.
