@@ -1339,3 +1339,12 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** Explain where Curio's local Supabase test data and related project files are currently stored.
 
 **Assistant response summary (English):** Verified the Mac-local PostgreSQL data directory and the Swift app's on-device JSON paths, and distinguished these from the migration and test files published on GitHub and the pending hosted database.
+
+### 2026-12-04 — Can multiple phones share a test journal?
+
+**User instruction (verbatim)**
+> 那你能解释一下比如说我现在用不同的手机做这个，就是现在的版本可不可以 support就是不同的手机同时跑测试？不同的人在不同的手机上下载这个APP，然后去跑这个测试。他们可不可以 access to the same这叫叫cloud还是什么
+
+**User request summary (English):** Explain whether testers on different phones can run the current app and access the same shared cloud data.
+
+**Assistant response summary (English):** Verified that the Swift app still uses on-device saves and explained the difference between independent tests on multiple phones and shared tests requiring both a hosted backend and an integrated app build.

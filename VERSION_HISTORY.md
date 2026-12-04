@@ -86,3 +86,7 @@ Added the local Supabase config, pinned service lock, initial SQL migration and 
 ### 2026-12-04 — Where Curio data is stored
 
 Documentation-only. Verified the Mac-local database directory, tracked backend files and Swift JSON persistence paths. Hosted deployment and app integration remain pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--where-curio-data-is-stored) · [Sources](SOURCES.md#2026-12-04--where-curio-data-is-stored).
+
+### 2026-12-04 — Can multiple phones share a test journal?
+
+Documentation-only. Confirmed the current Swift source uses on-device persistence. Shared testing requires a hosted test backend, Swift integration, and a distributed test build. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--can-multiple-phones-share-a-test-journal) · [Sources](SOURCES.md#2026-12-04--can-multiple-phones-share-a-test-journal).

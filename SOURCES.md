@@ -138,3 +138,7 @@ Supabase [CLI release](https://github.com/supabase/cli/releases/tag/v3.5.0) and 
 ### 2026-12-04 — Where Curio data is stored
 
 No external references used. Internal evidence: Supabase native stack PostgreSQL data directory under the Mac user's `~/.supabase/stacks/`, [local backend setup](supabase/README.md), and [Swift local persistence](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>).
+
+### 2026-12-04 — Can multiple phones share a test journal?
+
+No external references used. Checked [Swift persistence](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>) and [local Supabase setup](supabase/README.md).
