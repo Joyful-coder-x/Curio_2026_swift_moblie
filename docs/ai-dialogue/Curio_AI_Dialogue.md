@@ -919,3 +919,21 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Keep photo position fixed and use the image center as the pivot for both rotation and scaling.
 
 **Assistant response summary (English):** Kept the photo image center as the shared transform pivot even with the asymmetric caption strip and verified the updated source with an Xcode simulator build.
+
+### 2026-12-03 — Review and unify native buttons.
+
+**User instruction (verbatim)**
+> 你帮我看一下现在已有的 UI设计，然后哪些地方有 button，然后哪些 button可以做一些升级，就是在设计一个更好看的、风格更统一的 button
+
+**User request summary (English):** Review and unify native buttons.
+
+**Assistant response summary (English):** Reviewed the button design and prepared an external visual example.
+
+### 2026-12-03 — Check animated buttons with a specific yellow palette.
+
+**User instruction (verbatim)**
+> 这个按钮可不可以用前面不是有一个带动画的按钮 skill吗？可以用它吗？还有那个 skill可不可以生成就是像你现在这种黄色为主的 button，就是不再是它那个彩色值，就是我可以给它特定的颜色去生成吗？
+
+**User request summary (English):** Check animated buttons with a specific yellow palette.
+
+**Assistant response summary (English):** Reviewed the button design and prepared an external visual example.
