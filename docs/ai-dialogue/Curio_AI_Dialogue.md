@@ -1062,3 +1062,10 @@ Attachment: Photo 1.jpg, an iPhone screenshot showing yellow ink cut off at the 
 **User request summary (English):** Audit the repository for conflicting or stale instructions and require reference, version and dialogue records whenever AI changes the project.
 
 **Assistant response summary (English):** Reconciled current and historical entry points, recorded the latest native fixes and unresolved layer-order question, and established a three-record workflow. Documentation-only audit; no native tests rerun. [Sources](../../SOURCES.md#reference-use-by-change) · [Version entry](../../VERSION_HISTORY.md#2026-12-03--repository-records-audit).
+
+### 2026-12-03 — Pull the latest repository state
+
+**User instruction (verbatim)**
+> pull
+
+**Assistant response summary (English):** Pulled origin/main with rebase and automatic stashing enabled; Git reported the branch was already current, with the local Xcode UI-state change preserved.
