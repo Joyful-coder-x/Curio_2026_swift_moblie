@@ -856,3 +856,30 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Summarize Curio’s current status and next steps in Chinese.
 
 **Assistant response summary (English):** Summarized the runnable local journal prototype, prioritized hands-on device acceptance, and outlined the product decisions and two-device test needed for cross-device collaboration.
+
+### 2026-12-03 — Fix photo transforms from iPhone feedback
+
+**User instruction (verbatim)**
+> 我现在正在做 iPhone实机的这个测试，然后我会把我遇到的问题给你，你去帮我解决troubleshoot，然后把你发现的问题和怎么解决的log到这个 repository里面。现在第一个问题是我在进入这个 editing mode的情况下，我的这个这叫什么？这个照片它的 rotation很诡异，它好像是rotate，它rotate around，我不知道是图片的，就是手机的中心还是什么点，反正它不是图片的中心。就是图片的中心是不能变的 然后那个在 select mode里面的蓝框就是控制照片的大小和方向缩放的这个 UI。它的那个正方形的 button和圆形的 button是不变大小的。它只是变位置然后把那个就是这叫什么把那个正方形调它大小的那个稍微变得再敏感一点点
+
+**User request summary (English):** Troubleshoot iPhone testing feedback and log the fixes, starting with fixed-center photo rotation, fixed-size selection handles, and more responsive resizing.
+
+**Assistant response summary (English):** Moved photo gestures into a stationary coordinate space, centered scale and rotation on the photo, and kept handles constant in size with enlarged touch targets.
+
+### 2026-12-03 — Make the active journal mode visible
+
+**User instruction (verbatim)**
+> 还有这个 select  insert和 drop这三个 button在没有被使用的情况下统一一个颜色和风格。然后点完了以后变成这个颜色的反色，就是反正就是再是另一个风格，这样可以看出来我现在在哪一个 mode里面。
+
+**User request summary (English):** Give Select, Insert, and Draw the same inactive style and invert the active mode’s foreground and background colors.
+
+**Assistant response summary (English):** Unified the toolbar labels, reversed colors for the active mode, and mapped all insertion tools to the Insert highlight.
+
+### 2026-12-03 — Make saved brush strokes easier to resize
+
+**User instruction (verbatim)**
+> 现在这个画笔的这个可以缩放吗？它是敏感度不够。它是敏感度不够我按不着还是它现在不能缩放？
+
+**User request summary (English):** Determine whether brush strokes support resizing and whether the handle is hard to hit or insufficiently responsive.
+
+**Assistant response summary (English):** Confirmed saved ink already supported scaling, fitted its selection to actual ink bounds, enlarged the resize target, and verified the combined fixes with an Xcode simulator build.

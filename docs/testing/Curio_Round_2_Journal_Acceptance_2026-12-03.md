@@ -41,3 +41,13 @@ Scope: local SwiftUI/PencilKit vertical slice; simulator plus connected-developm
 - Xcode Preview screenshot blocker: Firebase binary targets (`absl`, `grpcpp`, `openssl_grpc`, `FirebaseFirestoreInternal`, `grpc`) report that their downloaded ZIP already exists under DerivedData. Ordinary application builds remain successful.
 
 A build alone does not count as simulator or iPhone behavioral acceptance. Camera capture, crop confirmation, all editing gestures, force-relaunch restoration, and the three-theme screenshot set remain explicit manual acceptance items.
+
+## iPhone feedback and fixes
+
+| Report | Cause and change | Device retest |
+| --- | --- | --- |
+| Photo appeared to orbit during rotation, with scaling handles changing size | The previous corner-anchored scale displaced the photo center and the drag reported locations in the transformed control hierarchy. The photo now scales symmetrically and both gestures measure in a stationary coordinate space. The border follows the image, while the square and circle retain fixed sizes and have 44-point drag targets. The resize uses the drag projected onto the rotated diagonal with a 1.1 response multiplier. | At default zoom and after resizing, rotate the selected photo and check that its center stays put. Check that both handles keep their size and that a small outward drag changes the photo size. |
+| Select, Insert, and Draw looked inconsistent | Shared all three buttons’ inactive palette and inverted foreground and background for the current mode. Insert stays active while a text, shape, or sticker tool is in use. | Switch among Select, Draw, and each Insert tool. Verify the active appearance follows the current mode. |
+| Brush resize was hard to find or grab | Saved ink already supported resizing, but selection used nearly the entire board and the corner target was small. Select now fits the box to PencilKit’s actual stroke bounds and uses a larger drag target with resize projected onto the transformed diagonal. | Draw a short mark, switch to Select, tap your mark, and drag its lower-right square. Confirm that the mark and its box resize together. |
+
+The combined fixes passed an Xcode simulator build. The updated touch behavior still needs physical iPhone verification.
