@@ -20,6 +20,7 @@ struct JournalMark: Codable, Identifiable {
     var rotationDegrees: Double? = nil
     var scale: CGFloat? = nil
     var usesPageCoordinates: Bool? = nil
+    var noteFormat: JournalNoteFormat? = nil
 
     var effectiveOffset: CGSize {
         CGSize(width: offsetX ?? 0, height: offsetY ?? 0)
@@ -31,6 +32,71 @@ struct JournalMark: Codable, Identifiable {
 
     var effectiveScale: CGFloat {
         max(0.25, min(4, scale ?? 1))
+    }
+}
+
+struct JournalColor: Codable {
+    let red: Double
+    let green: Double
+    let blue: Double
+
+    init(_ color: Color) {
+        var red: CGFloat = 0
+        var green: CGFloat = 0
+        var blue: CGFloat = 0
+        UIColor(color).getRed(&red, green: &green, blue: &blue, alpha: nil)
+        self.red = red
+        self.green = green
+        self.blue = blue
+    }
+
+    var color: Color { Color(red: red, green: green, blue: blue) }
+}
+
+struct JournalNoteFormat: Codable {
+    enum Family: String, Codable, CaseIterable {
+        case standard = "System"
+        case serif = "Serif"
+        case rounded = "Rounded"
+        case monospaced = "Monospaced"
+
+        var design: Font.Design {
+            switch self {
+            case .standard: .default
+            case .serif: .serif
+            case .rounded: .rounded
+            case .monospaced: .monospaced
+            }
+        }
+    }
+
+    var family = Family.standard
+    var size = 16
+    var bold = false
+    var italic = false
+    var underline = false
+    var ink: JournalColor?
+    var fill: JournalColor?
+
+    static func standard(for style: String) -> Self {
+        style == "label" ? Self(size: 13, bold: true) : Self()
+    }
+
+    var font: Font {
+        let base = Font.system(size: CGFloat(size), weight: bold ? .bold : .regular, design: family.design)
+        return italic ? base.italic() : base
+    }
+
+    var inkColor: Color { ink?.color ?? .curioInk }
+
+    func fillColor(for style: String) -> Color {
+        if let fill { return fill.color }
+        switch style {
+        case "tape": return Color(hex: 0xDDA769)
+        case "pink": return Color(hex: 0xF4CAD7)
+        case "label": return Color(hex: 0xD8E5D0)
+        default: return Color(hex: 0xFFF0B4)
+        }
     }
 }
 
@@ -66,6 +132,10 @@ struct JournalArtView: View {
     @State private var stickerID = "spanish-jasmine"
     @State private var noteStyle = "paper"
     @State private var noteDraft = ""
+    @State private var noteFormat = JournalNoteFormat()
+    @State private var editedNoteID: UUID?
+    @State private var viewportHeight: CGFloat = 0
+    @State private var paperSize: CGSize = .zero
     @State private var showsNoteComposer = false
     @State private var draftRect: CGRect?
     @State private var selectedMarkID: UUID?
@@ -92,6 +162,8 @@ struct JournalArtView: View {
                     .padding(.trailing, 18)
                     .padding(.top, 18)
                     .padding(.bottom, 36)
+                    .frame(minHeight: viewportHeight, alignment: .topLeading)
+                    .onGeometryChange(for: CGSize.self) { $0.size } action: { paperSize = $0 }
                     .background {
                         JournalPaperBackground(appearance: thread.appearance)
                     }
@@ -103,6 +175,7 @@ struct JournalArtView: View {
                 }
                 .scrollPosition($scrollPosition)
                 .scrollDisabled(editable)
+                .onScrollGeometryChange(for: CGFloat.self) { $0.containerSize.height } action: { _, height in viewportHeight = height }
                 .onScrollGeometryChange(for: CGSize.self) { geometry in
                     CGSize(
                         width: max(0, geometry.contentSize.height - geometry.containerSize.height
@@ -131,7 +204,8 @@ struct JournalArtView: View {
                             noteStyle: $noteStyle,
                             stickerChoices: thread.appearance.themeID.stickerChoices,
                             selectedMark: selectedMark(in: thread),
-                            onAddNote: { showsNoteComposer = true },
+                            onAddNote: beginNote,
+                            onEditNote: editSelectedNote,
                             onDelete: deleteSelectedMark,
                             onBringFront: bringSelectedMarkToFront,
                             onSendBack: sendSelectedMarkToBack,
@@ -148,8 +222,8 @@ struct JournalArtView: View {
                     if !editable { mode = .browse; selectedMarkID = nil; resetTransientState() }
                 }
                 .sheet(isPresented: $showsNoteComposer) {
-                    JournalNoteComposer(text: $noteDraft, style: noteStyle) {
-                        addNote(to: thread)
+                    JournalNoteComposer(text: $noteDraft, format: $noteFormat, style: noteStyle, existing: editedNoteID != nil) {
+                        saveNote(to: thread)
                         showsNoteComposer = false
                     }
                 }
@@ -158,6 +232,7 @@ struct JournalArtView: View {
             .navigationBarTitleDisplayMode(.inline)
             .onChange(of: mode) {
                 if mode != .browse { selectedMarkID = nil }
+                if mode == .note && !["paper", "tape", "label"].contains(noteStyle) { noteStyle = "paper" }
                 resetTransientState()
             }
             .onAppear {
@@ -258,6 +333,7 @@ struct JournalArtView: View {
                     JournalInkCanvas { data, width in
                         savePageMark(.ink(data: data, canvasWidth: width), id: inkID, thread: thread, anchor: firstPhoto)
                     }
+                    .frame(width: size.width, height: size.height)
                     .id(inkID)
                 case .square, .rectangle, .sticker:
                     if let draftRect {
@@ -265,6 +341,7 @@ struct JournalArtView: View {
                             .allowsHitTesting(false)
                     }
                     Color.clear
+                        .frame(width: size.width, height: size.height)
                         .contentShape(Rectangle())
                         .gesture(
                             DragGesture(minimumDistance: 1)
@@ -339,7 +416,8 @@ struct JournalArtView: View {
     private func draftArtwork(rect: CGRect, theme: JournalThemeID) -> JournalMark.Art {
         if mode == .sticker {
             let choice = theme.stickerChoices.first { $0.id == stickerID } ?? theme.stickerChoices[0]
-            return .sticker(name: choice.id, assetName: choice.assetName, rect: rect)
+            let image = JournalStickerImage(name: choice.id, assetName: choice.assetName)
+            return .sticker(name: choice.id, assetName: choice.assetName, rect: image.fittedRect(in: rect))
         }
         var red: CGFloat = 0
         var green: CGFloat = 0
@@ -348,21 +426,51 @@ struct JournalArtView: View {
         return .block(rect: rect, red: red, green: green, blue: blue)
     }
 
-    private func addNote(to thread: CurioThread) {
-        let text = noteDraft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty,
-              let owner = selectedPhotoOwner.isEmpty ? thread.photos.first?.userID : selectedPhotoOwner else { return }
-        store.saveMark(
-            JournalMark(
-                id: UUID(),
-                photoOwner: owner,
-                author: store.selectedUserID,
-                art: .note(text: text, style: noteStyle, rect: CGRect(x: 0.18, y: 0.62, width: 0.64, height: 0.22))
-            ),
-            threadID: threadID
-        )
+    private func beginNote() {
+        editedNoteID = nil
         noteDraft = ""
+        noteFormat = .standard(for: noteStyle)
+        showsNoteComposer = true
+    }
+
+    private func editSelectedNote() {
+        guard let selectedMarkID,
+              let mark = store.journalMarks[threadID, default: []].first(where: { $0.id == selectedMarkID }),
+              case let .note(text, style, _) = mark.art else { return }
+        editedNoteID = mark.id
+        noteDraft = text
+        noteStyle = style
+        noteFormat = mark.noteFormat ?? .standard(for: style)
+        showsNoteComposer = true
+    }
+
+    private func saveNote(to thread: CurioThread) {
+        if let editedNoteID {
+            guard var mark = store.journalMarks[threadID, default: []].first(where: { $0.id == editedNoteID }) else { return }
+            mark.noteFormat = noteFormat
+            store.saveMark(mark, threadID: thread.id)
+            return
+        }
+
+        let text = noteDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty, let firstPhoto = thread.photos.first, paperSize.width > 0 else { return }
+        let height: CGFloat = noteStyle == "tape" ? 0.17 : 0.25
+        let visibleCenter = (max(0, scrollOffset) + viewportHeight / 2) / paperSize.width
+        let maxY = max(0, paperSize.height / paperSize.width - height)
+        let rect = CGRect(x: 0.18, y: min(maxY, max(0, visibleCenter - height / 2)), width: 0.64, height: height)
+        let mark = JournalMark(
+            id: UUID(),
+            photoOwner: firstPhoto.userID,
+            author: store.selectedUserID,
+            art: .note(text: text, style: noteStyle, rect: rect),
+            usesPageCoordinates: true,
+            noteFormat: noteFormat
+        )
+        store.saveMark(mark, threadID: thread.id)
         mode = .browse
+        if store.journalMarks[thread.id, default: []].contains(where: { $0.id == mark.id }) {
+            selectedMarkID = mark.id
+        }
     }
 
     private func photoRotation(for photo: CurioPhoto, threadID: String) -> Angle {
@@ -442,11 +550,8 @@ struct JournalArtView: View {
         guard let selectedMarkID,
               var mark = store.journalMarks[threadID, default: []].first(where: { $0.id == selectedMarkID }),
               case let .block(rect, _, _, _) = mark.art else { return }
-        var red: CGFloat = 0
-        var green: CGFloat = 0
-        var blue: CGFloat = 0
-        UIColor(color).getRed(&red, green: &green, blue: &blue, alpha: nil)
-        mark.art = .block(rect: rect, red: red, green: green, blue: blue)
+        let fill = JournalColor(color)
+        mark.art = .block(rect: rect, red: fill.red, green: fill.green, blue: fill.blue)
         store.saveMark(mark, threadID: threadID)
     }
 }
@@ -593,6 +698,7 @@ struct JournalToolShelf: View {
     let stickerChoices: [JournalStickerChoice]
     let selectedMark: JournalMark?
     let onAddNote: () -> Void
+    let onEditNote: () -> Void
     let onDelete: () -> Void
     let onBringFront: () -> Void
     let onSendBack: () -> Void
@@ -632,10 +738,17 @@ struct JournalToolShelf: View {
 
             if let selectedMark {
                 HStack(spacing: 12) {
-                    if isBlock(selectedMark) {
-                        ColorPicker("Fill", selection: $paint, supportsOpacity: false)
-                            .labelsHidden()
-                            .onChange(of: paint) { onRecolor(paint) }
+                    switch selectedMark.art {
+                    case let .block(_, red, green, blue):
+                        ColorPicker("Shape fill", selection: Binding(
+                            get: { Color(red: red, green: green, blue: blue) },
+                            set: onRecolor
+                        ), supportsOpacity: false)
+                        .labelsHidden()
+                    case .note:
+                        Button("Format", systemImage: "textformat", action: onEditNote)
+                    default:
+                        EmptyView()
                     }
                     Button("Back", systemImage: "square.2.layers.3d.bottom.filled", action: onSendBack)
                     Button("Front", systemImage: "square.2.layers.3d.top.filled", action: onBringFront)
@@ -709,10 +822,7 @@ struct JournalToolShelf: View {
             }
     }
 
-    private func isBlock(_ mark: JournalMark) -> Bool {
-        if case .block = mark.art { return true }
-        return false
-    }
+
 }
 
 struct JournalPhotoEditor<Artwork: View>: View {
@@ -896,10 +1006,13 @@ struct JournalMarkView: View {
 
     var body: some View {
         let rect = selectionRect
+        let scale = displayedScale
+        let anchorRect = originalStickerRect ?? rect
         let height = pageHeight ?? side
         let verticalAnchorScale = side / max(1, height)
         ZStack {
-            JournalMarkArtwork(art: mark.art, side: side, usesPageCoordinates: mark.usesPageCoordinates == true)
+            JournalMarkArtwork(art: mark.art, side: side, usesPageCoordinates: mark.usesPageCoordinates == true,
+                               noteFormat: mark.noteFormat)
                 .allowsHitTesting(false)
             Color.clear
                 .frame(width: max(44, rect.width * side), height: max(44, rect.height * side))
@@ -911,8 +1024,8 @@ struct JournalMarkView: View {
         }
             .frame(width: side, height: height)
             .scaleEffect(
-                mark.effectiveScale * magnification * handleScale,
-                anchor: UnitPoint(x: rect.minX, y: rect.minY * verticalAnchorScale)
+                scale,
+                anchor: UnitPoint(x: anchorRect.minX, y: anchorRect.minY * verticalAnchorScale)
             )
             .rotationEffect(
                 mark.effectiveRotation + rotation + handleRotation,
@@ -928,6 +1041,10 @@ struct JournalMarkView: View {
             .coordinateSpace(name: markCoordinates)
     }
 
+    private var displayedScale: CGFloat {
+        min(4, max(0.25, mark.effectiveScale * magnification * handleScale))
+    }
+
     private var selectionControls: some View {
         let rect = selectionRect
         let left = rect.minX * side
@@ -937,21 +1054,21 @@ struct JournalMarkView: View {
         let centerX = rect.midX * side
         return ZStack {
             RoundedRectangle(cornerRadius: 4)
-                .stroke(Color.blue, lineWidth: 2)
+                .stroke(Color.blue, lineWidth: 2 / displayedScale)
                 .frame(width: rect.width * side, height: rect.height * side)
                 .position(x: centerX, y: rect.midY * side)
 
             Path { path in
                 path.move(to: CGPoint(x: centerX, y: top))
-                path.addLine(to: CGPoint(x: centerX, y: top - 24))
+                path.addLine(to: CGPoint(x: centerX, y: top - 24 / displayedScale))
             }
-            .stroke(Color.blue, lineWidth: 2)
+            .stroke(Color.blue, lineWidth: 2 / displayedScale)
 
             selectionHandle.position(x: left, y: top)
             selectionHandle.position(x: right, y: top)
             selectionHandle.position(x: left, y: bottom)
             selectionHandle
-                .frame(width: 44, height: 44)
+                .frame(width: 44 / displayedScale, height: 44 / displayedScale)
                 .contentShape(Rectangle())
                 .highPriorityGesture(resizeHandleGesture)
                 .position(x: right, y: bottom)
@@ -960,8 +1077,11 @@ struct JournalMarkView: View {
                 .fill(.white)
                 .stroke(Color.blue, lineWidth: 2)
                 .frame(width: 18, height: 18)
-                .position(x: centerX, y: top - 32)
+                .scaleEffect(1 / displayedScale)
+                .frame(width: 44 / displayedScale, height: 44 / displayedScale)
+                .contentShape(Rectangle())
                 .highPriorityGesture(rotationHandleGesture)
+                .position(x: centerX, y: top - 32 / displayedScale)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Selected journal object")
@@ -973,12 +1093,24 @@ struct JournalMarkView: View {
             .fill(.white)
             .stroke(Color.blue, lineWidth: 2)
             .frame(width: 16, height: 16)
+            .scaleEffect(1 / displayedScale)
+    }
+
+    private var originalStickerRect: CGRect? {
+        switch mark.art {
+        case .botanical(_, let rect), .sticker(_, _, let rect): rect
+        default: nil
+        }
     }
 
     private var selectionRect: CGRect {
         switch mark.art {
-        case .block(let rect, _, _, _), .botanical(_, let rect), .sticker(_, _, let rect), .note(_, _, let rect):
+        case .block(let rect, _, _, _), .note(_, _, let rect):
             return rect
+        case .botanical(let name, let rect):
+            return JournalStickerImage(name: name, assetName: "plant-\(name)").fittedRect(in: rect)
+        case .sticker(let name, let asset, let rect):
+            return JournalStickerImage(name: name, assetName: asset).fittedRect(in: rect)
         case let .ink(data, canvasWidth):
             if canvasWidth > 0, let drawing = try? PKDrawing(data: data), !drawing.bounds.isEmpty {
                 let padded = drawing.bounds.insetBy(dx: -6, dy: -6)
@@ -1014,7 +1146,7 @@ struct JournalMarkView: View {
     }
 
     private var rotationHandleGesture: some Gesture {
-        DragGesture(minimumDistance: 0)
+        DragGesture(minimumDistance: 0, coordinateSpace: .named(markCoordinates))
             .updating($handleRotation) { value, state, _ in
                 state = rotationDelta(from: value.startLocation, to: value.location)
             }
@@ -1026,51 +1158,50 @@ struct JournalMarkView: View {
     }
 
     private func rotationDelta(from start: CGPoint, to end: CGPoint) -> Angle {
-        let center = CGPoint(x: selectionRect.midX * side, y: selectionRect.midY * side)
+        let offset = mark.effectiveOffset
+        let center = CGPoint(x: (selectionRect.midX + offset.width) * side,
+                             y: (selectionRect.midY + offset.height) * side)
         let startAngle = atan2(start.y - center.y, start.x - center.x)
         let endAngle = atan2(end.y - center.y, end.x - center.x)
         return .radians(endAngle - startAngle)
     }
 
     private var transformGesture: some Gesture {
-        SimultaneousGesture(
-            DragGesture()
-                .updating($drag) { value, state, _ in
+        DragGesture(coordinateSpace: .named(markCoordinates))
+            .updating($drag) { value, state, _ in
+                guard isSelected else { return }
+                state = relativeTranslation(value.translation)
+            }
+            .simultaneously(with: MagnifyGesture()
+                .updating($magnification) { value, state, _ in
                     guard isSelected else { return }
-                    state = CGSize(width: value.translation.width / max(1, side), height: value.translation.height / max(1, side))
+                    state = value.magnification
+                })
+            .simultaneously(with: RotateGesture()
+                .updating($rotation) { value, state, _ in
+                    guard isSelected else { return }
+                    state = value.rotation
+                })
+            .onEnded { value in
+                guard isSelected else { onSelect(); return }
+                var updated = mark
+                if let movement = value.first?.first {
+                    let translation = relativeTranslation(movement.translation)
+                    updated.offsetX = mark.effectiveOffset.width + translation.width
+                    updated.offsetY = mark.effectiveOffset.height + translation.height
                 }
-                .onEnded { value in
-                    guard isSelected else { onSelect(); return }
-                    var updated = mark
-                    updated.offsetX = mark.effectiveOffset.width + value.translation.width / max(1, side)
-                    updated.offsetY = mark.effectiveOffset.height + value.translation.height / max(1, side)
-                    onUpdate(updated)
-                },
-            SimultaneousGesture(
-                MagnifyGesture()
-                    .updating($magnification) { value, state, _ in
-                        guard isSelected else { return }
-                        state = value.magnification
-                    }
-                    .onEnded { value in
-                        guard isSelected else { return }
-                        var updated = mark
-                        updated.scale = max(0.25, min(4, mark.effectiveScale * value.magnification))
-                        onUpdate(updated)
-                    },
-                RotateGesture()
-                    .updating($rotation) { value, state, _ in
-                        guard isSelected else { return }
-                        state = value.rotation
-                    }
-                    .onEnded { value in
-                        guard isSelected else { return }
-                        var updated = mark
-                        updated.rotationDegrees = (mark.rotationDegrees ?? 0) + value.rotation.degrees
-                        onUpdate(updated)
-                    }
-            )
-        )
+                if let zoom = value.first?.second {
+                    updated.scale = min(4, max(0.25, mark.effectiveScale * zoom.magnification))
+                }
+                if let turn = value.second {
+                    updated.rotationDegrees = mark.effectiveRotation.degrees + turn.rotation.degrees
+                }
+                onUpdate(updated)
+            }
+    }
+
+    private func relativeTranslation(_ translation: CGSize) -> CGSize {
+        CGSize(width: translation.width / max(1, side), height: translation.height / max(1, side))
     }
 }
 
@@ -1078,6 +1209,7 @@ struct JournalMarkArtwork: View {
     let art: JournalMark.Art
     let side: CGFloat
     var usesPageCoordinates = false
+    var noteFormat: JournalNoteFormat?
 
     var body: some View {
         switch art {
@@ -1096,13 +1228,18 @@ struct JournalMarkArtwork: View {
                 .position(x: rect.midX * side, y: rect.midY * side)
         case let .note(text, style, rect):
             if style != "photo-rotation" && style != "photo-scale" {
+                let format = noteFormat ?? .standard(for: style)
                 Text(text)
-                    .font(style == "label" ? .caption.bold() : .body)
-                    .foregroundStyle(Color.curioInk)
+                    .font(format.font)
+                    .underline(format.underline)
+                    .foregroundStyle(format.inkColor)
                     .multilineTextAlignment(.leading)
-                    .padding(8)
-                    .frame(width: rect.width * side, height: rect.height * side, alignment: .topLeading)
-                    .background(noteColor(style), in: RoundedRectangle(cornerRadius: style == "label" ? 14 : 4))
+                    .minimumScaleFactor(0.6)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .frame(width: rect.width * side, height: rect.height * side,
+                           alignment: style == "tape" ? .leading : .topLeading)
+                    .background { JournalNoteSurface(style: style, fill: format.fillColor(for: style)) }
                     .position(x: rect.midX * side, y: rect.midY * side)
             }
         case let .ink(data, canvasWidth):
@@ -1119,11 +1256,44 @@ struct JournalMarkArtwork: View {
         }
     }
 
-    private func noteColor(_ style: String) -> Color {
+}
+
+private struct JournalNoteSurface: View {
+    let style: String
+    let fill: Color
+
+    var body: some View {
         switch style {
-        case "pink": Color(hex: 0xF4CAD7)
-        case "label": Color(hex: 0xD8E5D0)
-        default: Color(hex: 0xFFF0A8)
+        case "tape":
+            GeometryReader { geometry in
+                let width = geometry.size.width
+                let height = geometry.size.height
+                let tooth = min(5, width / 8)
+                Path { path in
+                    path.move(to: CGPoint(x: tooth, y: 0))
+                    path.addLine(to: CGPoint(x: width - tooth, y: 0))
+                    for index in 1...8 {
+                        path.addLine(to: CGPoint(x: index.isMultiple(of: 2) ? width - tooth : width,
+                                                 y: height * CGFloat(index) / 8))
+                    }
+                    path.addLine(to: CGPoint(x: tooth, y: height))
+                    for index in (0..<8).reversed() {
+                        path.addLine(to: CGPoint(x: index.isMultiple(of: 2) ? tooth : 0,
+                                                 y: height * CGFloat(index) / 8))
+                    }
+                    path.closeSubpath()
+                }
+                .fill(fill.opacity(0.78))
+            }
+        case "label":
+            RoundedRectangle(cornerRadius: 14).fill(fill)
+        default:
+            RoundedRectangle(cornerRadius: 3)
+                .fill(fill)
+                .shadow(color: .black.opacity(0.17), radius: 2, x: 0, y: 2)
+                .overlay {
+                    RoundedRectangle(cornerRadius: 3).strokeBorder(.black.opacity(0.11))
+                }
         }
     }
 }
@@ -1131,6 +1301,21 @@ struct JournalMarkArtwork: View {
 struct JournalStickerImage: View {
     let name: String
     let assetName: String?
+
+    private var imageSize: CGSize? {
+        if let assetName, let image = UIImage(named: assetName) {
+            return image.size
+        }
+        return UIImage(systemName: name)?.size
+    }
+
+    func fittedRect(in rect: CGRect) -> CGRect {
+        guard let imageSize, imageSize.width > 0, imageSize.height > 0 else { return rect }
+        let scale = min(rect.width / imageSize.width, rect.height / imageSize.height)
+        let width = imageSize.width * scale
+        let height = imageSize.height * scale
+        return CGRect(x: rect.midX - width / 2, y: rect.midY - height / 2, width: width, height: height)
+    }
 
     var body: some View {
         if let assetName, UIImage(named: assetName) != nil {
@@ -1143,26 +1328,67 @@ struct JournalStickerImage: View {
 
 struct JournalNoteComposer: View {
     @Binding var text: String
+    @Binding var format: JournalNoteFormat
     let style: String
+    let existing: Bool
     let onDone: () -> Void
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Write your note")
-                    .font(.title2.bold())
-                TextEditor(text: $text)
-                    .padding(8)
-                    .background(Color.curioPaper, in: RoundedRectangle(cornerRadius: 12))
-                    .frame(minHeight: 180)
-                Text("After Done, the note text and style are fixed. You can still move, rotate and resize it.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                Spacer()
+            ScrollView {
+                VStack(spacing: 12) {
+                    HStack {
+                        Picker("Font", selection: $format.family) {
+                            ForEach(JournalNoteFormat.Family.allCases, id: \.self) { family in
+                                Text(family.rawValue).tag(family)
+                            }
+                        }
+                        Spacer()
+                        Stepper(value: $format.size, in: 10...48) {
+                            Text("\(format.size) pt").monospacedDigit()
+                        }
+                        .fixedSize()
+                    }
+
+                    HStack(spacing: 12) {
+                        formatToggle("Bold", icon: "bold", value: $format.bold)
+                        formatToggle("Italic", icon: "italic", value: $format.italic)
+                        formatToggle("Underline", icon: "underline", value: $format.underline)
+                        Spacer(minLength: 8)
+                        ColorPicker("Text color", selection: Binding(
+                            get: { format.inkColor },
+                            set: { format.ink = JournalColor($0) }
+                        ), supportsOpacity: false)
+                        .labelsHidden()
+                        ColorPicker("Background color", selection: Binding(
+                            get: { format.fillColor(for: style) },
+                            set: { format.fill = JournalColor($0) }
+                        ), supportsOpacity: false)
+                        .labelsHidden()
+                    }
+
+                    Group {
+                        if existing {
+                            Text(text)
+                                .underline(format.underline)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        } else {
+                            TextEditor(text: $text)
+                                .scrollContentBackground(.hidden)
+                                .frame(minHeight: 120)
+                                .accessibilityLabel("Note text")
+                        }
+                    }
+                    .font(format.font)
+                    .foregroundStyle(format.inkColor)
+                    .padding(12)
+                    .background { JournalNoteSurface(style: style, fill: format.fillColor(for: style)) }
+                }
+                .padding()
             }
-            .padding()
-            .navigationTitle("New note")
+            .navigationTitle(existing ? "Format text box" : "New text box")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -1173,6 +1399,14 @@ struct JournalNoteComposer: View {
                 }
             }
         }
+    }
+
+    private func formatToggle(_ title: String, icon: String, value: Binding<Bool>) -> some View {
+        Toggle(isOn: value) {
+            Label(title, systemImage: icon).labelStyle(.iconOnly)
+        }
+        .toggleStyle(.button)
+        .accessibilityLabel(title)
     }
 }
 

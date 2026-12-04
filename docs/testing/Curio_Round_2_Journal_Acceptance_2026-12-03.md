@@ -71,3 +71,11 @@ Simulator build passed. On iPhone, open an editable journal, move a sticker side
 The iPhone screenshot showed ink stopping at the active photo section’s square. Both the drawing surface and insertion gestures were attached to a selected photo, and saved ink was rendered into a square. The tools now use a single full-width surface matching the height of the journal paper. New annotations use page coordinates normalized by paper width, so extending the journal downward does not stretch earlier marks. Existing marks still render using their original photo-relative coordinates.
 
 The simulator build passed. On iPhone, draw one continuous stroke across two photo sections and their gap, place a sticker in a side margin and in the gap, then close and reopen the journal to check that both persist. Finally, append a photo and confirm the earlier marks stay at their original positions.
+
+### Text formatting, sticker selection, and creator canvas
+
+Xcode simulator compilation passed. Interactive iPhone checks remain open.
+
+- Immediately after publishing, while the creator is still the only member, draw across the photo edge and into the margins and bottom of the visible paper. Place a sticker and text box outside the photo area. Repeat after the first join and compare the editable area.
+- Insert one Paper note and one Tape note. Verify the opaque paper and translucent torn-ended tape are distinct, then change font, size, bold, italics, underline, text color and fill. Use Select → Format on an owned note and reopen the journal to check persistence. Check that another member cannot format it.
+- Insert a shape with a custom fill, then select the shape and change its fill again. Select an elongated sticker, check that its blue box follows the fitted image, and drag the resize and rotation handles. Pinch and turn together, then reopen the journal and verify both values persist.

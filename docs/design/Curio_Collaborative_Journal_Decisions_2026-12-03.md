@@ -39,7 +39,7 @@ J13: ninth contributor appends downward without shifting existing contribution a
 J14: photo drag is disabled, rotation permitted to owner; no recrop/filter/content replacement.
 J15: moving/rotating an old sticker preserves immutable paint order; cross-user accepted ordering uses stable server sequence, not client wall-clock timestamps.
 J16: creator cannot modify anyone else's element; own overlay may visually cover another person's content without mutating it.
-J17: after Done, text/style immutable, move/rotate still work; cancelled/private drafts never appear as accepted stickers.
+J17: after Done, the wording and Paper/Tape/Label backing style stay fixed; the author can change typography and text or fill color, and move, rotate, or resize the text box. Cancelled/private drafts never appear as accepted stickers.
 J18: nonmember cannot read interior records/media; contributor export yields read-only copy and grants no app rights.
 J19: local gesture responds immediately; fake delayed save exposes pending/saved state and preserves latest placement, insertion order and unsaved draft.
 J20: out-of-order save responses cannot replace a newer placement; final pending edit rejected at freeze is retained as draft with clear feedback.
@@ -53,7 +53,7 @@ J20: out-of-order save responses cannot replace a newer placement; final pending
 | C04 | Immutable accepted photo content | After final accepted upload, underlying photo content cannot be replaced/edited through normal author actions. Decorative presentation is separate |
 | C05 | Editable presentation | Add borders, stickers, marks and drawings around/on photos without changing the immutable source asset. Owners only; creator has no additional privilege. Photos rotate in place, never translate; no recrop/filter changes. |
 | C06 | Visitor invitation cover | Noncontributors see creator photo centered, matching style frame and prompt typography, clearly expressing theme/style. No old chat UI. Noncontributors cannot view interior in-app. Contributors may share a read-only image/PDF externally. |
-| C07 | Freeform writing elements | Text/doodle/sticker elements; text is composed in a selected sticker style then finalized with immutable content/style, movable and rotatable. No imposed dialogue/reply structure. |
+| C07 | Freeform writing elements | Text/doodle/sticker elements; text is composed in a selected sticker style, then finalized with fixed wording and backing style. Authors can adjust typography and colors and move, rotate, or resize their own text boxes. No imposed dialogue/reply structure. |
 | C08 | Remove standalone chat | Canvas writing replaces the chat feature in future direction. Do not add a hidden chat/comments fallback without owner approval |
 | C09 | Three initial templates | Begin with three style systems, exact palettes/type/assets TBD. Style-matching sticker/line/color kits provided by the app |
 | C10 | Server acceptance time | Deadlines judged by server acceptance, not when the client started. Show countdown warning; owner suggested red emphasis near expiry |
