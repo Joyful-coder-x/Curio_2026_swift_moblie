@@ -1542,3 +1542,12 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 > change from purple to the new theme color brown
 
 **Assistant response summary (English):** Changed the invitation and saved-card frame endpoint from plum to the approved pencil brown, adjusted caption contrast, and verified simulator compilation.
+
+### 2026-12-04 — Centered invitation prototype
+
+**User instruction (verbatim)**
+> 根据这些分析，中心排版设计并给我一个UI设计方案prototype，吧旧的放在past folder 里
+
+**User request summary (English):** Prototype a centered layout based on the hierarchy review and archive the previous UI.
+
+**Assistant response summary (English):** Built a browser prototype covering the invitation and join flow, verified photo selection and archived the Round One UI.

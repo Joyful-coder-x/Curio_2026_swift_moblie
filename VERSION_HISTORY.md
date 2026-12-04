@@ -200,3 +200,7 @@ Round 2.7 documentation-only. Added a [Following search TODO](docs/backend/Curio
 ### 2026-12-04 — Use pencil brown for deadline frames
 
 Round 2.7 visual fix. Invitation cards and compact thumbnails now progress from cream to the approved pencil brown over one hour, and saved cards use the same brown. This supersedes the previous plum endpoint. Adjusted the caption color crossover for the warmer gradient. The iOS simulator build passed; visual review remains open. [References](SOURCES.md#2026-12-04--use-pencil-brown-for-deadline-frames) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--use-pencil-brown-for-deadline-frames).
+
+### 2026-12-04 — Centered invitation prototype
+
+Design prototype: centered invitation cover, photo selection, confirmation and participant view. Tested both sample and local-file joins and restart in Chromium at 390 × 844. Native iPhone verification remains open. [Current prototype](prototype/ui/index.html) · [Archived UI](prototype/ui/past/round1/index.html) · [References](SOURCES.md#2026-12-04--centered-invitation-prototype) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--centered-invitation-prototype).

@@ -232,3 +232,7 @@ No external references used. Checked [sticker rendering](<prototype/round1/cuiro
 ### 2026-12-04 — Use pencil brown for deadline frames
 
 Used the approved pencil brown from the internal [ochre pencil icon palette](docs/design/Curio_Ochre_Pencil_Icons.md) and the existing card and thumbnail rendering. No external material was used. [Version](VERSION_HISTORY.md#2026-12-04--use-pencil-brown-for-deadline-frames) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--use-pencil-brown-for-deadline-frames).
+
+### 2026-12-04 — Centered invitation prototype
+
+Reused the repository’s approved Discover title, Patrick Hand font and journal preview photos (coffee.webp and park.webp). Layout follows the owner’s visual hierarchy brief. The archive snapshots the Round One browser UI from bd18725.

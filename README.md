@@ -1,5 +1,7 @@
 # Curio
 
+[Current interactive invitation layout](prototype/ui/index.html) · [Archived Round One UI](prototype/ui/past/round1/index.html)
+
 [Approved typography and Xcode instructions](docs/design/Curio_Typography.md)
 
 ## Current checkpoint · December 4, 2026 · Round 2.7
