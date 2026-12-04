@@ -82,3 +82,7 @@ Built the iOS target and inspected screenshots on an iPhone 17 simulator for the
 ### 2026-12-04 — First Supabase migration and local acceptance
 
 Added the local Supabase config, pinned service lock, initial SQL migration and local acceptance runner. Verified clean replay on CLI 3.5.0 native runtime, concurrent ninth-seat acceptance with retry, one-hour join/edit cutoff and SQL/Storage visitor isolation. Hosted deployment awaits authentication and a confirmed test project. Swift integration, direct HTTP acceptance, verified upload orchestration, client edit/feed endpoints and rendering workers remain outstanding. [References](SOURCES.md#2026-12-04--first-supabase-migration-and-local-acceptance) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--first-supabase-migration-and-local-acceptance).
+
+### 2026-12-04 — Where Curio data is stored
+
+Documentation-only. Verified the Mac-local database directory, tracked backend files and Swift JSON persistence paths. Hosted deployment and app integration remain pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--where-curio-data-is-stored) · [Sources](SOURCES.md#2026-12-04--where-curio-data-is-stored).

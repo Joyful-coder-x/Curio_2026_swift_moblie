@@ -1330,3 +1330,12 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 > pull
 
 **Assistant response summary (English):** Pulled origin/main with rebase and automatic stashing enabled; Git confirmed main was current at commit 9cbfa61 and preserved the local Xcode UI-state file.
+
+### 2026-12-04 — Where Curio data is stored
+
+**User instruction (verbatim)**
+> 没理解你说的本地使用是什么意思？就是等于说，就是现在这个东西到底是存在哪里了？
+
+**User request summary (English):** Explain where Curio's local Supabase test data and related project files are currently stored.
+
+**Assistant response summary (English):** Verified the Mac-local PostgreSQL data directory and the Swift app's on-device JSON paths, and distinguished these from the migration and test files published on GitHub and the pending hosted database.

@@ -134,3 +134,7 @@ Approved second lettering study (Playful pencil app labels), generated for CURIO
 ### 2026-12-04 — First Supabase migration and local acceptance
 
 Supabase [CLI release](https://github.com/supabase/cli/releases/tag/v3.5.0) and [native runtime documentation](https://supabase.com/docs/guides/local-development/docker-and-native-runtimes) informed local setup; the installed Supabase and Postgres best-practices skills informed grants, RLS, row locking and index choices. Internal evidence: [schema specification](docs/backend/Curio_Supabase_Schema_2026-12-03.md), [migration](supabase/migrations/20261204050903_curio_initial.sql) and [acceptance runner](supabase/tests/initial_backend.py).
+
+### 2026-12-04 — Where Curio data is stored
+
+No external references used. Internal evidence: Supabase native stack PostgreSQL data directory under the Mac user's `~/.supabase/stacks/`, [local backend setup](supabase/README.md), and [Swift local persistence](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>).
