@@ -815,3 +815,44 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Use the user-story skill to write UX acceptance tests for initiating and editing journals and navigating Home.
 
 **Assistant response summary (English):** Delivered four stories with eleven acceptance scenarios and three human tasks outside the repository, and found a source-level stacking-order conflict; native UI tests were not run.
+
+### 2026-12-03 — Correct resize and rotation anchors
+
+**User instruction (verbatim)**
+> for resize the opssite point dont move and the one you are grading move, for rotation, roatate arooind the center of the image
+
+**Assistant response summary (English):** Changed sticker, shape, text and photo resizing to scale from the opposite top-left anchor of the draggable lower-right handle, and changed rotation to use each object's own visual center; Xcode diagnostics and the full build passed.
+
+### 2026-12-03 — Open Curio as a local project
+
+**User instruction (verbatim)**
+> Open this repository as a local project:
+>
+> /Users/joyceli/Documents/GitHub/Curio_2026_swift_moblie
+
+**Assistant response summary (English):** Verified the folder was a Git repository and provided the Codex sidebar steps to add it as a local project.
+
+### 2026-12-03 — Verify the local Curio project
+
+**User instruction (verbatim)**
+> now?
+
+**Assistant response summary (English):** Verified that Codex lists Curio as a local Git project and that the current workspace points to the repository.
+
+### 2026-12-03 — Review the Curio repository
+
+**User instruction (verbatim)**
+> [https://github.com/Joyful-coder-x/Curio_2026_swift_moblie.git](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie.git)
+>
+> look through this 
+
+**Assistant response summary (English):** Reviewed the GitHub repository and local SwiftUI source and checkpoint, summarized the implemented journal flow and remaining testing and synchronization work, and identified the paused local rebase.
+
+### 2026-12-03 — Summarize Curio’s status and next steps in Chinese
+
+**User instruction (verbatim)**
+> 用中文总结一下现代什么状况，然后它下一步是什么？
+
+**User request summary (English):** Summarize Curio’s current status and next steps in Chinese.
+
+**Assistant response summary (English):** Summarized the runnable local journal prototype, prioritized hands-on device acceptance, and outlined the product decisions and two-device test needed for cross-device collaboration.

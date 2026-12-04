@@ -541,3 +541,10 @@ The complete original user instructions and English action summaries for the lat
 > also I dont need the frame for the photo, and the rotation and size of the image should be changed by smiliar logic as the stickers, it's basic a sticker that can not move in location
 
 **Assistant response summary (English):** Removed the surrounding photo card/frame and gave each contributor's own photo the same blue resize and rotation handles as inserted objects while locking its center position; photo scale and angle now persist as owner-only local journal properties, and the full build passed.
+
+### 2026-12-03 — Correct resize and rotation anchors
+
+**User instruction (verbatim)**
+> for resize the opssite point dont move and the one you are grading move, for rotation, roatate arooind the center of the image
+
+**Assistant response summary (English):** Changed sticker, shape, text and photo resizing to scale from the opposite top-left anchor of the draggable lower-right handle, and changed rotation to use each object's own visual center; Xcode diagnostics and the full build passed.

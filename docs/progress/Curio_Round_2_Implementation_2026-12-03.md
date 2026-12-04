@@ -13,6 +13,7 @@
 - While a journal is editable, ordinary vertical page dragging is disabled so it cannot steal square/rectangle/sticker creation gestures. A dedicated left-side scroll rail moves between photo sections; it also supports VoiceOver adjustable actions.
 - A selected owned object now shows a fitted blue Slides-style boundary, four corner handles and a connected top rotation handle. Dragging the object moves it, dragging the lower-right corner resizes it, and dragging the top circle rotates it; transforms persist with the same object ID.
 - Photos no longer use the surrounding white card/frame. An owner's photo behaves like a location-locked object: its blue corner and rotation handles change scale and angle, but its center cannot be dragged away; both properties persist locally and remain owner-only.
+- Resize transforms now keep the opposite top-left point fixed while the active lower-right handle moves. Rotation for photos and inserted objects uses the object's visual center rather than the full artboard center.
 - Threads, photos, appearance snapshots, drawing data, stickers, notes, shapes and transforms persist in local Application Support files using atomic writes.
 
 ## Verified

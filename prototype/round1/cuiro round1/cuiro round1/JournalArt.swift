@@ -634,8 +634,8 @@ struct JournalPhotoEditor: View {
             }
         }
         .frame(width: side, height: side)
-        .scaleEffect(scale * liveScale)
-        .rotationEffect(rotation + liveRotation)
+        .scaleEffect(scale * liveScale, anchor: UnitPoint(x: 0.05, y: 0.05))
+        .rotationEffect(rotation + liveRotation, anchor: .center)
         .contentShape(Rectangle())
         .allowsHitTesting(canEdit)
         .onTapGesture(perform: onSelect)
@@ -734,8 +734,14 @@ struct JournalMarkView: View {
             }
         }
             .frame(width: side, height: side)
-            .scaleEffect(mark.effectiveScale * magnification * handleScale)
-            .rotationEffect(mark.effectiveRotation + rotation + handleRotation)
+            .scaleEffect(
+                mark.effectiveScale * magnification * handleScale,
+                anchor: UnitPoint(x: selectionRect.minX, y: selectionRect.minY)
+            )
+            .rotationEffect(
+                mark.effectiveRotation + rotation + handleRotation,
+                anchor: UnitPoint(x: selectionRect.midX, y: selectionRect.midY)
+            )
             .offset(
                 x: (mark.effectiveOffset.width + drag.width) * side,
                 y: (mark.effectiveOffset.height + drag.height) * side
