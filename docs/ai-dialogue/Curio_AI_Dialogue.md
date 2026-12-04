@@ -1069,3 +1069,12 @@ Attachment: Photo 1.jpg, an iPhone screenshot showing yellow ink cut off at the 
 > pull
 
 **Assistant response summary (English):** Pulled origin/main with rebase and automatic stashing enabled; Git reported the branch was already current, with the local Xcode UI-state change preserved.
+
+### 2026-12-03 — Check native SwiftUI object transforms
+
+**User instruction (verbatim)**
+> 你帮我查一下，你帮我查一下就是sticker和 picture的这个转动缩放挪动的逻辑，SwiftUI有没有现成的
+
+**User request summary (English):** Check whether SwiftUI has built-in support for rotating, scaling, and moving stickers and photos.
+
+**Assistant response summary (English):** Compared [Apple’s native gesture APIs](https://developer.apple.com/documentation/swiftui/gestures/) with Curio’s sticker and photo editors, and identified which selection-handle, pivot, and save behaviors the app still implements itself.
