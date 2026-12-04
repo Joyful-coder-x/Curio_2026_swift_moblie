@@ -630,3 +630,12 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Write an instruction for Xcode Codex to implement the current journal design and assets in Swift and deploy them.
 
 **Assistant response summary (English):** Added a standalone implementation work order with repository entry points, acceptance tests, simulator and device deployment steps, and a copyable launch prompt.
+
+### 2026-12-03 — Loose Leaf paper-style reference
+
+**User instruction (verbatim)**
+> 我刷到一个叫 Loose Leaf L-O-O-S-E L-E-A-F 是纸质风格 UI，你看看能不能找到它，然后能不能做一个参考，做一个风格。
+
+**User request summary (English):** Find the paper UI called Loose Leaf and develop a related CURIO style study.
+
+**Assistant response summary (English):** Identified two possible references and rendered an original loose-leaf phone layout for review as an Everyday Notebook variant.
