@@ -770,3 +770,12 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 > also I dont need the frame for the photo, and the rotation and size of the image should be changed by smiliar logic as the stickers, it's basic a sticker that can not move in location
 
 **Assistant response summary (English):** Removed the surrounding photo card/frame and gave each contributor's own photo the same blue resize and rotation handles as inserted objects while locking its center position; photo scale and angle now persist as owner-only local journal properties, and the full build passed.
+
+### 2026-12-03 — What makes a page feel like a journal
+
+**User instruction (verbatim)**
+> 你帮我做一个调研，就是什么东西，就是手帐风格到底有什么特性？它和 blog post和 web design和常见的比如说APP design和比如说像书的 design，书的插图都有哪些区别？什么样的东西能给人手帐的感觉？
+
+**User request summary (English):** Research what distinguishes journals visually and functionally from blog posts, websites, apps, book layouts and illustration.
+
+**Assistant response summary (English):** Compared published examples and design guidance, then identified how authorship, spatial annotations, keepsakes and successive contributions can inform Curio’s four themes.
