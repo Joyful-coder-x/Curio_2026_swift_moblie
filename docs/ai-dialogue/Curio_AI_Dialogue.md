@@ -997,3 +997,12 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Find design skills for hand-drawn interfaces with a touch of comic style.
 
 **Assistant response summary (English):** Identified sketch interface, pencil prototype and hatched wireframe skills.
+
+### 2026-12-03 — Public sketch skill examples
+
+**User instruction (verbatim)**
+> 这三个 skill分别有没有样例？就它跑出来大概是什么东西，能看得到吗？
+
+**User request summary (English):** Find viewable examples for all three sketch skills.
+
+**Assistant response summary (English):** Located and visually inspected one published example per project and identified relevant alternate screenshots.
