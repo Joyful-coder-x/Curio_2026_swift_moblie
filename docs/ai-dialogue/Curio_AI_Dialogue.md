@@ -1323,3 +1323,10 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** Configure the CLI and local Supabase, implement the first migration, validate the deadline, final seat and visitor access, then deploy to a separate test project and record the process.
 
 **Assistant response summary (English):** Installed CLI 3.5.0, launched the Apple Silicon native stack, replayed the initial migration and passed the three local database scenarios; hosted deployment awaits Supabase authentication and a confirmed test project.
+
+### 2026-12-04 — Pull current repository state
+
+**User instruction (verbatim)**
+> pull
+
+**Assistant response summary (English):** Pulled origin/main with rebase and automatic stashing enabled; Git confirmed main was current at commit 9cbfa61 and preserved the local Xcode UI-state file.

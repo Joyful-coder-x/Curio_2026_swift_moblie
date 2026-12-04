@@ -620,3 +620,10 @@ The complete original user instructions and English action summaries for the lat
 > approve your self
 
 **Assistant response summary (English):** Confirmed that reversible project-scoped work will proceed directly, while acknowledging that system-required approvals and irreversible changes outside the project still require user authorization.
+
+### 2026-12-04 — Pull current repository state
+
+**User instruction (verbatim)**
+> pull
+
+**Assistant response summary (English):** Pulled origin/main with rebase and automatic stashing enabled; Git confirmed main was current at commit 9cbfa61 and preserved the local Xcode UI-state file.
