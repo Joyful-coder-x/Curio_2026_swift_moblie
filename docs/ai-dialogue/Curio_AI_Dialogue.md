@@ -1348,3 +1348,12 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** Explain whether testers on different phones can run the current app and access the same shared cloud data.
 
 **Assistant response summary (English):** Verified that the Swift app still uses on-device saves and explained the difference between independent tests on multiple phones and shared tests requiring both a hosted backend and an integrated app build.
+
+### 2026-12-04 — Scope of hosted Supabase test deployment
+
+**User instruction (verbatim)**
+> 先如果让就是现在如果部署到独立的 Supabase有多复杂？需要干什么？
+
+**User request summary (English):** Explain the complexity and steps of deploying Curio to a separate Supabase project now.
+
+**Assistant response summary (English):** Reviewed the existing migration and official hosted CLI workflow, explained the project authorization, migration and smoke-test steps, and identified the remaining work for shared phone testing.

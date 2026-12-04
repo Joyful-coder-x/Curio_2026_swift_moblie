@@ -142,3 +142,7 @@ No external references used. Internal evidence: Supabase native stack PostgreSQL
 ### 2026-12-04 — Can multiple phones share a test journal?
 
 No external references used. Checked [Swift persistence](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>) and [local Supabase setup](supabase/README.md).
+
+### 2026-12-04 — Scope of hosted Supabase test deployment
+
+The [Supabase local and hosted CLI guide](https://supabase.com/docs/guides/local-development/local-and-hosted-projects) informed target verification and migration preview. Internal evidence: [local rollout instructions](supabase/README.md) and [first migration](supabase/migrations/20261204050903_curio_initial.sql).

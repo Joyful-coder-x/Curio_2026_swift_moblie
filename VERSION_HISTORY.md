@@ -90,3 +90,7 @@ Documentation-only. Verified the Mac-local database directory, tracked backend f
 ### 2026-12-04 — Can multiple phones share a test journal?
 
 Documentation-only. Confirmed the current Swift source uses on-device persistence. Shared testing requires a hosted test backend, Swift integration, and a distributed test build. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--can-multiple-phones-share-a-test-journal) · [Sources](SOURCES.md#2026-12-04--can-multiple-phones-share-a-test-journal).
+
+### 2026-12-04 — Scope of hosted Supabase test deployment
+
+Documentation-only. Reviewed the cloud rollout steps and remaining shared-phone work. Hosted deployment remains pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--scope-of-hosted-supabase-test-deployment) · [Sources](SOURCES.md#2026-12-04--scope-of-hosted-supabase-test-deployment).
