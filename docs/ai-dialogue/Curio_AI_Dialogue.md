@@ -779,3 +779,12 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Research what distinguishes journals visually and functionally from blog posts, websites, apps, book layouts and illustration.
 
 **Assistant response summary (English):** Compared published examples and design guidance, then identified how authorship, spatial annotations, keepsakes and successive contributions can inform Curio’s four themes.
+
+### 2026-12-03 — Skills for journal design research
+
+**User instruction (verbatim)**
+> 还有你看看有没有skill
+
+**User request summary (English):** Look for skills relevant to the journal design research.
+
+**Assistant response summary (English):** Checked installed skill descriptions and public repositories for tools to explore journal compositions and critique interface designs.
