@@ -513,3 +513,10 @@ The complete original user instructions and English action summaries for the lat
 > alsowhat is the curent UI interaction design for adding and moving the sticers and chapes?
 
 **Assistant response summary (English):** Explained the current section-first tool shelf: select a photo section, choose Sticker/Square/Rectangle, drag to create, return to Move to drag/pinch/rotate only one's own objects, with no delete or explicit single-object selection UI yet.
+
+### 2026-12-03 — Adopt Google Slides-style object editing
+
+**User instruction (verbatim)**
+> look at how google slide handle these things and copy it I should find similar button for adding  shape and stickers , creating text box, freehand drawing. and the interaction UIUX needed for me to move them around, inlarge and shrink, change color and mabe front, rotate etc
+
+**Assistant response summary (English):** Reviewed Google Slides' official desktop and iOS object-editing guidance, then replaced the journal shelf with Select, Insert and Draw actions, added single-object selection, move/scale/rotate, shape fill color, front/back ordering and deletion while preserving owner-only edits and atomic local persistence; diagnostics and the full build passed.

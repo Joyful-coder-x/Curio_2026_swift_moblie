@@ -228,6 +228,45 @@ final class CurioStore {
         }
     }
 
+    func deleteMark(id: UUID, threadID: String) {
+        mutateOwnedMark(id: id, threadID: threadID) { marks, index in
+            marks.remove(at: index)
+        }
+    }
+
+    func moveMarkToFront(id: UUID, threadID: String) {
+        mutateOwnedMark(id: id, threadID: threadID) { marks, index in
+            marks.append(marks.remove(at: index))
+        }
+    }
+
+    func sendMarkToBack(id: UUID, threadID: String) {
+        mutateOwnedMark(id: id, threadID: threadID) { marks, index in
+            marks.insert(marks.remove(at: index), at: 0)
+        }
+    }
+
+    private func mutateOwnedMark(
+        id: UUID,
+        threadID: String,
+        mutation: (inout [JournalMark], Int) -> Void
+    ) {
+        guard let thread = thread(id: threadID), !thread.isExpired, isMember(of: thread),
+              var marks = journalMarks[threadID],
+              let index = marks.firstIndex(where: { $0.id == id }),
+              marks[index].author == selectedUserID else { return }
+        mutation(&marks, index)
+        var updated = journalMarks
+        updated[threadID] = marks
+        do {
+            try FileManager.default.createDirectory(at: Self.marksFile.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try JSONEncoder().encode(updated).write(to: Self.marksFile, options: .atomic)
+            journalMarks = updated
+        } catch {
+            notice = "Could not update this journal object on this device."
+        }
+    }
+
 
     private let followingByUser: [String: Set<String>] = [
         "A": ["D", "I"],

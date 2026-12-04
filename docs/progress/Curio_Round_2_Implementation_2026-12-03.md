@@ -9,6 +9,7 @@
 - Accepted photos append in acceptance order. The stored layout seed keeps nontrivial placements deterministic after relaunch.
 - Members can finger-draw with PencilKit, add solid squares/rectangles, place theme stickers, and finalize notes in Paper, Tape or Label styles.
 - A contributor can transform only marks bearing that account's author ID. Photo rotation is available only to the photo owner. Expired journals are read-only.
+- Object editing now follows the Google Slides mobile model: Select, `+ Insert`, and Draw are primary actions; Insert groups Text box, Shape and Sticker; tapping one owned object exposes a blue selection treatment plus fill color, send-to-back, bring-to-front and delete actions. Drag moves, pinch resizes and two-finger rotation rotates the selected object.
 - Threads, photos, appearance snapshots, drawing data, stickers, notes, shapes and transforms persist in local Application Support files using atomic writes.
 
 ## Verified

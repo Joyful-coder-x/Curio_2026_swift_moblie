@@ -67,6 +67,7 @@ struct JournalArtView: View {
     @State private var noteDraft = ""
     @State private var showsNoteComposer = false
     @State private var draftRect: CGRect?
+    @State private var selectedMarkID: UUID?
 
     var body: some View {
         if let thread = store.thread(id: threadID), store.isMember(of: thread) {
@@ -96,12 +97,17 @@ struct JournalArtView: View {
                             stickerID: $stickerID,
                             noteStyle: $noteStyle,
                             stickerChoices: thread.appearance.themeID.stickerChoices,
-                            onAddNote: { showsNoteComposer = true }
+                            selectedMark: selectedMark(in: thread),
+                            onAddNote: { showsNoteComposer = true },
+                            onDelete: deleteSelectedMark,
+                            onBringFront: bringSelectedMarkToFront,
+                            onSendBack: sendSelectedMarkToBack,
+                            onRecolor: recolorSelectedMark
                         )
                     }
                 }
                 .onChange(of: editable) {
-                    if !editable { mode = .browse; resetTransientState() }
+                    if !editable { mode = .browse; selectedMarkID = nil; resetTransientState() }
                 }
                 .sheet(isPresented: $showsNoteComposer) {
                     JournalNoteComposer(text: $noteDraft, style: noteStyle) {
@@ -112,7 +118,10 @@ struct JournalArtView: View {
             }
             .navigationTitle("Journal")
             .navigationBarTitleDisplayMode(.inline)
-            .onChange(of: mode) { resetTransientState() }
+            .onChange(of: mode) {
+                if mode != .browse { selectedMarkID = nil }
+                resetTransientState()
+            }
             .onAppear {
                 if selectedPhotoOwner.isEmpty {
                     selectedPhotoOwner = thread.photos.first?.userID ?? ""
@@ -184,6 +193,9 @@ struct JournalArtView: View {
         .contentShape(RoundedRectangle(cornerRadius: 16))
         .onTapGesture {
             guard editable else { return }
+            if selectedPhotoOwner != photo.userID {
+                selectedMarkID = nil
+            }
             selectedPhotoOwner = photo.userID
             resetTransientState()
         }
@@ -205,7 +217,9 @@ struct JournalArtView: View {
                         JournalMarkView(
                             mark: mark,
                             side: side,
-                            canTransform: editable && selected && mode == .browse && mark.author == store.selectedUserID,
+                            isOwner: editable && selected && mode == .browse && mark.author == store.selectedUserID,
+                            isSelected: selectedMarkID == mark.id,
+                            onSelect: { selectedMarkID = mark.id },
                             onUpdate: { store.saveMark($0, threadID: threadID) }
                         )
                     }
@@ -349,6 +363,39 @@ struct JournalArtView: View {
         activeInk = UUID()
         draftRect = nil
     }
+
+    private func selectedMark(in thread: CurioThread) -> JournalMark? {
+        guard let selectedMarkID else { return nil }
+        return store.journalMarks[thread.id, default: []].first { $0.id == selectedMarkID }
+    }
+
+    private func deleteSelectedMark() {
+        guard let selectedMarkID else { return }
+        store.deleteMark(id: selectedMarkID, threadID: threadID)
+        self.selectedMarkID = nil
+    }
+
+    private func bringSelectedMarkToFront() {
+        guard let selectedMarkID else { return }
+        store.moveMarkToFront(id: selectedMarkID, threadID: threadID)
+    }
+
+    private func sendSelectedMarkToBack() {
+        guard let selectedMarkID else { return }
+        store.sendMarkToBack(id: selectedMarkID, threadID: threadID)
+    }
+
+    private func recolorSelectedMark(_ color: Color) {
+        guard let selectedMarkID,
+              var mark = store.journalMarks[threadID, default: []].first(where: { $0.id == selectedMarkID }),
+              case let .block(rect, _, _, _) = mark.art else { return }
+        var red: CGFloat = 0
+        var green: CGFloat = 0
+        var blue: CGFloat = 0
+        UIColor(color).getRed(&red, green: &green, blue: &blue, alpha: nil)
+        mark.art = .block(rect: rect, red: red, green: green, blue: blue)
+        store.saveMark(mark, threadID: threadID)
+    }
 }
 
 struct JournalPageHeader: View {
@@ -376,25 +423,64 @@ struct JournalToolShelf: View {
     @Binding var stickerID: String
     @Binding var noteStyle: String
     let stickerChoices: [JournalStickerChoice]
+    let selectedMark: JournalMark?
     let onAddNote: () -> Void
+    let onDelete: () -> Void
+    let onBringFront: () -> Void
+    let onSendBack: () -> Void
+    let onRecolor: (Color) -> Void
 
     var body: some View {
         VStack(spacing: 8) {
-            ScrollView(.horizontal) {
-                HStack(spacing: 8) {
-                    ForEach(PaintMode.allCases) { tool in
-                        Button {
-                            mode = tool
-                        } label: {
-                            Label(tool.rawValue, systemImage: tool.symbol)
-                        }
-                        .buttonStyle(.bordered)
-                        .tint(mode == tool ? Color.curioSelected : Color.curioAction)
-                    }
+            HStack(spacing: 12) {
+                Button { mode = .browse } label: {
+                    Label("Select", systemImage: "cursorarrow")
                 }
-                .padding(.horizontal)
+                .buttonStyle(.bordered)
+                .tint(mode == .browse ? Color.curioSelected : Color.curioAction)
+
+                Menu {
+                    Button { mode = .note } label: { Label("Text box", systemImage: "character.textbox") }
+                    Menu("Shape") {
+                        Button { mode = .square } label: { Label("Square", systemImage: "square.fill") }
+                        Button { mode = .rectangle } label: { Label("Rectangle", systemImage: "rectangle.fill") }
+                    }
+                    Button { mode = .sticker } label: { Label("Sticker", systemImage: "sparkles") }
+                } label: {
+                    Label("Insert", systemImage: "plus")
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Color.curioAction)
+
+                Button { mode = .ink } label: {
+                    Label("Draw", systemImage: "pencil.tip")
+                }
+                .buttonStyle(.bordered)
+                .tint(mode == .ink ? Color.curioSelected : Color.curioAction)
+
+                Spacer()
             }
-            .scrollIndicators(.hidden)
+            .padding(.horizontal)
+
+            if let selectedMark {
+                HStack(spacing: 12) {
+                    if isBlock(selectedMark) {
+                        ColorPicker("Fill", selection: $paint, supportsOpacity: false)
+                            .labelsHidden()
+                            .onChange(of: paint) { onRecolor(paint) }
+                    }
+                    Button("Back", systemImage: "square.2.layers.3d.bottom.filled", action: onSendBack)
+                    Button("Front", systemImage: "square.2.layers.3d.top.filled", action: onBringFront)
+                    Spacer()
+                    Button("Delete", systemImage: "trash", role: .destructive, action: onDelete)
+                }
+                .font(.caption)
+                .padding(.horizontal)
+                .accessibilityElement(children: .contain)
+                Text("Drag to move · pinch corners to resize · twist to rotate")
+                    .font(.caption2)
+                    .foregroundStyle(Color.curioSecondary)
+            }
 
             if mode == .square || mode == .rectangle {
                 ColorPicker("Fill color", selection: $paint, supportsOpacity: false)
@@ -435,12 +521,19 @@ struct JournalToolShelf: View {
         .padding(.vertical, 10)
         .background(.regularMaterial)
     }
+
+    private func isBlock(_ mark: JournalMark) -> Bool {
+        if case .block = mark.art { return true }
+        return false
+    }
 }
 
 struct JournalMarkView: View {
     let mark: JournalMark
     let side: CGFloat
-    let canTransform: Bool
+    let isOwner: Bool
+    let isSelected: Bool
+    let onSelect: () -> Void
     let onUpdate: (JournalMark) -> Void
     @GestureState private var drag = CGSize.zero
     @GestureState private var magnification: CGFloat = 1
@@ -455,12 +548,20 @@ struct JournalMarkView: View {
                 y: (mark.effectiveOffset.height + drag.height) * side
             )
             .overlay {
-                if canTransform {
+                if isSelected {
                     RoundedRectangle(cornerRadius: 6)
-                        .stroke(Color.curioSelected, style: StrokeStyle(lineWidth: 1, dash: [4]))
+                        .stroke(Color.blue, lineWidth: 2)
+                        .overlay(alignment: .topTrailing) {
+                            Circle()
+                                .fill(Color.blue)
+                                .frame(width: 12, height: 12)
+                                .offset(x: 6, y: -6)
+                        }
                 }
             }
-            .allowsHitTesting(canTransform)
+            .contentShape(Rectangle())
+            .allowsHitTesting(isOwner)
+            .onTapGesture(perform: onSelect)
             .gesture(transformGesture)
     }
 
@@ -468,9 +569,11 @@ struct JournalMarkView: View {
         SimultaneousGesture(
             DragGesture()
                 .updating($drag) { value, state, _ in
+                    guard isSelected else { return }
                     state = CGSize(width: value.translation.width / max(1, side), height: value.translation.height / max(1, side))
                 }
                 .onEnded { value in
+                    guard isSelected else { onSelect(); return }
                     var updated = mark
                     updated.offsetX = mark.effectiveOffset.width + value.translation.width / max(1, side)
                     updated.offsetY = mark.effectiveOffset.height + value.translation.height / max(1, side)
@@ -478,15 +581,23 @@ struct JournalMarkView: View {
                 },
             SimultaneousGesture(
                 MagnifyGesture()
-                    .updating($magnification) { value, state, _ in state = value.magnification }
+                    .updating($magnification) { value, state, _ in
+                        guard isSelected else { return }
+                        state = value.magnification
+                    }
                     .onEnded { value in
+                        guard isSelected else { return }
                         var updated = mark
                         updated.scale = max(0.25, min(4, mark.effectiveScale * value.magnification))
                         onUpdate(updated)
                     },
                 RotateGesture()
-                    .updating($rotation) { value, state, _ in state = value.rotation }
+                    .updating($rotation) { value, state, _ in
+                        guard isSelected else { return }
+                        state = value.rotation
+                    }
                     .onEnded { value in
+                        guard isSelected else { return }
                         var updated = mark
                         updated.rotationDegrees = (mark.rotationDegrees ?? 0) + value.rotation.degrees
                         onUpdate(updated)
