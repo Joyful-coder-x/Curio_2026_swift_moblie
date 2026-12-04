@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "themes": [
+    { "id": "daily-notebook", "title": "Daily notebook", "recommendedPaperHex": "FFF9EC", "recommendedPattern": "horizontal-lines" },
+    { "id": "playful-doodle", "title": "Playful doodle", "recommendedPaperHex": "F8E8F0", "recommendedPattern": "dots" },
+    { "id": "botanical-scrapbook", "title": "Botanical scrapbook", "recommendedPaperHex": "ECDEBF", "recommendedPattern": "none" }
+  ]
+}

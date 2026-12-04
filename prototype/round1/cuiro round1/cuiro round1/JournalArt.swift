@@ -1,161 +1,279 @@
-import SwiftUI
 import PencilKit
+import SwiftUI
 import UIKit
 
-// A section belongs to one photo slot. Its ordered marks each have their own author.
 struct JournalMark: Codable, Identifiable {
     enum Art: Codable {
         case ink(data: Data, canvasWidth: CGFloat)
         case block(rect: CGRect, red: CGFloat, green: CGFloat, blue: CGFloat)
         case botanical(name: String, rect: CGRect)
+        case sticker(name: String, assetName: String?, rect: CGRect)
+        case note(text: String, style: String, rect: CGRect)
     }
+
     let id: UUID
     let photoOwner: String
     let author: String
     var art: Art
+    var offsetX: CGFloat? = nil
+    var offsetY: CGFloat? = nil
+    var rotationDegrees: Double? = nil
+    var scale: CGFloat? = nil
+
+    var effectiveOffset: CGSize {
+        CGSize(width: offsetX ?? 0, height: offsetY ?? 0)
+    }
+
+    var effectiveRotation: Angle {
+        .degrees(rotationDegrees ?? 0)
+    }
+
+    var effectiveScale: CGFloat {
+        max(0.25, min(4, scale ?? 1))
+    }
 }
 
-enum PaintMode: String, CaseIterable {
-    case browse = "View", ink = "Draw", square = "Square", rectangle = "Rectangle", botanical = "Sticker"
+enum PaintMode: String, CaseIterable, Identifiable {
+    case browse = "Move"
+    case ink = "Draw"
+    case square = "Square"
+    case rectangle = "Rectangle"
+    case sticker = "Sticker"
+    case note = "Note"
+
+    var id: Self { self }
+
+    var symbol: String {
+        switch self {
+        case .browse: "hand.draw"
+        case .ink: "pencil.tip"
+        case .square: "square.fill"
+        case .rectangle: "rectangle.fill"
+        case .sticker: "sparkles"
+        case .note: "note.text"
+        }
+    }
 }
 
 struct JournalArtView: View {
     let store: CurioStore
     let threadID: String
-    @State private var photoOwner = ""
+    @State private var selectedPhotoOwner = ""
     @State private var mode = PaintMode.browse
     @State private var activeInk = UUID()
     @State private var paint = Color.brown
-    @State private var selectedSticker: UUID?
-    @GestureState private var magnification: CGFloat = 1
-    @State private var stickerName = "spanish-jasmine"
+    @State private var stickerID = "spanish-jasmine"
+    @State private var noteStyle = "paper"
+    @State private var noteDraft = ""
+    @State private var showsNoteComposer = false
     @State private var draftRect: CGRect?
 
-    private let stickerNames = ["spanish-jasmine", "didelta", "commons-125350637", "commons-125357782",
-                                "commons-125619694", "commons-125966425", "commons-125982129", "commons-126246930",
-                                "commons-126479770", "commons-126503261", "commons-131287479", "commons-131882094"]
-
     var body: some View {
-        if let thread = store.thread(id: threadID), store.isMember(of: thread),
-           let photo = thread.photos.first(where: { $0.userID == photoOwner }) ?? thread.photos.first {
+        if let thread = store.thread(id: threadID), store.isMember(of: thread) {
             TimelineView(.periodic(from: .now, by: 1)) { clock in
                 let editable = clock.date < thread.expiresAt
-                Group {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text(thread.prompt).font(.headline)
-                        Picker("Photo", selection: Binding(get: { photo.userID }, set: {
-                            photoOwner = $0
-                            endGesture()
-                        })) {
-                            ForEach(thread.photos) { item in
-                                Text(store.name(for: item.userID)).tag(item.userID)
-                            }
-                        }
-                        artboard(photo, editable: editable)
-                        if editable {
-                            Picker("Tool", selection: $mode) {
-                                ForEach(PaintMode.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-                            }
-                            .pickerStyle(.menu)
-                            if mode == .square || mode == .rectangle {
-                                ColorPicker("Fill color", selection: $paint, supportsOpacity: false)
-                                Text("Drag across the page to set the size.").font(.caption)
-                            } else if mode == .botanical {
-                                Text("Choose a sticker, then drag on the page to place and size it.").font(.caption)
-                                ScrollView(.horizontal) {
-                                    HStack {
-                                        ForEach(stickerNames, id: \.self) { name in
-                                            Button { stickerName = name } label: {
-                                                Image("plant-" + name).resizable().scaledToFit().frame(width: 48, height: 56)
-                                            }
-                                            .padding(3)
-                                            .background(stickerName == name ? Color.accentColor.opacity(0.2) : .clear)
-                                            .accessibilityLabel(name)
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }.padding()
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 22) {
+                        JournalPageHeader(store: store, thread: thread)
+                        photoSpine(thread: thread, editable: editable)
+                        Text(editable ? "Tap a photo section, then choose a tool." : "This saved journal is read-only.")
+                            .font(.footnote)
+                            .foregroundStyle(Color.curioSecondary)
+                            .frame(maxWidth: .infinity, alignment: .center)
+                            .padding(.bottom, 36)
+                    }
+                    .padding(.horizontal, 18)
+                    .padding(.top, 18)
+                    .background {
+                        JournalPaperBackground(appearance: thread.appearance)
+                    }
                 }
-                .onChange(of: editable) { if !editable { mode = .browse; endGesture() } }
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    if editable {
+                        JournalToolShelf(
+                            mode: $mode,
+                            paint: $paint,
+                            stickerID: $stickerID,
+                            noteStyle: $noteStyle,
+                            stickerChoices: thread.appearance.themeID.stickerChoices,
+                            onAddNote: { showsNoteComposer = true }
+                        )
+                    }
+                }
+                .onChange(of: editable) {
+                    if !editable { mode = .browse; resetTransientState() }
+                }
+                .sheet(isPresented: $showsNoteComposer) {
+                    JournalNoteComposer(text: $noteDraft, style: noteStyle) {
+                        addNote(to: thread)
+                        showsNoteComposer = false
+                    }
+                }
             }
-            .navigationTitle("Journal canvas")
+            .navigationTitle("Journal")
             .navigationBarTitleDisplayMode(.inline)
-            .onChange(of: mode) { endGesture() }
+            .onChange(of: mode) { resetTransientState() }
+            .onAppear {
+                if selectedPhotoOwner.isEmpty {
+                    selectedPhotoOwner = thread.photos.first?.userID ?? ""
+                }
+            }
+        } else if let thread = store.thread(id: threadID) {
+            JournalInvitationCover(store: store, thread: thread)
+        } else {
+            ContentUnavailableView("Journal unavailable", systemImage: "book.closed")
         }
     }
 
-    private func endGesture() {
-        selectedSticker = nil
-        activeInk = UUID()
-        draftRect = nil
+    @ViewBuilder
+    private func photoSpine(thread: CurioThread, editable: Bool) -> some View {
+        if thread.appearance.layoutID == .twoColumn {
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], alignment: .leading, spacing: 18) {
+                ForEach(Array(thread.photos.enumerated()), id: \.element.id) { index, photo in
+                    photoSection(photo, index: index, thread: thread, editable: editable)
+                }
+            }
+        } else {
+            LazyVStack(spacing: 22) {
+                ForEach(Array(thread.photos.enumerated()), id: \.element.id) { index, photo in
+                    HStack {
+                        if leadingSpacer(for: index, appearance: thread.appearance) { Spacer(minLength: 42) }
+                        photoSection(photo, index: index, thread: thread, editable: editable)
+                            .frame(maxWidth: index == 0 ? .infinity : 310)
+                        if !leadingSpacer(for: index, appearance: thread.appearance) { Spacer(minLength: index == 0 ? 0 : 42) }
+                    }
+                }
+            }
+        }
     }
 
-    private func artboard(_ photo: CurioPhoto, editable: Bool) -> some View {
+    private func photoSection(
+        _ photo: CurioPhoto,
+        index: Int,
+        thread: CurioThread,
+        editable: Bool
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(index == 0 ? "Creator · \(store.name(for: photo.userID))" : "\(index + 1) · \(store.name(for: photo.userID))")
+                    .font(.caption.bold())
+                Spacer()
+                if selectedPhotoOwner == photo.userID && editable {
+                    Label("Editing here", systemImage: "pencil.circle.fill")
+                        .font(.caption2)
+                        .foregroundStyle(Color.curioSelected)
+                }
+                if editable, photo.userID == store.selectedUserID {
+                    Button {
+                        rotatePhoto(photo, threadID: thread.id)
+                    } label: {
+                        Image(systemName: "rotate.right")
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel("Rotate your photo")
+                }
+            }
+            artboard(photo, thread: thread, editable: editable)
+        }
+        .padding(8)
+        .background(Color.white.opacity(0.55), in: RoundedRectangle(cornerRadius: 16))
+        .overlay {
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(selectedPhotoOwner == photo.userID ? Color.curioSelected : Color.curioEdge, lineWidth: selectedPhotoOwner == photo.userID ? 2 : 1)
+        }
+        .contentShape(RoundedRectangle(cornerRadius: 16))
+        .onTapGesture {
+            guard editable else { return }
+            selectedPhotoOwner = photo.userID
+            resetTransientState()
+        }
+    }
+
+    private func artboard(_ photo: CurioPhoto, thread: CurioThread, editable: Bool) -> some View {
         GeometryReader { geometry in
             let side = geometry.size.width
+            let selected = selectedPhotoOwner == photo.userID
             let inkID = activeInk
             ZStack {
-                Color(red: 0.93, green: 0.87, blue: 0.74)
-                Group {
-                    if let bytes = photo.imageData, let image = UIImage(data: bytes) {
-                        Image(uiImage: image).resizable().scaledToFit()
-                    } else {
-                        Image(systemName: photo.symbol).resizable().scaledToFit().foregroundStyle(Color.curio(photo.colorName))
-                    }
-                }.padding(side * 0.18)
+                Color.white.opacity(0.5)
+                PhotoTile(photo: photo, name: "")
+                    .padding(side * 0.08)
+                    .rotationEffect(photoRotation(for: photo, threadID: threadID))
+
                 ForEach(store.journalMarks[threadID, default: []].filter { $0.photoOwner == photo.userID }) { mark in
-                    if !(editable && mode == .ink && mark.id == activeInk) {
-                        if editable, mode == .browse, mark.author == store.selectedUserID,
-                           case let .botanical(name, rect) = mark.art {
-                            let selected = selectedSticker == mark.id
-                            let bounds = selected ? resized(rect, by: magnification) : rect
-                            Image("plant-" + name).resizable().scaledToFit()
-                                .frame(width: bounds.width * side, height: bounds.height * side)
-                                .contentShape(Rectangle())
-                                .overlay { if selected { Rectangle().strokeBorder(.tint, lineWidth: 1) } }
-                                .onTapGesture { selectedSticker = mark.id }
-                                .simultaneousGesture(MagnifyGesture()
-                                    .onChanged { _ in selectedSticker = mark.id }
-                                    .updating($magnification) { value, factor, _ in factor = value.magnification }
-                                    .onEnded { value in
-                                        var updated = mark
-                                        updated.art = .botanical(name: name, rect: resized(rect, by: value.magnification))
-                                        store.saveMark(updated, threadID: threadID)
-                                    })
-                                .position(x: bounds.midX * side, y: bounds.midY * side)
-                        } else {
-                            artwork(mark.art, side: side).allowsHitTesting(false)
-                        }
+                    if !(editable && selected && mode == .ink && mark.id == activeInk) {
+                        JournalMarkView(
+                            mark: mark,
+                            side: side,
+                            canTransform: editable && selected && mode == .browse && mark.author == store.selectedUserID,
+                            onUpdate: { store.saveMark($0, threadID: threadID) }
+                        )
                     }
                 }
-                if editable && mode == .ink {
+
+                if editable && selected && mode == .ink {
                     JournalInkCanvas { data, width in
-                        store.saveMark(JournalMark(id: inkID, photoOwner: photo.userID, author: store.selectedUserID,
-                                                   art: .ink(data: data, canvasWidth: width)), threadID: threadID)
-                    }.id(inkID)
-                } else if editable && mode != .browse {
-                    if let draftRect { artwork(patch(draftRect), side: side) }
-                    Color.clear.contentShape(Rectangle()).gesture(DragGesture(minimumDistance: 1)
-                        .onChanged { draftRect = dragRect($0, side: side) }
-                        .onEnded { value in
-                            let rect = dragRect(value, side: side)
-                            draftRect = nil
-                            guard rect.width > 0 && rect.height > 0 else { return }
-                            store.saveMark(JournalMark(id: UUID(), photoOwner: photo.userID, author: store.selectedUserID,
-                                                       art: patch(rect)), threadID: threadID)
-                        })
+                        store.saveMark(
+                            JournalMark(
+                                id: inkID,
+                                photoOwner: photo.userID,
+                                author: store.selectedUserID,
+                                art: .ink(data: data, canvasWidth: width)
+                            ),
+                            threadID: threadID
+                        )
+                    }
+                    .id(inkID)
+                } else if editable && selected && mode == .square || editable && selected && mode == .rectangle || editable && selected && mode == .sticker {
+                    if let draftRect {
+                        JournalMarkArtwork(art: draftArtwork(rect: draftRect, theme: thread.appearance.themeID), side: side)
+                    }
+                    Color.clear
+                        .contentShape(Rectangle())
+                        .gesture(
+                            DragGesture(minimumDistance: 1)
+                                .onChanged { draftRect = dragRect($0, side: side) }
+                                .onEnded { value in
+                                    let rect = dragRect(value, side: side)
+                                    draftRect = nil
+                                    guard rect.width > 0.02, rect.height > 0.02 else { return }
+                                    store.saveMark(
+                                        JournalMark(
+                                            id: UUID(),
+                                            photoOwner: photo.userID,
+                                            author: store.selectedUserID,
+                                            art: draftArtwork(rect: rect, theme: thread.appearance.themeID)
+                                        ),
+                                        threadID: threadID
+                                    )
+                                }
+                        )
                 }
-            }.clipped()
-            .onChange(of: side) { endGesture() }
-        }.aspectRatio(1, contentMode: .fit)
+            }
+            .clipped()
+        }
+        .aspectRatio(1, contentMode: .fit)
+    }
+
+    private func leadingSpacer(for index: Int, appearance: JournalAppearanceSnapshot) -> Bool {
+        guard index > 0 else { return false }
+        switch appearance.layoutID {
+        case .alternating: return index.isMultiple(of: 2)
+        case .leftAligned: return false
+        case .rightAligned: return true
+        case .twoColumn: return false
+        case .organic:
+            var generator = SeededJournalGenerator(seed: appearance.layoutSeed &+ UInt64(index))
+            return generator.next().isMultiple(of: 2)
+        }
     }
 
     private func dragRect(_ value: DragGesture.Value, side: CGFloat) -> CGRect {
-        func unit(_ p: CGFloat) -> CGFloat { min(1, max(0, p / max(1, side))) }
-        let x = unit(value.startLocation.x), y = unit(value.startLocation.y)
-        var dx = unit(value.location.x) - x, dy = unit(value.location.y) - y
+        func unit(_ point: CGFloat) -> CGFloat { min(1, max(0, point / max(1, side))) }
+        let x = unit(value.startLocation.x)
+        let y = unit(value.startLocation.y)
+        var dx = unit(value.location.x) - x
+        var dy = unit(value.location.y) - y
         if mode == .square {
             let length = min(abs(dx), abs(dy))
             dx = dx < 0 ? -length : length
@@ -164,40 +282,352 @@ struct JournalArtView: View {
         return CGRect(x: min(x, x + dx), y: min(y, y + dy), width: abs(dx), height: abs(dy))
     }
 
-    private func resized(_ rect: CGRect, by scale: CGFloat) -> CGRect {
-        let width = rect.width * scale, height = rect.height * scale
-        return CGRect(x: rect.midX - width / 2, y: rect.midY - height / 2, width: width, height: height)
-    }
-
-    private func patch(_ rect: CGRect) -> JournalMark.Art {
-        if mode == .botanical { return .botanical(name: stickerName, rect: rect) }
-        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0
+    private func draftArtwork(rect: CGRect, theme: JournalThemeID) -> JournalMark.Art {
+        if mode == .sticker {
+            let choice = theme.stickerChoices.first { $0.id == stickerID } ?? theme.stickerChoices[0]
+            return .sticker(name: choice.id, assetName: choice.assetName, rect: rect)
+        }
+        var red: CGFloat = 0
+        var green: CGFloat = 0
+        var blue: CGFloat = 0
         UIColor(paint).getRed(&red, green: &green, blue: &blue, alpha: nil)
         return .block(rect: rect, red: red, green: green, blue: blue)
     }
 
-    @ViewBuilder private func artwork(_ art: JournalMark.Art, side: CGFloat) -> some View {
+    private func addNote(to thread: CurioThread) {
+        let text = noteDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty,
+              let owner = selectedPhotoOwner.isEmpty ? thread.photos.first?.userID : selectedPhotoOwner else { return }
+        store.saveMark(
+            JournalMark(
+                id: UUID(),
+                photoOwner: owner,
+                author: store.selectedUserID,
+                art: .note(text: text, style: noteStyle, rect: CGRect(x: 0.18, y: 0.62, width: 0.64, height: 0.22))
+            ),
+            threadID: threadID
+        )
+        noteDraft = ""
+        mode = .browse
+    }
+
+    private func photoRotation(for photo: CurioPhoto, threadID: String) -> Angle {
+        guard let mark = store.journalMarks[threadID, default: []].last(where: { mark in
+            guard mark.photoOwner == photo.userID, mark.author == photo.userID else { return false }
+            if case .note(_, let style, _) = mark.art {
+                return style == "photo-rotation"
+            }
+            return false
+        }), case let .note(text, _, _) = mark.art else { return .zero }
+        return .degrees(Double(text) ?? 0)
+    }
+
+    private func rotatePhoto(_ photo: CurioPhoto, threadID: String) {
+        guard photo.userID == store.selectedUserID else { return }
+        let existing = store.journalMarks[threadID, default: []].last(where: { mark in
+            guard mark.photoOwner == photo.userID, mark.author == store.selectedUserID else { return false }
+            if case .note(_, let style, _) = mark.art { return style == "photo-rotation" }
+            return false
+        })
+        let currentDegrees: Double
+        if let existing, case let .note(text, _, _) = existing.art {
+            currentDegrees = Double(text) ?? 0
+        } else {
+            currentDegrees = 0
+        }
+        var rotation = existing ?? JournalMark(
+            id: UUID(),
+            photoOwner: photo.userID,
+            author: store.selectedUserID,
+            art: .note(text: "0", style: "photo-rotation", rect: .zero)
+        )
+        rotation.art = .note(text: String(currentDegrees + 5), style: "photo-rotation", rect: .zero)
+        store.saveMark(rotation, threadID: threadID)
+    }
+
+    private func resetTransientState() {
+        activeInk = UUID()
+        draftRect = nil
+    }
+}
+
+struct JournalPageHeader: View {
+    let store: CurioStore
+    let thread: CurioThread
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(thread.appearance.themeID.title)
+                .font(.caption.bold())
+                .foregroundStyle(Color(journalHex: thread.appearance.themeID.accentHex))
+            Text(thread.prompt)
+                .font(.largeTitle.bold())
+                .foregroundStyle(Color.curioInk)
+            Text("Started by \(store.name(for: thread.creatorID)) · \(thread.photos.count)/9 photos")
+                .font(.subheadline)
+                .foregroundStyle(Color.curioSecondary)
+        }
+    }
+}
+
+struct JournalToolShelf: View {
+    @Binding var mode: PaintMode
+    @Binding var paint: Color
+    @Binding var stickerID: String
+    @Binding var noteStyle: String
+    let stickerChoices: [JournalStickerChoice]
+    let onAddNote: () -> Void
+
+    var body: some View {
+        VStack(spacing: 8) {
+            ScrollView(.horizontal) {
+                HStack(spacing: 8) {
+                    ForEach(PaintMode.allCases) { tool in
+                        Button {
+                            mode = tool
+                        } label: {
+                            Label(tool.rawValue, systemImage: tool.symbol)
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(mode == tool ? Color.curioSelected : Color.curioAction)
+                    }
+                }
+                .padding(.horizontal)
+            }
+            .scrollIndicators(.hidden)
+
+            if mode == .square || mode == .rectangle {
+                ColorPicker("Fill color", selection: $paint, supportsOpacity: false)
+                    .padding(.horizontal)
+            } else if mode == .sticker {
+                ScrollView(.horizontal) {
+                    HStack(spacing: 10) {
+                        ForEach(stickerChoices) { choice in
+                            Button { stickerID = choice.id } label: {
+                                JournalStickerImage(name: choice.id, assetName: choice.assetName)
+                                    .frame(width: 44, height: 44)
+                                    .padding(4)
+                                    .background(stickerID == choice.id ? Color.curioSent : Color.clear, in: RoundedRectangle(cornerRadius: 8))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(choice.label)
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+                .scrollIndicators(.hidden)
+            } else if mode == .note {
+                HStack(spacing: 10) {
+                    Picker("Note style", selection: $noteStyle) {
+                        Text("Paper").tag("paper")
+                        Text("Tape").tag("tape")
+                        Text("Label").tag("label")
+                    }
+                    .pickerStyle(.segmented)
+
+                    Button("Write note", action: onAddNote)
+                        .buttonStyle(.borderedProminent)
+                        .tint(Color.curioAction)
+                }
+                .padding(.horizontal)
+            }
+        }
+        .padding(.vertical, 10)
+        .background(.regularMaterial)
+    }
+}
+
+struct JournalMarkView: View {
+    let mark: JournalMark
+    let side: CGFloat
+    let canTransform: Bool
+    let onUpdate: (JournalMark) -> Void
+    @GestureState private var drag = CGSize.zero
+    @GestureState private var magnification: CGFloat = 1
+    @GestureState private var rotation = Angle.zero
+
+    var body: some View {
+        JournalMarkArtwork(art: mark.art, side: side)
+            .scaleEffect(mark.effectiveScale * magnification)
+            .rotationEffect(mark.effectiveRotation + rotation)
+            .offset(
+                x: (mark.effectiveOffset.width + drag.width) * side,
+                y: (mark.effectiveOffset.height + drag.height) * side
+            )
+            .overlay {
+                if canTransform {
+                    RoundedRectangle(cornerRadius: 6)
+                        .stroke(Color.curioSelected, style: StrokeStyle(lineWidth: 1, dash: [4]))
+                }
+            }
+            .allowsHitTesting(canTransform)
+            .gesture(transformGesture)
+    }
+
+    private var transformGesture: some Gesture {
+        SimultaneousGesture(
+            DragGesture()
+                .updating($drag) { value, state, _ in
+                    state = CGSize(width: value.translation.width / max(1, side), height: value.translation.height / max(1, side))
+                }
+                .onEnded { value in
+                    var updated = mark
+                    updated.offsetX = mark.effectiveOffset.width + value.translation.width / max(1, side)
+                    updated.offsetY = mark.effectiveOffset.height + value.translation.height / max(1, side)
+                    onUpdate(updated)
+                },
+            SimultaneousGesture(
+                MagnifyGesture()
+                    .updating($magnification) { value, state, _ in state = value.magnification }
+                    .onEnded { value in
+                        var updated = mark
+                        updated.scale = max(0.25, min(4, mark.effectiveScale * value.magnification))
+                        onUpdate(updated)
+                    },
+                RotateGesture()
+                    .updating($rotation) { value, state, _ in state = value.rotation }
+                    .onEnded { value in
+                        var updated = mark
+                        updated.rotationDegrees = (mark.rotationDegrees ?? 0) + value.rotation.degrees
+                        onUpdate(updated)
+                    }
+            )
+        )
+    }
+}
+
+struct JournalMarkArtwork: View {
+    let art: JournalMark.Art
+    let side: CGFloat
+
+    var body: some View {
         switch art {
         case let .block(rect, red, green, blue):
-            Rectangle().fill(Color(red: Double(red), green: Double(green), blue: Double(blue)))
+            Rectangle()
+                .fill(Color(red: Double(red), green: Double(green), blue: Double(blue)))
                 .frame(width: rect.width * side, height: rect.height * side)
                 .position(x: rect.midX * side, y: rect.midY * side)
         case let .botanical(name, rect):
-            Image("plant-" + name).resizable().scaledToFit()
+            JournalStickerImage(name: name, assetName: "plant-\(name)")
                 .frame(width: rect.width * side, height: rect.height * side)
                 .position(x: rect.midX * side, y: rect.midY * side)
+        case let .sticker(name, assetName, rect):
+            JournalStickerImage(name: name, assetName: assetName)
+                .frame(width: rect.width * side, height: rect.height * side)
+                .position(x: rect.midX * side, y: rect.midY * side)
+        case let .note(text, style, rect):
+            if style != "photo-rotation" {
+                Text(text)
+                    .font(style == "label" ? .caption.bold() : .body)
+                    .foregroundStyle(Color.curioInk)
+                    .multilineTextAlignment(.leading)
+                    .padding(8)
+                    .frame(width: rect.width * side, height: rect.height * side, alignment: .topLeading)
+                    .background(noteColor(style), in: RoundedRectangle(cornerRadius: style == "label" ? 14 : 4))
+                    .position(x: rect.midX * side, y: rect.midY * side)
+            }
         case let .ink(data, canvasWidth):
             if let drawing = try? PKDrawing(data: data), canvasWidth > 0 {
-                let box = CGRect(x: 0, y: 0, width: canvasWidth, height: canvasWidth)
-                Image(uiImage: drawing.image(from: box, scale: 2)).resizable().scaledToFit()
+                let bounds = CGRect(x: 0, y: 0, width: canvasWidth, height: canvasWidth)
+                Image(uiImage: drawing.image(from: bounds, scale: 2))
+                    .resizable()
+                    .scaledToFit()
+            }
+        }
+    }
+
+    private func noteColor(_ style: String) -> Color {
+        switch style {
+        case "pink": Color(hex: 0xF4CAD7)
+        case "label": Color(hex: 0xD8E5D0)
+        default: Color(hex: 0xFFF0A8)
+        }
+    }
+}
+
+struct JournalStickerImage: View {
+    let name: String
+    let assetName: String?
+
+    var body: some View {
+        if let assetName, UIImage(named: assetName) != nil {
+            Image(assetName).resizable().scaledToFit()
+        } else {
+            Image(systemName: name).resizable().scaledToFit().foregroundStyle(Color.curioAction)
+        }
+    }
+}
+
+struct JournalNoteComposer: View {
+    @Binding var text: String
+    let style: String
+    let onDone: () -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Write your note")
+                    .font(.title2.bold())
+                TextEditor(text: $text)
+                    .padding(8)
+                    .background(Color.curioPaper, in: RoundedRectangle(cornerRadius: 12))
+                    .frame(minHeight: 180)
+                Text("After Done, the note text and style are fixed. You can still move, rotate and resize it.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Spacer()
+            }
+            .padding()
+            .navigationTitle("New note")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done", action: onDone)
+                        .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
             }
         }
     }
 }
 
+struct JournalInvitationCover: View {
+    let store: CurioStore
+    let thread: CurioThread
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 18) {
+                Text(thread.appearance.themeID.title)
+                    .font(.caption.bold())
+                if let creatorPhoto = thread.photos.first(where: { $0.userID == thread.creatorID }) {
+                    PhotoTile(photo: creatorPhoto, name: store.name(for: thread.creatorID))
+                        .aspectRatio(1, contentMode: .fit)
+                        .padding(12)
+                        .background(Color.white.opacity(0.65), in: RoundedRectangle(cornerRadius: 18))
+                }
+                Text(thread.prompt)
+                    .font(.largeTitle.bold())
+                    .multilineTextAlignment(.center)
+                Label("Join with one photo to open the shared journal", systemImage: "lock.fill")
+                    .font(.subheadline)
+                    .foregroundStyle(Color.curioSecondary)
+            }
+            .padding(22)
+        }
+        .background { JournalPaperBackground(appearance: thread.appearance).ignoresSafeArea() }
+        .navigationTitle("Invitation")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
 private struct JournalInkCanvas: UIViewRepresentable {
     let changed: (Data, CGFloat) -> Void
+
     func makeCoordinator() -> Coordinator { Coordinator(changed: changed) }
+
     func makeUIView(context: Context) -> PKCanvasView {
         let canvas = InkSurface()
         canvas.backgroundColor = .clear
@@ -208,7 +638,9 @@ private struct JournalInkCanvas: UIViewRepresentable {
         canvas.delegate = context.coordinator
         return canvas
     }
+
     func updateUIView(_ canvas: PKCanvasView, context: Context) {}
+
     static func dismantleUIView(_ canvas: PKCanvasView, coordinator: Coordinator) {
         canvas.delegate = nil
         (canvas as? InkSurface)?.closePicker()
@@ -216,6 +648,7 @@ private struct JournalInkCanvas: UIViewRepresentable {
 
     final class InkSurface: PKCanvasView {
         let picker = PKToolPicker()
+
         override func didMoveToWindow() {
             super.didMoveToWindow()
             guard window != nil else { closePicker(); return }
@@ -223,6 +656,7 @@ private struct JournalInkCanvas: UIViewRepresentable {
             picker.setVisible(true, forFirstResponder: self)
             becomeFirstResponder()
         }
+
         func closePicker() {
             picker.setVisible(false, forFirstResponder: self)
             picker.removeObserver(self)
@@ -231,10 +665,30 @@ private struct JournalInkCanvas: UIViewRepresentable {
 
     final class Coordinator: NSObject, PKCanvasViewDelegate {
         let changed: (Data, CGFloat) -> Void
-        init(changed: @escaping (Data, CGFloat) -> Void) { self.changed = changed }
+
+        init(changed: @escaping (Data, CGFloat) -> Void) {
+            self.changed = changed
+        }
+
         func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
             guard canvasView.bounds.width > 0 else { return }
             changed(canvasView.drawing.dataRepresentation(), canvasView.bounds.width)
         }
+    }
+}
+
+struct SeededJournalGenerator {
+    private var state: UInt64
+
+    init(seed: UInt64) {
+        state = seed == 0 ? 0x9E3779B97F4A7C15 : seed
+    }
+
+    mutating func next() -> UInt64 {
+        state &+= 0x9E3779B97F4A7C15
+        var value = state
+        value = (value ^ (value >> 30)) &* 0xBF58476D1CE4E5B9
+        value = (value ^ (value >> 27)) &* 0x94D049BB133111EB
+        return value ^ (value >> 31)
     }
 }

@@ -8,7 +8,7 @@ struct CurioUser: Identifiable, Hashable {
     let testRole: String
 }
 
-struct CurioPhoto: Identifiable, Hashable {
+struct CurioPhoto: Codable, Identifiable, Hashable {
     let id: UUID
     let userID: String
     let symbol: String
@@ -33,14 +33,14 @@ struct CurioPhoto: Identifiable, Hashable {
     }
 }
 
-struct CurioMessage: Identifiable, Hashable {
+struct CurioMessage: Codable, Identifiable, Hashable {
     let id: UUID
     let userID: String
     let body: String
     let sentAt: Date
 }
 
-struct CurioThread: Identifiable, Hashable {
+struct CurioThread: Codable, Identifiable, Hashable {
     let id: String
     let creatorID: String
     var prompt: String
@@ -49,11 +49,51 @@ struct CurioThread: Identifiable, Hashable {
     var photos: [CurioPhoto]
     var messages: [CurioMessage]
     var deliveredTo: Set<String>
+    var appearance: JournalAppearanceSnapshot = .compatibilityDefault
 
     var isExpired: Bool { Date() >= expiresAt }
     var isFull: Bool { photos.count >= 9 }
     var latestActivityAt: Date {
         max(photos.map(\.acceptedAt).max() ?? .distantPast, messages.map(\.sentAt).max() ?? .distantPast)
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, creatorID, prompt, isPrivate, expiresAt, photos, messages, deliveredTo, appearance
+    }
+
+    init(
+        id: String,
+        creatorID: String,
+        prompt: String,
+        isPrivate: Bool,
+        expiresAt: Date,
+        photos: [CurioPhoto],
+        messages: [CurioMessage],
+        deliveredTo: Set<String>,
+        appearance: JournalAppearanceSnapshot = .compatibilityDefault
+    ) {
+        self.id = id
+        self.creatorID = creatorID
+        self.prompt = prompt
+        self.isPrivate = isPrivate
+        self.expiresAt = expiresAt
+        self.photos = photos
+        self.messages = messages
+        self.deliveredTo = deliveredTo
+        self.appearance = appearance
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        creatorID = try container.decode(String.self, forKey: .creatorID)
+        prompt = try container.decode(String.self, forKey: .prompt)
+        isPrivate = try container.decode(Bool.self, forKey: .isPrivate)
+        expiresAt = try container.decode(Date.self, forKey: .expiresAt)
+        photos = try container.decode([CurioPhoto].self, forKey: .photos)
+        messages = try container.decode([CurioMessage].self, forKey: .messages)
+        deliveredTo = try container.decode(Set<String>.self, forKey: .deliveredTo)
+        appearance = try container.decodeIfPresent(JournalAppearanceSnapshot.self, forKey: .appearance) ?? .compatibilityDefault
     }
 }
 
@@ -135,12 +175,31 @@ final class CurioStore {
     var discoverFilter: DiscoverFilter = .random
     var mineFilter: MineFilter = .all
     var path: [CurioRoute] = []
-    var threads: [CurioThread] = CurioStore.fixtures()
+    var threads: [CurioThread]
     var notice: String?
-    private(set) var journalMarks: [String: [JournalMark]] = Self.readMarks()
+    private(set) var journalMarks: [String: [JournalMark]]
+
+    init() {
+        threads = CurioStore.readThreads() ?? CurioStore.fixtures()
+        journalMarks = CurioStore.readMarks()
+    }
 
     private static var marksFile: URL {
         URL.applicationSupportDirectory.appending(path: "curio-demo-art-v1.json")
+    }
+
+    private static var threadsFile: URL {
+        URL.applicationSupportDirectory.appending(path: "curio-round2-threads-v1.json")
+    }
+
+    private static func readThreads() -> [CurioThread]? {
+        guard let data = try? Data(contentsOf: threadsFile) else { return nil }
+        return try? JSONDecoder().decode([CurioThread].self, from: data)
+    }
+
+    private static func writeThreads(_ threads: [CurioThread]) throws {
+        try FileManager.default.createDirectory(at: threadsFile.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try JSONEncoder().encode(threads).write(to: threadsFile, options: .atomic)
     }
 
     private static func readMarks() -> [String: [JournalMark]] {
@@ -255,7 +314,14 @@ final class CurioStore {
         notice = "Signed in locally as \(selectedUser.name)."
     }
 
-    func publish(prompt: String, isPrivate: Bool, symbol: String, colorName: String, imageData: Data?) {
+    func publish(
+        prompt: String,
+        isPrivate: Bool,
+        symbol: String,
+        colorName: String,
+        imageData: Data?,
+        appearance: JournalAppearanceSnapshot = .compatibilityDefault
+    ) {
         let id = String(UUID().uuidString.prefix(8))
         let recipients = Set(Self.users.map(\.id).filter { $0 != selectedUserID })
         let thread = CurioThread(
@@ -266,10 +332,18 @@ final class CurioStore {
             expiresAt: Date().addingTimeInterval(600),
             photos: [CurioPhoto(id: UUID(), userID: selectedUserID, symbol: symbol, colorName: colorName, imageData: imageData)],
             messages: [],
-            deliveredTo: isPrivate ? [] : recipients
+            deliveredTo: isPrivate ? [] : recipients,
+            appearance: appearance
         )
-        threads.insert(thread, at: 0)
-        path = [.thread(id)]
+        var updated = threads
+        updated.insert(thread, at: 0)
+        do {
+            try Self.writeThreads(updated)
+            threads = updated
+            path = [.thread(id)]
+        } catch {
+            notice = "Could not save this journal on this device. Nothing was published."
+        }
     }
 
     func join(threadID: String, symbol: String, colorName: String, imageData: Data?) {
@@ -280,10 +354,17 @@ final class CurioStore {
             notice = "Joining is no longer available. Your photo was not submitted."
             return
         }
-        threads[index].photos.append(
+        var updated = threads
+        updated[index].photos.append(
             CurioPhoto(id: UUID(), userID: selectedUserID, symbol: symbol, colorName: colorName, imageData: imageData)
         )
-        path = [.thread(threadID)]
+        do {
+            try Self.writeThreads(updated)
+            threads = updated
+            path = [.thread(threadID)]
+        } catch {
+            notice = "Could not save your photo on this device. You were not added."
+        }
     }
 
     func sendMessage(_ body: String, threadID: String) {
@@ -298,8 +379,16 @@ final class CurioStore {
     }
 
     func advanceDemoClock() {
-        for index in threads.indices where !threads[index].isExpired {
-            threads[index].expiresAt = Date().addingTimeInterval(-1)
+        var updated = threads
+        for index in updated.indices where !updated[index].isExpired {
+            updated[index].expiresAt = Date().addingTimeInterval(-1)
+        }
+        do {
+            try Self.writeThreads(updated)
+            threads = updated
+        } catch {
+            notice = "Could not save the demo clock change."
+            return
         }
         path.removeAll()
         selectedSection = .mine
@@ -309,6 +398,7 @@ final class CurioStore {
     func resetFixtures() {
         do {
             if FileManager.default.fileExists(atPath: Self.marksFile.path) { try FileManager.default.removeItem(at: Self.marksFile) }
+            if FileManager.default.fileExists(atPath: Self.threadsFile.path) { try FileManager.default.removeItem(at: Self.threadsFile) }
             journalMarks = [:]
         } catch {
             notice = "Could not reset the saved journal art."

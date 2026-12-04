@@ -29,6 +29,7 @@ struct PhotoFormView: View {
     @State private var showsCamera = false
     @State private var isConfirmed = false
     @State private var submitIsArmed = false
+    @State private var appearance = JournalAppearanceSnapshot.recommended(for: .dailyNotebook)
 
     private let choices = [
         ("bicycle", "yellow"), ("camera.macro", "orange"),
@@ -63,6 +64,7 @@ struct PhotoFormView: View {
                         mode: mode,
                         prompt: $prompt,
                         isPrivate: $isPrivate,
+                        appearance: $appearance,
                         canSubmit: submitIsArmed,
                         onRetake: {
                             submitIsArmed = false
@@ -187,6 +189,7 @@ struct PhotoFormView: View {
                 symbol: selectedSymbol,
                 colorName: selectedColor,
                 imageData: imageData
+                , appearance: appearance
             )
         case .join(let threadID):
             store.join(
@@ -234,6 +237,7 @@ struct ConfirmedPhotoForm: View {
     let mode: PhotoFormMode
     @Binding var prompt: String
     @Binding var isPrivate: Bool
+    @Binding var appearance: JournalAppearanceSnapshot
     let canSubmit: Bool
     let onRetake: () -> Void
     let onSubmit: () -> Void
@@ -258,6 +262,7 @@ struct ConfirmedPhotoForm: View {
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .trailing)
             PromptSuggestionButtons(prompt: $prompt)
+            JournalAppearanceEditor(appearance: $appearance)
             Picker("Audience", selection: $isPrivate) {
                 Text("Public").tag(false)
                 Text("Private").tag(true)
@@ -292,39 +297,28 @@ struct ConfirmedPhotoForm: View {
 struct ThreadView: View {
     let store: CurioStore
     let threadID: String
-    @State private var message = ""
 
     var body: some View {
         if let thread = store.thread(id: threadID) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    ThreadSummary(store: store, thread: thread)
-                    PhotoStrip(store: store, photos: thread.photos)
-                    if store.isMember(of: thread) {
-                        NavigationLink {
-                            JournalArtView(store: store, threadID: thread.id)
-                        } label: {
-                            Label("Journal canvas", systemImage: "pencil.and.outline")
+            if store.isMember(of: thread) {
+                JournalArtView(store: store, threadID: thread.id)
+            } else {
+                JournalInvitationCover(store: store, thread: thread)
+                    .safeAreaInset(edge: .bottom) {
+                        if !thread.isFull && !thread.isExpired {
+                            Button {
+                                store.path.append(.join(threadID))
+                            } label: {
+                                Label("Add a photo to join", systemImage: "camera.fill")
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.large)
+                            .padding()
+                            .background(.regularMaterial)
                         }
-                        ConversationView(store: store, messages: thread.messages)
-                        MessageComposer(message: $message) {
-                            store.sendMessage(message, threadID: threadID)
-                            message = ""
-                        }
-                    } else if !thread.isFull {
-                        Button {
-                            store.path.append(.join(threadID))
-                        } label: {
-                            Label("Add a photo", systemImage: "camera.fill")
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.borderedProminent)
                     }
-                }
-                .padding()
             }
-            .navigationTitle("Live thread")
-            .navigationBarTitleDisplayMode(.inline)
         } else {
             ContentUnavailableView("Thread unavailable", systemImage: "exclamationmark.triangle")
         }

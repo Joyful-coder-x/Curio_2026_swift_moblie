@@ -1,0 +1,43 @@
+# Curio Round 2 — collaborative journal acceptance record
+
+Date: 2026-12-03 (America/New_York)
+Scope: local SwiftUI/PencilKit vertical slice; simulator plus connected-development-iPhone deployment when available. Cross-device sync is excluded.
+
+## Baseline
+
+- User work preserved: Xcode `UserInterfaceState.xcuserstate` remained uncommitted and was autostashed/restored while updating from `origin/main`.
+- Work order: `docs/plans/Codex_Swift_Journal_iPhone.md`, read from `origin/main` before integration because it was initially absent locally.
+- Baseline Xcode build: **FAIL** at `CurioStore.swift:140`, “Covariant 'Self' type cannot be referenced from a stored property initializer.”
+- Baseline correction check: replace the stored-property `Self` reference with the concrete final class type, then require a clean Xcode build before Round 2 feature work.
+
+## Acceptance checks written before implementation
+
+| Stage | Checks that must fail before implementation and pass afterward |
+| --- | --- |
+| R2-01 Theme model/resources | Three stable theme IDs decode offline; each theme exposes a display name, recommended paper color, pattern and theme-specific sticker choices; missing assets have visible SF Symbol fallback. |
+| R2-02 Create appearance | Creator flow follows photo → prompt → theme → paper color/pattern → one of five layouts → final publish; switching theme does not overwrite an explicitly changed paper/pattern choice; published thread stores a versioned appearance snapshot and stable layout seed. |
+| R2-03 Continuous journal | Member opens one downward-scrolling journal from the normal Home/thread path; creator prompt/photo are first; later accepted photos retain acceptance order; layout anchors depend only on layout, seed and acceptance index; visitor sees invitation cover only. |
+| R2-04 Editing/ownership | Member can finger-draw, add a solid square/rectangle, theme sticker and finalized note; only marks whose `author` equals the selected account can be transformed; moving/scaling/rotating preserves mark ID and insertion order; expired journal is read-only. |
+| R2-05 Persistence | After publish/join/art mutation, atomic local save succeeds before success is reflected; force-relaunch restores thread photos, appearance, ordering and art; legacy data without appearance receives an explicit compatibility default. |
+| R2-06 Build/runtime/deploy | Xcode build succeeds; simulator normal-entry flow completes with native screenshots for all three themes; connected iPhone is detected and installed/launched with existing signing, or the exact trust/unlock/team blocker is recorded. |
+
+## Running results
+
+| Stage | Result | Evidence / remaining gap |
+| --- | --- | --- |
+| R2-01 Theme model/resources | **PASS (source/build)** | Added three stable Codable theme IDs, recommended colors/patterns, per-theme sticker choices, `JournalThemes.json`, and SF Symbol fallback rendering. The pre-existing full SVG packs were not individually converted into Xcode image sets; Round 2 uses bundled plant assets plus symbol fallbacks. |
+| R2-02 Create appearance | **PASS (source/build)** | New-invitation path now orders photo/crop → prompt → theme → paper/pattern → five-layout picker → audience → final publish. Explicit paper/pattern overrides survive theme changes. A versioned appearance snapshot and layout seed are stored on publish. |
+| R2-03 Continuous journal | **PASS (source/build); UI walk BLOCKED** | Members route from Home/thread detail into one continuous vertical journal; photos use accepted order and the selected layout. Visitors retain a cover/join view. Full tap-through was not executed because simulator event injection in this environment requires delegated UI interaction and no delegation was authorized. |
+| R2-04 Editing/ownership | **PASS (source/build); gestures NOT RUN** | Finger PencilKit drawing, square/rectangle, theme sticker, three note styles, drag/scale/rotation, owner-only transforms, owner-only photo rotation, and expiry read-only gating are implemented. Physical touch/gesture behavior remains to be manually exercised. |
+| R2-05 Persistence | **PASS (source inspection/build); relaunch NOT RUN** | Threads, appearance, photos and marks use Codable local files with atomic writes; publish/join/art save before success state; compatibility default covers older thread files. Force-quit/relaunch restoration has not yet been manually confirmed. |
+| R2-06 Build/runtime/deploy | **PARTIAL PASS** | Final Xcode build passed for iPhone 17 Simulator and connected `Joyce’s iPhone14` (iOS 27.0.1). The simulator app installed/launched. The physical target built and launched with existing signing (PID 8971), so no trust/team action was requested. Three native preview definitions exist, but Xcode Preview rendering was blocked by duplicate Firebase binary artifact files; therefore no new native screenshots are claimed. |
+
+## Build and deployment evidence
+
+- Baseline failure was corrected by replacing a stored-property `Self.readMarks()` call with `CurioStore.readMarks()`; the final class cannot use covariant `Self` from that initializer.
+- Final physical-device build: **PASS**, 2026-12-03, 2.098 seconds after the final note-style change.
+- Final iPhone 17 Simulator build: **PASS**, 2026-12-03, 2.562 seconds.
+- `JournalArt.swift` live diagnostics: **0 issues**.
+- Xcode Preview screenshot blocker: Firebase binary targets (`absl`, `grpcpp`, `openssl_grpc`, `FirebaseFirestoreInternal`, `grpc`) report that their downloaded ZIP already exists under DerivedData. Ordinary application builds remain successful.
+
+A build alone does not count as simulator or iPhone behavioral acceptance. Camera capture, crop confirmation, all editing gestures, force-relaunch restoration, and the three-theme screenshot set remain explicit manual acceptance items.

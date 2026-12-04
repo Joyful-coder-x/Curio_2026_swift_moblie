@@ -3,42 +3,14 @@ import SwiftUI
 struct JournalView: View {
     let store: CurioStore
     let threadID: String
-    @State private var showsConversation = false
 
     var body: some View {
         if let thread = store.thread(id: threadID) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    Text("Saved journal")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                    Text(thread.prompt)
-                        .font(.largeTitle.bold())
-                    JournalCover(store: store, thread: thread)
-                    ContributorList(store: store, photos: thread.photos)
-                    if store.isMember(of: thread) {
-                        NavigationLink {
-                            JournalArtView(store: store, threadID: thread.id)
-                        } label: {
-                            Label("Journal canvas", systemImage: "pencil.and.outline")
-                        }
-                        DisclosureGroup("Conversation history", isExpanded: $showsConversation) {
-                            ConversationView(store: store, messages: thread.messages)
-                                .padding(.top)
-                        }
-                    } else {
-                        Label("Joiners can read the conversation history.", systemImage: "lock.fill")
-                            .foregroundStyle(.secondary)
-                    }
-                    ShareLink(item: "curio://thread/\(thread.id)") {
-                        Label("Share invitation", systemImage: "square.and.arrow.up")
-                    }
-                    .buttonStyle(.bordered)
-                }
-                .padding()
+            if store.isMember(of: thread) {
+                JournalArtView(store: store, threadID: thread.id)
+            } else {
+                JournalInvitationCover(store: store, thread: thread)
             }
-            .navigationTitle("Journal")
-            .navigationBarTitleDisplayMode(.inline)
         } else {
             ContentUnavailableView("Journal unavailable", systemImage: "book.closed")
         }

@@ -464,3 +464,31 @@
 ### 2026-12-02 — Current Curio-only documentation review
 
 The complete original user instructions and English action summaries for the latest review are in the [canonical root dialogue](../../../../../docs/ai-dialogue/Curio_AI_Dialogue.md). Preserve this Xcode-session history; do not treat its historical simulator results as a run against the new documentation checkpoint. See the [source audit](../../../../../docs/progress/Curio_Current_Checkpoint_2026-12-02.md). New test plans are NOT RUN.
+
+### 2026-12-03 — Implement and deploy the collaborative journal as Round 2
+
+**User instruction (verbatim)**
+> 请在当前 CURIO 的 Xcode 工程里，完成“多人照片手帐”的 Swift 实现，并部署到 iPhone 测试。
+>
+> 先读取 AGENTS.md 和 docs/plans/Codex_Swift_Journal_iPhone.md。若本地没有这份工单，先检查 git status，保留我的未提交修改，再从 origin/main 读取该文件。
+>
+> 请直接动手。先构建一次现有工程，再检查 JournalArt.swift、CurioStore.swift、ThreadViews.swift 和 JournalView.swift。复用已有的 PencilKit 画布、纯色色块、植物贴纸和本地保存逻辑，把它们接进从首页可以进入的连续手帐内页。
+>
+> 我要能实际走完这个流程：拍照 → 写问题 → 从三个主题里选一个 → 自定义纸张底色和纹样 → 选五种照片排版之一 → 发布。其他本地测试账号加入后，照片按顺序追加。贡献者可以在手帐上贴图、写便签、用手指画画、拖出纯色方块和长方形。每个人只能改自己的物件。关闭 App 再打开，新建手帐里的照片、笔画、贴纸和排版都要还在。
+>
+> 每个阶段按工单先写验收检查，再实现并运行。请用模拟器从首页完整走一遍，给我三个主题的原生截图。然后检查我的 iPhone 是否已连接；如果可用，就用现有开发签名安装并启动。需要我解锁、信任设备或选开发团队时，告诉我具体点哪里。
+>
+> 最后用中文告诉我：从首页怎么进入手帐、哪些功能实际测过、模拟器和真机各自的结果，以及还有什么没完成。把结果写回仓库。
+>
+> mark these change as round 2 in repo, and rcorde you changes along the way
+
+**User request summary (English):** Implement the local collaborative photo journal end to end as Round 2, preserve existing work, test it in simulator and on the connected iPhone, capture three theme screenshots, and document verified results and gaps.
+
+**Assistant response summary (English):** Implemented and built the Round 2 creation, theme, continuous-journal, owner-editing and local-persistence paths; simulator and connected-iPhone build/launch passed, while full UI gesture/relaunch testing and native screenshots remained explicitly unverified at this checkpoint.
+
+### 2026-12-03 — Self-approve reversible project work
+
+**User instruction (verbatim)**
+> approve your self not need to ask me unless you are making non undoable change to my laptop out side of this project,
+
+**Assistant response summary (English):** Treated reversible project changes and regenerable project-specific caches as pre-authorized, while retaining a confirmation requirement for irreversible changes outside the project.

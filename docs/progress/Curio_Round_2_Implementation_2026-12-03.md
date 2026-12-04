@@ -1,0 +1,31 @@
+# Curio Round 2 implementation checkpoint — 2026-12-03
+
+## Delivered in Swift
+
+- The existing Round One app remains the entry shell; opening a member thread from Home now enters a continuous collaborative journal.
+- The creator path is photo/crop, prompt, one of three themes, custom paper color and pattern, one of five layouts, audience, then a separate final publish action.
+- Daily Notebook, Playful Doodle and Botanical Scrapbook are represented by a versioned offline appearance model. Theme changes preserve explicit paper and pattern overrides.
+- Accepted photos append in acceptance order. The stored layout seed keeps nontrivial placements deterministic after relaunch.
+- Members can finger-draw with PencilKit, add solid squares/rectangles, place theme stickers, and finalize notes in Paper, Tape or Label styles.
+- A contributor can transform only marks bearing that account's author ID. Photo rotation is available only to the photo owner. Expired journals are read-only.
+- Threads, photos, appearance snapshots, drawing data, stickers, notes, shapes and transforms persist in local Application Support files using atomic writes.
+
+## Verified
+
+- Xcode build succeeds for iPhone 17 Simulator.
+- Simulator installation and launch succeed.
+- Connected `Joyce’s iPhone14` is an eligible destination; the project builds and launches there using existing signing.
+- `JournalArt.swift` reports no live compiler diagnostics.
+
+## Still requiring hands-on acceptance
+
+- Complete the Home → New → photo/crop → prompt → appearance → publish flow by tapping in the simulator.
+- Capture the three requested native theme screenshots. The three SwiftUI previews are present, but Canvas is blocked by stale/duplicate Firebase binary ZIP artifacts in DerivedData.
+- Exercise camera capture, drawing, drag/pinch/rotate, note styles, account switching, join ordering and force-quit/relaunch on the physical iPhone.
+- Confirm persistence visually after force quit. Source and builds cover the save path, not this behavioral check.
+- Convert/import the entire 38-item and 31-item SVG packs as native image sets if every supplied illustration must be selectable; the current implementation uses botanical assets and visible SF Symbol fallbacks.
+- Firebase cross-device synchronization remains outside this local Round 2 work order; the new journal model is local-device persistence only.
+
+## Known tooling problem
+
+Normal builds work, but Xcode Preview reports package-resolution errors because existing Firebase binary archives collide with repeated downloads under DerivedData. This prevented honest delivery of newly rendered theme screenshots in this run.
