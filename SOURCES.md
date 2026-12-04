@@ -188,3 +188,7 @@ Internal sources: owner decision in the dialogue, Git commit subjects linked in 
 ### 2026-12-04 — Reusable AI project workflow
 
 Internal references: project dialogue, milestone ledger, Week 12 review, typography rules and project lessons. These supplied the examples and decision boundaries. No external material used.
+
+### 2026-12-04 — Pull the latest workflow documentation
+
+No external material used. The task used Git remote state and the updated internal [AGENTS.md](AGENTS.md) to verify the pull and apply the current record workflow. [Version](VERSION_HISTORY.md#2026-12-04--pull-the-latest-workflow-documentation) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--pull-the-latest-workflow-documentation).

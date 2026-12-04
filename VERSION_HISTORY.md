@@ -156,3 +156,7 @@ These round-based labels were assigned on December 4 to selected commits. The qu
 ### 2026-12-04 — Reusable AI project workflow
 
 Round 2.6 documentation. Added the [reusable project workflow](docs/process/AI_Project_Workflow.md) and linked it from the README and lessons. Source review only. [Sources](SOURCES.md#2026-12-04--reusable-ai-project-workflow) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--reusable-ai-project-workflow).
+
+### 2026-12-04 — Pull the latest workflow documentation
+
+Round 2.6 documentation-only bookkeeping. Fast-forwarded local main to `382dd9c`, preserved the Xcode-generated UI-state modification, and reviewed the newly updated root instructions. No app source, build or runtime test changed. [Sources](SOURCES.md#2026-12-04--pull-the-latest-workflow-documentation) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--pull-the-latest-workflow-documentation).
