@@ -94,3 +94,7 @@ Documentation-only. Confirmed the current Swift source uses on-device persistenc
 ### 2026-12-04 — Scope of hosted Supabase test deployment
 
 Documentation-only. Reviewed the cloud rollout steps and remaining shared-phone work. Hosted deployment remains pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--scope-of-hosted-supabase-test-deployment) · [Sources](SOURCES.md#2026-12-04--scope-of-hosted-supabase-test-deployment).
+
+### 2026-12-04 — Detailed Supabase test project setup
+
+Documentation-only dialogue record. Verified official Dashboard settings and detailed the test project creation and deployment handoff. Hosted setup remains pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--detailed-supabase-test-project-setup) · [Sources](SOURCES.md#2026-12-04--detailed-supabase-test-project-setup).

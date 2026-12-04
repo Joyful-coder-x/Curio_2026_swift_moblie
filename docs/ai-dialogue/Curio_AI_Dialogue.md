@@ -1357,3 +1357,12 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** Explain the complexity and steps of deploying Curio to a separate Supabase project now.
 
 **Assistant response summary (English):** Reviewed the existing migration and official hosted CLI workflow, explained the project authorization, migration and smoke-test steps, and identified the remaining work for shared phone testing.
+
+### 2026-12-04 — Detailed Supabase test project setup
+
+**User instruction (verbatim)**
+> 给我更明确的每一步。 就比如说建一个独立的云端测试是去哪里，怎么建？然后用哪些设置？越细节越好
+
+**User request summary (English):** Give detailed Dashboard instructions and recommended settings for creating an independent Supabase cloud test project.
+
+**Assistant response summary (English):** Verified official Dashboard, region, billing, Auth, Data API and CLI guidance and supplied a detailed project creation, settings and deployment handoff walkthrough; no cloud settings were changed.
