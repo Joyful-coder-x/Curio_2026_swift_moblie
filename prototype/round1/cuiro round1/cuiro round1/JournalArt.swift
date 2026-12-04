@@ -21,6 +21,7 @@ struct JournalMark: Codable, Identifiable {
     var scale: CGFloat? = nil
     var usesPageCoordinates: Bool? = nil
     var noteFormat: JournalNoteFormat? = nil
+    var shapeKind: JournalShapeKind? = nil
 
     var isPhotoLayer: Bool {
         if case .note(_, "photo-layer", _) = art { return true }
@@ -118,24 +119,77 @@ struct JournalNoteFormat: Codable {
     }
 }
 
-enum PaintMode: String, CaseIterable, Identifiable {
-    case browse = "Move"
-    case ink = "Draw"
+enum PaintMode: Equatable {
+    case browse, ink, sticker, note
+    case shape(JournalShapeKind)
+
+    var shapeKind: JournalShapeKind? {
+        if case .shape(let kind) = self { return kind }
+        return nil
+    }
+}
+
+enum JournalShapeKind: String, CaseIterable, Codable, Identifiable {
     case square = "Square"
     case rectangle = "Rectangle"
-    case sticker = "Sticker"
-    case note = "Note"
+    case circle = "Circle"
+    case star = "Star"
+    case heart = "Heart"
+    case triangle = "Triangle"
+    case diamond = "Diamond"
 
     var id: Self { self }
 
     var symbol: String {
         switch self {
-        case .browse: "hand.draw"
-        case .ink: "pencil.tip"
         case .square: "square.fill"
         case .rectangle: "rectangle.fill"
-        case .sticker: "sparkles"
-        case .note: "note.text"
+        case .circle: "circle.fill"
+        case .star: "star.fill"
+        case .heart: "heart.fill"
+        case .triangle: "triangle.fill"
+        case .diamond: "diamond.fill"
+        }
+    }
+}
+
+private struct JournalShape: Shape {
+    let kind: JournalShapeKind
+
+    func path(in rect: CGRect) -> Path {
+        func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            CGPoint(x: rect.minX + rect.width * x, y: rect.minY + rect.height * y)
+        }
+        switch kind {
+        case .square, .rectangle:
+            return Path(rect)
+        case .circle:
+            return Path(ellipseIn: rect)
+        case .heart:
+            return Path { path in
+                path.move(to: point(0.5, 0.98))
+                path.addCurve(to: point(0.5, 0.22), control1: point(-0.45, 0.35), control2: point(0.22, -0.25))
+                path.addCurve(to: point(0.5, 0.98), control1: point(0.78, -0.25), control2: point(1.45, 0.35))
+                path.closeSubpath()
+            }
+        case .triangle:
+            return polygon([point(0.5, 0), point(1, 1), point(0, 1)])
+        case .diamond:
+            return polygon([point(0.5, 0), point(1, 0.5), point(0.5, 1), point(0, 0.5)])
+        case .star:
+            let points = (0..<10).map { index in
+                let angle = CGFloat(index) * .pi / 5 - .pi / 2
+                let radius: CGFloat = index.isMultiple(of: 2) ? 0.5 : 0.22
+                return point(0.5 + radius * cos(angle), 0.5 + radius * sin(angle))
+            }
+            return polygon(points)
+        }
+    }
+
+    private func polygon(_ points: [CGPoint]) -> Path {
+        Path { path in
+            path.addLines(points)
+            path.closeSubpath()
         }
     }
 }
@@ -155,7 +209,8 @@ struct JournalArtView: View {
     @State private var mode = PaintMode.browse
     @State private var activeInk = UUID()
     @State private var paint = Color.brown
-    @State private var stickerID = "spanish-jasmine"
+    @State private var stickerID = ""
+    @State private var stickerPack: JournalThemeID?
     @State private var noteStyle = "paper"
     @State private var noteDraft = ""
     @State private var noteFormat = JournalNoteFormat()
@@ -228,7 +283,10 @@ struct JournalArtView: View {
                             paint: $paint,
                             stickerID: $stickerID,
                             noteStyle: $noteStyle,
-                            stickerChoices: thread.appearance.themeID.stickerChoices,
+                            stickerPack: Binding(
+                                get: { stickerPack ?? thread.appearance.themeID },
+                                set: { stickerPack = $0 }
+                            ),
                             selectedMark: selectedMark(in: thread),
                             photoSelected: selectedPhotoOwner == store.selectedUserID && selectedMarkID == nil && mode == .browse,
                             onMovePhoto: { store.moveOwnPhotoLayer(threadID: thread.id, forward: $0) },
@@ -363,9 +421,10 @@ struct JournalArtView: View {
                     }
                     .frame(width: size.width, height: size.height)
                     .id(inkID)
-                case .square, .rectangle, .sticker:
+                case .shape, .sticker:
                     if let draftRect {
-                        JournalMarkArtwork(art: draftArtwork(rect: draftRect, theme: thread.appearance.themeID), side: size.width)
+                        JournalMarkArtwork(art: draftArtwork(rect: draftRect, theme: thread.appearance.themeID),
+                                           side: size.width, shapeKind: mode.shapeKind)
                             .allowsHitTesting(false)
                     }
                     Color.clear
@@ -379,7 +438,7 @@ struct JournalArtView: View {
                                     draftRect = nil
                                     guard rect.width > 0.02, rect.height > 0.02 else { return }
                                     savePageMark(draftArtwork(rect: rect, theme: thread.appearance.themeID),
-                                                 id: UUID(), thread: thread, anchor: firstPhoto)
+                                                 id: UUID(), thread: thread, anchor: firstPhoto, shapeKind: mode.shapeKind)
                                 }
                         )
                 case .browse, .note:
@@ -405,9 +464,12 @@ struct JournalArtView: View {
         )
     }
 
-    private func savePageMark(_ art: JournalMark.Art, id: UUID, thread: CurioThread, anchor: CurioPhoto) {
+    private func savePageMark(
+        _ art: JournalMark.Art, id: UUID, thread: CurioThread, anchor: CurioPhoto, shapeKind: JournalShapeKind? = nil
+    ) {
         store.saveMark(
-            JournalMark(id: id, photoOwner: anchor.userID, author: store.selectedUserID, art: art, usesPageCoordinates: true),
+            JournalMark(id: id, photoOwner: anchor.userID, author: store.selectedUserID, art: art,
+                        usesPageCoordinates: true, shapeKind: shapeKind),
             threadID: thread.id
         )
     }
@@ -433,7 +495,7 @@ struct JournalArtView: View {
         let y = unit(value.startLocation.y, limit: size.height)
         var dx = unit(value.location.x, limit: size.width) - x
         var dy = unit(value.location.y, limit: size.height) - y
-        if mode == .square {
+        if mode.shapeKind == .square || mode.shapeKind == .circle {
             let length = min(abs(dx), abs(dy))
             dx = dx < 0 ? -length : length
             dy = dy < 0 ? -length : length
@@ -443,7 +505,8 @@ struct JournalArtView: View {
 
     private func draftArtwork(rect: CGRect, theme: JournalThemeID) -> JournalMark.Art {
         if mode == .sticker {
-            let choice = theme.stickerChoices.first { $0.id == stickerID } ?? theme.stickerChoices[0]
+            let choices = (stickerPack ?? theme).stickerChoices
+            let choice = choices.first { $0.id == stickerID } ?? choices[0]
             let image = JournalStickerImage(name: choice.id, assetName: choice.assetName)
             return .sticker(name: choice.id, assetName: choice.assetName, rect: image.fittedRect(in: rect))
         }
@@ -719,7 +782,7 @@ struct JournalToolShelf: View {
     @Binding var paint: Color
     @Binding var stickerID: String
     @Binding var noteStyle: String
-    let stickerChoices: [JournalStickerChoice]
+    @Binding var stickerPack: JournalThemeID
     let selectedMark: JournalMark?
     let photoSelected: Bool
     let onMovePhoto: (Bool) -> Void
@@ -743,8 +806,11 @@ struct JournalToolShelf: View {
                 Menu {
                     Button { mode = .note } label: { Label("Text box", systemImage: "character.textbox") }
                     Menu("Shape") {
-                        Button { mode = .square } label: { Label("Square", systemImage: "square.fill") }
-                        Button { mode = .rectangle } label: { Label("Rectangle", systemImage: "rectangle.fill") }
+                        ForEach(JournalShapeKind.allCases) { kind in
+                            Button { mode = .shape(kind) } label: {
+                                Label(kind.rawValue, systemImage: kind.symbol)
+                            }
+                        }
                     }
                     Button { mode = .sticker } label: { Label("Sticker", systemImage: "sparkles") }
                 } label: {
@@ -808,26 +874,36 @@ struct JournalToolShelf: View {
                 .padding(.horizontal)
             }
 
-            if mode == .square || mode == .rectangle {
+            if mode.shapeKind != nil {
                 ColorPicker("Fill color", selection: $paint, supportsOpacity: false)
                     .padding(.horizontal)
             } else if mode == .sticker {
+                let choices = stickerPack.stickerChoices
+                let activeID = choices.first { $0.id == stickerID }?.id ?? choices.first?.id
+                Picker("Sticker pack", selection: $stickerPack) {
+                    ForEach(JournalThemeID.allCases) { theme in
+                        Text(theme.title).tag(theme)
+                    }
+                }
+                .pickerStyle(.menu)
+                .padding(.horizontal)
                 ScrollView(.horizontal) {
-                    HStack(spacing: 10) {
-                        ForEach(stickerChoices) { choice in
+                    LazyHStack(spacing: 10) {
+                        ForEach(choices) { choice in
                             Button { stickerID = choice.id } label: {
                                 JournalStickerImage(name: choice.id, assetName: choice.assetName)
                                     .frame(width: 44, height: 44)
                                     .padding(4)
-                                    .background(stickerID == choice.id ? Color.curioSent : Color.clear, in: RoundedRectangle(cornerRadius: 8))
+                                    .background(activeID == choice.id ? Color.curioSent : Color.clear, in: RoundedRectangle(cornerRadius: 8))
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(choice.label)
+                            .accessibilityAddTraits(activeID == choice.id ? .isSelected : [])
                         }
                     }
                     .padding(.horizontal)
                 }
-                .scrollIndicators(.hidden)
+                .id(stickerPack)
             } else if mode == .note {
                 HStack(spacing: 10) {
                     Picker("Note style", selection: $noteStyle) {
@@ -849,7 +925,7 @@ struct JournalToolShelf: View {
     }
 
     private var isInsertActive: Bool {
-        mode == .note || mode == .square || mode == .rectangle || mode == .sticker
+        mode == .note || mode.shapeKind != nil || mode == .sticker
     }
 
     private func toolLabel(_ title: String, icon: CurioPencilIcon, active: Bool) -> some View {
@@ -1051,7 +1127,7 @@ struct JournalMarkView: View {
         let verticalAnchorScale = side / max(1, height)
         ZStack {
             JournalMarkArtwork(art: mark.art, side: side, usesPageCoordinates: mark.usesPageCoordinates == true,
-                               noteFormat: mark.noteFormat)
+                               noteFormat: mark.noteFormat, shapeKind: mark.shapeKind)
                 .allowsHitTesting(false)
             Color.clear
                 .frame(width: max(44, rect.width * side), height: max(44, rect.height * side))
@@ -1249,11 +1325,12 @@ struct JournalMarkArtwork: View {
     let side: CGFloat
     var usesPageCoordinates = false
     var noteFormat: JournalNoteFormat?
+    var shapeKind: JournalShapeKind?
 
     var body: some View {
         switch art {
         case let .block(rect, red, green, blue):
-            Rectangle()
+            JournalShape(kind: shapeKind ?? .rectangle)
                 .fill(Color(red: Double(red), green: Double(green), blue: Double(blue)))
                 .frame(width: rect.width * side, height: rect.height * side)
                 .position(x: rect.midX * side, y: rect.midY * side)
@@ -1358,7 +1435,7 @@ struct JournalStickerImage: View {
 
     var body: some View {
         if let assetName, UIImage(named: assetName) != nil {
-            Image(assetName).resizable().scaledToFit()
+            Image(assetName).renderingMode(.original).resizable().scaledToFit()
         } else {
             Image(systemName: name).resizable().scaledToFit().foregroundStyle(Color.curioAction)
         }

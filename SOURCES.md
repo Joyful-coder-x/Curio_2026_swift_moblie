@@ -170,3 +170,7 @@ No new external references used. Evidence came from the official Supabase CLI pr
 ### 2026-12-04 — Verify sticker availability on current main
 
 No external references used. Compared the local and fetched main copies of [JournalTheme.swift](<prototype/round1/cuiro round1/cuiro round1/JournalTheme.swift>) and counted the local botanical image sets. [Version](VERSION_HISTORY.md#2026-12-04--verify-sticker-availability-on-current-main) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--verify-sticker-availability-on-current-main).
+
+### 2026-12-04 — Add all sticker packs and more shapes
+
+Reused the tracked [Daily Notebook](resources/journal-themes/daily-notebook/asset-manifest.json) CocoMaterial SVGs (CC0-1.0), [Playful Doodle](resources/journal-themes/playful-doodle/asset-manifest.json) Open Doodles SVGs (CC0-1.0), and [Botanical Scrapbook](resources/journal-themes/botanical-scrapbook/asset-manifest.json) PNG derivatives of the documented public-domain plates. See [third-party notices](resources/journal-shared/THIRD_PARTY_NOTICES.md). No new external assets were fetched. Shapes use native paths in [JournalArt.swift](<prototype/round1/cuiro round1/cuiro round1/JournalArt.swift>). [Version](VERSION_HISTORY.md#2026-12-04--add-all-sticker-packs-and-more-shapes) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--add-all-sticker-packs-and-more-shapes).

@@ -83,3 +83,7 @@ Xcode simulator compilation passed. Interactive iPhone checks remain open.
 ### Photo stacking order
 
 Simulator compilation passed. On iPhone, place two overlapping decorations on a photo, select the photo as its owner, and move it forward twice and back twice. Check that each press moves one layer and that the photo’s center, scale, and angle remain fixed. Cover the photo completely and reselect it with the photo icon on the Select toolbar. Close and reopen the journal to check paint-order persistence, and verify that a second member cannot reorder the first member’s photo.
+
+### 2026-12-04 follow-up — Full sticker packs and expanded shapes
+
+The iPhone 17 simulator build and a compiled-catalog check found every picker asset (38 Daily Notebook, 31 Playful Doodle, 12 Botanical Scrapbook). This supersedes the four-entry-per-theme limitation in the earlier R2-01 record. On iPhone, switch among all three packs in one journal; place a sticker from each pack and add and recolor each new shape. Close and reopen to check saved stickers and shape types, and open a journal with older rectangular marks to check compatibility.

@@ -1411,3 +1411,12 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** Check whether the current version exposes every sticker or still offers four stickers per theme.
 
 **Assistant response summary (English):** Checked the local and fetched main source at 6ffc5bb and confirmed four selectable items per theme, including only four of the twelve bundled botanical images.
+
+### 2026-12-04 — Add all sticker packs and more shapes
+
+**User instruction (verbatim)**
+> 做一个改动把这个其他的把所有的已有的资源就是贴纸都接入选择器。然后还有那个形状加入比如说像圆圈、星形、桃心等等
+
+**User request summary (English):** Expose all existing sticker assets in the picker and add shapes such as a circle, star, and heart.
+
+**Assistant response summary (English):** Exposed all 81 repository sticker assets across three switchable packs and added circle, star, heart, triangle, and diamond to the native shape menu, verifying the simulator build and compiled asset catalog.

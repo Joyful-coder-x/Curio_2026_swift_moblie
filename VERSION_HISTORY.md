@@ -118,3 +118,7 @@ Applied migration 20261204050903 to the owner-designated hosted test project, us
 ### 2026-12-04 — Verify sticker availability on current main
 
 Documentation-only. Local and fetched main at `6ffc5bb` each expose four choices per theme. The botanical theme exposes four of twelve bundled images; the other two themes use four SF Symbols each. Verification was by source and asset inspection. Full pack integration remains open. [References](SOURCES.md#2026-12-04--verify-sticker-availability-on-current-main) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--verify-sticker-availability-on-current-main).
+
+### 2026-12-04 — Add all sticker packs and more shapes
+
+The native picker opens the journal’s theme pack and can switch to the other packs. It exposes 38 Daily Notebook SVGs, 31 Playful Doodle SVGs, and 12 Botanical Scrapbook PNGs alongside the eight prior system-symbol options. Added circle, star, heart, triangle, and diamond to the existing square and rectangle menu. New shapes use the existing fill, selection, transforms, and local persistence; old blocks decode as rectangles. The iPhone 17 simulator build passed and the compiled asset catalog contained all 81 names referenced by the bundled picker catalog. Interactive placement and relaunch checks remain open. [References](SOURCES.md#2026-12-04--add-all-sticker-packs-and-more-shapes) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--add-all-sticker-packs-and-more-shapes).

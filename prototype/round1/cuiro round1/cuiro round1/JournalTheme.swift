@@ -48,6 +48,16 @@ enum JournalThemeID: String, Codable, CaseIterable, Identifiable {
     }
 
     var stickerChoices: [JournalStickerChoice] {
+        Self.stickerPacks[rawValue, default: []] + symbolChoices
+    }
+
+    private static let stickerPacks: [String: [JournalStickerChoice]] = {
+        guard let url = Bundle.main.url(forResource: "JournalStickerPacks", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return [:] }
+        return (try? JSONDecoder().decode([String: [JournalStickerChoice]].self, from: data)) ?? [:]
+    }()
+
+    private var symbolChoices: [JournalStickerChoice] {
         switch self {
         case .dailyNotebook:
             [
@@ -64,17 +74,14 @@ enum JournalThemeID: String, Codable, CaseIterable, Identifiable {
                 JournalStickerChoice(id: "dog.fill", label: "Dog", assetName: nil)
             ]
         case .botanicalScrapbook:
-            [
-                JournalStickerChoice(id: "spanish-jasmine", label: "Jasmine", assetName: "plant-spanish-jasmine"),
-                JournalStickerChoice(id: "didelta", label: "Didelta", assetName: "plant-didelta"),
-                JournalStickerChoice(id: "commons-125350637", label: "Pressed flower", assetName: "plant-commons-125350637"),
-                JournalStickerChoice(id: "commons-125357782", label: "Botanical stem", assetName: "plant-commons-125357782")
-            ]
+            Self.stickerPacks[rawValue] == nil ? [
+                JournalStickerChoice(id: "spanish-jasmine", label: "Jasmine", assetName: "plant-spanish-jasmine")
+            ] : []
         }
     }
 }
 
-struct JournalStickerChoice: Identifiable, Hashable {
+struct JournalStickerChoice: Identifiable, Hashable, Decodable {
     let id: String
     let label: String
     let assetName: String?
