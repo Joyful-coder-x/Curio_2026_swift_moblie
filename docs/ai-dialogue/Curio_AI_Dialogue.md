@@ -1290,3 +1290,12 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** Identify the next step and assess whether Curio can start Supabase deployment.
 
 **Assistant response summary (English):** Verified that the schema specification is present and the workspace has no Supabase migration, available local CLI/runtime, or identified hosted test target; recommended preparing and validating the initial migration before applying it to a dedicated test project.
+
+### 2026-12-03 — Approved typography
+
+**User instruction (verbatim)**
+> Uh这个方向对了 我更喜欢第二版。 你要把第二版的这些字导出，然后把第二版的这个背景的色号也说明然后在那个repo里头说明除了title以外的字体用这个Patrick Hand吧然后用一个然后对，就是现在把新的这一套规则写到 repository里，然后给我一个 AI的指令
+
+**User request summary (English):** Export the second title study, identify its background, document Patrick Hand for other text and provide an AI implementation prompt.
+
+**Assistant response summary (English):** Exported four transparent titles, sampled the ivory paper and documented the new typography rules and Xcode handoff.

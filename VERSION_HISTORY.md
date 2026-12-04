@@ -68,3 +68,7 @@ Documentation-only repository change. Added the [schema and query baseline](docs
 ### 2026-12-04 — Supabase deployment readiness
 
 Documentation-only. Checked local tooling and migration inventory against the existing schema specification. Initial migration, local validation and hosted test target remain outstanding. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--supabase-deployment-readiness) · [Sources](SOURCES.md#2026-12-04--supabase-deployment-readiness).
+
+### 2026-12-03 — Approved typography
+
+Added four transparent title assets, Patrick Hand Regular and its license, the measured paper color and [implementation instructions](docs/design/Curio_Typography.md). Checked PNG alpha and font PostScript name. SwiftUI integration and simulator verification are pending. [Sources](SOURCES.md#2026-12-03--approved-typography) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--approved-typography).

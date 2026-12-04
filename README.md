@@ -1,5 +1,7 @@
 # Curio
 
+[Approved typography and Xcode instructions](docs/design/Curio_Typography.md)
+
 ## Current native app
 
 CURIO is a photo-led collaborative journal. The SwiftUI target under the Round One project directory now runs the Round Two journal. Members see a growing paper canvas; visitors see an invitation cover. Three native themes and local on-device saves are implemented. A fourth theme was explored in a browser prototype. Firebase cross-device sync and server-enforced expiry still require end-to-end verification. The final join/edit timing split and Inbox direction remain open.

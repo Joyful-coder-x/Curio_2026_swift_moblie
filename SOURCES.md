@@ -121,3 +121,7 @@ The [Supabase agent-skills repository](https://github.com/supabase/agent-skills/
 ### 2026-12-04 — Supabase deployment readiness
 
 The installed Supabase and Postgres best-practices skills and [Supabase local development guide](https://supabase.com/docs/guides/local-development) informed the migration and validation sequence. Internal evidence: [schema specification](docs/backend/Curio_Supabase_Schema_2026-12-03.md), tracked-file inventory at 4614854 and executable discovery on Dec 4.
+
+### 2026-12-03 — Approved typography
+
+Approved second lettering study (Playful pencil app labels), generated for CURIO. [Patrick Hand font and matching OFL notice](https://github.com/google/fonts/tree/main/ofl/patrickhand). Pillow and NumPy were used for paper sampling and transparent exports.
