@@ -19,3 +19,7 @@ Reconciled README, AGENTS, owner decisions, checkpoints and historical dialogue 
 ### 2026-12-03 — Text formatting, sticker selection, and creator canvas
 
 The native journal editor now uses distinct Paper and Tape backings and provides text-box font, size, bold, italic, underline, foreground and fill settings. Existing owned notes can be reformatted while the wording and backing type stay fixed. Shape selection displays its stored fill. Sticker bounds follow the fitted asset, controls retain their on-screen size during scaling, and combined gestures save one transform. The paper and its edit surface fill at least one viewport even before the first join; new text boxes use page coordinates. Xcode simulator compilation passed. Creator-before-join gestures, sticker handles, and format persistence still require interactive iPhone verification. [References](SOURCES.md#2026-12-03--text-formatting-sticker-selection-and-creator-canvas) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--separate-note-styles-and-refine-sticker-selection).
+
+### 2026-12-03 — Check why only four stickers appear
+
+Documentation-only source review. Confirmed four picker entries per theme and twelve bundled botanical assets, only four of which are exposed by the picker. The larger repository packs still need app integration. No runtime test was run. [References](SOURCES.md#2026-12-03--check-why-only-four-stickers-appear) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--check-why-only-four-stickers-appear).

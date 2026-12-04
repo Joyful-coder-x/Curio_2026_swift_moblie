@@ -1112,3 +1112,12 @@ Attachment: Photo 1.jpg, an iPhone screenshot showing yellow ink cut off at the 
 > pull
 
 **Assistant response summary (English):** Pulled origin/main with rebase and automatic stashing enabled; Git reported the branch was current at commit 9a14ed0, while preserving the uncommitted Xcode UI-state file.
+
+### 2026-12-03 — Check why only four stickers appear
+
+**User instruction (verbatim)**
+> 为什么现在好像贴纸还是只有四个？
+
+**User request summary (English):** Explain why the sticker picker still seems to offer only four options.
+
+**Assistant response summary (English):** Verified that each native theme supplies exactly four picker entries, even though Xcode bundles twelve botanical assets and the repository contains additional theme packs.
