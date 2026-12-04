@@ -738,3 +738,12 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 > also the creat square thing seems to not work? make the page only moavble by draging a scroll button on the left when in the edit mode
 
 **Assistant response summary (English):** Removed the vertical ScrollView gesture conflict while editing, added a dedicated accessible left-side draggable scroll rail, and reserved canvas drags for creating squares/rectangles/stickers and moving selected objects; diagnostics and the full Xcode build passed.
+
+### 2026-12-03 — Distinguish the four journal themes
+
+**User instruction (verbatim)**
+> 你不觉得你现在这四个主题长得几乎一模一样吗？
+
+**User request summary (English):** Reconsider how similar the four journal themes look.
+
+**Assistant response summary (English):** Reworked the external visual prototype with distinct photo mounts, typography, material treatments and suggested compositions for each theme.
