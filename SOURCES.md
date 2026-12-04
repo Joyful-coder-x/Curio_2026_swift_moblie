@@ -83,3 +83,8 @@ OpenAI image generation produced a three-mark comparison from owner feedback.
 ### 2026-12-03 — Photo layer controls and resize check
 
 No external references used. Compared the existing transforms, paper rendering, and mark persistence in [JournalArt.swift](<prototype/round1/cuiro round1/cuiro round1/JournalArt.swift>) and [CurioStore.swift](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>). [Version entry](VERSION_HISTORY.md#2026-12-03--photo-layer-controls-and-resize-check) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--add-photo-layer-controls).
+
+
+### 2026-12-03 — CURIO pencil button family
+
+Reference: Joyce’s selected leftmost Home pencil glyph. OpenAI ImageGen generated the matching glyph sheet. Pillow exported individual transparent PNGs.

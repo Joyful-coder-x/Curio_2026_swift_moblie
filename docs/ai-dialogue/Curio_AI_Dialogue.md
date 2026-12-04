@@ -1150,3 +1150,10 @@ Attachment: Photo 1.jpg, an iPhone screenshot showing yellow ink cut off at the 
 **User request summary (English):** Confirm whether a photo can currently be resized only with the lower-right square handle.
 
 **Assistant response summary (English):** Verified in the photo editor that the lower-right square is the only resize input and that the top circle is reserved for rotation.
+
+
+### 2026-12-03 — CURIO pencil button family
+
+Joyce: “按照最左边这个小房子的风格再给我生成 inbox的 button, mine的 button, setting的 button和 select insert draw还有这个 create new的这个加号的，全部统一风格设计一下”
+
+Codex delivered a matching graphite-brown and ochre icon sheet and individual transparent PNGs. Insert uses overlapping photos and Create New uses a standalone plus.
