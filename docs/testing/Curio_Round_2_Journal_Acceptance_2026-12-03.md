@@ -51,3 +51,11 @@ A build alone does not count as simulator or iPhone behavioral acceptance. Camer
 | Brush resize was hard to find or grab | Saved ink already supported resizing, but selection used nearly the entire board and the corner target was small. Select now fits the box to PencilKit’s actual stroke bounds and uses a larger drag target with resize projected onto the transformed diagonal. | Draw a short mark, switch to Select, tap your mark, and drag its lower-right square. Confirm that the mark and its box resize together. |
 
 The combined fixes passed an Xcode simulator build. The updated touch behavior still needs physical iPhone verification.
+
+### Follow-up iPhone feedback
+
+- **Left scroll handle missing.** The prior rail overlaid the content and targeted photo indices, so it could not scroll within a one-photo journal. The rail now has a dedicated 44-point gutter and scrubs the measured content height from top to bottom. On iPhone, verify both endpoints with one long photo section, then repeat after more members join.
+- **One shared journal that grows.** Joining appends a photo to the existing journal record without changing earlier photo IDs or layout indices. Members can decorate earlier areas, and an author can select their own marks in those areas. Each mark remains stored with its photo section and author. Retest with two local accounts by adding a mark from B near A’s photo and verifying that A can see it while B alone can edit it.
+- **Framed and signed photos.** The photo now has a thin white frame and a slightly deeper name strip below the image. The frame and caption follow scale and rotation; the image center stays fixed and the blue controls enclose the entire card. Retest by rotating and resizing while comparing the image center to nearby marks. Check that the photo cannot be dragged and that both handles retain their size.
+
+The follow-up passed an Xcode simulator build. The on-device checks above remain open.

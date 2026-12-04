@@ -68,41 +68,52 @@ struct JournalArtView: View {
     @State private var showsNoteComposer = false
     @State private var draftRect: CGRect?
     @State private var selectedMarkID: UUID?
-    @State private var scrollIndex = 0
+    @State private var scrollPosition = ScrollPosition(edge: .top)
+    @State private var scrollRange: CGFloat = 0
+    @State private var scrollOffset: CGFloat = 0
 
     var body: some View {
         if let thread = store.thread(id: threadID), store.isMember(of: thread) {
             TimelineView(.periodic(from: .now, by: 1)) { clock in
                 let editable = clock.date < thread.expiresAt
-                ScrollViewReader { scrollProxy in
-                    ZStack(alignment: .leading) {
-                        ScrollView {
-                            VStack(alignment: .leading, spacing: 22) {
-                                JournalPageHeader(store: store, thread: thread)
-                                photoSpine(thread: thread, editable: editable)
-                                Text(editable ? "Use the left scroll handle to move the page while editing." : "This saved journal is read-only.")
-                                    .font(.footnote)
-                                    .foregroundStyle(Color.curioSecondary)
-                                    .frame(maxWidth: .infinity, alignment: .center)
-                                    .padding(.bottom, 36)
-                            }
-                            .padding(.horizontal, 18)
-                            .padding(.top, 18)
-                            .background {
-                                JournalPaperBackground(appearance: thread.appearance)
-                            }
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 22) {
+                        JournalPageHeader(store: store, thread: thread)
+                        photoSpine(thread: thread, editable: editable)
+                        if !editable {
+                            Text("This saved journal is read-only.")
+                                .font(.footnote)
+                                .foregroundStyle(Color.curioSecondary)
+                                .frame(maxWidth: .infinity, alignment: .center)
                         }
-                        .scrollDisabled(editable)
-
-                        if editable {
-                            JournalScrollRail(count: thread.photos.count, selectedIndex: $scrollIndex) { index in
-                                guard thread.photos.indices.contains(index) else { return }
-                                withAnimation(.snappy) {
-                                    scrollProxy.scrollTo(thread.photos[index].id, anchor: .center)
-                                }
-                            }
-                            .padding(.leading, 4)
+                    }
+                    .padding(.leading, 54)
+                    .padding(.trailing, 18)
+                    .padding(.top, 18)
+                    .padding(.bottom, 36)
+                    .background {
+                        JournalPaperBackground(appearance: thread.appearance)
+                    }
+                }
+                .scrollPosition($scrollPosition)
+                .scrollDisabled(editable)
+                .onScrollGeometryChange(for: CGSize.self) { geometry in
+                    CGSize(
+                        width: max(0, geometry.contentSize.height - geometry.containerSize.height
+                            + geometry.contentInsets.top + geometry.contentInsets.bottom),
+                        height: geometry.contentOffset.y + geometry.contentInsets.top
+                    )
+                } action: { _, metrics in
+                    scrollRange = metrics.width
+                    scrollOffset = metrics.height
+                }
+                .overlay(alignment: .leading) {
+                    if editable {
+                        JournalScrollRail(progress: scrollRange > 0 ? scrollOffset / scrollRange : 0) { progress in
+                            scrollPosition.scrollTo(y: progress * scrollRange)
                         }
+                        .padding(.leading, 4)
+                        .zIndex(1)
                     }
                 }
                 .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -154,8 +165,8 @@ struct JournalArtView: View {
     private func photoSpine(thread: CurioThread, editable: Bool) -> some View {
         if thread.appearance.layoutID == .twoColumn {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], alignment: .leading, spacing: 18) {
-                ForEach(Array(thread.photos.enumerated()), id: \.element.id) { index, photo in
-                    photoSection(photo, index: index, thread: thread, editable: editable)
+                ForEach(thread.photos) { photo in
+                    photoSection(photo, thread: thread, editable: editable)
                         .id(photo.id)
                 }
             }
@@ -164,7 +175,7 @@ struct JournalArtView: View {
                 ForEach(Array(thread.photos.enumerated()), id: \.element.id) { index, photo in
                     HStack {
                         if leadingSpacer(for: index, appearance: thread.appearance) { Spacer(minLength: 42) }
-                        photoSection(photo, index: index, thread: thread, editable: editable)
+                        photoSection(photo, thread: thread, editable: editable)
                             .frame(maxWidth: index == 0 ? .infinity : 310)
                         if !leadingSpacer(for: index, appearance: thread.appearance) { Spacer(minLength: index == 0 ? 0 : 42) }
                     }
@@ -176,24 +187,19 @@ struct JournalArtView: View {
 
     private func photoSection(
         _ photo: CurioPhoto,
-        index: Int,
         thread: CurioThread,
         editable: Bool
     ) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text(index == 0 ? "Creator · \(store.name(for: photo.userID))" : "\(index + 1) · \(store.name(for: photo.userID))")
-                    .font(.caption.bold())
-                Spacer()
-                if selectedPhotoOwner == photo.userID && editable {
+        artboard(photo, thread: thread, editable: editable)
+            .overlay(alignment: .topTrailing) {
+                if selectedPhotoOwner == photo.userID && editable && mode != .browse {
                     Label("Editing here", systemImage: "pencil.circle.fill")
                         .font(.caption2)
-                        .foregroundStyle(Color.curioSelected)
+                        .padding(4)
+                        .background(.regularMaterial, in: Capsule())
+                        .allowsHitTesting(false)
                 }
             }
-            artboard(photo, thread: thread, editable: editable)
-        }
-        .contentShape(RoundedRectangle(cornerRadius: 16))
         .onTapGesture {
             guard editable else { return }
             if selectedPhotoOwner != photo.userID {
@@ -211,11 +217,12 @@ struct JournalArtView: View {
             let inkID = activeInk
             JournalPhotoEditor(
                 photo: photo,
+                contributor: store.name(for: photo.userID),
                 side: side,
                 scale: photoScale(for: photo, threadID: threadID),
                 rotation: photoRotation(for: photo, threadID: threadID),
                 isSelected: editable && selected && mode == .browse && selectedMarkID == nil && photo.userID == store.selectedUserID,
-                canEdit: editable && photo.userID == store.selectedUserID,
+                canEdit: editable && mode == .browse && photo.userID == store.selectedUserID,
                 onSelect: {
                     selectedPhotoOwner = photo.userID
                     selectedMarkID = nil
@@ -230,9 +237,12 @@ struct JournalArtView: View {
                         JournalMarkView(
                             mark: mark,
                             side: side,
-                            isOwner: editable && selected && mode == .browse && mark.author == store.selectedUserID,
+                            isOwner: editable && mode == .browse && mark.author == store.selectedUserID,
                             isSelected: selectedMarkID == mark.id,
-                            onSelect: { selectedMarkID = mark.id },
+                            onSelect: {
+                                selectedPhotoOwner = photo.userID
+                                selectedMarkID = mark.id
+                            },
                             onUpdate: { store.saveMark($0, threadID: threadID) }
                         )
                     }
@@ -424,58 +434,55 @@ struct JournalArtView: View {
 }
 
 struct JournalScrollRail: View {
-    let count: Int
-    @Binding var selectedIndex: Int
-    let onSelect: (Int) -> Void
+    let progress: CGFloat
+    let onScroll: (CGFloat) -> Void
+    @Namespace private var railCoordinates
+
+    private var clampedProgress: CGFloat { min(1, max(0, progress)) }
 
     var body: some View {
         GeometryReader { geometry in
             let thumbSize: CGFloat = 34
             let travel = max(1, geometry.size.height - thumbSize)
+
             ZStack(alignment: .top) {
                 Capsule()
-                    .fill(Color.curioEdge.opacity(0.8))
+                    .fill(Color.curioAction.opacity(0.3))
                     .frame(width: 8)
-                    .frame(maxHeight: .infinity)
+                    .padding(.vertical, thumbSize / 2)
 
                 Circle()
                     .fill(Color.curioAction)
-                    .frame(width: thumbSize, height: thumbSize)
                     .overlay {
                         Image(systemName: "arrow.up.and.down")
                             .font(.caption.bold())
                             .foregroundStyle(.white)
                     }
-                    .offset(y: thumbOffset(travel: travel))
-                    .gesture(
-                        DragGesture(minimumDistance: 0)
-                            .onChanged { value in
-                                let position = min(travel, max(0, value.location.y - thumbSize / 2))
-                                let progress = position / travel
-                                let index = min(max(0, count - 1), Int((progress * CGFloat(max(0, count - 1))).rounded()))
-                                guard index != selectedIndex else { return }
-                                selectedIndex = index
-                                onSelect(index)
-                            }
-                    )
+                    .overlay { Circle().strokeBorder(.white, lineWidth: 1) }
+                    .frame(width: thumbSize, height: thumbSize)
+                    .offset(y: clampedProgress * travel)
             }
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .contentShape(Rectangle())
+            .coordinateSpace(name: railCoordinates)
+            .gesture(
+                DragGesture(minimumDistance: 0, coordinateSpace: .named(railCoordinates))
+                    .onChanged { value in
+                        onScroll(min(1, max(0, (value.location.y - thumbSize / 2) / travel)))
+                    }
+            )
         }
-        .frame(width: 38, height: 220)
+        .frame(width: 44, height: 220)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Journal page scroll")
-        .accessibilityValue("Section \(min(selectedIndex + 1, max(1, count))) of \(max(1, count))")
+        .accessibilityValue(Double(clampedProgress).formatted(.percent.precision(.fractionLength(0))))
         .accessibilityAdjustableAction { direction in
-            let next = direction == .increment ? selectedIndex + 1 : selectedIndex - 1
-            let clamped = min(max(0, count - 1), max(0, next))
-            selectedIndex = clamped
-            onSelect(clamped)
+            switch direction {
+            case .increment: onScroll(min(1, clampedProgress + 0.15))
+            case .decrement: onScroll(max(0, clampedProgress - 0.15))
+            @unknown default: break
+            }
         }
-    }
-
-    private func thumbOffset(travel: CGFloat) -> CGFloat {
-        guard count > 1 else { return 0 }
-        return travel * CGFloat(selectedIndex) / CGFloat(count - 1)
     }
 }
 
@@ -630,6 +637,7 @@ struct JournalToolShelf: View {
 
 struct JournalPhotoEditor<Artwork: View>: View {
     let photo: CurioPhoto
+    let contributor: String
     let side: CGFloat
     let scale: CGFloat
     let rotation: Angle
@@ -643,24 +651,26 @@ struct JournalPhotoEditor<Artwork: View>: View {
 
     @Namespace private var photoCoordinates
 
+    private var basePhotoSide: CGFloat { side * 0.84 }
+    private var border: CGFloat { basePhotoSide * 0.014 }
+    private var captionHeight: CGFloat { basePhotoSide * 0.082 }
+
     var body: some View {
-        let photoSide = side * 0.9 * (liveScale ?? scale)
+        let displayedScale = liveScale ?? scale
         let displayedRotation = rotation + liveRotation
 
         ZStack {
-            ZStack {
-                PhotoTile(photo: photo, name: "")
-                    .frame(width: photoSide, height: photoSide)
-                    .rotationEffect(displayedRotation)
-                    .allowsHitTesting(canEdit)
-                    .onTapGesture(perform: onSelect)
-                artwork()
-            }
-            .frame(width: side, height: side)
-            .clipped()
+            photoCard(scale: displayedScale)
+                .rotationEffect(displayedRotation)
+                .allowsHitTesting(canEdit)
+                .onTapGesture(perform: onSelect)
+
+            ZStack { artwork() }
+                .frame(width: side, height: side)
+                .clipped()
 
             if isSelected {
-                selectionControls(photoSide: photoSide)
+                selectionControls(scale: displayedScale)
                     .frame(width: side, height: side)
                     .rotationEffect(displayedRotation)
             }
@@ -669,33 +679,63 @@ struct JournalPhotoEditor<Artwork: View>: View {
         .coordinateSpace(name: photoCoordinates)
     }
 
-    private func selectionControls(photoSide: CGFloat) -> some View {
+    private func photoCard(scale: CGFloat) -> some View {
+        let photoSide = basePhotoSide * scale
+        let edge = border * scale
+        let strip = captionHeight * scale
+
+        return PhotoTile(photo: photo, name: "")
+            .frame(width: photoSide, height: photoSide)
+            .background {
+                Rectangle()
+                    .fill(.white)
+                    .frame(width: photoSide + 2 * edge, height: photoSide + 2 * edge + strip)
+                    .offset(y: strip / 2)
+            }
+            .overlay(alignment: .bottom) {
+                Text(contributor)
+                    .font(.system(size: min(13, max(8, strip * 0.55)), weight: .medium))
+                    .foregroundStyle(Color(white: 0.3))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .padding(.horizontal, edge)
+                    .frame(width: photoSide, height: strip)
+                    .offset(y: strip)
+                    .allowsHitTesting(false)
+            }
+            .accessibilityLabel("Photo by \(contributor)")
+    }
+
+    private func selectionControls(scale: CGFloat) -> some View {
         let center = side / 2
-        let inset = center - photoSide / 2
-        let far = center + photoSide / 2
+        let halfWidth = (basePhotoSide / 2 + border) * scale
+        let top = center - halfWidth
+        let bottom = center + halfWidth + captionHeight * scale
+        let left = center - halfWidth
+        let right = center + halfWidth
 
         return ZStack {
             Rectangle()
                 .stroke(Color.blue, lineWidth: 2)
-                .frame(width: photoSide, height: photoSide)
-                .position(x: center, y: center)
+                .frame(width: right - left, height: bottom - top)
+                .position(x: center, y: (top + bottom) / 2)
                 .allowsHitTesting(false)
 
             Path { path in
-                path.move(to: CGPoint(x: center, y: inset))
-                path.addLine(to: CGPoint(x: center, y: inset - 24))
+                path.move(to: CGPoint(x: center, y: top))
+                path.addLine(to: CGPoint(x: center, y: top - 24))
             }
             .stroke(Color.blue, lineWidth: 2)
             .allowsHitTesting(false)
 
-            handle.position(x: inset, y: inset)
-            handle.position(x: far, y: inset)
-            handle.position(x: inset, y: far)
+            handle.position(x: left, y: top)
+            handle.position(x: right, y: top)
+            handle.position(x: left, y: bottom)
             handle
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
                 .highPriorityGesture(resizeGesture)
-                .position(x: far, y: far)
+                .position(x: right, y: bottom)
 
             Circle()
                 .fill(.white)
@@ -704,7 +744,7 @@ struct JournalPhotoEditor<Artwork: View>: View {
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
                 .highPriorityGesture(rotationGesture)
-                .position(x: center, y: inset - 32)
+                .position(x: center, y: top - 32)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Selected photo")
@@ -729,9 +769,11 @@ struct JournalPhotoEditor<Artwork: View>: View {
     }
 
     private func resizedScale(for translation: CGSize) -> CGFloat {
-        let diagonal = rotation.radians + .pi / 4
+        let cornerX = basePhotoSide / 2 + border
+        let cornerY = cornerX + captionHeight
+        let diagonal = rotation.radians + atan2(cornerY, cornerX)
         let outwardTravel = translation.width * cos(diagonal) + translation.height * sin(diagonal)
-        let cornerRadius = side * 0.9 / sqrt(2)
+        let cornerRadius = max(1, hypot(cornerX, cornerY))
         let sensitivity: CGFloat = 1.1
         return min(1.6, max(0.4, scale + sensitivity * outwardTravel / cornerRadius))
     }

@@ -883,3 +883,39 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Determine whether brush strokes support resizing and whether the handle is hard to hit or insufficiently responsive.
 
 **Assistant response summary (English):** Confirmed saved ink already supported scaling, fitted its selection to actual ink bounds, enlarged the resize target, and verified the combined fixes with an Xcode simulator build.
+
+### 2026-12-03 — Scroll and extend the shared journal
+
+**User instruction (verbatim)**
+> 然后现在手机上这个 left scroll handle没有 然后是这样的，我在新建的同时，我新建的是把前面的画布拉长，我这个第二个加入这个journal的人，我还是可以在第一个人的，就是我和第一个人的画布是一样的，他只不过是把画布拉长了。这个逻辑可以说通吗？
+
+**User request summary (English):** Restore the missing left scroll handle and confirm that joining extends the existing shared canvas while the new contributor can still decorate earlier areas.
+
+**Assistant response summary (English):** Placed a fixed left rail in its own gutter, mapped its drag to the full journal scroll range, and preserved member access to decorate earlier areas.
+
+### 2026-12-03 — Add a white photo frame and contributor caption
+
+**User instruction (verbatim)**
+> 然后还有一点就是这个叫什么 user的name在照片底下。照片要有一个细的白色的框像那个贴纸一样。然后框的底下稍微比照片长出一小截，然后那一截里头写这个名字，像 subtext一样
+
+**User request summary (English):** Give journal photos a thin white sticker-like frame with a slightly deeper lower strip containing the contributor’s name in small type.
+
+**Assistant response summary (English):** Added a thin white border and name strip to the journal photos and made the frame follow the image’s transforms.
+
+### 2026-12-03 — Authorize repository changes and frequent commits
+
+**User instruction (verbatim)**
+> 你可以自己approve yourself,只要不是对电脑本身有长期的、永久性更改。在这个 folder里头你可以做更改，然后在需要的情况下请 Commit要比较频繁 commit
+
+**User request summary (English):** Proceed with in-repository changes and commit regularly without making permanent changes to the computer.
+
+**Assistant response summary (English):** Used the existing Xcode build and scoped Git operations to the project files for this fix.
+
+### 2026-12-03 — Confirm the fixed photo center
+
+**User instruction (verbatim)**
+> 我再重申一遍，照片的照片的位置是不能变动的，它只能旋转和缩放。旋转是根据他照片的中心点旋转。缩放是根据照片的中心点缩放。
+
+**User request summary (English):** Keep photo position fixed and use the image center as the pivot for both rotation and scaling.
+
+**Assistant response summary (English):** Kept the photo image center as the shared transform pivot even with the asymmetric caption strip and verified the updated source with an Xcode simulator build.
