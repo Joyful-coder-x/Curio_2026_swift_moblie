@@ -102,3 +102,7 @@ Documentation-only dialogue record. Verified official Dashboard settings and det
 ### 2026-12-04 — Check hosted project and anonymous test sign-in
 
 Documentation-only. Confirmed the hosted endpoint responds. Auth settings were reported by the owner and were not modified or independently tested; CLI deployment authorization and app integration remain outstanding. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--check-hosted-project-and-anonymous-test-sign-in) · [Sources](SOURCES.md#2026-12-04--check-hosted-project-and-anonymous-test-sign-in).
+
+### 2026-12-04 — What the owner needs to do for Supabase deployment
+
+Documentation-only dialogue entry clarifying the owner authorization step. Hosted deployment remains pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--what-the-owner-needs-to-do-for-supabase-deployment) · [Sources](SOURCES.md#2026-12-04--what-the-owner-needs-to-do-for-supabase-deployment).

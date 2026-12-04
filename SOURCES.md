@@ -154,3 +154,7 @@ Supabase [regions](https://supabase.com/docs/guides/platform/regions), [billing]
 ### 2026-12-04 — Check hosted project and anonymous test sign-in
 
 Read-only HTTPS checks returned 404 for the API root and 401 for REST and Auth requests without an API key. The [anonymous sign-in guide](https://supabase.com/docs/guides/auth/auth-anonymous) and [migration](supabase/migrations/20261204050903_curio_initial.sql) informed the distinction between a signed-in anonymous session and Curio membership.
+
+### 2026-12-04 — What the owner needs to do for Supabase deployment
+
+No new external references used. Relied on the prior local CLI authentication check, the project endpoint already supplied by the owner, and the [hosted rollout instructions](supabase/README.md).

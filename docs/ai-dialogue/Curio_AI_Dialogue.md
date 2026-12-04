@@ -1375,3 +1375,12 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** Check whether the hosted Supabase endpoint is reachable, accept the simplified anonymous/no-email-verification test setup without debugging it, and identify remaining work.
 
 **Assistant response summary (English):** Verified that the root, REST and Auth endpoints respond, kept the reported authentication settings as given, and identified project authorization, migration and app-side test identity as remaining steps.
+
+### 2026-12-04 — What the owner needs to do for Supabase deployment
+
+**User instruction (verbatim)**
+> At least for解释一下所以你需要我干什么？
+
+**User request summary (English):** State exactly what the owner needs to do to unblock the Supabase deployment.
+
+**Assistant response summary (English):** Explained that the project URL is already known and that the owner only needs to complete Supabase sign-in and authorize the CLI when prompted; no deployment was performed.
