@@ -28,6 +28,20 @@ final class CurioCloud {
         enum CodingKeys: String, CodingKey {
             case id, creator, prompt, appearance, closesAt = "closes_at", count, member, following, cover
         }
+
+        init(from decoder: Decoder) throws {
+            let fields = try decoder.container(keyedBy: CodingKeys.self)
+            id = try fields.decode(String.self, forKey: .id)
+            creator = try fields.decode(String.self, forKey: .creator)
+            prompt = try fields.decode(String.self, forKey: .prompt)
+            appearance = (try? fields.decode(JournalAppearanceSnapshot.self, forKey: .appearance))
+                ?? .compatibilityDefault
+            closesAt = try fields.decode(Date.self, forKey: .closesAt)
+            count = try fields.decode(Int.self, forKey: .count)
+            member = try fields.decode(Bool.self, forKey: .member)
+            following = try fields.decode(Bool.self, forKey: .following)
+            cover = try fields.decode(Photo.self, forKey: .cover)
+        }
     }
 
     struct Feed: Decodable {
@@ -57,8 +71,10 @@ final class CurioCloud {
     private struct HTTPError: LocalizedError {
         let status: Int
         let body: Data
+        let retryAfter: TimeInterval?
         var errorDescription: String? {
             let message = (try? JSONSerialization.jsonObject(with: body) as? [String: Any])?["message"] as? String
+            if status == 429 { return "Curio Test is limiting sign-ins. It will retry automatically." }
             switch message {
             case "journal_closed": return "This journal has closed."
             case "journal_full": return "The last spot has already been taken."
@@ -77,6 +93,7 @@ final class CurioCloud {
     ]
     private var session: Session?
     private var signIn: Task<Session, Error>?
+    private var blockedSignIn: (until: Date, error: HTTPError)?
     private let images = NSCache<NSString, NSData>()
 
     func feed() async throws -> Feed {
@@ -165,27 +182,46 @@ final class CurioCloud {
             if SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess, let data = result as? Data {
                 session = try JSONDecoder().decode(Session.self, from: data)
             }
+#if targetEnvironment(simulator)
+            if session == nil, let data = UserDefaults.standard.data(forKey: "CurioSimulatorCloudSession") {
+                session = try JSONDecoder().decode(Session.self, from: data)
+            }
+#endif
         }
         if let session, session.expiresAt > Date().timeIntervalSince1970 + 60 { return session }
         if let signIn { return try await signIn.value }
+        if let blockedSignIn, blockedSignIn.until > Date() { throw blockedSignIn.error }
 
         let refreshToken = session?.refreshToken
         let task = Task { () throws -> Session in
             let path = refreshToken == nil ? "/auth/v1/signup" : "/auth/v1/token?grant_type=refresh_token"
             let body = try JSONSerialization.data(withJSONObject: refreshToken.map { ["refresh_token": $0] } ?? [:])
-            let data = try await request(path, method: "POST", body: body)
-            let next = try JSONDecoder().decode(Session.self, from: data)
-            let values = [kSecValueData as String: try JSONEncoder().encode(next)]
-            let update = SecItemUpdate(credential as CFDictionary, values as CFDictionary)
-            if update == errSecItemNotFound {
-                let item = credential.merging(values) { _, new in new }
-                guard SecItemAdd(item as CFDictionary, nil) == errSecSuccess else {
-                    throw URLError(.cannotWriteToFile)
-                }
-            } else if update != errSecSuccess {
-                throw URLError(.cannotWriteToFile)
+            let data: Data
+            do {
+                data = try await request(path, method: "POST", body: body)
+            } catch let error as HTTPError where error.status == 429 {
+                blockedSignIn = (Date().addingTimeInterval(max(error.retryAfter ?? 120, 15)), error)
+                throw error
             }
+            let next = try JSONDecoder().decode(Session.self, from: data)
             session = next
+            let dataToSave = try JSONEncoder().encode(next)
+            let values = [kSecValueData as String: dataToSave]
+            let update = SecItemUpdate(credential as CFDictionary, values as CFDictionary)
+            let status: OSStatus
+            if update == errSecItemNotFound {
+                status = SecItemAdd(credential.merging(values) { _, new in new } as CFDictionary, nil)
+            } else {
+                status = update
+            }
+            if status != errSecSuccess {
+#if targetEnvironment(simulator)
+                // Unsigned simulator builds can lack a Keychain access group.
+                UserDefaults.standard.set(dataToSave, forKey: "CurioSimulatorCloudSession")
+#else
+                throw URLError(.cannotWriteToFile)
+#endif
+            }
             return next
         }
         signIn = task
@@ -205,8 +241,11 @@ final class CurioCloud {
         if let token { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
         if body != nil { request.setValue(type, forHTTPHeaderField: "Content-Type") }
         let (data, response) = try await URLSession.shared.data(for: request)
-        guard let status = (response as? HTTPURLResponse)?.statusCode else { throw URLError(.badServerResponse) }
-        guard (200..<300).contains(status) else { throw HTTPError(status: status, body: data) }
+        guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
+        guard (200..<300).contains(http.statusCode) else {
+            throw HTTPError(status: http.statusCode, body: data,
+                            retryAfter: http.value(forHTTPHeaderField: "Retry-After").flatMap { TimeInterval($0) })
+        }
         return data
     }
 }

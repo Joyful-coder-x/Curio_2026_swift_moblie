@@ -204,3 +204,7 @@ Compared local Git status and history with GitHub's live main ref. No external r
 ### 2026-12-04 — Distinguish iPhone integration from two-phone testing
 
 No external references used. Checked [Swift persistence](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>), [backend implementation scope](supabase/README.md) and the [current decision](README.md).
+
+### 2026-12-04 — Connect the iPhone app to the Supabase test project
+
+Supabase [anonymous Auth](https://supabase.com/docs/guides/auth/auth-anonymous), [Storage access control](https://supabase.com/docs/guides/storage/security/access-control), [changelog](https://supabase.com/changelog.md), and the installed Supabase/Postgres skills informed anonymous sessions, immutable upload paths, trusted writes and conflict checks. Internal evidence: [Swift cloud client](<prototype/round1/cuiro round1/cuiro round1/CurioCloud.swift>), [phone-sync migration](supabase/migrations/20261204142627_curio_phone_sync.sql), [HTTP integration runner](supabase/tests/phone_sync.py), and [local database regression runner](supabase/tests/initial_backend.py). No third-party code was copied.

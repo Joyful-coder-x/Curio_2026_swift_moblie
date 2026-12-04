@@ -1,6 +1,6 @@
 # Curio Supabase local development
 
-The first migration implements the data model and the database-side join, deadline and read boundaries. See the [schema specification](../docs/backend/Curio_Supabase_Schema_2026-12-03.md). The iOS integration, upload verification endpoint, edit RPC, feed RPCs and rendering worker are follow-up implementation.
+The first migration implements the data model and the database-side join, deadline and read boundaries. The second adds anonymous test profiles, a public-invitation feed, authenticated photo uploads, publish/join RPCs, and revision-checked canvas edits. Both are deployed to the designated Curio test project. See the [schema specification](../docs/backend/Curio_Supabase_Schema_2026-12-03.md).
 
 ## Start locally
 
@@ -24,3 +24,17 @@ The native runtime downloads a bundled `psql` under its local PostgreSQL cache. 
 ## Hosted test rollout
 
 Use a separately identified Supabase test project and authorized scoped account. Verify the linked project reference and preview pending migrations before applying. Apply the migration only, then verify the remote migration history and repeat the focused checks with real test Auth sessions and HTTP downloads. The local runner is intentionally local-only. It does not provision hosted users.
+
+## Test app scope
+
+Normal launch connects to the hosted Curio test project with a public client key. Each device preserves its anonymous session in Keychain. The app polls every three seconds while its root view is active and loads the interior of the open member journal. Pass `-CurioLocalDemo` as an Xcode launch argument to use the earlier on-device fixtures and saved files.
+
+The cloud test covers public invitations. Private invites, configured tester personas and follow management, adjacent photo layer moves, server-rendered cover collages, archive file rendering/export and TestFlight distribution are separate implementation work. After the deadline members can still read the stored journal.
+
+To exercise real Auth, REST and Storage locally, enable anonymous Auth in the local stack and run:
+
+```sh
+CURIO_TEST_PUBLISHABLE_KEY=<local-publishable-key> python3 supabase/tests/phone_sync.py /path/to/fixture.jpg
+```
+
+For the physical acceptance test, run the same connected Xcode build on two iPhones. On phone A publish a photo invitation. On phone B open Discover, wait for that invitation, and join with a second photo. Open the journal on both, add a mark on A and a different mark on B, and check both marks and both photos after a refresh interval. Test an unjoined account separately to check that it sees the invitation cover.

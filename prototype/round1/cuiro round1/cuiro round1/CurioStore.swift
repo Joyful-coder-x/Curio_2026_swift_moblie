@@ -201,6 +201,7 @@ final class CurioStore {
     private var cloudFollowing: Set<String> = []
     private var revisions: [String: [UUID: Int]] = [:]
     private var refreshing = false
+    private var reportedSyncError = false
     private var syncGeneration = 0
     private var pendingEdits = 0
     private var editQueue: Task<Void, Never>?
@@ -273,9 +274,13 @@ final class CurioStore {
             cloudFollowing = Set(feed.entries.filter(\.following).map(\.creator))
             threads = updated
             cloudOnline = true
+            reportedSyncError = false
         } catch {
             guard !Task.isCancelled else { return }
-            if cloudOnline || notice == nil { notice = error.localizedDescription }
+            if !reportedSyncError {
+                notice = error.localizedDescription
+                reportedSyncError = true
+            }
             cloudOnline = false
         }
     }

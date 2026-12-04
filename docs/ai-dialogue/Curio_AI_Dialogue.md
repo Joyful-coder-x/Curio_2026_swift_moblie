@@ -1477,3 +1477,20 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 > Phone app to Supabase is still pending. is this something to fix or are you talking about testing multi
 
 **Assistant response summary (English):** Checked the Swift store and backend notes and confirmed that cloud integration requires implementation before two-phone testing.
+
+### 2026-12-04 — Connect the iPhone app to the Supabase test project
+
+**User instruction (verbatim)**
+> do that
+
+**Assistant response summary (English):** Connected the Swift app to the hosted test project, deployed the phone-sync migration and verified shared flows with independent test sessions.
+
+**User instruction (verbatim)**
+> contiune
+
+**Assistant response summary (English):** Continued the app build, deployment and end-to-end testing.
+
+**User instruction (verbatim)**
+> in chinese quick updata what are you doing and conitiune what you are doing
+
+**Assistant response summary (English):** Gave a brief progress update in Chinese and continued verification and repository records.

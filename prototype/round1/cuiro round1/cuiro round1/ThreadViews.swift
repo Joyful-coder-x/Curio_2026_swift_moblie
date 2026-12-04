@@ -340,7 +340,13 @@ struct ThreadSummary: View {
             HStack {
                 Label("\(thread.participantCount)/9 people", systemImage: "person.2.fill")
                 Spacer()
-                Label(thread.isExpired ? "Saved" : "10 min round", systemImage: "clock.fill")
+                if thread.isExpired {
+                    Label("Saved", systemImage: "clock.fill")
+                } else if store.usesCloud {
+                    Label("1 hour round", systemImage: "clock.fill")
+                } else {
+                    Label("10 min round", systemImage: "clock.fill")
+                }
             }
             .font(.curio(.subheadline).weight(.semibold))
         }
