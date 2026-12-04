@@ -1132,3 +1132,21 @@ Attachment: Photo 1.jpg, an iPhone screenshot showing yellow ink cut off at the 
 **User request summary (English):** Try three unlabeled Home marks again.
 
 **Assistant response summary (English):** Produced a fresh comparison using pencil, hatching and dots.
+
+### 2026-12-03 — Add photo layer controls
+
+**User instruction (verbatim)**
+> 照片的前后位置，就是 back and forward的可以帮我增加一下，可以让它就是 move back, move forward
+
+**User request summary (English):** Add actions to move a photo backward or forward in the journal’s layer order.
+
+**Assistant response summary (English):** Added owner-only one-layer photo moves with a shared rendering order and local persistence, and verified an Xcode simulator build.
+
+### 2026-12-03 — Check the photo resize handle
+
+**User instruction (verbatim)**
+> 然后现在这个照片的缩放是只能靠右下角那个方块吗？
+
+**User request summary (English):** Confirm whether a photo can currently be resized only with the lower-right square handle.
+
+**Assistant response summary (English):** Verified in the photo editor that the lower-right square is the only resize input and that the top circle is reserved for rotation.

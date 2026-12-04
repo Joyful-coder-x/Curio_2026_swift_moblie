@@ -79,3 +79,7 @@ Xcode simulator compilation passed. Interactive iPhone checks remain open.
 - Immediately after publishing, while the creator is still the only member, draw across the photo edge and into the margins and bottom of the visible paper. Place a sticker and text box outside the photo area. Repeat after the first join and compare the editable area.
 - Insert one Paper note and one Tape note. Verify the opaque paper and translucent torn-ended tape are distinct, then change font, size, bold, italics, underline, text color and fill. Use Select → Format on an owned note and reopen the journal to check persistence. Check that another member cannot format it.
 - Insert a shape with a custom fill, then select the shape and change its fill again. Select an elongated sticker, check that its blue box follows the fitted image, and drag the resize and rotation handles. Pinch and turn together, then reopen the journal and verify both values persist.
+
+### Photo stacking order
+
+Simulator compilation passed. On iPhone, place two overlapping decorations on a photo, select the photo as its owner, and move it forward twice and back twice. Check that each press moves one layer and that the photo’s center, scale, and angle remain fixed. Cover the photo completely and reselect it with the photo icon on the Select toolbar. Close and reopen the journal to check paint-order persistence, and verify that a second member cannot reorder the first member’s photo.

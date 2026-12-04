@@ -16,7 +16,7 @@ This section supersedes conflicting earlier wording in this document.
 - Photo anchors are fixed: no horizontal/vertical dragging; owner may rotate and add frame/overlay decoration. No replacement, recrop, filters or pixel-content changes. Scaling has not been approved.
 - Contributors, including the creator, can add freehand ink and solid-color square or rectangular decorations. The botanical sticker collection uses transparent, white-edged plant silhouettes with softly aged colors.
 - Owners may resize their placed stickers, including finalized text stickers. Resizing preserves the artwork, text, style and original insertion order and auto-saves the instance scale.
-- No user-facing layer controls. New elements appear above older elements by immutable insertion order. Moving/rotating an existing element must NOT bring it forward, change creation time or reinsert it as a new element. Internal paint order is still required to render overlaps.
+- New decorations appear in insertion order. The photo owner can explicitly move a selected photo one layer back or forward. Dragging or rotating an existing element preserves its layer order and creation time. Internal paint order determines overlaps.
 - Noncontributors see ONLY styled invitation cover, not journal interior through the app. Contributors may save/share an image or PDF so an external recipient can view a read-only copy. Export does not grant in-app membership/edit rights.
 - Nine contributors including creator; one photo each are confirmed.
 - Text creation: choose a sticker style → compose → finish → immutable sticker content/style. It may then move, rotate or resize; no text/font/style replacement. Exact finalization affordance and autosave of unfinished draft are still to specify.
@@ -37,7 +37,7 @@ This section supersedes conflicting earlier wording in this document.
 ### Additional acceptance cases (NOT RUN)
 J13: ninth contributor appends downward without shifting existing contribution anchors/attached decoration; tenth cannot join.
 J14: photo drag is disabled, rotation permitted to owner; no recrop/filter/content replacement.
-J15: moving/rotating an old sticker preserves immutable paint order; cross-user accepted ordering uses stable server sequence, not client wall-clock timestamps.
+J15: moving/rotating an old sticker preserves its current paint order; cross-user accepted ordering uses stable server sequence, not client wall-clock timestamps.
 J16: creator cannot modify anyone else's element; own overlay may visually cover another person's content without mutating it.
 J17: after Done, the wording and Paper/Tape/Label backing style stay fixed; the author can change typography and text or fill color, and move, rotate, or resize the text box. Cancelled/private drafts never appear as accepted stickers.
 J18: nonmember cannot read interior records/media; contributor export yields read-only copy and grants no app rights.

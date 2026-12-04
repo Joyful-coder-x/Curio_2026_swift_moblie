@@ -22,6 +22,21 @@ struct JournalMark: Codable, Identifiable {
     var usesPageCoordinates: Bool? = nil
     var noteFormat: JournalNoteFormat? = nil
 
+    var isPhotoLayer: Bool {
+        if case .note(_, "photo-layer", _) = art { return true }
+        return false
+    }
+
+    var isPhotoProperty: Bool {
+        guard case .note(_, let style, _) = art else { return false }
+        return isPhotoLayer || style == "photo-rotation" || style == "photo-scale"
+    }
+
+    static func photoLayer(_ photo: CurioPhoto) -> JournalMark {
+        JournalMark(id: photo.id, photoOwner: photo.userID, author: photo.userID,
+                    art: .note(text: "", style: "photo-layer", rect: .zero))
+    }
+
     var effectiveOffset: CGSize {
         CGSize(width: offsetX ?? 0, height: offsetY ?? 0)
     }
@@ -122,6 +137,14 @@ enum PaintMode: String, CaseIterable, Identifiable {
     }
 }
 
+private struct JournalPhotoBounds: PreferenceKey {
+    static let defaultValue: [UUID: Anchor<CGRect>] = [:]
+
+    static func reduce(value: inout [UUID: Anchor<CGRect>], nextValue: () -> [UUID: Anchor<CGRect>]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, newest in newest })
+    }
+}
+
 struct JournalArtView: View {
     let store: CurioStore
     let threadID: String
@@ -150,7 +173,7 @@ struct JournalArtView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 22) {
                         JournalPageHeader(store: store, thread: thread)
-                        photoSpine(thread: thread, editable: editable)
+                        photoSpine(thread: thread)
                         if !editable {
                             Text("This saved journal is read-only.")
                                 .font(.footnote)
@@ -167,9 +190,9 @@ struct JournalArtView: View {
                     .background {
                         JournalPaperBackground(appearance: thread.appearance)
                     }
-                    .overlay {
+                    .overlayPreferenceValue(JournalPhotoBounds.self) { bounds in
                         GeometryReader { geometry in
-                            pageArtwork(thread: thread, editable: editable, size: geometry.size)
+                            pageArtwork(thread: thread, editable: editable, geometry: geometry, photoBounds: bounds)
                         }
                     }
                 }
@@ -204,6 +227,12 @@ struct JournalArtView: View {
                             noteStyle: $noteStyle,
                             stickerChoices: thread.appearance.themeID.stickerChoices,
                             selectedMark: selectedMark(in: thread),
+                            photoSelected: selectedPhotoOwner == store.selectedUserID && selectedMarkID == nil && mode == .browse,
+                            onMovePhoto: { store.moveOwnPhotoLayer(threadID: thread.id, forward: $0) },
+                            onSelectPhoto: {
+                                selectedPhotoOwner = store.selectedUserID
+                                selectedMarkID = nil
+                            },
                             onAddNote: beginNote,
                             onEditNote: editSelectedNote,
                             onDelete: deleteSelectedMark,
@@ -248,11 +277,11 @@ struct JournalArtView: View {
     }
 
     @ViewBuilder
-    private func photoSpine(thread: CurioThread, editable: Bool) -> some View {
+    private func photoSpine(thread: CurioThread) -> some View {
         if thread.appearance.layoutID == .twoColumn {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], alignment: .leading, spacing: 18) {
                 ForEach(thread.photos) { photo in
-                    photoSection(photo, thread: thread, editable: editable)
+                    photoSlot(photo)
                         .id(photo.id)
                 }
             }
@@ -261,7 +290,7 @@ struct JournalArtView: View {
                 ForEach(Array(thread.photos.enumerated()), id: \.element.id) { index, photo in
                     HStack {
                         if leadingSpacer(for: index, appearance: thread.appearance) { Spacer(minLength: 42) }
-                        photoSection(photo, thread: thread, editable: editable)
+                        photoSlot(photo)
                             .frame(maxWidth: index == 0 ? .infinity : 310)
                         if !leadingSpacer(for: index, appearance: thread.appearance) { Spacer(minLength: index == 0 ? 0 : 42) }
                     }
@@ -271,60 +300,57 @@ struct JournalArtView: View {
         }
     }
 
-    private func photoSection(
-        _ photo: CurioPhoto,
-        thread: CurioThread,
-        editable: Bool
-    ) -> some View {
-        artboard(photo, thread: thread, editable: editable)
-        .onTapGesture {
-            guard editable else { return }
-            if selectedPhotoOwner != photo.userID {
+    private func photoSlot(_ photo: CurioPhoto) -> some View {
+        Color.clear
+            .aspectRatio(1, contentMode: .fit)
+            .anchorPreference(key: JournalPhotoBounds.self, value: .bounds) { [photo.id: $0] }
+            .allowsHitTesting(false)
+    }
+
+    private func photoEditor(_ photo: CurioPhoto, side: CGFloat, editable: Bool) -> some View {
+        let canEdit = editable && mode == .browse && photo.userID == store.selectedUserID
+        return JournalPhotoEditor(
+            photo: photo,
+            contributor: store.name(for: photo.userID),
+            side: side,
+            scale: photoScale(for: photo, threadID: threadID),
+            rotation: photoRotation(for: photo, threadID: threadID),
+            isSelected: canEdit && selectedPhotoOwner == photo.userID && selectedMarkID == nil,
+            canEdit: canEdit,
+            onSelect: {
+                selectedPhotoOwner = photo.userID
                 selectedMarkID = nil
+            },
+            onTransform: { scale, rotation in
+                savePhotoTransform(photo, scale: scale, rotation: rotation, threadID: threadID)
             }
-            selectedPhotoOwner = photo.userID
-            resetTransientState()
-        }
+        )
     }
 
-    private func artboard(_ photo: CurioPhoto, thread: CurioThread, editable: Bool) -> some View {
-        GeometryReader { geometry in
-            let side = geometry.size.width
-            let selected = selectedPhotoOwner == photo.userID
-            JournalPhotoEditor(
-                photo: photo,
-                contributor: store.name(for: photo.userID),
-                side: side,
-                scale: photoScale(for: photo, threadID: threadID),
-                rotation: photoRotation(for: photo, threadID: threadID),
-                isSelected: editable && selected && mode == .browse && selectedMarkID == nil && photo.userID == store.selectedUserID,
-                canEdit: editable && mode == .browse && photo.userID == store.selectedUserID,
-                onSelect: {
-                    selectedPhotoOwner = photo.userID
-                    selectedMarkID = nil
-                    mode = .browse
-                },
-                onTransform: { scale, rotation in
-                    savePhotoTransform(photo, scale: scale, rotation: rotation, threadID: thread.id)
-                }
-            ) {
-                ForEach(store.journalMarks[threadID, default: []].filter {
-                    $0.photoOwner == photo.userID && $0.usesPageCoordinates != true && !isPhotoProperty($0)
-                }) { mark in
-                    markView(mark, width: side, editable: editable)
-                }
-            }
-        }
-        .aspectRatio(1, contentMode: .fit)
-    }
-
-    private func pageArtwork(thread: CurioThread, editable: Bool, size: CGSize) -> some View {
+    private func pageArtwork(
+        thread: CurioThread, editable: Bool, geometry: GeometryProxy, photoBounds: [UUID: Anchor<CGRect>]
+    ) -> some View {
         let inkID = activeInk
+        let size = geometry.size
+        let photosByOwner = Dictionary(uniqueKeysWithValues: thread.photos.map { ($0.userID, $0) })
         return ZStack(alignment: .topLeading) {
-            ForEach(store.journalMarks[thread.id, default: []].filter {
-                $0.usesPageCoordinates == true && !(editable && mode == .ink && $0.id == inkID)
-            }) { mark in
-                markView(mark, width: size.width, pageHeight: size.height, editable: editable)
+            ForEach(store.journalLayers(for: thread)) { mark in
+                if mark.isPhotoLayer {
+                    if let photo = photosByOwner[mark.photoOwner], let anchor = photoBounds[photo.id] {
+                        let frame = geometry[anchor]
+                        photoEditor(photo, side: frame.width, editable: editable)
+                            .position(x: frame.midX, y: frame.midY)
+                    }
+                } else if mark.usesPageCoordinates == true {
+                    if !(editable && mode == .ink && mark.id == inkID) {
+                        markView(mark, width: size.width, pageHeight: size.height, editable: editable)
+                    }
+                } else if let photo = photosByOwner[mark.photoOwner], let anchor = photoBounds[photo.id] {
+                    let frame = geometry[anchor]
+                    markView(mark, width: frame.width, editable: editable)
+                        .clipped()
+                        .position(x: frame.midX, y: frame.midY)
+                }
             }
 
             if editable, size.width > 0, let firstPhoto = thread.photos.first {
@@ -525,11 +551,6 @@ struct JournalArtView: View {
         return store.journalMarks[thread.id, default: []].first { $0.id == selectedMarkID }
     }
 
-    private func isPhotoProperty(_ mark: JournalMark) -> Bool {
-        guard case .note(_, let style, _) = mark.art else { return false }
-        return style == "photo-rotation" || style == "photo-scale"
-    }
-
     private func deleteSelectedMark() {
         guard let selectedMarkID else { return }
         store.deleteMark(id: selectedMarkID, threadID: threadID)
@@ -697,6 +718,9 @@ struct JournalToolShelf: View {
     @Binding var noteStyle: String
     let stickerChoices: [JournalStickerChoice]
     let selectedMark: JournalMark?
+    let photoSelected: Bool
+    let onMovePhoto: (Bool) -> Void
+    let onSelectPhoto: () -> Void
     let onAddNote: () -> Void
     let onEditNote: () -> Void
     let onDelete: () -> Void
@@ -732,7 +756,15 @@ struct JournalToolShelf: View {
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(mode == .ink ? .isSelected : [])
 
-                Spacer()
+                Spacer(minLength: 0)
+                if mode == .browse && !photoSelected {
+                    Button(action: onSelectPhoto) {
+                        Label("Select my photo", systemImage: "photo")
+                            .labelStyle(.iconOnly)
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                }
             }
             .padding(.horizontal)
 
@@ -761,6 +793,16 @@ struct JournalToolShelf: View {
                 Text("Drag to move · drag a blue corner to resize · drag the top circle to rotate")
                     .font(.caption2)
                     .foregroundStyle(Color.curioSecondary)
+            }
+
+            if photoSelected {
+                HStack(spacing: 16) {
+                    Button("Move Back", systemImage: "square.2.layers.3d.bottom.filled") { onMovePhoto(false) }
+                    Button("Move Forward", systemImage: "square.2.layers.3d.top.filled") { onMovePhoto(true) }
+                    Spacer()
+                }
+                .font(.caption)
+                .padding(.horizontal)
             }
 
             if mode == .square || mode == .rectangle {
@@ -825,7 +867,7 @@ struct JournalToolShelf: View {
 
 }
 
-struct JournalPhotoEditor<Artwork: View>: View {
+struct JournalPhotoEditor: View {
     let photo: CurioPhoto
     let contributor: String
     let side: CGFloat
@@ -835,7 +877,6 @@ struct JournalPhotoEditor<Artwork: View>: View {
     let canEdit: Bool
     let onSelect: () -> Void
     let onTransform: (CGFloat, Angle) -> Void
-    @ViewBuilder let artwork: () -> Artwork
     @GestureState private var liveScale: CGFloat?
     @GestureState private var liveRotation = Angle.zero
 
@@ -854,10 +895,6 @@ struct JournalPhotoEditor<Artwork: View>: View {
                 .rotationEffect(displayedRotation)
                 .allowsHitTesting(canEdit)
                 .onTapGesture(perform: onSelect)
-
-            ZStack { artwork() }
-                .frame(width: side, height: side)
-                .clipped()
 
             if isSelected {
                 selectionControls(scale: displayedScale)

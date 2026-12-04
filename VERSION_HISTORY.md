@@ -27,3 +27,7 @@ Documentation-only source review. Confirmed four picker entries per theme and tw
 ### 2026-12-03 — Pencil Home silhouette study
 
 External study of three graphite Home silhouettes. No native build or small-size test.
+
+### 2026-12-03 — Photo layer controls and resize check
+
+Added owner-only Move Back and Move Forward actions to the native journal. Photos and decorations share a paint order, and each photo move swaps one layer while leaving the photo’s position and transform intact. A toolbar shortcut selects the owner’s photo if another layer covers it. The order is saved locally. Xcode simulator compilation passed; visual stacking and persistence still need an iPhone retest. Source review confirmed that only the lower-right square handles photo resizing. [References](SOURCES.md#2026-12-03--photo-layer-controls-and-resize-check) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--add-photo-layer-controls).

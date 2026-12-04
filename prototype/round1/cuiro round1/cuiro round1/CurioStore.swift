@@ -228,6 +228,33 @@ final class CurioStore {
         }
     }
 
+    func journalLayers(for thread: CurioThread) -> [JournalMark] {
+        let marks = journalMarks[thread.id, default: []]
+        let placedPhotoIDs = Set(marks.filter(\.isPhotoLayer).map(\.id))
+        let unplacedPhotos = thread.photos.filter { !placedPhotoIDs.contains($0.id) }
+        let layers = marks.filter { !$0.isPhotoProperty || $0.isPhotoLayer }
+        let defaultPhotos = unplacedPhotos.map(JournalMark.photoLayer)
+        // Older journals rendered photo-local decorations below all page decorations.
+        if placedPhotoIDs.isEmpty {
+            return defaultPhotos + layers.filter { $0.usesPageCoordinates != true }
+                + layers.filter { $0.usesPageCoordinates == true }
+        }
+        return defaultPhotos + layers
+    }
+
+    func moveOwnPhotoLayer(threadID: String, forward: Bool) {
+        guard let thread = thread(id: threadID), !thread.isExpired,
+              let photo = thread.photos.first(where: { $0.userID == selectedUserID }) else { return }
+        var layers = journalLayers(for: thread)
+        guard let index = layers.firstIndex(where: { $0.id == photo.id }) else { return }
+        let destination = index + (forward ? 1 : -1)
+        guard layers.indices.contains(destination) else { return }
+        layers.swapAt(index, destination)
+
+        let photoProperties = journalMarks[threadID, default: []].filter { $0.isPhotoProperty && !$0.isPhotoLayer }
+        writeUpdatedMarks(photoProperties + layers, threadID: threadID)
+    }
+
     func deleteMark(id: UUID, threadID: String) {
         mutateOwnedMark(id: id, threadID: threadID) { marks, index in
             marks.remove(at: index)
@@ -256,6 +283,10 @@ final class CurioStore {
               let index = marks.firstIndex(where: { $0.id == id }),
               marks[index].author == selectedUserID else { return }
         mutation(&marks, index)
+        writeUpdatedMarks(marks, threadID: threadID)
+    }
+
+    private func writeUpdatedMarks(_ marks: [JournalMark], threadID: String) {
         var updated = journalMarks
         updated[threadID] = marks
         do {
