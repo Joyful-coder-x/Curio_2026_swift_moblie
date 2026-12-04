@@ -1463,3 +1463,10 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 > are you fully commit?
 
 **Assistant response summary (English):** Verified the migration and hosted deployment records are in main and found one remaining local Xcode workspace UI-state modification.
+
+### 2026-12-04 — Check whether main is current
+
+**User instruction (verbatim)**
+> are you fully commit? is main the newest version?
+
+**Assistant response summary (English):** Verified that local main and GitHub main matched at a51f09c before logging the check, with only Xcode’s per-user workspace state modified locally.
