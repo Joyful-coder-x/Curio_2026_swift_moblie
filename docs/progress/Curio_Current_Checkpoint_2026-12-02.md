@@ -1,4 +1,6 @@
 # Curio current checkpoint — 2026-12-02
+
+Historical snapshot at the revision named below. For subsequent implementation, tests and pending work see [version history](../../VERSION_HISTORY.md).
 Scope: ONLY Joyful-coder-x/Curio_2026_swift_moblie. Curio is a photo-invitation/shared-journal app, not an Android vocabulary migration. No other repository is to be changed or deleted by this task.
 
 ## Evidence baseline

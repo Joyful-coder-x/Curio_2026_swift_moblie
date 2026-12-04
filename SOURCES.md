@@ -1,6 +1,6 @@
 # CURIO sources and version history
 
-This register covers CURIO through 3 December 2026, based on main at `79d91f5`, the project’s existing manifests and the design-session records. “Used” below names a specific output. Design trials outside Xcode and tools evaluated for later use are identified separately. The [project dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md) preserves the original requests. The version table below connects decisions to implementation evidence.
+The initial catalog covered CURIO through 3 December 2026, based on main at `79d91f5`, the project’s existing manifests and the design-session records. “Used” below names a specific output. Design trials outside Xcode and tools evaluated for later use are identified separately. The [project dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md) preserves the original requests. The version table below connects decisions to implementation evidence.
 
 ## Skills and tools actually used
 
@@ -55,4 +55,14 @@ This register covers CURIO through 3 December 2026, based on main at `79d91f5`, 
 | Native editor iterations | [Slides-style controls, a48d595](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/a48d595), [transform anchors, 4a35344](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/4a35344), [iPhone feedback, 64b467b](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/64b467b) and [scrolling and captions, 06102f5](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/06102f5) document changes after the original build. |
 | Navigation and logo studies | [Animated Home](https://chatgpt.com/library?file_id=libfile_44c69a14fa3c8191bb2b64f43ed79236&account_id=personal), [pencil Home](https://chatgpt.com/library?file_id=libfile_567b1cfbec74819187f9ffe39e31ba96&account_id=personal), and [three icon-only concepts](https://chatgpt.com/library?file_id=libfile_e26d7740345081919021a40d4bb32440&account_id=personal) trace the move from an isometric button to a graphic mark. They are external studies. |
 
-For the next version, record the upstream URL and revision, the artifact or feature that used it, and whether it was researched, prototyped, or shipped. Add the matching decision to the [canonical dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md).
+See the [canonical version history](VERSION_HISTORY.md) for subsequent updates.
+
+## Reference use by change
+
+### 2026-12-03 — Back swipe and full-paper editing (backfill)
+
+Commits 31de901 and 7c00f00 cite owner iPhone feedback, JournalArt.swift and the [Round Two acceptance record](docs/testing/Curio_Round_2_Journal_Acceptance_2026-12-03.md). The dialogue records a screenshot for the full-paper issue. Additional external references were not recorded for these historical changes.
+
+### 2026-12-03 — Repository records audit
+
+No external references used. Compared tracked Markdown, Git history through 7c00f00, native editor/store code, the [implementation checkpoint](docs/progress/Curio_Round_2_Implementation_2026-12-03.md), [acceptance evidence](docs/testing/Curio_Round_2_Journal_Acceptance_2026-12-03.md) and root/archived dialogues to reconcile status. [Version entry](VERSION_HISTORY.md#2026-12-03--repository-records-audit) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--repository-records-audit).

@@ -1,5 +1,7 @@
 # Curio — AI dialogue record
 
+Canonical destination for new CURIO interactions. Earlier Xcode requests and assistant summaries, including records unique to that session, remain part of the project dialogue via the [Round One transcript](<../../prototype/round1/cuiro round1/docs/ai-dialogue/Curio_AI_Dialogue.md>) and [progress archive](<../../prototype/round1/cuiro round1/docs/ai-dialogue/Curio_Progress_Dialogue.md>).
+
 ## Scope and attribution
 This record covers only Curio-related discussion visible in the current chat, including later design iterations and the ongoing instruction log. User quotations preserve original wording, spelling and punctuation; excerpts are explicitly identified. Assistant responses are summaries, not verbatim transcripts. Uploaded proposal documents are source materials, not user dialogue. No earlier conversations have been reconstructed.
 
@@ -1051,3 +1053,12 @@ Attachment: Photo 1.jpg, an iPhone screenshot showing yellow ink cut off at the 
 **User request summary (English):** Record all of the work so far in the repository’s AI dialogue.
 
 **Assistant response summary (English):** Checked the earlier iPhone feedback entries in this dialogue and added this request and the full-page canvas fix, with the device retest recorded in the acceptance checklist.
+
+### 2026-12-03 — Repository records audit
+
+**User instruction (verbatim)**
+> 你帮我统一扫一遍现在就是这个 repository里面的所有的规则呀，然后 dialogue呀什么的，有没有冲突？就比如说就是版本是不是都是最新的？有没有哪里没有被更新到？然后现在就是AI的规则明不明确？就是每当我和AI对话的时候，AI在这个 repository里做改动的情况下，都应该在 source里dialog它用了哪些 reference等。然后应该在 version history里去做这个 update。然后在 project dialect里做我和你的 conversation的 update
+
+**User request summary (English):** Audit the repository for conflicting or stale instructions and require reference, version and dialogue records whenever AI changes the project.
+
+**Assistant response summary (English):** Reconciled current and historical entry points, recorded the latest native fixes and unresolved layer-order question, and established a three-record workflow. Documentation-only audit; no native tests rerun. [Sources](../../SOURCES.md#reference-use-by-change) · [Version entry](../../VERSION_HISTORY.md#2026-12-03--repository-records-audit).

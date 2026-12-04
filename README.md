@@ -1,14 +1,10 @@
 # Curio
 
-## Current product direction — December 3, 2026
+## Current native app
 
-Curio is evolving into a photo-entry, template-based collaborative journal: chronological photos, freeform text/doodles and style-matching decorations, frozen at a server-enforced deadline. Three templates are approved as the starting scope. Standalone chat and mandatory nine-grid layout are superseded for future work. The joining/editing phase duration, page model and collaboration permissions remain open.
+CURIO is a photo-led collaborative journal. The SwiftUI target under the Round One project directory now runs the Round Two journal. Members see a growing paper canvas; visitors see an invitation cover. Three native themes and local on-device saves are implemented. A fourth theme was explored in a browser prototype. Firebase cross-device sync and server-enforced expiry still require end-to-end verification. The final join/edit timing split and Inbox direction remain open.
 
-- [Confirmed rules, timing TODO and implementation questions](docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md)
-- [Current product/implementation progress](docs/progress/Curio_Product_Checkpoint_2026-12-03.md)
-- [Canva / Slides / Photoshop research and storage analysis](docs/research/Curio_Coediting_Research_2026-12-03.md)
-
-**Implementation distinction:** the runnable Round One prototype below still contains the older local chat/photo-journal workflow. This documentation update does not implement the new canvas. Earlier chat/nine-grid requirements below are historical wherever they conflict with the December 3 decision record.
+[AI rules](AGENTS.md) · [Version history](VERSION_HISTORY.md) · [Reference register](SOURCES.md) · [Project dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md) · [Current implementation](docs/progress/Curio_Round_2_Implementation_2026-12-03.md) · [Product decisions](docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md)
 
 ## Earlier Round One reference and implementation
 
@@ -29,7 +25,7 @@ The original documents retain the previous working name Match Me. The current na
 
 ## Planned features
 
-These are proposed features, not completed functionality. The first test focuses on one invitation → reply → journal exchange. Curio is the selected project. See the [current thread and journal rules](docs/design/Curio_Design_One_Pagers.md).
+These are proposed features, not completed functionality. The first test focuses on one invitation → reply → journal exchange. Curio is the selected project. See the [Round One thread and journal rules](docs/design/Curio_Design_One_Pagers.md).
 
 | Feature | What it does | Scope |
 |---|---|---|
@@ -63,7 +59,7 @@ Before **Friday, November 20, 2026**, build and test a small Curio feasibility p
 
 [Curio dialogue record](docs/ai-dialogue/Curio_AI_Dialogue.md) preserves original user wording and summarizes assistant responses, including naming and the visual prototype request.
 
-## Current status
+## Historical Round One status
 
 A runnable SwiftUI Round One simulator app now lives in `prototype/round1/cuiro round1`. The current local demo includes a two-column Discover feed, shared adaptive Polaroid collages, Inbox rows, Mine filters, a settings-based A–J scenario-account switcher, square photo crop/review, local thread chat and personalized saved journals. The SwiftUI target builds and the documented simulator checks cover Following, scenario fixtures, dark saved frames and retained pre-join conversation history.
 
@@ -72,7 +68,7 @@ The app still uses in-memory fixtures. Firebase packages resolve, and emulator c
 Current work is exclusively Curio. Earlier alternative-project comparison text is historical and does not define the next steps.
 
 
-## Current review and next decisions — December 2, 2026
+## Historical review and next decisions — December 2, 2026
 
 Source baseline `6e4ca64`: [code/record checkpoint](docs/progress/Curio_Current_Checkpoint_2026-12-02.md). Current code uses in-memory fixtures, not an end-to-end Firebase service. The December 1 crop fix has historical simulator evidence; physical camera remains unverified.
 

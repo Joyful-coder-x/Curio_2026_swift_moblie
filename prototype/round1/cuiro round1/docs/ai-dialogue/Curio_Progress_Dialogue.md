@@ -1,5 +1,7 @@
 # Curio Round 1 — Progress Dialogue
 
+Historical Round One archive. Preserve its unique original records here. Append new interactions to the [canonical dialogue](../../../../../docs/ai-dialogue/Curio_AI_Dialogue.md); see the [version ledger](../../../../../VERSION_HISTORY.md).
+
 ## December 3 — Collaborative journal product update
 
 [Latest progress](../../../../../docs/progress/Curio_Product_Checkpoint_2026-12-03.md) and [owner decisions / timing TODO](../../../../../docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md) now govern future work. Photos become chronological within templates; independent chat is replaced by text/doodle/sticker elements; no mandatory nine-grid. The choice between a single window and separate joining/decorating windows is deliberately OPEN. Three templates approved; free layering desired with technical safeguards still to decide.

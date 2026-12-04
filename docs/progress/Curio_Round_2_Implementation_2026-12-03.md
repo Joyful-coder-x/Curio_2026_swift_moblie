@@ -10,11 +10,13 @@
 - Members can finger-draw with PencilKit, add solid squares/rectangles, place theme stickers, and finalize notes in Paper, Tape or Label styles.
 - A contributor can transform only marks bearing that account's author ID. Photo rotation is available only to the photo owner. Expired journals are read-only.
 - Object editing now follows the Google Slides mobile model: Select, `+ Insert`, and Draw are primary actions; Insert groups Text box, Shape and Sticker; tapping one owned object exposes a blue selection treatment plus fill color, send-to-back, bring-to-front and delete actions. Drag moves, pinch resizes and two-finger rotation rotates the selected object.
-- While a journal is editable, ordinary vertical page dragging is disabled so it cannot steal square/rectangle/sticker creation gestures. A dedicated left-side scroll rail moves between photo sections; it also supports VoiceOver adjustable actions.
+- While a journal is editable, ordinary vertical page dragging is disabled so it cannot steal square/rectangle/sticker creation gestures. A dedicated left-side scroll rail scrubs the measured content height using a dedicated gutter; it also supports VoiceOver adjustable actions.
 - A selected owned object now shows a fitted blue Slides-style boundary, four corner handles and a connected top rotation handle. Dragging the object moves it, dragging the lower-right corner resizes it, and dragging the top circle rotates it; transforms persist with the same object ID.
-- Photos no longer use the surrounding white card/frame. An owner's photo behaves like a location-locked object: its blue corner and rotation handles change scale and angle, but its center cannot be dragged away; both properties persist locally and remain owner-only.
-- Resize transforms now keep the opposite top-left point fixed while the active lower-right handle moves. Rotation for photos and inserted objects uses the object's visual center rather than the full artboard center.
+- Photos have a thin white frame and a deeper contributor-name strip. An owner's photo behaves like a location-locked object: its blue corner and rotation handles change scale and angle, but its center cannot be dragged away; both properties persist locally and remain owner-only.
+- Inserted objects resize from the opposite corner; photos resize about their fixed center. Rotation for photos and inserted objects uses the object's visual center rather than the full artboard center.
 - Threads, photos, appearance snapshots, drawing data, stickers, notes, shapes and transforms persist in local Application Support files using atomic writes.
+
+- Editable journals suspend back-swipe navigation; the explicit Back button remains available. New ink, shapes and stickers use full-paper coordinates, including margins and gaps. Existing photo-relative marks remain readable. See the [follow-up acceptance record](../testing/Curio_Round_2_Journal_Acceptance_2026-12-03.md) for the reported simulator builds and pending iPhone retests.
 
 ## Verified
 

@@ -28,3 +28,16 @@ Use this compact format:
 **Assistant response summary (English):** One sentence describing the response and outcome.
 
 This note records the user's explicit ongoing preference; it does not authorize inventing conversation history or recording credentials/secrets in a public repository.
+
+## Required records for every AI repository change
+
+This root file governs the entire CURIO repository, including the Xcode project. Read the root README for the current scope. Use the latest explicit owner decision for intended behavior, current source for implemented behavior, and dated test evidence for verified behavior. If they differ, record the conflict and the evidence. A mockup, an old checklist or a passing build alone cannot settle a product decision.
+
+For every interaction, append the dialogue under the workflow above. When that interaction changes tracked files (including documentation, tests, assets or the dialogue alone), update all three records in the same change set:
+
+1. **Project conversation** — append once to `docs/ai-dialogue/Curio_AI_Dialogue.md`. Preserve the available user wording, English request summary when applicable, action/outcome, checks and outstanding issues. Redact secrets. The two Round One logs are historical records, not alternative destinations.
+2. **References used** — append a dated task entry under “Reference use by change” in `SOURCES.md`. Name each external reference, skill, copied/adapted asset or code document actually used and what it informed. Link to an existing catalog entry or upstream URL. Record the upstream revision/license when known and relevant. List internal evidence by path. If no external material was used, say so.
+3. **Version history** — append a dated entry in `VERSION_HISTORY.md` with the same date and topic, affected files or feature, change, verification and open gaps. Link the matching dialogue and sources. Label documentation-only changes and external studies explicitly. Refer to earlier commits where useful; the new entry does not need its own future commit hash.
+4. Before delivery, review the diff against the three records, check affected links, update any live status or requirement contradicted by the change, and verify the published result if authorized to push. Preserve dated evidence. These three bookkeeping edits form one task and do not generate recursive entries. Multiple requests handled together may share one version/source entry if each request is identifiable in the dialogue.
+
+A request explicitly limiting writes takes precedence. For a read-only request, do not write; if only dialogue edits are authorized, record the scope there.

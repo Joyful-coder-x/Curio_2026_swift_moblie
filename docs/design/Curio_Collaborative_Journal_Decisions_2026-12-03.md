@@ -1,8 +1,15 @@
 # Curio collaborative journal — owner decisions, 2026-12-03
-Status: product direction recorded, NOT implemented. Scope only Joyful-coder-x/Curio_2026_swift_moblie.
-This document supersedes conflicting old design/round-one requirements for FUTURE collaborative-journal work. Old code, screenshots, test passes and dialogue remain historical. Do not claim the existing app is a canvas editor.
+Current scope: product decisions for the collaborative journal. Read the [native checkpoint](../progress/Curio_Round_2_Implementation_2026-12-03.md) for delivery and [version history](../../VERSION_HISTORY.md) for later changes.
 
-## Latest owner clarification — vertical journal and immutable sticker objects
+## Later owner feedback and current interpretation
+
+- Photo owners can scale and rotate an accepted photo around its fixed center. Original image content remains immutable. Later iPhone feedback requests the thin frame and contributor name strip. Earlier questions about whether scaling is allowed and the earlier frameless presentation are superseded.
+- Use the full journal paper for new ink, shapes and stickers, including margins and gaps. The native implementation retains compatibility with earlier photo-relative marks. Behavior past the end of the current paper remains open.
+- Earlier instructions explicitly locked insertion order. The later Slides request mentions “mabe front”; native code exposes explicit Front and Back actions. Ordinary move/resize is a separate operation. Keep this discrepancy visible until the owner settles manual reordering. Do not silently remove controls or treat “maybe” as final approval.
+- Native editing includes deletion of owned decorations. The policy for deleting finalized text remains unresolved. Finalized notes have an explicit completion action; persistence of unfinished private drafts is a separate question.
+- Three named native themes exist. The fourth concrete theme remains an external study. Export is requested; these records do not establish shipped image/PDF export.
+
+## Earlier owner clarification — vertical journal and immutable sticker objects
 This section supersedes conflicting earlier wording in this document.
 - A single vertically scrolling journal grows downward as contributors join. Top: creator prompt and photo; then accepted photos in chronological order. Earlier “left-to-right” and multi-slide alternatives are superseded.
 - Only an element's owner may edit its allowed presentation; creator has NO special editing privilege after publication. Overlaying another person's content with one's own decoration IS allowed; modifying their underlying object is not.
@@ -18,7 +25,7 @@ This section supersedes conflicting earlier wording in this document.
 - Deletion is ambiguous: the owner asks for real-time add/remove generally, but has not explicitly settled whether a finalized text sticker or accepted photo can be deleted. Ask before implementing destructive deletion.
 - Infinite scroll describes navigation/growth, not literally infinite bytes. With nine photos the photo spine is finite; growth from decorations/overflow still needs precise anchoring and extent rules.
 
-### Remaining questions to ask next
+### Questions recorded before the later feedback above
 1. Can users delete their OWN finalized text/decorations, or only move/rotate? Accepted photo deletion remains prohibited under the existing immutable-photo rule unless explicitly changed.
 2. Can decorations cross contribution sections freely and extend the journal length? Anchor to photo/section to avoid viewport-dependent positions.
 3. Is text sticker “Done” an explicit button, and is unfinished typing private until that action? Auto-save can preserve drafts without publishing them.

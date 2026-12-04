@@ -1,4 +1,6 @@
 # Curio product and implementation checkpoint — 2026-12-03
+
+Historical snapshot at the revision named below. For subsequent implementation, tests and pending work see [version history](../../VERSION_HISTORY.md).
 Reviewed repository main at dd9070948c2f6600eebe8906bae7830e62c79573. Documentation update only; no build, simulator, device, database or stress tests were run in this task.
 
 ## Latest implementation evidence (separate from new product direction)

@@ -1,5 +1,7 @@
 # Curio AI Dialogue
 
+Historical Round One archive. Preserve its unique original records here. Append new interactions to the [canonical dialogue](../../../../../docs/ai-dialogue/Curio_AI_Dialogue.md); see the [version ledger](../../../../../VERSION_HISTORY.md).
+
 ### 2026-11-19 — Restore the Xcode app target
 
 **User instruction (verbatim)**

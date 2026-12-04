@@ -1,0 +1,17 @@
+# CURIO version history
+
+Append one entry per AI change set under the root [working rules](AGENTS.md). Dates use America/New_York. Earlier rows are a backfill of material milestones, not an invented sequence of release numbers. Git retains the complete commit history. The [source register](SOURCES.md) also indexes external design iterations; the [project dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md) records requests.
+
+| Date / revision | Change | Evidence and limits |
+|---|---|---|
+| Nov 2026 · Round One | Local photo-invitation prototype, original chat/grid and scenario accounts. | [Archived progress](<prototype/round1/cuiro round1/docs/ai-dialogue/Curio_Progress_Dialogue.md>). |
+| Dec 3 · bffb6eb, 9691de4 | Round Two native journal, three themes, local persistence, independent paper and pattern controls. | [Native acceptance record](docs/testing/Curio_Round_2_Journal_Acceptance_2026-12-03.md). |
+| Dec 3 · 3cebf20 through 1796191 | External design studio v1/v2, four visual themes and paper assets. | [Design artifacts](SOURCES.md#version-and-dialogue-trail). Fourth theme is a browser study. |
+| Dec 3 · a48d595 through 06102f5 | Object controls, selection handles, photo transforms, scroll gutter, white photo frames and contributor captions. | [Implementation and outstanding device checks](docs/progress/Curio_Round_2_Implementation_2026-12-03.md). |
+| Dec 3 · 2ceb035 | Compiled source register and external prototype/graphic-mark history. | Repository documentation and relative links checked. |
+| Dec 3 · 31de901 | Suspended interactive back swipes during editing. Explicit Back remains available. | Simulator build reported; near-edge gesture retest on iPhone pending. |
+| Dec 3 · 7c00f00 | Extended ink, shapes and stickers across the paper, retaining legacy photo-relative marks. | Simulator build reported; cross-section stroke, margin placement and relaunch retests pending. |
+
+### 2026-12-03 — Repository records audit
+
+Reconciled README, AGENTS, owner decisions, checkpoints and historical dialogue entry points against main at 7c00f00. Introduced a single version ledger and linked per-change source use. Compared tracked rule and dialogue documents, commit history, Swift and recorded acceptance results; checked local Markdown targets. Documentation changes only. Manual layer reordering remains a product question. Cross-device enforcement and the latest iPhone gesture retests remain unverified. [References](SOURCES.md#reference-use-by-change) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--repository-records-audit).
