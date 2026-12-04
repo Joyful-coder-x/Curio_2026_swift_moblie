@@ -797,3 +797,12 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Identify project management, UI/UX, and data management skills.
 
 **Assistant response summary (English):** Checked published skill definitions for milestone tracking, acceptance criteria, SwiftUI review, usability testing, and Firebase or Supabase data modeling; no tools were installed.
+
+### 2026-12-03 — Install user story and Postgres guidance
+
+**User instruction (verbatim)**
+> 咱们这样，你帮我把这个第二个冰Peeters user story和 Superbase的这两个skill给装上
+
+**User request summary (English):** Install the Dean Peters user-story skill and the official Supabase Postgres skill.
+
+**Assistant response summary (English):** Prepared and validated both skills for the personal Codex skills directory and tested the user-story template with a sticker-movement example.
