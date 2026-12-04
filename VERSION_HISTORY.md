@@ -122,3 +122,7 @@ Documentation-only. Local and fetched main at `6ffc5bb` each expose four choices
 ### 2026-12-04 — Add all sticker packs and more shapes
 
 The native picker opens the journal’s theme pack and can switch to the other packs. It exposes 38 Daily Notebook SVGs, 31 Playful Doodle SVGs, and 12 Botanical Scrapbook PNGs alongside the eight prior system-symbol options. Added circle, star, heart, triangle, and diamond to the existing square and rectangle menu. New shapes use the existing fill, selection, transforms, and local persistence; old blocks decode as rectangles. The iPhone 17 simulator build passed and the compiled asset catalog contained all 81 names referenced by the bundled picker catalog. Interactive placement and relaunch checks remain open. [References](SOURCES.md#2026-12-04--add-all-sticker-packs-and-more-shapes) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--add-all-sticker-packs-and-more-shapes).
+
+### 2026-12-04 — Week 12 review
+
+Reviewed app revision 98e0648 and added the [Week 12 report](docs/progress/Week12_CURIO.md). Review was by source and existing test evidence. No new Xcode build or physical-device test was performed. [Sources](SOURCES.md#2026-12-04--week-12-review) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--week-12-review).

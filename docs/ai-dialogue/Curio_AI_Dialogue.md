@@ -1420,3 +1420,12 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** Expose all existing sticker assets in the picker and add shapes such as a circle, star, and heart.
 
 **Assistant response summary (English):** Exposed all 81 repository sticker assets across three switchable packs and added circle, star, heart, triangle, and diamond to the native shape menu, verifying the simulator build and compiled asset catalog.
+
+### 2026-12-04 — Week 12 review
+
+**User instruction (verbatim)**
+> 看一下最新版本的有什么问题吗？然后基于现在目前为止干的这些事去做一个 weekly report
+
+**User request summary (English):** Review the latest version for problems and write a weekly report.
+
+**Assistant response summary (English):** Reviewed the current source and recorded test evidence, identified integration and persistence gaps, and prepared the English Week 12 report.
