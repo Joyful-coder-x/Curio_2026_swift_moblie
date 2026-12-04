@@ -178,3 +178,8 @@ Reused the tracked [Daily Notebook](resources/journal-themes/daily-notebook/asse
 ### 2026-12-04 — Week 12 review
 
 Reviewed current Swift persistence and expiry in CurioStore.swift, the initial Supabase migration, README, and dated simulator and deployment entries in VERSION_HISTORY.md. Used the [Week 12 assignment](https://github.com/molab-itp/content-2026-ima/blob/main/weeks/12_workshop.md) for report structure.
+
+
+### 2026-12-04 — Round 2 interaction-test baseline
+
+Internal sources: owner decision in the dialogue, Git commit subjects linked in [the ledger](VERSION_HISTORY.md#documented-project-checkpoints), CurioStore.swift, the initial Supabase migration and the earlier Week 12 report. No external reference used.

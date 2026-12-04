@@ -129,3 +129,8 @@ J12: cancelled/late uploads cannot create invisible memberships or empty placeho
 
 ## Next deliverable
 Use the Remaining questions to ask next above; do not repeat resolved Q01–Q03. Make a local canvas interaction spike with fixture photos and only necessary text/sticker/stroke controls after the owner answers editing scope. Keep current app runnable; do not overwrite existing chat/history data or silently deploy a new Firestore schema. This commit documents decisions/research, not canvas implementation.
+
+
+### 2026-12-04 — Round 2 interaction-test baseline
+
+For this round of interaction testing, a journal stays open for one hour from publication. Participants can join and decorate during that same window. The longer session gives testers time to respond to one another and revisit the page. The earlier 12-hour concept, 10-minute demo override and proposed split windows remain part of the design history. Supabase is the selected backend for this stage, replacing the earlier Firebase plan. The hosted test migration enforces one hour. At the reviewed revision the native demo still uses 600 seconds and local JSON; Swift integration and a two-phone test remain outstanding.

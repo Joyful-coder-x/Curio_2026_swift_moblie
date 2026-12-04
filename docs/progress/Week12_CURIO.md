@@ -9,3 +9,8 @@ I track my final project in the [CURIO repository](https://github.com/Joyful-cod
 **Plans.** I’ll first connect one complete flow to Supabase: create a journal on one phone, join with a photo on a second, and reopen the journal on both. I’ll use the deadline returned by the server. For the editor, I’ll place, resize and rotate a sticker, add a shape, then relaunch to check that everything stays in place. I’ll also check the camera and spoken VoiceOver labels on my iPhone.
 
 **Questions.** After everyone has added a photo, would a separate window for notes and stickers make the journal more fun? I’d like classmates to try the current flow before I settle on the timing.
+
+
+### 2026-12-04 — Round 2 interaction-test baseline
+
+For the next interaction test I chose a single one-hour session, long enough for people to respond to one another. I chose Supabase as the project backend. The earlier questions above document what I was considering when I wrote the report. The local demo still needs to use the server deadline.

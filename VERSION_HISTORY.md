@@ -126,3 +126,28 @@ The native picker opens the journal’s theme pack and can switch to the other p
 ### 2026-12-04 — Week 12 review
 
 Reviewed app revision 98e0648 and added the [Week 12 report](docs/progress/Week12_CURIO.md). Review was by source and existing test evidence. No new Xcode build or physical-device test was performed. [Sources](SOURCES.md#2026-12-04--week-12-review) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--week-12-review).
+
+
+### 2026-12-04 — Round 2 interaction-test baseline
+
+
+For this round of interaction testing, a journal stays open for one hour from publication. Participants can join and decorate during that same window. The longer session gives testers time to respond to one another and revisit the page. The earlier 12-hour concept, 10-minute demo override and proposed split windows remain part of the design history. Supabase is the selected backend for this stage, replacing the earlier Firebase plan. The hosted test migration enforces one hour. At the reviewed revision the native demo still uses 600 seconds and local JSON; Swift integration and a two-phone test remain outstanding.
+
+### Documented project checkpoints
+
+These round-based labels were assigned on December 4 to selected commits. The quoted Round 1 names are original commit subjects. The dotted labels are retrospective identifiers, not historical releases, Git tags, Xcode build numbers or a count of changes.
+
+| Checkpoint | Git evidence | Milestone |
+|---|---|---|
+| 1.0 | [f2459eb](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/f2459eb) | Round 1, recorded as “round 1 v1” |
+| 1.1 | [6f652a0](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/6f652a0) | Round 1, recorded as “v2” |
+| 1.2 | [efff578](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/efff578) | Round 1, recorded as “v3” |
+| 1.3 | [88d0738](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/88d0738) | Round 1, recorded as “v4” |
+| 2.0 | [bffb6eb](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/bffb6eb) | Native collaborative journal |
+| 2.1 | [a48d595](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/a48d595) | Journal object editing |
+| 2.2 | [7c00f00](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/7c00f00) | Drawing and stickers across the page |
+| 2.3 | [c08dcb7](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/c08dcb7) | Native handwritten titles and Patrick Hand typography |
+| 2.4 | [6ffc5bb](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/6ffc5bb) | Hosted Supabase test migration documented |
+| 2.5 | [98e0648](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/98e0648) | Expanded sticker packs and shapes |
+
+**2.6 — current decision checkpoint (December 4).** One hour for interaction testing and Supabase as the backend. This is a documentation checkpoint following app checkpoint 2.5. No iOS build or runtime change in this entry. [Sources](SOURCES.md#2026-12-04--round-2-interaction-test-baseline) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--round-2-interaction-test-baseline).

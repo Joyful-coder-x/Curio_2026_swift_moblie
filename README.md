@@ -2,7 +2,13 @@
 
 [Approved typography and Xcode instructions](docs/design/Curio_Typography.md)
 
-## Current native app
+## Current decision · December 4, 2026 · Round 2.6
+
+For this round of interaction testing, a journal stays open for one hour from publication. Participants can join and decorate during that same window. The longer session gives testers time to respond to one another and revisit the page. The earlier 12-hour concept, 10-minute demo override and proposed split windows remain part of the design history. Supabase is the selected backend for this stage, replacing the earlier Firebase plan. The hosted test migration enforces one hour. At the reviewed revision the native demo still uses 600 seconds and local JSON; Swift integration and a two-phone test remain outstanding.
+
+[Version checkpoints](VERSION_HISTORY.md#documented-project-checkpoints) · [Project lesson](docs/progress/Things_I_Learned_for_Next_Time.md)
+
+## Native app snapshot before the December 4 decision
 
 CURIO is a photo-led collaborative journal. The SwiftUI target under the Round One project directory now runs the Round Two journal. Members see a growing paper canvas; visitors see an invitation cover. Three native themes and local on-device saves are implemented. A fourth theme was explored in a browser prototype. Firebase cross-device sync and server-enforced expiry still require end-to-end verification. The final join/edit timing split and Inbox direction remain open.
 

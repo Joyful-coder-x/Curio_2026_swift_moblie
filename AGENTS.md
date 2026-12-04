@@ -41,3 +41,8 @@ For every interaction, append the dialogue under the workflow above. When that i
 4. Before delivery, review the diff against the three records, check affected links, update any live status or requirement contradicted by the change, and verify the published result if authorized to push. Preserve dated evidence. These three bookkeeping edits form one task and do not generate recursive entries. Multiple requests handled together may share one version/source entry if each request is identifiable in the dialogue.
 
 A request explicitly limiting writes takes precedence. For a read-only request, do not write; if only dialogue edits are authorized, record the scope there.
+
+
+### 2026-12-04 — Round 2 interaction-test baseline
+
+Preserve earlier decisions and dialogue. When a decision changes, append a dated entry stating what changed, why, which earlier rule it supersedes, and whether it is decided, implemented, or tested. Label historical guidance at live entry points. For each substantial feature, backend or product-rule milestone, increment the minor project checkpoint within the current round (after 2.6 comes 2.7). Start a new major number when the owner identifies a new round. Routine fixes and documentation still receive Git commits and ledger entries under the current checkpoint. Record the commit link when available. Use verified evidence for backfills and identify retrospective numbering.

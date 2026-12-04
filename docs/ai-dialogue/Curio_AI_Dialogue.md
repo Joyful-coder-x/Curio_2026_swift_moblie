@@ -1429,3 +1429,13 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** Review the latest version for problems and write a weekly report.
 
 **Assistant response summary (English):** Reviewed the current source and recorded test evidence, identified integration and persistence gaps, and prepared the English Week 12 report.
+
+
+### 2026-12-04 — Round 2 interaction-test baseline
+
+**User instruction (verbatim)**
+> 帮我把那个Qoro自己的这个记录改一下。现在就是不要把前面的删掉，只是做更改说在这个 process的情况下，我们现在决定把它改成一小时了。因为想要测试，就是 further into the process，我们把它改成一小时，因为想要测试就是互动等等其他的功能。然后还有我们决定使用 Supabase instead of Firebase。然后还有任何就是在我们对话期间做的更改，都不要把旧的版本删掉，而是把就是怎么做的新的版本去说明。然后不知道现在说有没有一点晚。就是咱们应该 keep一个 version。这个如果不好没有记录的话，你就把它做成一个 separate file写 things I learned in this project to do next time。就是 keep version control。就是比如说我现在和你这个，现在说你这个 checked可能应该算 version 2的不知道几，二十几了吧，四十五十几，反正就每一次我们更改的时候应该把它给它大改标一个号。就是咱们这一次整个是 version 2, around 2。然后上周不是 round 1吗？不是上上周是 round 1。然后应该是 1，然后 1点几几几。你帮我大概标一些吧。如果你有记录的话，没有的话就没有了。不要编啊
+
+**User request summary (English):** Preserve previous decisions, document the one-hour testing window and Supabase choice, and identify version checkpoints only where Git evidence exists.
+
+**Assistant response summary (English):** Added a retrospective commit-linked index, recorded the current test decision and remaining implementation gap, and created a separate project lesson for future version tracking.
