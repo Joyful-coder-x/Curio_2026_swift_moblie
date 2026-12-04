@@ -1402,3 +1402,12 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** Start the pending Supabase authorization and hosted deployment.
 
 **Assistant response summary (English):** Completed owner-authorized CLI sign-in, previewed and applied only migration 20261204050903 to the designated test project, and verified hosted migration history, nine Curio tables, private Storage and RPC privileges; the one-time login code was omitted.
+
+### 2026-12-04 — Verify sticker availability on current main
+
+**User instruction (verbatim)**
+> 咱们现在版本的这个贴纸全部可以用了吗？全部用到了吗？还是只是旧的那个只能用四个贴纸的版本？
+
+**User request summary (English):** Check whether the current version exposes every sticker or still offers four stickers per theme.
+
+**Assistant response summary (English):** Checked the local and fetched main source at 6ffc5bb and confirmed four selectable items per theme, including only four of the twelve bundled botanical images.

@@ -114,3 +114,7 @@ Documentation-only. Rechecked local CLI authorization and confirmed hosted deplo
 ### 2026-12-04 — Deploy the first migration to the hosted test project
 
 Applied migration 20261204050903 to the owner-designated hosted test project, using its default branch. Verified local and remote migration IDs match, nine Curio tables exist, the media bucket is private, authenticated users can execute the invitation RPC, and the unsigned role cannot execute the interior RPC. No seed data was applied. Hosted session and media end-to-end checks and iOS integration remain pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--deploy-the-first-migration-to-the-hosted-test-project) · [Sources](SOURCES.md#2026-12-04--deploy-the-first-migration-to-the-hosted-test-project).
+
+### 2026-12-04 — Verify sticker availability on current main
+
+Documentation-only. Local and fetched main at `6ffc5bb` each expose four choices per theme. The botanical theme exposes four of twelve bundled images; the other two themes use four SF Symbols each. Verification was by source and asset inspection. Full pack integration remains open. [References](SOURCES.md#2026-12-04--verify-sticker-availability-on-current-main) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--verify-sticker-availability-on-current-main).
