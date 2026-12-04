@@ -190,23 +190,8 @@ struct JournalArtView: View {
                         .font(.caption2)
                         .foregroundStyle(Color.curioSelected)
                 }
-                if editable, photo.userID == store.selectedUserID {
-                    Button {
-                        rotatePhoto(photo, threadID: thread.id)
-                    } label: {
-                        Image(systemName: "rotate.right")
-                    }
-                    .buttonStyle(.borderless)
-                    .accessibilityLabel("Rotate your photo")
-                }
             }
             artboard(photo, thread: thread, editable: editable)
-        }
-        .padding(8)
-        .background(Color.white.opacity(0.55), in: RoundedRectangle(cornerRadius: 16))
-        .overlay {
-            RoundedRectangle(cornerRadius: 16)
-                .stroke(selectedPhotoOwner == photo.userID ? Color.curioSelected : Color.curioEdge, lineWidth: selectedPhotoOwner == photo.userID ? 2 : 1)
         }
         .contentShape(RoundedRectangle(cornerRadius: 16))
         .onTapGesture {
@@ -225,12 +210,24 @@ struct JournalArtView: View {
             let selected = selectedPhotoOwner == photo.userID
             let inkID = activeInk
             ZStack {
-                Color.white.opacity(0.5)
-                PhotoTile(photo: photo, name: "")
-                    .padding(side * 0.08)
-                    .rotationEffect(photoRotation(for: photo, threadID: threadID))
+                JournalPhotoEditor(
+                    photo: photo,
+                    side: side,
+                    scale: photoScale(for: photo, threadID: threadID),
+                    rotation: photoRotation(for: photo, threadID: threadID),
+                    isSelected: editable && selected && mode == .browse && selectedMarkID == nil && photo.userID == store.selectedUserID,
+                    canEdit: editable && photo.userID == store.selectedUserID,
+                    onSelect: {
+                        selectedPhotoOwner = photo.userID
+                        selectedMarkID = nil
+                        mode = .browse
+                    },
+                    onTransform: { scale, rotation in
+                        savePhotoTransform(photo, scale: scale, rotation: rotation, threadID: thread.id)
+                    }
+                )
 
-                ForEach(store.journalMarks[threadID, default: []].filter { $0.photoOwner == photo.userID }) { mark in
+                ForEach(store.journalMarks[threadID, default: []].filter { $0.photoOwner == photo.userID && !isPhotoProperty($0) }) { mark in
                     if !(editable && selected && mode == .ink && mark.id == activeInk) {
                         JournalMarkView(
                             mark: mark,
@@ -354,27 +351,35 @@ struct JournalArtView: View {
         return .degrees(Double(text) ?? 0)
     }
 
-    private func rotatePhoto(_ photo: CurioPhoto, threadID: String) {
+    private func photoScale(for photo: CurioPhoto, threadID: String) -> CGFloat {
+        guard let mark = store.journalMarks[threadID, default: []].last(where: { mark in
+            guard mark.photoOwner == photo.userID, mark.author == photo.userID else { return false }
+            if case .note(_, let style, _) = mark.art { return style == "photo-scale" }
+            return false
+        }), case let .note(text, _, _) = mark.art else { return 1 }
+        return max(0.4, min(1.6, CGFloat(Double(text) ?? 1)))
+    }
+
+    private func savePhotoTransform(_ photo: CurioPhoto, scale: CGFloat, rotation: Angle, threadID: String) {
         guard photo.userID == store.selectedUserID else { return }
+        savePhotoProperty(photo, style: "photo-rotation", value: String(rotation.degrees), threadID: threadID)
+        savePhotoProperty(photo, style: "photo-scale", value: String(Double(scale)), threadID: threadID)
+    }
+
+    private func savePhotoProperty(_ photo: CurioPhoto, style: String, value: String, threadID: String) {
         let existing = store.journalMarks[threadID, default: []].last(where: { mark in
             guard mark.photoOwner == photo.userID, mark.author == store.selectedUserID else { return false }
-            if case .note(_, let style, _) = mark.art { return style == "photo-rotation" }
+            if case .note(_, let savedStyle, _) = mark.art { return savedStyle == style }
             return false
         })
-        let currentDegrees: Double
-        if let existing, case let .note(text, _, _) = existing.art {
-            currentDegrees = Double(text) ?? 0
-        } else {
-            currentDegrees = 0
-        }
-        var rotation = existing ?? JournalMark(
+        var property = existing ?? JournalMark(
             id: UUID(),
             photoOwner: photo.userID,
             author: store.selectedUserID,
-            art: .note(text: "0", style: "photo-rotation", rect: .zero)
+            art: .note(text: value, style: style, rect: .zero)
         )
-        rotation.art = .note(text: String(currentDegrees + 5), style: "photo-rotation", rect: .zero)
-        store.saveMark(rotation, threadID: threadID)
+        property.art = .note(text: value, style: style, rect: .zero)
+        store.saveMark(property, threadID: threadID)
     }
 
     private func resetTransientState() {
@@ -385,6 +390,11 @@ struct JournalArtView: View {
     private func selectedMark(in thread: CurioThread) -> JournalMark? {
         guard let selectedMarkID else { return nil }
         return store.journalMarks[thread.id, default: []].first { $0.id == selectedMarkID }
+    }
+
+    private func isPhotoProperty(_ mark: JournalMark) -> Bool {
+        guard case .note(_, let style, _) = mark.art else { return false }
+        return style == "photo-rotation" || style == "photo-scale"
     }
 
     private func deleteSelectedMark() {
@@ -551,7 +561,7 @@ struct JournalToolShelf: View {
                 .font(.caption)
                 .padding(.horizontal)
                 .accessibilityElement(children: .contain)
-                Text("Drag to move · pinch corners to resize · twist to rotate")
+                Text("Drag to move · drag a blue corner to resize · drag the top circle to rotate")
                     .font(.caption2)
                     .foregroundStyle(Color.curioSecondary)
             }
@@ -602,6 +612,107 @@ struct JournalToolShelf: View {
     }
 }
 
+struct JournalPhotoEditor: View {
+    let photo: CurioPhoto
+    let side: CGFloat
+    let scale: CGFloat
+    let rotation: Angle
+    let isSelected: Bool
+    let canEdit: Bool
+    let onSelect: () -> Void
+    let onTransform: (CGFloat, Angle) -> Void
+    @GestureState private var liveScale: CGFloat = 1
+    @GestureState private var liveRotation = Angle.zero
+
+    var body: some View {
+        ZStack {
+            PhotoTile(photo: photo, name: "")
+                .frame(width: side * 0.9, height: side * 0.9)
+
+            if isSelected {
+                selectionControls
+            }
+        }
+        .frame(width: side, height: side)
+        .scaleEffect(scale * liveScale)
+        .rotationEffect(rotation + liveRotation)
+        .contentShape(Rectangle())
+        .allowsHitTesting(canEdit)
+        .onTapGesture(perform: onSelect)
+    }
+
+    private var selectionControls: some View {
+        let inset = side * 0.05
+        let far = side - inset
+        let center = side / 2
+        return ZStack {
+            Rectangle()
+                .stroke(Color.blue, lineWidth: 2)
+                .frame(width: side * 0.9, height: side * 0.9)
+                .position(x: center, y: center)
+
+            Path { path in
+                path.move(to: CGPoint(x: center, y: inset))
+                path.addLine(to: CGPoint(x: center, y: inset - 24))
+            }
+            .stroke(Color.blue, lineWidth: 2)
+
+            handle.position(x: inset, y: inset)
+            handle.position(x: far, y: inset)
+            handle.position(x: inset, y: far)
+            handle
+                .position(x: far, y: far)
+                .highPriorityGesture(resizeGesture)
+
+            Circle()
+                .fill(.white)
+                .stroke(Color.blue, lineWidth: 2)
+                .frame(width: 18, height: 18)
+                .position(x: center, y: inset - 32)
+                .highPriorityGesture(rotationGesture)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Selected photo")
+        .accessibilityHint("The photo location is locked. Drag the lower-right handle to resize or the top handle to rotate.")
+    }
+
+    private var handle: some View {
+        Rectangle()
+            .fill(.white)
+            .stroke(Color.blue, lineWidth: 2)
+            .frame(width: 16, height: 16)
+    }
+
+    private var resizeGesture: some Gesture {
+        DragGesture(minimumDistance: 0)
+            .updating($liveScale) { value, state, _ in
+                state = max(0.4, min(1.6, 1 + (value.translation.width + value.translation.height) / max(80, side * 1.8)))
+            }
+            .onEnded { value in
+                let change = max(0.4, min(1.6, 1 + (value.translation.width + value.translation.height) / max(80, side * 1.8)))
+                onTransform(max(0.4, min(1.6, scale * change)), rotation)
+            }
+    }
+
+    private var rotationGesture: some Gesture {
+        DragGesture(minimumDistance: 0)
+            .updating($liveRotation) { value, state, _ in
+                state = angle(from: value.startLocation, to: value.location)
+            }
+            .onEnded { value in
+                onTransform(scale, rotation + angle(from: value.startLocation, to: value.location))
+            }
+    }
+
+    private func angle(from start: CGPoint, to end: CGPoint) -> Angle {
+        let center = CGPoint(x: side / 2, y: side / 2)
+        return .radians(
+            atan2(end.y - center.y, end.x - center.x)
+                - atan2(start.y - center.y, start.x - center.x)
+        )
+    }
+}
+
 struct JournalMarkView: View {
     let mark: JournalMark
     let side: CGFloat
@@ -612,31 +723,115 @@ struct JournalMarkView: View {
     @GestureState private var drag = CGSize.zero
     @GestureState private var magnification: CGFloat = 1
     @GestureState private var rotation = Angle.zero
+    @GestureState private var handleScale: CGFloat = 1
+    @GestureState private var handleRotation = Angle.zero
 
     var body: some View {
-        JournalMarkArtwork(art: mark.art, side: side)
-            .scaleEffect(mark.effectiveScale * magnification)
-            .rotationEffect(mark.effectiveRotation + rotation)
+        ZStack {
+            JournalMarkArtwork(art: mark.art, side: side)
+            if isSelected {
+                selectionControls
+            }
+        }
+            .frame(width: side, height: side)
+            .scaleEffect(mark.effectiveScale * magnification * handleScale)
+            .rotationEffect(mark.effectiveRotation + rotation + handleRotation)
             .offset(
                 x: (mark.effectiveOffset.width + drag.width) * side,
                 y: (mark.effectiveOffset.height + drag.height) * side
             )
-            .overlay {
-                if isSelected {
-                    RoundedRectangle(cornerRadius: 6)
-                        .stroke(Color.blue, lineWidth: 2)
-                        .overlay(alignment: .topTrailing) {
-                            Circle()
-                                .fill(Color.blue)
-                                .frame(width: 12, height: 12)
-                                .offset(x: 6, y: -6)
-                        }
-                }
-            }
             .contentShape(Rectangle())
             .allowsHitTesting(isOwner)
             .onTapGesture(perform: onSelect)
             .gesture(transformGesture)
+    }
+
+    private var selectionControls: some View {
+        let rect = selectionRect
+        let left = rect.minX * side
+        let right = rect.maxX * side
+        let top = rect.minY * side
+        let bottom = rect.maxY * side
+        let centerX = rect.midX * side
+        return ZStack {
+            RoundedRectangle(cornerRadius: 4)
+                .stroke(Color.blue, lineWidth: 2)
+                .frame(width: rect.width * side, height: rect.height * side)
+                .position(x: centerX, y: rect.midY * side)
+
+            Path { path in
+                path.move(to: CGPoint(x: centerX, y: top))
+                path.addLine(to: CGPoint(x: centerX, y: top - 24))
+            }
+            .stroke(Color.blue, lineWidth: 2)
+
+            selectionHandle.position(x: left, y: top)
+            selectionHandle.position(x: right, y: top)
+            selectionHandle.position(x: left, y: bottom)
+            selectionHandle
+                .position(x: right, y: bottom)
+                .highPriorityGesture(resizeHandleGesture)
+
+            Circle()
+                .fill(.white)
+                .stroke(Color.blue, lineWidth: 2)
+                .frame(width: 18, height: 18)
+                .position(x: centerX, y: top - 32)
+                .highPriorityGesture(rotationHandleGesture)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Selected journal object")
+        .accessibilityHint("Drag the object to move it. Drag the lower-right handle to resize, or the top handle to rotate.")
+    }
+
+    private var selectionHandle: some View {
+        Rectangle()
+            .fill(.white)
+            .stroke(Color.blue, lineWidth: 2)
+            .frame(width: 16, height: 16)
+    }
+
+    private var selectionRect: CGRect {
+        switch mark.art {
+        case .block(let rect, _, _, _), .botanical(_, let rect), .sticker(_, _, let rect), .note(_, _, let rect):
+            return rect
+        case .ink:
+            return CGRect(x: 0.05, y: 0.05, width: 0.9, height: 0.9)
+        }
+    }
+
+    private var resizeHandleGesture: some Gesture {
+        DragGesture(minimumDistance: 0)
+            .updating($handleScale) { value, state, _ in
+                let reference = max(44, (selectionRect.width + selectionRect.height) * side)
+                state = max(0.25, min(4, 1 + (value.translation.width + value.translation.height) / reference))
+            }
+            .onEnded { value in
+                let reference = max(44, (selectionRect.width + selectionRect.height) * side)
+                let change = max(0.25, min(4, 1 + (value.translation.width + value.translation.height) / reference))
+                var updated = mark
+                updated.scale = max(0.25, min(4, mark.effectiveScale * change))
+                onUpdate(updated)
+            }
+    }
+
+    private var rotationHandleGesture: some Gesture {
+        DragGesture(minimumDistance: 0)
+            .updating($handleRotation) { value, state, _ in
+                state = rotationDelta(from: value.startLocation, to: value.location)
+            }
+            .onEnded { value in
+                var updated = mark
+                updated.rotationDegrees = (mark.rotationDegrees ?? 0) + rotationDelta(from: value.startLocation, to: value.location).degrees
+                onUpdate(updated)
+            }
+    }
+
+    private func rotationDelta(from start: CGPoint, to end: CGPoint) -> Angle {
+        let center = CGPoint(x: selectionRect.midX * side, y: selectionRect.midY * side)
+        let startAngle = atan2(start.y - center.y, start.x - center.x)
+        let endAngle = atan2(end.y - center.y, end.x - center.x)
+        return .radians(endAngle - startAngle)
     }
 
     private var transformGesture: some Gesture {
@@ -701,7 +896,7 @@ struct JournalMarkArtwork: View {
                 .frame(width: rect.width * side, height: rect.height * side)
                 .position(x: rect.midX * side, y: rect.midY * side)
         case let .note(text, style, rect):
-            if style != "photo-rotation" {
+            if style != "photo-rotation" && style != "photo-scale" {
                 Text(text)
                     .font(style == "label" ? .caption.bold() : .body)
                     .foregroundStyle(Color.curioInk)

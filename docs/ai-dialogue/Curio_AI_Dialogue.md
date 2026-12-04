@@ -756,3 +756,17 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Explore stronger identities for all four journals through existing stickers, drawing, typography, text boxes, shapes and paper, and generate torn-paper and tape stickers.
 
 **Assistant response summary (English):** Generated nine transparent paper and tape assets and used them with the existing decorations in the external four-theme prototype.
+
+### 2026-12-03 — Add Slides-style selection handles
+
+**User instruction (verbatim)**
+> the insert element, once created, by cliking on it, I should be able to see the blue edit box slidshow have that allow me to change size, change location and rotate
+
+**Assistant response summary (English):** Replaced the passive selection indicator with a fitted blue object boundary, four visible resize handles and a connected top rotation handle; the selected owned object can now be dragged to move, resized from the lower-right handle and rotated from the top handle, and the project builds successfully.
+
+### 2026-12-03 — Treat photos as location-locked editable objects
+
+**User instruction (verbatim)**
+> also I dont need the frame for the photo, and the rotation and size of the image should be changed by smiliar logic as the stickers, it's basic a sticker that can not move in location
+
+**Assistant response summary (English):** Removed the surrounding photo card/frame and gave each contributor's own photo the same blue resize and rotation handles as inserted objects while locking its center position; photo scale and angle now persist as owner-only local journal properties, and the full build passed.

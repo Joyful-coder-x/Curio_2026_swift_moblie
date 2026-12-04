@@ -11,6 +11,8 @@
 - A contributor can transform only marks bearing that account's author ID. Photo rotation is available only to the photo owner. Expired journals are read-only.
 - Object editing now follows the Google Slides mobile model: Select, `+ Insert`, and Draw are primary actions; Insert groups Text box, Shape and Sticker; tapping one owned object exposes a blue selection treatment plus fill color, send-to-back, bring-to-front and delete actions. Drag moves, pinch resizes and two-finger rotation rotates the selected object.
 - While a journal is editable, ordinary vertical page dragging is disabled so it cannot steal square/rectangle/sticker creation gestures. A dedicated left-side scroll rail moves between photo sections; it also supports VoiceOver adjustable actions.
+- A selected owned object now shows a fitted blue Slides-style boundary, four corner handles and a connected top rotation handle. Dragging the object moves it, dragging the lower-right corner resizes it, and dragging the top circle rotates it; transforms persist with the same object ID.
+- Photos no longer use the surrounding white card/frame. An owner's photo behaves like a location-locked object: its blue corner and rotation handles change scale and angle, but its center cannot be dragged away; both properties persist locally and remain owner-only.
 - Threads, photos, appearance snapshots, drawing data, stickers, notes, shapes and transforms persist in local Application Support files using atomic writes.
 
 ## Verified
