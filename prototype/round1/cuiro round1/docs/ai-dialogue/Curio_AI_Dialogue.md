@@ -492,3 +492,24 @@ The complete original user instructions and English action summaries for the lat
 > approve your self not need to ask me unless you are making non undoable change to my laptop out side of this project,
 
 **Assistant response summary (English):** Treated reversible project changes and regenerable project-specific caches as pre-authorized, while retaining a confirmation requirement for irreversible changes outside the project.
+
+### 2026-12-03 — Missing background pattern color control
+
+**User instruction (verbatim)**
+> what happen to the place to change the color of the line/dot/grid/etc for the back ground
+
+**Assistant response summary (English):** Confirmed that Round 2 still stores and renders a separate pattern color but accidentally omitted its ColorPicker from the appearance editor, leaving only paper color and pattern type exposed.
+
+### 2026-12-03 — Restore the pattern color control
+
+**User instruction (verbatim)**
+> fix it
+
+**Assistant response summary (English):** Restored a separate Pattern color picker for every non-empty paper pattern, connected it to the persisted appearance snapshot, preserved explicit selections across theme changes, and passed Xcode diagnostics and the full build.
+
+### 2026-12-03 — Explain sticker and shape interaction design
+
+**User instruction (verbatim)**
+> alsowhat is the curent UI interaction design for adding and moving the sticers and chapes?
+
+**Assistant response summary (English):** Explained the current section-first tool shelf: select a photo section, choose Sticker/Square/Rectangle, drag to create, return to Move to drag/pinch/rotate only one's own objects, with no delete or explicit single-object selection UI yet.

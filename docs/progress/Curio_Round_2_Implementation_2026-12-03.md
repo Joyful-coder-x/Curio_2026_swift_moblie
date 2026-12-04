@@ -5,6 +5,7 @@
 - The existing Round One app remains the entry shell; opening a member thread from Home now enters a continuous collaborative journal.
 - The creator path is photo/crop, prompt, one of three themes, custom paper color and pattern, one of five layouts, audience, then a separate final publish action.
 - Daily Notebook, Playful Doodle and Botanical Scrapbook are represented by a versioned offline appearance model. Theme changes preserve explicit paper and pattern overrides.
+- The appearance editor exposes separate Paper color and Pattern color controls; pattern color is available for line, dot, grid and diagonal backgrounds and persists with the thread.
 - Accepted photos append in acceptance order. The stored layout seed keeps nontrivial placements deterministic after relaunch.
 - Members can finger-draw with PencilKit, add solid squares/rectangles, place theme stickers, and finalize notes in Paper, Tape or Label styles.
 - A contributor can transform only marks bearing that account's author ID. Photo rotation is available only to the photo owner. Expired journals are read-only.

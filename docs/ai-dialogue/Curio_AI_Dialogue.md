@@ -703,3 +703,24 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Try the installed design tools, review Curio’s three themes, prototype a concrete theme and three-color paper navigation, and show tested results outside the repository.
 
 **Assistant response summary (English):** Reviewed the Round 2 Swift source, built and browser-tested an external four-theme prototype with four animated navigation icons, rendered comparison sheets and a separate zine study, and kept the repository change to this log.
+
+### 2026-12-03 — Missing background pattern color control
+
+**User instruction (verbatim)**
+> what happen to the place to change the color of the line/dot/grid/etc for the back ground
+
+**Assistant response summary (English):** Confirmed that Round 2 still stores and renders a separate pattern color but accidentally omitted its ColorPicker from the appearance editor, leaving only paper color and pattern type exposed.
+
+### 2026-12-03 — Restore the pattern color control
+
+**User instruction (verbatim)**
+> fix it
+
+**Assistant response summary (English):** Restored a separate Pattern color picker for every non-empty paper pattern, connected it to the persisted appearance snapshot, preserved explicit selections across theme changes, and passed Xcode diagnostics and the full build.
+
+### 2026-12-03 — Explain sticker and shape interaction design
+
+**User instruction (verbatim)**
+> alsowhat is the curent UI interaction design for adding and moving the sticers and chapes?
+
+**Assistant response summary (English):** Explained the current section-first tool shelf: select a photo section, choose Sticker/Square/Rectangle, drag to create, return to Move to drag/pinch/rotate only one's own objects, with no delete or explicit single-object selection UI yet.

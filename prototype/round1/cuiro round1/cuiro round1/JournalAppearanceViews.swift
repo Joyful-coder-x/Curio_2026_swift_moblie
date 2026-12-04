@@ -21,10 +21,12 @@ struct JournalThemeCatalog: Codable {
 struct JournalAppearanceEditor: View {
     @Binding var appearance: JournalAppearanceSnapshot
     @State private var paperColor: Color
+    @State private var patternColor: Color
 
     init(appearance: Binding<JournalAppearanceSnapshot>) {
         _appearance = appearance
         _paperColor = State(initialValue: Color(journalHex: appearance.wrappedValue.baseColorHex))
+        _patternColor = State(initialValue: Color(journalHex: appearance.wrappedValue.patternColorHex))
     }
 
     var body: some View {
@@ -35,6 +37,9 @@ struct JournalAppearanceEditor: View {
                     appearance.selectTheme(theme)
                     if !appearance.explicitlyChangedPaper {
                         paperColor = Color(journalHex: appearance.baseColorHex)
+                    }
+                    if !appearance.explicitlyChangedPattern {
+                        patternColor = Color(journalHex: appearance.patternColorHex)
                     }
                 } label: {
                     JournalThemeRow(theme: theme, isSelected: appearance.themeID == theme)
@@ -55,6 +60,13 @@ struct JournalAppearanceEditor: View {
             }
             .onChange(of: appearance.patternID) {
                 appearance.explicitlyChangedPattern = true
+            }
+            if appearance.patternID != .none {
+                ColorPicker("Pattern color", selection: $patternColor, supportsOpacity: false)
+                    .onChange(of: patternColor) {
+                        appearance.patternColorHex = patternColor.journalHex
+                        appearance.explicitlyChangedPattern = true
+                    }
             }
 
             JournalPaperBackground(appearance: appearance)
