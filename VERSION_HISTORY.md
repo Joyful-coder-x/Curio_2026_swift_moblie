@@ -160,3 +160,7 @@ Round 2.6 documentation. Added the [reusable project workflow](docs/process/AI_P
 ### 2026-12-04 — Pull the latest workflow documentation
 
 Round 2.6 documentation-only bookkeeping. Fast-forwarded local main to `382dd9c`, preserved the Xcode-generated UI-state modification, and reviewed the newly updated root instructions. No app source, build or runtime test changed. [Sources](SOURCES.md#2026-12-04--pull-the-latest-workflow-documentation) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--pull-the-latest-workflow-documentation).
+
+### 2026-12-04 — Verify Supabase commits
+
+Round 2.6 documentation-only. Verified the migration and deployment-record commits are in main; Xcode workspace UI state remains a local modification. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--verify-supabase-commits) · [Sources](SOURCES.md#2026-12-04--verify-supabase-commits).

@@ -1456,3 +1456,10 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 > pull
 
 **Assistant response summary (English):** Fast-forwarded main to origin/main at commit 382dd9c with automatic stashing enabled, preserving the local Xcode UI-state file and then reviewing the updated repository instructions.
+
+### 2026-12-04 — Verify Supabase commits
+
+**User instruction (verbatim)**
+> are you fully commit?
+
+**Assistant response summary (English):** Verified the migration and hosted deployment records are in main and found one remaining local Xcode workspace UI-state modification.

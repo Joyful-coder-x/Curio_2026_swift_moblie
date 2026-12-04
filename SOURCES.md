@@ -192,3 +192,7 @@ Internal references: project dialogue, milestone ledger, Week 12 review, typogra
 ### 2026-12-04 — Pull the latest workflow documentation
 
 No external material used. The task used Git remote state and the updated internal [AGENTS.md](AGENTS.md) to verify the pull and apply the current record workflow. [Version](VERSION_HISTORY.md#2026-12-04--pull-the-latest-workflow-documentation) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--pull-the-latest-workflow-documentation).
+
+### 2026-12-04 — Verify Supabase commits
+
+No external references used. Checked Git status, diff and ancestry for the migration and deployment-record commits.
