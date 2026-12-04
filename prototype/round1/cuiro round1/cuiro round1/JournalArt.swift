@@ -68,25 +68,41 @@ struct JournalArtView: View {
     @State private var showsNoteComposer = false
     @State private var draftRect: CGRect?
     @State private var selectedMarkID: UUID?
+    @State private var scrollIndex = 0
 
     var body: some View {
         if let thread = store.thread(id: threadID), store.isMember(of: thread) {
             TimelineView(.periodic(from: .now, by: 1)) { clock in
                 let editable = clock.date < thread.expiresAt
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 22) {
-                        JournalPageHeader(store: store, thread: thread)
-                        photoSpine(thread: thread, editable: editable)
-                        Text(editable ? "Tap a photo section, then choose a tool." : "This saved journal is read-only.")
-                            .font(.footnote)
-                            .foregroundStyle(Color.curioSecondary)
-                            .frame(maxWidth: .infinity, alignment: .center)
-                            .padding(.bottom, 36)
-                    }
-                    .padding(.horizontal, 18)
-                    .padding(.top, 18)
-                    .background {
-                        JournalPaperBackground(appearance: thread.appearance)
+                ScrollViewReader { scrollProxy in
+                    ZStack(alignment: .leading) {
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 22) {
+                                JournalPageHeader(store: store, thread: thread)
+                                photoSpine(thread: thread, editable: editable)
+                                Text(editable ? "Use the left scroll handle to move the page while editing." : "This saved journal is read-only.")
+                                    .font(.footnote)
+                                    .foregroundStyle(Color.curioSecondary)
+                                    .frame(maxWidth: .infinity, alignment: .center)
+                                    .padding(.bottom, 36)
+                            }
+                            .padding(.horizontal, 18)
+                            .padding(.top, 18)
+                            .background {
+                                JournalPaperBackground(appearance: thread.appearance)
+                            }
+                        }
+                        .scrollDisabled(editable)
+
+                        if editable {
+                            JournalScrollRail(count: thread.photos.count, selectedIndex: $scrollIndex) { index in
+                                guard thread.photos.indices.contains(index) else { return }
+                                withAnimation(.snappy) {
+                                    scrollProxy.scrollTo(thread.photos[index].id, anchor: .center)
+                                }
+                            }
+                            .padding(.leading, 4)
+                        }
                     }
                 }
                 .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -140,6 +156,7 @@ struct JournalArtView: View {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], alignment: .leading, spacing: 18) {
                 ForEach(Array(thread.photos.enumerated()), id: \.element.id) { index, photo in
                     photoSection(photo, index: index, thread: thread, editable: editable)
+                        .id(photo.id)
                 }
             }
         } else {
@@ -151,6 +168,7 @@ struct JournalArtView: View {
                             .frame(maxWidth: index == 0 ? .infinity : 310)
                         if !leadingSpacer(for: index, appearance: thread.appearance) { Spacer(minLength: index == 0 ? 0 : 42) }
                     }
+                    .id(photo.id)
                 }
             }
         }
@@ -395,6 +413,62 @@ struct JournalArtView: View {
         UIColor(color).getRed(&red, green: &green, blue: &blue, alpha: nil)
         mark.art = .block(rect: rect, red: red, green: green, blue: blue)
         store.saveMark(mark, threadID: threadID)
+    }
+}
+
+struct JournalScrollRail: View {
+    let count: Int
+    @Binding var selectedIndex: Int
+    let onSelect: (Int) -> Void
+
+    var body: some View {
+        GeometryReader { geometry in
+            let thumbSize: CGFloat = 34
+            let travel = max(1, geometry.size.height - thumbSize)
+            ZStack(alignment: .top) {
+                Capsule()
+                    .fill(Color.curioEdge.opacity(0.8))
+                    .frame(width: 8)
+                    .frame(maxHeight: .infinity)
+
+                Circle()
+                    .fill(Color.curioAction)
+                    .frame(width: thumbSize, height: thumbSize)
+                    .overlay {
+                        Image(systemName: "arrow.up.and.down")
+                            .font(.caption.bold())
+                            .foregroundStyle(.white)
+                    }
+                    .offset(y: thumbOffset(travel: travel))
+                    .gesture(
+                        DragGesture(minimumDistance: 0)
+                            .onChanged { value in
+                                let position = min(travel, max(0, value.location.y - thumbSize / 2))
+                                let progress = position / travel
+                                let index = min(max(0, count - 1), Int((progress * CGFloat(max(0, count - 1))).rounded()))
+                                guard index != selectedIndex else { return }
+                                selectedIndex = index
+                                onSelect(index)
+                            }
+                    )
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .frame(width: 38, height: 220)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Journal page scroll")
+        .accessibilityValue("Section \(min(selectedIndex + 1, max(1, count))) of \(max(1, count))")
+        .accessibilityAdjustableAction { direction in
+            let next = direction == .increment ? selectedIndex + 1 : selectedIndex - 1
+            let clamped = min(max(0, count - 1), max(0, next))
+            selectedIndex = clamped
+            onSelect(clamped)
+        }
+    }
+
+    private func thumbOffset(travel: CGFloat) -> CGFloat {
+        guard count > 1 else { return 0 }
+        return travel * CGFloat(selectedIndex) / CGFloat(count - 1)
     }
 }
 

@@ -520,3 +520,10 @@ The complete original user instructions and English action summaries for the lat
 > look at how google slide handle these things and copy it I should find similar button for adding  shape and stickers , creating text box, freehand drawing. and the interaction UIUX needed for me to move them around, inlarge and shrink, change color and mabe front, rotate etc
 
 **Assistant response summary (English):** Reviewed Google Slides' official desktop and iOS object-editing guidance, then replaced the journal shelf with Select, Insert and Draw actions, added single-object selection, move/scale/rotate, shape fill color, front/back ordering and deletion while preserving owner-only edits and atomic local persistence; diagnostics and the full build passed.
+
+### 2026-12-03 — Fix shape drawing and isolate edit-mode scrolling
+
+**User instruction (verbatim)**
+> also the creat square thing seems to not work? make the page only moavble by draging a scroll button on the left when in the edit mode
+
+**Assistant response summary (English):** Removed the vertical ScrollView gesture conflict while editing, added a dedicated accessible left-side draggable scroll rail, and reserved canvas drags for creating squares/rectangles/stickers and moving selected objects; diagnostics and the full Xcode build passed.
