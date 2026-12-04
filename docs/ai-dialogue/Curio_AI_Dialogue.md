@@ -1006,3 +1006,12 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Find viewable examples for all three sketch skills.
 
 **Assistant response summary (English):** Located and visually inspected one published example per project and identified relevant alternate screenshots.
+
+### 2026-12-03 — Graphic mark exploration
+
+**User instruction (verbatim)**
+> 这不就是加了一个手写的字吗？咱现在不是在说logo吗？
+
+**User request summary (English):** Focus on the graphic mark itself rather than the handwritten label.
+
+**Assistant response summary (English):** Prepared three unlabeled graphic concepts and distinguished navigation-icon use from brand-logo use.
