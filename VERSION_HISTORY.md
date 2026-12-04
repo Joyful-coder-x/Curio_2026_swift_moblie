@@ -23,3 +23,7 @@ The native journal editor now uses distinct Paper and Tape backings and provides
 ### 2026-12-03 — Check why only four stickers appear
 
 Documentation-only source review. Confirmed four picker entries per theme and twelve bundled botanical assets, only four of which are exposed by the picker. The larger repository packs still need app integration. No runtime test was run. [References](SOURCES.md#2026-12-03--check-why-only-four-stickers-appear) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--check-why-only-four-stickers-appear).
+
+### 2026-12-03 — Pencil Home silhouette study
+
+External study of three graphite Home silhouettes. No native build or small-size test.

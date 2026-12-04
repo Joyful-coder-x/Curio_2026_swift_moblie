@@ -75,3 +75,7 @@ No external references used. Compared tracked Markdown, Git history through 7c00
 ### 2026-12-03 — Check why only four stickers appear
 
 No external references used. Compared the picker in [JournalArt.swift](<prototype/round1/cuiro round1/cuiro round1/JournalArt.swift>), the hard-coded lists in [JournalTheme.swift](<prototype/round1/cuiro round1/cuiro round1/JournalTheme.swift>), the Xcode asset catalog, and the [repository theme packs](resources/journal-themes/README.md). [Version entry](VERSION_HISTORY.md#2026-12-03--check-why-only-four-stickers-appear) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--check-why-only-four-stickers-appear).
+
+### 2026-12-03 — Pencil Home silhouette study
+
+OpenAI image generation produced a three-mark comparison from owner feedback.

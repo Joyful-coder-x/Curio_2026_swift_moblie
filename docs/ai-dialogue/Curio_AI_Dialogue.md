@@ -1121,3 +1121,14 @@ Attachment: Photo 1.jpg, an iPhone screenshot showing yellow ink cut off at the 
 **User request summary (English):** Explain why the sticker picker still seems to offer only four options.
 
 **Assistant response summary (English):** Verified that each native theme supplies exactly four picker entries, even though Xcode bundles twelve botanical assets and the repository contains additional theme packs.
+
+### 2026-12-03 — Pencil Home silhouette study
+
+**User instruction (verbatim)**
+> 上一版里，“Home”的手写字比小屋本身更抢眼，我把重点放错了。我先按你截图里的 Home 图标来改：去掉文字，让你直接比较三个图形，看哪个单靠轮廓就有手绘手帐的感觉。
+>
+> try again
+
+**User request summary (English):** Try three unlabeled Home marks again.
+
+**Assistant response summary (English):** Produced a fresh comparison using pencil, hatching and dots.
