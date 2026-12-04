@@ -36,3 +36,7 @@ Added owner-only Move Back and Move Forward actions to the native journal. Photo
 ### 2026-12-03 — CURIO pencil button family
 
 Created a visual study with seven new controls plus a matching Home. Verified alpha ranges in all eight exported PNGs. iPhone rendering and interaction are untested.
+
+### 2026-12-03 — Approved ochre pencil icons
+
+Added eight original-color Xcode image sets and their [measured palette](docs/design/Curio_Ochre_Pencil_Icons.md). The PNGs were copied directly from the approved archive and decoded to check transparency. Screen integration and simulator rendering remain untested. [Sources](SOURCES.md#2026-12-03--approved-ochre-pencil-icons) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--approved-ochre-pencil-icons).

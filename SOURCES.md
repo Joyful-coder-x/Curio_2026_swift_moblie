@@ -88,3 +88,7 @@ No external references used. Compared the existing transforms, paper rendering, 
 ### 2026-12-03 — CURIO pencil button family
 
 Reference: Joyce’s selected leftmost Home pencil glyph. OpenAI ImageGen generated the matching glyph sheet. Pillow exported individual transparent PNGs.
+
+### 2026-12-03 — Approved ochre pencil icons
+
+Owner-approved ChatGPT ImageGen export Curio-Ochre-Pencil-Icons.zip supplied all eight PNGs. Pillow and NumPy were used to verify transparency and sample the [palette](docs/design/Curio_Ochre_Pencil_Icons.md).

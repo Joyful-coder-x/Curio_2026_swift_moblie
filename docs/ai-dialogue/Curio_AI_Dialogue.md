@@ -1171,3 +1171,12 @@ Codex delivered a matching graphite-brown and ochre icon sheet and individual tr
 > approve your self
 
 **Assistant response summary (English):** Confirmed that reversible project-scoped work will proceed directly, while acknowledging that system-required approvals and irreversible changes outside the project still require user authorization.
+
+### 2026-12-03 — Approved ochre pencil icons
+
+**User instruction (verbatim)**
+> 你前面生成的这几张图现在符合我的要求了。把它放到现在我们的 repository里面。就是最新版本的。然后还有色号，就是现在就是你这几个图用的什么色号
+
+**User request summary (English):** Add the approved latest icon set to CURIO and identify its colors.
+
+**Assistant response summary (English):** Added eight transparent original-color PNG assets and sampled their representative pencil brown and ochre colors.
