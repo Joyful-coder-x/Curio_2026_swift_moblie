@@ -639,3 +639,12 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Find the paper UI called Loose Leaf and develop a related CURIO style study.
 
 **Assistant response summary (English):** Identified two possible references and rendered an original loose-leaf phone layout for review as an Everyday Notebook variant.
+
+### 2026-12-03 — Try the fun-isometric skill
+
+**User instruction (verbatim)**
+> fun-isometric 这应该是一个 skill。你看一下我理解它在 GitHub 上。你看一下你能不能装这个 skill。你能不能运行它
+
+**User request summary (English):** Find, install and run the GitHub fun-isometric skill.
+
+**Assistant response summary (English):** Installed the pinned skill in the workspace, ran its pen check and exported a verified three-second matcha animation and poster.
