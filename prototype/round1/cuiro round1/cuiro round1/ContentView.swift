@@ -401,7 +401,7 @@ struct CurioPencilUnderline: View {
             path.addQuadCurve(to: CGPoint(x: 14, y: 1.1), control: CGPoint(x: 7, y: 0.9))
             path.addQuadCurve(to: CGPoint(x: 31, y: 2), control: CGPoint(x: 24, y: 0.3))
         }
-        .stroke(Color(hex: 0x79593D), style: StrokeStyle(lineWidth: 1.7, lineCap: .round))
+        .stroke(Color.curioPencilBrown, style: StrokeStyle(lineWidth: 1.7, lineCap: .round))
         .frame(width: 32, height: 4)
         .opacity(active ? 1 : 0)
         .accessibilityHidden(true)

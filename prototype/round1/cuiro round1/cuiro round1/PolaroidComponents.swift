@@ -17,8 +17,9 @@ struct ThreadPolaroid: View {
     private func card(at now: Date) -> some View {
         let progress = CurioThread.deadlineProgress(expiresAt: thread.expiresAt, now: now)
         let status = statusText(at: now)
-        let paperColor: Color = archived ? .curioAction : .deadlinePaper(progress: progress)
-        let captionColor: Color = archived || progress > 0.56 ? .white : .curioInk
+        let paperColor: Color = archived ? .curioPencilBrown : .deadlinePaper(progress: progress)
+        // White only reaches sufficient contrast near the dark end of the brown gradient.
+        let captionColor: Color = archived || progress >= 0.85 ? .white : (progress > 0.55 ? .black : .curioInk)
         return VStack(alignment: .leading, spacing: 7) {
             VStack(spacing: 0) {
                 ThreadCollage(

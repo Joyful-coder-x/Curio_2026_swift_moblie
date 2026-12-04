@@ -196,3 +196,7 @@ Round 2.7 fix. The existing one-hour rule now supersedes the native ten-minute p
 ### 2026-12-04 — Following search TODO and sticker storage
 
 Round 2.7 documentation-only. Added a [Following search TODO](docs/backend/Curio_Supabase_Migration_2026-12-03.md) and verified sticker storage from source. Search implementation remains pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--following-search-todo-and-sticker-storage) · [Sources](SOURCES.md#2026-12-04--following-search-todo-and-sticker-storage).
+
+### 2026-12-04 — Use pencil brown for deadline frames
+
+Round 2.7 visual fix. Invitation cards and compact thumbnails now progress from cream to the approved pencil brown over one hour, and saved cards use the same brown. This supersedes the previous plum endpoint. Adjusted the caption color crossover for the warmer gradient. The iOS simulator build passed; visual review remains open. [References](SOURCES.md#2026-12-04--use-pencil-brown-for-deadline-frames) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--use-pencil-brown-for-deadline-frames).

@@ -1535,3 +1535,10 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 > to cleafy what is the supabase? is the stickerd local?
 
 **Assistant response summary (English):** Checked the renderer and cloud client and explained that bundled sticker art is local while each shared placement is stored online.
+
+### 2026-12-04 — Use pencil brown for deadline frames
+
+**User instruction (verbatim)**
+> change from purple to the new theme color brown
+
+**Assistant response summary (English):** Changed the invitation and saved-card frame endpoint from plum to the approved pencil brown, adjusted caption contrast, and verified simulator compilation.

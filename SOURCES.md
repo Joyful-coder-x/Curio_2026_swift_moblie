@@ -228,3 +228,7 @@ No external sources used. Used the Round 2.7 rule in [README.md](README.md), the
 ### 2026-12-04 — Following search TODO and sticker storage
 
 No external references used. Checked [sticker rendering](<prototype/round1/cuiro round1/cuiro round1/JournalArt.swift>) and [cloud writes](<prototype/round1/cuiro round1/cuiro round1/CurioCloud.swift>).
+
+### 2026-12-04 — Use pencil brown for deadline frames
+
+Used the approved pencil brown from the internal [ochre pencil icon palette](docs/design/Curio_Ochre_Pencil_Icons.md) and the existing card and thumbnail rendering. No external material was used. [Version](VERSION_HISTORY.md#2026-12-04--use-pencil-brown-for-deadline-frames) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--use-pencil-brown-for-deadline-frames).

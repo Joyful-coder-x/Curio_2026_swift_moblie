@@ -793,7 +793,10 @@ final class CurioStore {
 
 extension Color {
     static let curioCanvas = Color(hex: 0xFEF8EC)
-    static let curioPaper = Color(hex: 0xFFFCF5)
+    static let curioPaper = Color(hex: curioPaperHex)
+    static let curioPencilBrown = Color(hex: curioPencilBrownHex)
+    private static let curioPaperHex: UInt = 0xFFFCF5
+    private static let curioPencilBrownHex: UInt = 0x79593D
     static let curioInk = Color(hex: 0x49392F)
     static let curioPlum = Color(hex: 0x59434D)
     static let curioAction = Color(hex: 0x502653)
@@ -808,16 +811,16 @@ extension Color {
     static func deadlinePaper(progress: Double) -> Color {
         return Color(
             .sRGB,
-            red: interpolate(from: 0xFF, to: 0x50, progress: progress),
-            green: interpolate(from: 0xFC, to: 0x26, progress: progress),
-            blue: interpolate(from: 0xF5, to: 0x53, progress: progress),
+            red: interpolateChannel(shift: 16, progress: progress),
+            green: interpolateChannel(shift: 8, progress: progress),
+            blue: interpolateChannel(shift: 0, progress: progress),
             opacity: 1
         )
     }
 
-    private static func interpolate(from: UInt, to: UInt, progress: Double) -> Double {
-        let start = Double(from) / 255
-        let end = Double(to) / 255
+    private static func interpolateChannel(shift: Int, progress: Double) -> Double {
+        let start = Double((curioPaperHex >> shift) & 0xff) / 255
+        let end = Double((curioPencilBrownHex >> shift) & 0xff) / 255
         return start + (end - start) * progress
     }
 
