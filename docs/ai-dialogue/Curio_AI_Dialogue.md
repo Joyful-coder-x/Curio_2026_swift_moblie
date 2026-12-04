@@ -1512,3 +1512,14 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 > What is this yellow sticker?
 
 **Assistant response summary (English):** Identified the likely paper-style Hello note from the integration fixture and explained its oversized dimensions using the Swift renderer.
+
+### 2026-12-04 — Apply the one-hour deadline throughout the app
+
+**User instruction (verbatim)**
+> **会变深的是列表里邀请卡片的宽纸边。** 截止前最后 **10 分钟**，它会从米白色（`#FFFCF5`）逐渐变成深梅紫（`#502653`）。最外面那条细描边颜色固定
+>
+> but we are changing to 1 hr now, there should no longer be 10 min in the app, that is out dataec
+
+**User request summary (English):** Replace the outdated ten-minute behavior with the agreed one-hour window throughout the app, including the invitation card's deadline colors.
+
+**Assistant response summary (English):** Unified new local invitations, deadline colors and active labels with the one-hour rule, verified the deadline math and simulator compilation, and left existing stored expiration timestamps intact.

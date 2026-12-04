@@ -220,3 +220,7 @@ No external references used. The owner's iPhone screenshot and the [journal shel
 ### 2026-12-04 — Identify oversized yellow test note
 
 Owner screenshot, [fixture](supabase/tests/phone_sync.py) and [renderer](<prototype/round1/cuiro round1/cuiro round1/JournalArt.swift>) informed the identification. No external references.
+
+### 2026-12-04 — Apply the one-hour deadline throughout the app
+
+No external sources used. Used the Round 2.7 rule in [README.md](README.md), the existing local and hosted expiration paths in [CurioStore.swift](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>), and the frame and thumbnail in [PolaroidComponents.swift](<prototype/round1/cuiro round1/cuiro round1/PolaroidComponents.swift>). [Version](VERSION_HISTORY.md#2026-12-04--apply-the-one-hour-deadline-throughout-the-app) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--apply-the-one-hour-deadline-throughout-the-app).

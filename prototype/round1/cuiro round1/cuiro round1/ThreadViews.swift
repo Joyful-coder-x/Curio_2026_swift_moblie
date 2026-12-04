@@ -342,10 +342,8 @@ struct ThreadSummary: View {
                 Spacer()
                 if thread.isExpired {
                     Label("Saved", systemImage: "clock.fill")
-                } else if store.usesCloud {
-                    Label("1 hour round", systemImage: "clock.fill")
                 } else {
-                    Label("10 min round", systemImage: "clock.fill")
+                    Label("1 hour round", systemImage: "clock.fill")
                 }
             }
             .font(.curio(.subheadline).weight(.semibold))

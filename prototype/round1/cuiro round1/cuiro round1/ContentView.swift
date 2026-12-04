@@ -415,7 +415,7 @@ struct DemoControls: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Round-one test controls").font(.curio(.headline))
             HStack {
-                Button("Advance 10 min") { store.advanceDemoClock() }
+                Button("Expire active journals") { store.advanceDemoClock() }
                 Button("Reset samples") { store.resetFixtures() }
             }
             .buttonStyle(.bordered)

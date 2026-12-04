@@ -41,6 +41,13 @@ struct CurioMessage: Codable, Identifiable, Hashable {
 }
 
 struct CurioThread: Codable, Identifiable, Hashable {
+    static let roundDuration: TimeInterval = 60 * 60
+
+    static func deadlineProgress(expiresAt: Date, now: Date) -> Double {
+        let fractionRemaining = expiresAt.timeIntervalSince(now) / roundDuration
+        return 1 - min(1, max(0, fractionRemaining))
+    }
+
     let id: String
     let creatorID: String
     var prompt: String
@@ -594,7 +601,7 @@ final class CurioStore {
             creatorID: selectedUserID,
             prompt: prompt.trimmingCharacters(in: .whitespacesAndNewlines),
             isPrivate: isPrivate,
-            expiresAt: Date().addingTimeInterval(600),
+            expiresAt: Date().addingTimeInterval(CurioThread.roundDuration),
             photos: [CurioPhoto(id: UUID(), userID: selectedUserID, symbol: symbol, colorName: colorName, imageData: imageData)],
             messages: [],
             deliveredTo: isPrivate ? [] : recipients,
@@ -754,7 +761,7 @@ final class CurioStore {
                 creatorID: creatorID,
                 prompt: prompt,
                 isPrivate: creatorID == "H" && index % 2 == 1,
-                expiresAt: Date().addingTimeInterval(index == 9 ? 45 : Double(600 - index * 8)),
+                expiresAt: Date().addingTimeInterval(index == 9 ? 45 : CurioThread.roundDuration - Double(index * 8)),
                 photos: photos,
                 messages: messages,
                 deliveredTo: Set(users.map(\.id).filter { $0 != creatorID })
@@ -798,9 +805,7 @@ extension Color {
     static let curioEmpty = Color(hex: 0xE9E4DC)
     static let curioAvatar = Color(hex: 0xE3D3CB)
 
-    static func deadlinePaper(expiresAt: Date) -> Color {
-        let remaining = max(0, min(600, expiresAt.timeIntervalSinceNow))
-        let progress = 1 - remaining / 600
+    static func deadlinePaper(progress: Double) -> Color {
         return Color(
             .sRGB,
             red: interpolate(from: 0xFF, to: 0x50, progress: progress),

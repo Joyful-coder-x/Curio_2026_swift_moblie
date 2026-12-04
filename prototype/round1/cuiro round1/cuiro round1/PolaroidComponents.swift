@@ -9,7 +9,17 @@ struct ThreadPolaroid: View {
     var archived = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 7) {
+        TimelineView(.periodic(from: .now, by: 1)) { clock in
+            card(at: clock.date)
+        }
+    }
+
+    private func card(at now: Date) -> some View {
+        let progress = CurioThread.deadlineProgress(expiresAt: thread.expiresAt, now: now)
+        let status = statusText(at: now)
+        let paperColor: Color = archived ? .curioAction : .deadlinePaper(progress: progress)
+        let captionColor: Color = archived || progress > 0.56 ? .white : .curioInk
+        return VStack(alignment: .leading, spacing: 7) {
             VStack(spacing: 0) {
                 ThreadCollage(
                     photos: archived ? personalizedPhotos : thread.photos.map(Optional.some),
@@ -45,35 +55,21 @@ struct ThreadPolaroid: View {
                 }
                 .foregroundStyle(Color.curioInk)
 
-                Text("\(thread.participantCount)/9 · \(statusText)")
+                Text("\(thread.participantCount)/9 · \(status)")
                     .font(.curio(.caption2))
                     .foregroundStyle(Color.curioSecondary)
             }
         }
         .frame(width: width, alignment: .leading)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(thread.prompt), by \(store.name(for: thread.creatorID)), \(thread.participantCount) of 9 people, \(statusText)")
+        .accessibilityLabel("\(thread.prompt), by \(store.name(for: thread.creatorID)), \(thread.participantCount) of 9 people, \(status)")
     }
 
-    private var statusText: String {
-        if thread.isExpired { return "Saved" }
+    private func statusText(at now: Date) -> String {
+        if now >= thread.expiresAt { return "Saved" }
         if thread.isFull { return "Full" }
-        let minutes = max(1, Int(ceil(thread.expiresAt.timeIntervalSinceNow / 60)))
+        let minutes = max(1, Int(ceil(thread.expiresAt.timeIntervalSince(now) / 60)))
         return "\(minutes) min left"
-    }
-
-    private var deadlineProgress: Double {
-        guard !thread.isExpired else { return 0 }
-        let remaining = max(0, min(600, thread.expiresAt.timeIntervalSinceNow))
-        return 1 - remaining / 600
-    }
-
-    private var paperColor: Color {
-        archived || thread.isExpired ? .curioAction : .deadlinePaper(expiresAt: thread.expiresAt)
-    }
-
-    private var captionColor: Color {
-        archived || thread.isExpired || deadlineProgress > 0.56 ? .white : .curioInk
     }
 
     private var personalizedPhotos: [CurioPhoto?] {
@@ -168,21 +164,21 @@ struct CompactThreadThumbnail: View {
     let thread: CurioThread
 
     var body: some View {
-        VStack(spacing: 0) {
-            ThreadCollage(photos: thread.photos.map(Optional.some))
-                .frame(width: 49, height: 49)
-                .padding(.horizontal, 3)
-                .padding(.top, 3)
-            paperColor.frame(height: 4)
+        TimelineView(.periodic(from: .now, by: 1)) { clock in
+            let progress = CurioThread.deadlineProgress(expiresAt: thread.expiresAt, now: clock.date)
+            let paperColor = Color.deadlinePaper(progress: progress)
+            VStack(spacing: 0) {
+                ThreadCollage(photos: thread.photos.map(Optional.some))
+                    .frame(width: 49, height: 49)
+                    .padding(.horizontal, 3)
+                    .padding(.top, 3)
+                paperColor.frame(height: 4)
+            }
+            .frame(width: 55, height: 55)
+            .background(paperColor)
+            .overlay(Rectangle().stroke(Color.curioEdge, lineWidth: 1))
         }
-        .frame(width: 55, height: 55)
-        .background(paperColor)
-        .overlay(Rectangle().stroke(Color.curioEdge, lineWidth: 1))
         .accessibilityHidden(true)
-    }
-
-    private var paperColor: Color {
-        thread.isExpired ? .curioAction : .deadlinePaper(expiresAt: thread.expiresAt)
     }
 }
 
