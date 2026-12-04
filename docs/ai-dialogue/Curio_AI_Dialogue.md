@@ -806,3 +806,12 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Install the Dean Peters user-story skill and the official Supabase Postgres skill.
 
 **Assistant response summary (English):** Prepared and validated both skills for the personal Codex skills directory and tested the user-story template with a sticker-movement example.
+
+### 2026-12-03 — User-story UX acceptance tests
+
+**User instruction (verbatim)**
+> 用第一个 skill，把用这个 user story把现在比较明确需求的几个，比如说这叫什么，手杖的制作过程的 UI UX和手杖 initiate的 UI UX和这个 home screen navigation的 UI UX等等做几个 test
+
+**User request summary (English):** Use the user-story skill to write UX acceptance tests for initiating and editing journals and navigating Home.
+
+**Assistant response summary (English):** Delivered four stories with eleven acceptance scenarios and three human tasks outside the repository, and found a source-level stacking-order conflict; native UI tests were not run.
