@@ -65,3 +65,9 @@ The follow-up passed an Xcode simulator build. The on-device checks above remain
 A rightward drag could start the navigation controller’s interactive return to the previous screen. Editable journals now suspend both the edge and content back-swipe recognizers while visible and restore their prior settings when editing ends or the journal closes. The navigation bar’s Back button remains available.
 
 Simulator build passed. On iPhone, open an editable journal, move a sticker sideways near the left edge, and drag the photo’s resize handle rightward. Verify the journal stays open, the edits respond, and tapping Back still exits. Then verify swipe-to-go-back on a regular nonediting screen.
+
+### Full-paper drawing and sticker placement
+
+The iPhone screenshot showed ink stopping at the active photo section’s square. Both the drawing surface and insertion gestures were attached to a selected photo, and saved ink was rendered into a square. The tools now use a single full-width surface matching the height of the journal paper. New annotations use page coordinates normalized by paper width, so extending the journal downward does not stretch earlier marks. Existing marks still render using their original photo-relative coordinates.
+
+The simulator build passed. On iPhone, draw one continuous stroke across two photo sections and their gap, place a sticker in a side margin and in the gap, then close and reopen the journal to check that both persist. Finally, append a photo and confirm the earlier marks stay at their original positions.

@@ -19,6 +19,7 @@ struct JournalMark: Codable, Identifiable {
     var offsetY: CGFloat? = nil
     var rotationDegrees: Double? = nil
     var scale: CGFloat? = nil
+    var usesPageCoordinates: Bool? = nil
 
     var effectiveOffset: CGSize {
         CGSize(width: offsetX ?? 0, height: offsetY ?? 0)
@@ -93,6 +94,11 @@ struct JournalArtView: View {
                     .padding(.bottom, 36)
                     .background {
                         JournalPaperBackground(appearance: thread.appearance)
+                    }
+                    .overlay {
+                        GeometryReader { geometry in
+                            pageArtwork(thread: thread, editable: editable, size: geometry.size)
+                        }
                     }
                 }
                 .scrollPosition($scrollPosition)
@@ -196,15 +202,6 @@ struct JournalArtView: View {
         editable: Bool
     ) -> some View {
         artboard(photo, thread: thread, editable: editable)
-            .overlay(alignment: .topTrailing) {
-                if selectedPhotoOwner == photo.userID && editable && mode != .browse {
-                    Label("Editing here", systemImage: "pencil.circle.fill")
-                        .font(.caption2)
-                        .padding(4)
-                        .background(.regularMaterial, in: Capsule())
-                        .allowsHitTesting(false)
-                }
-            }
         .onTapGesture {
             guard editable else { return }
             if selectedPhotoOwner != photo.userID {
@@ -219,7 +216,6 @@ struct JournalArtView: View {
         GeometryReader { geometry in
             let side = geometry.size.width
             let selected = selectedPhotoOwner == photo.userID
-            let inkID = activeInk
             JournalPhotoEditor(
                 photo: photo,
                 contributor: store.name(for: photo.userID),
@@ -237,63 +233,78 @@ struct JournalArtView: View {
                     savePhotoTransform(photo, scale: scale, rotation: rotation, threadID: thread.id)
                 }
             ) {
-                ForEach(store.journalMarks[threadID, default: []].filter { $0.photoOwner == photo.userID && !isPhotoProperty($0) }) { mark in
-                    if !(editable && selected && mode == .ink && mark.id == activeInk) {
-                        JournalMarkView(
-                            mark: mark,
-                            side: side,
-                            isOwner: editable && mode == .browse && mark.author == store.selectedUserID,
-                            isSelected: selectedMarkID == mark.id,
-                            onSelect: {
-                                selectedPhotoOwner = photo.userID
-                                selectedMarkID = mark.id
-                            },
-                            onUpdate: { store.saveMark($0, threadID: threadID) }
-                        )
-                    }
+                ForEach(store.journalMarks[threadID, default: []].filter {
+                    $0.photoOwner == photo.userID && $0.usesPageCoordinates != true && !isPhotoProperty($0)
+                }) { mark in
+                    markView(mark, width: side, editable: editable)
                 }
+            }
+        }
+        .aspectRatio(1, contentMode: .fit)
+    }
 
-                if editable && selected && mode == .ink {
+    private func pageArtwork(thread: CurioThread, editable: Bool, size: CGSize) -> some View {
+        let inkID = activeInk
+        return ZStack(alignment: .topLeading) {
+            ForEach(store.journalMarks[thread.id, default: []].filter {
+                $0.usesPageCoordinates == true && !(editable && mode == .ink && $0.id == inkID)
+            }) { mark in
+                markView(mark, width: size.width, pageHeight: size.height, editable: editable)
+            }
+
+            if editable, size.width > 0, let firstPhoto = thread.photos.first {
+                switch mode {
+                case .ink:
                     JournalInkCanvas { data, width in
-                        store.saveMark(
-                            JournalMark(
-                                id: inkID,
-                                photoOwner: photo.userID,
-                                author: store.selectedUserID,
-                                art: .ink(data: data, canvasWidth: width)
-                            ),
-                            threadID: threadID
-                        )
+                        savePageMark(.ink(data: data, canvasWidth: width), id: inkID, thread: thread, anchor: firstPhoto)
                     }
                     .id(inkID)
-                } else if editable && selected && mode == .square || editable && selected && mode == .rectangle || editable && selected && mode == .sticker {
+                case .square, .rectangle, .sticker:
                     if let draftRect {
-                        JournalMarkArtwork(art: draftArtwork(rect: draftRect, theme: thread.appearance.themeID), side: side)
+                        JournalMarkArtwork(art: draftArtwork(rect: draftRect, theme: thread.appearance.themeID), side: size.width)
+                            .allowsHitTesting(false)
                     }
                     Color.clear
                         .contentShape(Rectangle())
                         .gesture(
                             DragGesture(minimumDistance: 1)
-                                .onChanged { draftRect = dragRect($0, side: side) }
+                                .onChanged { draftRect = dragRect($0, size: size) }
                                 .onEnded { value in
-                                    let rect = dragRect(value, side: side)
+                                    let rect = dragRect(value, size: size)
                                     draftRect = nil
                                     guard rect.width > 0.02, rect.height > 0.02 else { return }
-                                    store.saveMark(
-                                        JournalMark(
-                                            id: UUID(),
-                                            photoOwner: photo.userID,
-                                            author: store.selectedUserID,
-                                            art: draftArtwork(rect: rect, theme: thread.appearance.themeID)
-                                        ),
-                                        threadID: threadID
-                                    )
+                                    savePageMark(draftArtwork(rect: rect, theme: thread.appearance.themeID),
+                                                 id: UUID(), thread: thread, anchor: firstPhoto)
                                 }
                         )
+                case .browse, .note:
+                    EmptyView()
                 }
             }
         }
-        .aspectRatio(1, contentMode: .fit)
+        .frame(width: size.width, height: size.height)
+    }
+
+    private func markView(_ mark: JournalMark, width: CGFloat, pageHeight: CGFloat? = nil, editable: Bool) -> some View {
+        JournalMarkView(
+            mark: mark,
+            side: width,
+            isOwner: editable && mode == .browse && mark.author == store.selectedUserID,
+            isSelected: selectedMarkID == mark.id,
+            onSelect: {
+                selectedPhotoOwner = mark.photoOwner
+                selectedMarkID = mark.id
+            },
+            onUpdate: { store.saveMark($0, threadID: threadID) },
+            pageHeight: pageHeight
+        )
+    }
+
+    private func savePageMark(_ art: JournalMark.Art, id: UUID, thread: CurioThread, anchor: CurioPhoto) {
+        store.saveMark(
+            JournalMark(id: id, photoOwner: anchor.userID, author: store.selectedUserID, art: art, usesPageCoordinates: true),
+            threadID: thread.id
+        )
     }
 
     private func leadingSpacer(for index: Int, appearance: JournalAppearanceSnapshot) -> Bool {
@@ -309,12 +320,14 @@ struct JournalArtView: View {
         }
     }
 
-    private func dragRect(_ value: DragGesture.Value, side: CGFloat) -> CGRect {
-        func unit(_ point: CGFloat) -> CGFloat { min(1, max(0, point / max(1, side))) }
-        let x = unit(value.startLocation.x)
-        let y = unit(value.startLocation.y)
-        var dx = unit(value.location.x) - x
-        var dy = unit(value.location.y) - y
+    private func dragRect(_ value: DragGesture.Value, size: CGSize) -> CGRect {
+        // Both axes use page width so appending to the journal does not stretch earlier marks.
+        let width = max(1, size.width)
+        func unit(_ point: CGFloat, limit: CGFloat) -> CGFloat { min(limit, max(0, point)) / width }
+        let x = unit(value.startLocation.x, limit: size.width)
+        let y = unit(value.startLocation.y, limit: size.height)
+        var dx = unit(value.location.x, limit: size.width) - x
+        var dy = unit(value.location.y, limit: size.height) - y
         if mode == .square {
             let length = min(abs(dx), abs(dy))
             dx = dx < 0 ? -length : length
@@ -871,6 +884,8 @@ struct JournalMarkView: View {
     let isSelected: Bool
     let onSelect: () -> Void
     let onUpdate: (JournalMark) -> Void
+    let pageHeight: CGFloat?
+
     @GestureState private var drag = CGSize.zero
     @GestureState private var magnification: CGFloat = 1
     @GestureState private var rotation = Angle.zero
@@ -881,8 +896,10 @@ struct JournalMarkView: View {
 
     var body: some View {
         let rect = selectionRect
+        let height = pageHeight ?? side
+        let verticalAnchorScale = side / max(1, height)
         ZStack {
-            JournalMarkArtwork(art: mark.art, side: side)
+            JournalMarkArtwork(art: mark.art, side: side, usesPageCoordinates: mark.usesPageCoordinates == true)
                 .allowsHitTesting(false)
             Color.clear
                 .frame(width: max(44, rect.width * side), height: max(44, rect.height * side))
@@ -892,14 +909,14 @@ struct JournalMarkView: View {
                 selectionControls
             }
         }
-            .frame(width: side, height: side)
+            .frame(width: side, height: height)
             .scaleEffect(
                 mark.effectiveScale * magnification * handleScale,
-                anchor: UnitPoint(x: selectionRect.minX, y: selectionRect.minY)
+                anchor: UnitPoint(x: rect.minX, y: rect.minY * verticalAnchorScale)
             )
             .rotationEffect(
                 mark.effectiveRotation + rotation + handleRotation,
-                anchor: UnitPoint(x: selectionRect.midX, y: selectionRect.midY)
+                anchor: UnitPoint(x: rect.midX, y: rect.midY * verticalAnchorScale)
             )
             .offset(
                 x: (mark.effectiveOffset.width + drag.width) * side,
@@ -963,9 +980,10 @@ struct JournalMarkView: View {
         case .block(let rect, _, _, _), .botanical(_, let rect), .sticker(_, _, let rect), .note(_, _, let rect):
             return rect
         case let .ink(data, canvasWidth):
-            let canvas = CGRect(x: 0, y: 0, width: canvasWidth, height: canvasWidth)
-            if canvasWidth > 0, let drawing = try? PKDrawing(data: data) {
-                let bounds = drawing.bounds.insetBy(dx: -6, dy: -6).intersection(canvas)
+            if canvasWidth > 0, let drawing = try? PKDrawing(data: data), !drawing.bounds.isEmpty {
+                let padded = drawing.bounds.insetBy(dx: -6, dy: -6)
+                let square = CGRect(x: 0, y: 0, width: canvasWidth, height: canvasWidth)
+                let bounds = mark.usesPageCoordinates == true ? padded : padded.intersection(square)
                 if !bounds.isEmpty {
                     return bounds.applying(CGAffineTransform(scaleX: 1 / canvasWidth, y: 1 / canvasWidth))
                 }
@@ -1059,6 +1077,7 @@ struct JournalMarkView: View {
 struct JournalMarkArtwork: View {
     let art: JournalMark.Art
     let side: CGFloat
+    var usesPageCoordinates = false
 
     var body: some View {
         switch art {
@@ -1087,11 +1106,15 @@ struct JournalMarkArtwork: View {
                     .position(x: rect.midX * side, y: rect.midY * side)
             }
         case let .ink(data, canvasWidth):
-            if let drawing = try? PKDrawing(data: data), canvasWidth > 0 {
-                let bounds = CGRect(x: 0, y: 0, width: canvasWidth, height: canvasWidth)
-                Image(uiImage: drawing.image(from: bounds, scale: 2))
+            if let drawing = try? PKDrawing(data: data), canvasWidth > 0, !drawing.bounds.isEmpty {
+                let bounds = usesPageCoordinates
+                    ? drawing.bounds.integral
+                    : CGRect(x: 0, y: 0, width: canvasWidth, height: canvasWidth)
+                let displayScale = side / canvasWidth
+                Image(uiImage: drawing.image(from: bounds, scale: min(2, 4096 / max(bounds.width, bounds.height))))
                     .resizable()
-                    .scaledToFit()
+                    .frame(width: bounds.width * displayScale, height: bounds.height * displayScale)
+                    .position(x: bounds.midX * displayScale, y: bounds.midY * displayScale)
             }
         }
     }
@@ -1194,6 +1217,7 @@ private struct JournalInkCanvas: UIViewRepresentable {
         canvas.isOpaque = false
         canvas.drawingPolicy = .anyInput
         canvas.isScrollEnabled = false
+        canvas.contentInsetAdjustmentBehavior = .never
         canvas.overrideUserInterfaceStyle = .light
         canvas.delegate = context.coordinator
         return canvas
@@ -1208,6 +1232,13 @@ private struct JournalInkCanvas: UIViewRepresentable {
 
     final class InkSurface: PKCanvasView {
         let picker = PKToolPicker()
+
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            if contentSize != bounds.size {
+                contentSize = bounds.size
+            }
+        }
 
         override func didMoveToWindow() {
             super.didMoveToWindow()

@@ -1031,3 +1031,23 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Stop rightward editing drags from navigating out of the journal.
 
 **Assistant response summary (English):** Disabled both UIKit swipe-to-go-back gestures while an editable journal is visible, kept the navigation bar’s Back button, and verified the fix compiles for the simulator.
+
+### 2026-12-03 — Extend drawing and stickers to the full journal paper
+
+**User instruction (verbatim)**
+> 它现在还是有这个，有点像bugs，就我现在画不出这个黄色的，能看见它有一个有点像隐形的正方形一样的地方吗？我应该能整个，所有黄色页面我都是应该能画得到的，都是应该能贴得上东西的。
+
+Attachment: Photo 1.jpg, an iPhone screenshot showing yellow ink cut off at the edges of a photo-sized square.
+
+**User request summary (English):** Fix the invisible square boundary and allow drawing and sticker placement across the entire yellow journal paper.
+
+**Assistant response summary (English):** Moved new ink, shapes, and stickers to the full paper surface, kept existing photo-relative marks readable, and verified the fix with an Xcode simulator build.
+
+### 2026-12-03 — Keep the complete AI dialogue in the repository
+
+**User instruction (verbatim)**
+> 还有目前为止咱们做的这些所有的全部要在repository里头的AI dialogue里头里面做记录。
+
+**User request summary (English):** Record all of the work so far in the repository’s AI dialogue.
+
+**Assistant response summary (English):** Checked the earlier iPhone feedback entries in this dialogue and added this request and the full-page canvas fix, with the device retest recorded in the acceptance checklist.
