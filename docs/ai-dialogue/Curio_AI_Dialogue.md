@@ -1551,3 +1551,12 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 **User request summary (English):** Prototype a centered layout based on the hierarchy review and archive the previous UI.
 
 **Assistant response summary (English):** Built a browser prototype covering the invitation and join flow, verified photo selection and archived the Round One UI.
+
+### 2026-12-04 — Photo-first layout
+
+**User instruction (verbatim)**
+> 根据这些分析，重新排版设计并给我一个UI设计方案prototype，吧旧的放在past folder 里
+
+**User request summary (English):** Redesign the layout and archive the prior prototype.
+
+**Assistant response summary (English):** Added a photo-first responsive prototype and tested the previous layout at its archive path.

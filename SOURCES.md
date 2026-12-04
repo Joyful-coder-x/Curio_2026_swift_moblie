@@ -236,3 +236,7 @@ Used the approved pencil brown from the internal [ochre pencil icon palette](doc
 ### 2026-12-04 — Centered invitation prototype
 
 Reused the repository’s approved Discover title, Patrick Hand font and journal preview photos (coffee.webp and park.webp). Layout follows the owner’s visual hierarchy brief. The archive snapshots the Round One browser UI from bd18725.
+
+### 2026-12-04 — Photo-first layout
+
+Adapted the preceding invitation flow, approved Discover artwork, shared Patrick Hand font and existing coffee/park photo assets. Layout follows the owner’s visual hierarchy review.

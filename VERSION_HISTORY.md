@@ -204,3 +204,7 @@ Round 2.7 visual fix. Invitation cards and compact thumbnails now progress from 
 ### 2026-12-04 — Centered invitation prototype
 
 Design prototype: centered invitation cover, photo selection, confirmation and participant view. Tested both sample and local-file joins and restart in Chromium at 390 × 844. Native iPhone verification remains open. [Current prototype](prototype/ui/index.html) · [Archived UI](prototype/ui/past/round1/index.html) · [References](SOURCES.md#2026-12-04--centered-invitation-prototype) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--centered-invitation-prototype).
+
+### 2026-12-04 — Photo-first layout
+
+Revised the [current invitation](prototype/ui/index.html) as a photo-first mobile page and desktop spread. Preserved the [previous centered prototype](prototype/ui/past/centered-invitation/index.html). Chromium checks covered 390 and 1024 px layouts, image loads and both join paths. Design study only. [Sources](SOURCES.md#2026-12-04--photo-first-layout) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--photo-first-layout).
