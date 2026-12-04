@@ -1496,3 +1496,12 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **Assistant response summary (English):** Gave a brief progress update in Chinese and continued verification and repository records.
 
 **Verification follow-up:** The signed app installed and launched on the paired physical iPhone. The simulator displayed the hosted test invitation and its downloaded image; this revealed that the cover card used the count of downloaded photos, so the card and journal header were updated to show the server's participant count. Only one physical iPhone was available.
+
+### 2026-12-04 — Keep the sticker picker at the bottom
+
+**User instruction (verbatim)**
+> Keep this at the bottom of phone
+
+The attached iPhone screenshot shows the Insert sticker picker expanding into the middle of the screen.
+
+**Assistant response summary (English):** Constrained the horizontal picker to one row so the journal shelf remains at the bottom safe area.

@@ -180,3 +180,7 @@ Round 2.6 documentation-only. Confirmed the app still saves locally and requires
 ### 2026-12-04 — Verify server seat count in the connected app
 
 Round 2.7 follow-up. The simulator displayed the hosted test invitation and downloaded cover. Updated Discover and journal labels to use the backend participant count because visitor list cards download only the cover photo. The signed app launched on the paired physical iPhone. Two-phone interaction and distribution remain pending. [References](SOURCES.md#2026-12-04--verify-server-seat-count-in-the-connected-app) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--connect-the-iphone-app-to-the-supabase-test-project).
+
+### 2026-12-04 — Keep the sticker picker at the bottom
+
+Round 2.7 layout fix. Constrained the sticker row to its button height in the bottom safe-area shelf. Signed iPhone build passed, installed and launched on the paired phone. Visual retest of Insert mode remains pending. [References](SOURCES.md#2026-12-04--keep-the-sticker-picker-at-the-bottom) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--keep-the-sticker-picker-at-the-bottom).

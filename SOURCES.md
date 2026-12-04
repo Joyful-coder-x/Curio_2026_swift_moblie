@@ -212,3 +212,7 @@ Supabase [anonymous Auth](https://supabase.com/docs/guides/auth/auth-anonymous),
 ### 2026-12-04 — Verify server seat count in the connected app
 
 No new external references used. Compared the simulator's hosted feed with the HTTP test's two accepted contributions and the [feed and count implementation](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>).
+
+### 2026-12-04 — Keep the sticker picker at the bottom
+
+No external references used. The owner's iPhone screenshot and the [journal shelf layout](<prototype/round1/cuiro round1/cuiro round1/JournalArt.swift>) identified the expanding horizontal picker.

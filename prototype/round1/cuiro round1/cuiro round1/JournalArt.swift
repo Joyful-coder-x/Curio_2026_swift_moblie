@@ -905,6 +905,7 @@ struct JournalToolShelf: View {
                     }
                     .padding(.horizontal)
                 }
+                .frame(height: 52)
                 .id(stickerPack)
             } else if mode == .note {
                 HStack(spacing: 10) {
