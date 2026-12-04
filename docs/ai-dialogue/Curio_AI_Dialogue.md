@@ -1015,3 +1015,10 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Focus on the graphic mark itself rather than the handwritten label.
 
 **Assistant response summary (English):** Prepared three unlabeled graphic concepts and distinguished navigation-icon use from brand-logo use.
+
+### 2026-12-03 — Source register and version dialogue
+
+**User instruction (verbatim)**
+> if you have not do so, can you create a source file with all the out side source we used so far? that is skill we use (quick summar for what we used for) refenece, code ducement etc. also verison dialog
+
+**Assistant response summary (English):** Added the [CURIO source register and version trail](../../SOURCES.md), linking upstream tools, research, asset credits, package pins, implementation records and external design versions. Verified the repository-relative links.
