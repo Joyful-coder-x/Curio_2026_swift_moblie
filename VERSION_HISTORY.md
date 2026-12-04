@@ -106,3 +106,7 @@ Documentation-only. Confirmed the hosted endpoint responds. Auth settings were r
 ### 2026-12-04 — What the owner needs to do for Supabase deployment
 
 Documentation-only dialogue entry clarifying the owner authorization step. Hosted deployment remains pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--what-the-owner-needs-to-do-for-supabase-deployment) · [Sources](SOURCES.md#2026-12-04--what-the-owner-needs-to-do-for-supabase-deployment).
+
+### 2026-12-04 — Supabase deployment status check
+
+Documentation-only. Rechecked local CLI authorization and confirmed hosted deployment remains pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--supabase-deployment-status-check) · [Sources](SOURCES.md#2026-12-04--supabase-deployment-status-check).

@@ -158,3 +158,7 @@ Read-only HTTPS checks returned 404 for the API root and 401 for REST and Auth r
 ### 2026-12-04 — What the owner needs to do for Supabase deployment
 
 No new external references used. Relied on the prior local CLI authentication check, the project endpoint already supplied by the owner, and the [hosted rollout instructions](supabase/README.md).
+
+### 2026-12-04 — Supabase deployment status check
+
+No external references used. Checked local CLI authentication, recent Git history and [local acceptance instructions](supabase/README.md).

@@ -1384,3 +1384,12 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** State exactly what the owner needs to do to unblock the Supabase deployment.
 
 **Assistant response summary (English):** Explained that the project URL is already known and that the owner only needs to complete Supabase sign-in and authorize the CLI when prompted; no deployment was performed.
+
+### 2026-12-04 — Supabase deployment status check
+
+**User instruction (verbatim)**
+> Him more than a little excited with how the shop is shaping up。那现在你在干什么？现在是什么情况？
+
+**User request summary (English):** Ask what the assistant is currently doing and for the current project status.
+
+**Assistant response summary (English):** Rechecked CLI authorization and confirmed the hosted migration is pending while local acceptance is complete; no deployment is running.
