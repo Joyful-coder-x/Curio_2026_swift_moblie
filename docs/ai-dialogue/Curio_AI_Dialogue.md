@@ -823,6 +823,48 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 
 **Assistant response summary (English):** Changed sticker, shape, text and photo resizing to scale from the opposite top-left anchor of the draggable lower-right handle, and changed rotation to use each object's own visual center; Xcode diagnostics and the full build passed.
 
+### 2026-12-03 — Verify supplied sticker resources
+
+**User instruction (verbatim)**
+> can you see the stickers resource given?
+
+**Assistant response summary (English):** Inspected the Xcode asset catalog and repository theme folders, confirming bundled botanical image sets alongside larger Daily Notebook and Playful Doodle source packs that are not yet all exposed by the app's sticker picker.
+
+### 2026-12-03 — Ask to use Astra 6.2
+
+**User instruction (verbatim)**
+> can you use astra 6.2
+
+**Assistant response summary (English):** Explained that this active Xcode session does not expose an Astra 6.2 model override and asked whether the name referred to a model or an asset package.
+
+### 2026-12-03 — Ask how to make Astra available
+
+**User instruction (verbatim)**
+> how to make it avalible
+
+**Assistant response summary (English):** Explained that model availability is controlled by the ChatGPT/Codex product, account and workspace rather than by this repository, and requested the settings location for exact guidance.
+
+### 2026-12-03 — Identify Codex/ChatGPT settings
+
+**User instruction (verbatim)**
+> In Codex/ChatGPT settings
+
+**Assistant response summary (English):** Verified current official OpenAI guidance and provided the account, model-picker, application-version and workspace-access checks required for GPT-6.2 Astra.
+
+### 2026-12-03 — Ask about Astra in Xcode
+
+**User instruction (verbatim)**
+> can i use it in xcode
+
+**Assistant response summary (English):** Confirmed that this Xcode-integrated session exposes no model override and recommended opening the same repository in the Codex app or supported CLI with Astra selected.
+
+### 2026-12-03 — Synchronize the newest repository version
+
+**User instruction (verbatim)**
+> get newest repo version
+
+**Assistant response summary (English):** Pulled origin/main with rebase and automatic preservation of the local Xcode UI-state file; Git confirmed that the working branch was already current with the remote repository.
+
 ### 2026-12-03 — Open Curio as a local project
 
 **User instruction (verbatim)**
