@@ -1022,3 +1022,12 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 > if you have not do so, can you create a source file with all the out side source we used so far? that is skill we use (quick summar for what we used for) refenece, code ducement etc. also verison dialog
 
 **Assistant response summary (English):** Added the [CURIO source register and version trail](../../SOURCES.md), linking upstream tools, research, asset credits, package pins, implementation records and external design versions. Verified the repository-relative links.
+
+### 2026-12-03 — Prevent accidental back swipes in journal editing
+
+**User instruction (verbatim)**
+> 你这个这叫什么 picture的这个缩放这个模式 这个手机在右滑的时候会识别成 undo。有办法把这个功能关掉吗？因为我现在在edit的时候，我想比如说把一个东西往左右挪的时候，它会变成我要退出这个 journal page
+
+**User request summary (English):** Stop rightward editing drags from navigating out of the journal.
+
+**Assistant response summary (English):** Disabled both UIKit swipe-to-go-back gestures while an editable journal is visible, kept the navigation bar’s Back button, and verified the fix compiles for the simulator.

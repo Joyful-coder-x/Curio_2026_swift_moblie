@@ -133,6 +133,11 @@ struct JournalArtView: View {
                         )
                     }
                 }
+                .background {
+                    JournalBackSwipeGuard(isEditing: editable)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
                 .onChange(of: editable) {
                     if !editable { mode = .browse; selectedMarkID = nil; resetTransientState() }
                 }
@@ -430,6 +435,68 @@ struct JournalArtView: View {
         UIColor(color).getRed(&red, green: &green, blue: &blue, alpha: nil)
         mark.art = .block(rect: rect, red: red, green: green, blue: blue)
         store.saveMark(mark, threadID: threadID)
+    }
+}
+
+private struct JournalBackSwipeGuard: UIViewControllerRepresentable {
+    let isEditing: Bool
+
+    func makeUIViewController(context: Context) -> Controller {
+        Controller()
+    }
+
+    func updateUIViewController(_ controller: Controller, context: Context) {
+        controller.blocksBackSwipes = isEditing
+    }
+
+    static func dismantleUIViewController(_ controller: Controller, coordinator: ()) {
+        controller.restoreBackSwipes()
+    }
+
+    final class Controller: UIViewController {
+        var blocksBackSwipes = false {
+            didSet { updateBackSwipes() }
+        }
+
+        private var isVisible = false
+        private var disabledRecognizers: [UIGestureRecognizer] = []
+
+        override func viewDidAppear(_ animated: Bool) {
+            super.viewDidAppear(animated)
+            isVisible = true
+            updateBackSwipes()
+        }
+
+        override func viewWillDisappear(_ animated: Bool) {
+            super.viewWillDisappear(animated)
+            isVisible = false
+            restoreBackSwipes()
+        }
+
+        private func updateBackSwipes() {
+            guard isVisible, blocksBackSwipes, let navigationController else {
+                restoreBackSwipes()
+                return
+            }
+
+            let recognizers = [
+                navigationController.interactivePopGestureRecognizer,
+                navigationController.interactiveContentPopGestureRecognizer
+            ].compactMap { $0 }
+            for recognizer in recognizers where recognizer.isEnabled {
+                if !disabledRecognizers.contains(where: { $0 === recognizer }) {
+                    disabledRecognizers.append(recognizer)
+                }
+                recognizer.isEnabled = false
+            }
+        }
+
+        func restoreBackSwipes() {
+            for recognizer in disabledRecognizers {
+                recognizer.isEnabled = true
+            }
+            disabledRecognizers.removeAll()
+        }
     }
 }
 

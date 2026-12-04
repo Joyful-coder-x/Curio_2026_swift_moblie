@@ -59,3 +59,9 @@ The combined fixes passed an Xcode simulator build. The updated touch behavior s
 - **Framed and signed photos.** The photo now has a thin white frame and a slightly deeper name strip below the image. The frame and caption follow scale and rotation; the image center stays fixed and the blue controls enclose the entire card. Retest by rotating and resizing while comparing the image center to nearby marks. Check that the photo cannot be dragged and that both handles retain their size.
 
 The follow-up passed an Xcode simulator build. The on-device checks above remain open.
+
+### Back swipe during journal editing
+
+A rightward drag could start the navigation controller’s interactive return to the previous screen. Editable journals now suspend both the edge and content back-swipe recognizers while visible and restore their prior settings when editing ends or the journal closes. The navigation bar’s Back button remains available.
+
+Simulator build passed. On iPhone, open an editable journal, move a sticker sideways near the left edge, and drag the photo’s resize handle rightward. Verify the journal stays open, the edits respond, and tapping Back still exits. Then verify swipe-to-go-back on a regular nonediting screen.
