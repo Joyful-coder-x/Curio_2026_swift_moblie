@@ -788,3 +788,12 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Look for skills relevant to the journal design research.
 
 **Assistant response summary (English):** Checked installed skill descriptions and public repositories for tools to explore journal compositions and critique interface designs.
+
+### 2026-12-03 — Project, UX and database skills
+
+**User instruction (verbatim)**
+> 你帮我看一下有没有 project manager和 UI UX方面的 skill还有那种 data management相关的 skill
+
+**User request summary (English):** Identify project management, UI/UX, and data management skills.
+
+**Assistant response summary (English):** Checked published skill definitions for milestone tracking, acceptance criteria, SwiftUI review, usability testing, and Firebase or Supabase data modeling; no tools were installed.
