@@ -979,3 +979,21 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Check animated buttons with a specific yellow palette.
 
 **Assistant response summary (English):** Reviewed the button design and prepared an external visual example.
+
+### 2026-12-03 — Pencil button design
+
+**User instruction (verbatim)**
+> .... 有点丑，你能再给我设计的好看一点吗？就是更更generic，更像手写的，加一些铅笔的笔触，然后稍微更软，更wobble一点。不要直线条，不要完全直的线条。然后可以加一些像漫画一样的那种就是斜线啊点的这种图案风格花纹
+
+**User request summary (English):** Redesign Home with softer pencil lines and subtle comic marks.
+
+**Assistant response summary (English):** Generated a pencil Home icon and tested a web button with tap wobble and reduced motion.
+
+### 2026-12-03 — Pencil button design
+
+**User instruction (verbatim)**
+> 延期你帮我找一下有没有设计这种类似风格的 scale，就是手绘质感的，加一点点漫画风
+
+**User request summary (English):** Find design skills for hand-drawn interfaces with a touch of comic style.
+
+**Assistant response summary (English):** Identified sketch interface, pencil prototype and hatched wireframe skills.
