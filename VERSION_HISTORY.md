@@ -41,6 +41,26 @@ Created a visual study with seven new controls plus a matching Home. Verified al
 
 Added eight original-color Xcode image sets and their [measured palette](docs/design/Curio_Ochre_Pencil_Icons.md). The PNGs were copied directly from the approved archive and decoded to check transparency. Screen integration and simulator rendering remain untested. [Sources](SOURCES.md#2026-12-03--approved-ochre-pencil-icons) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--approved-ochre-pencil-icons).
 
+### 2026-12-03 — Supabase migration readiness
+
+Documentation-only. Compared the native store and product rules and added the [migration and scale plan](docs/backend/Curio_Supabase_Migration_2026-12-03.md). Source review and local link checks only. Account mapping, retention and access decisions, cloud setup, import, and cross-device acceptance remain open. [References](SOURCES.md#2026-12-03--supabase-migration-readiness) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--supabase-migration-readiness).
+
 ### 2026-12-03 — Apply the ochre pencil button system
 
 Wired all eight approved PNGs into native controls and added a separate underline for selected navigation and journal tools. Recorded the app-shell design language in the [visual guide](docs/design/Curio_Visual_Guide.md#paper-inspired-ui-with-hand-drawn-pencil-iconography). The iPhone 17 simulator build, install, launch, and visual inspection of Home, Inbox, Mine, Settings, and Create New passed. The journal editor compiled; interactive preview of Select, Insert, and Draw and physical-device checks remain open. [References](SOURCES.md#2026-12-03--apply-the-ochre-pencil-button-system) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--define-the-hand-drawn-app-shell-design-language).
+
+### 2026-12-03 — Supabase test personas, journal lifecycle, and scaling options
+
+Documentation-only. Updated [owner decisions](docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md) and [migration plan](docs/backend/Curio_Supabase_Migration_2026-12-03.md) with the shared one-hour window, offline restriction, archive visibility, exports, contribution retention, test personas and scale tradeoffs. Checked the documentation diff and local link targets. No cloud setup, runtime tests or migration. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--supabase-test-personas-journal-lifecycle-and-scaling-options) · [Sources](SOURCES.md#2026-12-03--supabase-test-personas-journal-lifecycle-and-scaling-options).
+
+### 2026-12-03 — Cover thumbnails, archive format, and index timing
+
+Documentation-only. Updated [migration plan](docs/backend/Curio_Supabase_Migration_2026-12-03.md) and [owner decisions](docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md) for versioned member covers, deferred loading, per-element synchronization, the proposed PDF archive and initial versus future indexing and compute work. Checked documentation diffs and link targets; rendering, migration and runtime tests remain pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--cover-thumbnails-archive-format-and-index-timing) · [Sources](SOURCES.md#2026-12-03--cover-thumbnails-archive-format-and-index-timing).
+
+### 2026-12-03 — Data modeling and Supabase skills
+
+Documentation-only. Verified two upstream skill paths and inspected local skill availability. No installation or application changes. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--data-modeling-and-supabase-skills) · [Sources](SOURCES.md#2026-12-03--data-modeling-and-supabase-skills).
+
+### 2026-12-03 — Install Supabase skills and define the data model
+
+Documentation-only repository change. Added the [schema and query baseline](docs/backend/Curio_Supabase_Schema_2026-12-03.md) and linked the migration plan and Supabase dialogue history. Verified both skills were installed locally and reviewed links and design against owner decisions. SQL migrations, database tests, private invite policy and final archive format remain open. [References](SOURCES.md#2026-12-03--install-supabase-skills-and-define-the-data-model) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--install-supabase-skills-and-define-the-data-model).

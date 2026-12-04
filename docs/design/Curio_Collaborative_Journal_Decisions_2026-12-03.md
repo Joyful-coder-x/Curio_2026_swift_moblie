@@ -1,6 +1,17 @@
 # Curio collaborative journal — owner decisions, 2026-12-03
 Current scope: product decisions for the collaborative journal. Read the [native checkpoint](../progress/Curio_Round_2_Implementation_2026-12-03.md) for delivery and [version history](../../VERSION_HISTORY.md) for later changes.
 
+## Latest owner decisions — Supabase and journal lifecycle
+
+- Use explicitly named, synthetic tester accounts in the Supabase test environment. For an initial two-account fixture, tester1 follows all other test accounts and tester2 follows nobody.
+- Joining and editing share one hour from server acceptance of publication. Offline users cannot edit. While open and online, authors may edit or delete their own completed text. Existing element ownership and accepted-photo pixel immutability remain the implementation baseline; the broad edit request did not enumerate changes to those constraints.
+- At the deadline the journal becomes permanently read-only in-app. The creator and contributors retain access. Export is limited to PDF or image files, which can be shared externally. Account deletion leaves the journal photos and contributions intact; membership access and the preserved attribution model need implementation design.
+- Proposed test rollout starts with fresh synthetic data and preserves existing files on-device. Confirm any exception for content the owner wants to keep in Supabase before writing an importer.
+
+- Use a pre-rendered collage thumbnail for the member-facing journal cover, regenerated after each successful new contribution. Keep the visitor invitation cover scoped to the creator photo and prompt. Defer list pagination and segmented canvas loading to a later round. PDF as the single flattened archive master is a proposal pending approval and rendering verification.
+
+The sections below preserve the earlier decision trail. The unified window, finalized-text editing and archive/export rules above supersede earlier open questions on those topics.
+
 ## Later owner feedback and current interpretation
 
 - Photo owners can scale and rotate an accepted photo around its fixed center. Original image content remains immutable. Later iPhone feedback requests the thin frame and contributor name strip. Earlier questions about whether scaling is allowed and the earlier frameless presentation are superseded.

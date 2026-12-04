@@ -93,6 +93,27 @@ Reference: Joyce’s selected leftmost Home pencil glyph. OpenAI ImageGen genera
 
 Owner-approved ChatGPT ImageGen export Curio-Ochre-Pencil-Icons.zip supplied all eight PNGs. Pillow and NumPy were used to verify transparency and sample the [palette](docs/design/Curio_Ochre_Pencil_Icons.md).
 
+### 2026-12-03 — Supabase migration readiness
+
+The official [Swift API](https://supabase.com/docs/reference/swift/v3), [Storage access control](https://supabase.com/docs/guides/storage/security/access-control), [private media delivery](https://supabase.com/docs/guides/storage/serving/downloads) and [database backups](https://supabase.com/docs/guides/platform/backups) informed client integration, scoped media access and independent media recovery. Internal evidence: [CurioStore.swift](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>) and [owner decisions](docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md). [Version](VERSION_HISTORY.md#2026-12-03--supabase-migration-readiness) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--supabase-migration-readiness).
+
 ### 2026-12-03 — Apply the ochre pencil button system
 
 Used the owner-approved original PNGs from [commit 7f037d4](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/7f037d4c9b03aa3809bf90d37eb288a5415985f4), the [icon color and sampling guide](docs/design/Curio_Ochre_Pencil_Icons.md), and the owner’s supplied design description. The existing artwork was reused without new external assets. [Version entry](VERSION_HISTORY.md#2026-12-03--apply-the-ochre-pencil-button-system) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--define-the-hand-drawn-app-shell-design-language).
+
+### 2026-12-03 — Supabase test personas, journal lifecycle, and scaling options
+
+Supabase [Compute and Disk](https://supabase.com/docs/guides/platform/compute-and-disk) and [Read Replicas](https://supabase.com/docs/guides/platform/read-replicas) informed the scale tradeoffs. Internal evidence: [latest owner decisions](docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md) and [migration plan](docs/backend/Curio_Supabase_Migration_2026-12-03.md).
+
+### 2026-12-03 — Cover thumbnails, archive format, and index timing
+
+Supabase [Query Optimization](https://supabase.com/docs/guides/database/query-optimization), [Compute and Disk](https://supabase.com/docs/guides/platform/compute-and-disk), and [Read Replicas](https://supabase.com/docs/guides/platform/read-replicas) informed query-driven indexing and scaling tradeoffs. Internal evidence: [migration plan](docs/backend/Curio_Supabase_Migration_2026-12-03.md), [owner decisions](docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md) and [JournalView.swift](<prototype/round1/cuiro round1/cuiro round1/JournalView.swift>).
+
+### 2026-12-03 — Data modeling and Supabase skills
+
+The [Supabase agent-skills repository](https://github.com/supabase/agent-skills/tree/main/skills) verified the [Postgres best practices skill](https://github.com/supabase/agent-skills/tree/main/skills/supabase-postgres-best-practices) and the [Supabase platform skill](https://github.com/supabase/agent-skills/tree/main/skills/supabase). Codex skill-installer guidance informed installed versus available discovery. Internal context: [migration plan](docs/backend/Curio_Supabase_Migration_2026-12-03.md).
+
+### 2026-12-03 — Install Supabase skills and define the data model
+
+- Official [Postgres best practices](https://github.com/supabase/agent-skills/tree/main/skills/supabase-postgres-best-practices) v1.1.1 (MIT) informed constraints, foreign-key and composite indexes, short transactions and RLS query patterns. Official [Supabase skill](https://github.com/supabase/agent-skills/tree/main/skills/supabase) v0.1.2 and the Codex skill-installer informed platform verification and installation.
+- Supabase [changelog](https://supabase.com/changelog.md), [API grants](https://supabase.com/docs/guides/api/securing-your-api), and [RLS guide](https://supabase.com/docs/guides/database/postgres/row-level-security) informed the distinction between API exposure, membership policies and server-only writes. Internal evidence: [product decisions](docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md), [migration plan](docs/backend/Curio_Supabase_Migration_2026-12-03.md), [schema contract](docs/backend/Curio_Supabase_Schema_2026-12-03.md) and [dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--install-supabase-skills-and-define-the-data-model).

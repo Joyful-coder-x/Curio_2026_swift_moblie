@@ -1181,6 +1181,15 @@ Codex delivered a matching graphite-brown and ochre icon sheet and individual tr
 
 **Assistant response summary (English):** Added eight transparent original-color PNG assets and sampled their representative pencil brown and ochre colors.
 
+### 2026-12-03 — Supabase migration readiness
+
+**User instruction (verbatim)**
+> 把现有的就是存在本地的这些数据把它改成保存在 Supabase。需要改正哪些？有哪些是在把它转移到 Supabase以前需要决定的？如果要 handle更多的数据，Supabase的数据管理要怎么做？
+
+**User request summary (English):** Identify what must change to move current on-device data to Supabase, which decisions precede migration, and how to manage growing data volumes.
+
+**Assistant response summary (English):** Reviewed the native store and product decisions and documented a staged Supabase migration, unresolved choices, and scale and acceptance plans; no live migration or runtime validation was performed.
+
 ### 2026-12-03 — Receive approved ochre pencil icon assets
 
 **User instruction (verbatim)**
@@ -1227,3 +1236,48 @@ Codex delivered a matching graphite-brown and ochre icon sheet and individual tr
 **User request summary (English):** Document the app shell’s paper-inspired design language and give active controls a dedicated pencil underline independent of the ochre accent.
 
 **Assistant response summary (English):** Added the supplied English description to the visual guide and wired the separate underline and accessibility selection state into the native navigation and journal tool shelf.
+
+### 2026-12-03 — Supabase test personas, journal lifecycle, and scaling options
+
+**User instruction (verbatim)**
+> 就数据不需要带哪些？但是可以在建 Supabase的时候去生成一些假的账号，就是 test账号以助于测试。这些账号要明确说我是 tester1，tester2。然后可以基于想要测试什么去给他们一些设定，比如说 tester1可能是 follow everyone，然后 tester2可能是 not follow to anyone加入和编辑合适截止加入和编辑时间全部有统一成一个小时截止吧。就是合用一个小时的窗口离线情况下不能修改已完成的文字只要还在这个编辑和加入的窗口，就什么都可以更改归档后是可以加入的人和就是开启的人都可以看得见。但是不能再更改了啊。然后可以把它以一个PDF的形式分享给其他人，PDF或者是照片，就是对，PDF或照片的形式分享给其他人账号注销后日记的照片和贡献不做任何处理。就是只要这一个日记的截止时间到了，它就不能再做任何改动，它不会被删，不会被，就是不能做任何改动。对你可以导出，但是导出也只能是PDF或者是照片这个数据变多后怎么管？你能给我一个更就是再给我解释一下，分别不同选项代表着什么，代表着什么问题和好处？
+
+**User request summary (English):** Define synthetic test accounts, a shared one-hour join and edit window, offline and archive restrictions, export and deletion behavior, and explain the tradeoffs of data growth options.
+
+**Assistant response summary (English):** Recorded the lifecycle and test personas, proposed starting without importing prototype data, and compared growth options; no Supabase or app changes were run.
+
+### 2026-12-03 — Cover thumbnails, archive format, and index timing
+
+**User instruction (verbatim)**
+> 등록しようですか可以把每一个日记页，因为每一个日记页不是有它的 cover page吗？它的 cover page是由多个图片形成的。可以把这多个图片形成的 cover page当成一个缩略图。然后每当有新的人加入这个日记页的时候，去重新生成这个缩略的 cover page这个列表分页把列表分页划部分段加载这一步做成一个 to-do，先不写。就是这一round的先不把它交上去它是依在写是 2正在贴贴纸后续合并就是我可以理解为先单独保存，然后再后续等两个人都操作完了以后合并，是这个意思吗？保留归档可以，先保留 PDF和 image哪个更好转换成另一个？如果是比如说 image更好转换成 PDF的话，咱们就保存成一个 image，就不用把它们分别就是每一个的位置都保存下来，只用保存一个 image或者保存一个 PDF。然后如果想要转出成 image或 PDF再把它转换一下将索引生计算规格或只读副本，这个有哪些部分是可以在开始的时候去做一个计划，这样如果需要生规格更好生？有哪些是只是，就是未来再说的？你帮我做一个区分。就是我可不可以比如说，我需不需要现在就开始加索引，这样子以后我想要升计算的时候更好加，更好转换
+
+**User request summary (English):** Use a regenerated collage thumbnail, defer pagination and segmented loading, clarify concurrent saves, compare a single image or PDF archive master, and distinguish initial indexing from later scaling.
+
+**Assistant response summary (English):** Documented a member-only versioned collage thumbnail and the deferred loading work, clarified per-element synchronization, and proposed PDF as an archive master and a small query-driven index set; no implementation or deployment was performed.
+
+### 2026-12-03 — Data modeling and Supabase skills
+
+**User instruction (verbatim)**
+> 你帮我查一下有没有擅长一个是计划怎么存储数据的 skill，一个是 Supabase运用的 skill
+
+**User request summary (English):** Find one skill for planning how to store data and another for implementing with Supabase.
+
+**Assistant response summary (English):** Checked local skills and verified two complementary Supabase-maintained skills for Postgres design and platform implementation; no skills were installed.
+
+### 2026-12-03 — Install Supabase skills and define the data model
+
+**User instruction (verbatim)**
+> 把他们两个安装以后基于我们的需求通过这个 skill把表结构查询定下来。然后按照 3PO的需求把目前为止咱们做的这些东西都做一个 dialogue，就都做一个记录 [https://github.com/Joyful-coder-x/Curio_2026_swift_moblie.git](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie.git)
+
+**User request summary (English):** Install both skills, use them to define Curio's schema and queries, and document work to date in the project dialogue for the 3PO requirement.
+
+**Assistant response summary (English):** Installed both official skills, used their guidance to document the schema, queries, permissions and tests, and indexed available Supabase dialogue entries; no cloud migration or runtime validation was run.
+
+**Supabase work to date**
+
+1. [Migration readiness](#2026-12-03--supabase-migration-readiness) records the two on-device JSON stores, data destinations and migration decisions.
+2. [Test personas, lifecycle, and scaling](#2026-12-03--supabase-test-personas-journal-lifecycle-and-scaling-options) records tester1/tester2, the one-hour cutoff, offline behavior, read-only retention and export.
+3. [Cover thumbnails, archive format, and index timing](#2026-12-03--cover-thumbnails-archive-format-and-index-timing) records regenerated member covers, deferred loading, per-element edits, and the PDF recommendation.
+4. [Skill discovery](#2026-12-03--data-modeling-and-supabase-skills) records the two official upstream skills. This entry records their installation and the [schema and query specification](../backend/Curio_Supabase_Schema_2026-12-03.md).
+
+The repository search did not surface a separate 3PO rubric. This index follows the root working rules and references existing original dialogue entries without duplicating them.
