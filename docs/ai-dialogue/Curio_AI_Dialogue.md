@@ -1523,3 +1523,15 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 **User request summary (English):** Replace the outdated ten-minute behavior with the agreed one-hour window throughout the app, including the invitation card's deadline colors.
 
 **Assistant response summary (English):** Unified new local invitations, deadline colors and active labels with the one-hour rule, verified the deadline math and simulator compilation, and left existing stored expiration timestamps intact.
+
+### 2026-12-04 — Following search TODO and sticker storage
+
+**User instruction (verbatim)**
+> todo: in mine, updata folowing( allow for more way to follow: find (by name or user ID)
+
+**Assistant response summary (English):** Recorded Mine → Following search by name or user ID as a future feature.
+
+**User instruction (verbatim)**
+> to cleafy what is the supabase? is the stickerd local?
+
+**Assistant response summary (English):** Checked the renderer and cloud client and explained that bundled sticker art is local while each shared placement is stored online.

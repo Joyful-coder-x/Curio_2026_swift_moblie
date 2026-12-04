@@ -192,3 +192,7 @@ Round 2.7 documentation-only. Compared fixture text, color and sizing against th
 ### 2026-12-04 — Apply the one-hour deadline throughout the app
 
 Round 2.7 fix. The existing one-hour rule now supersedes the native ten-minute paths: new local invitations, default active fixtures, and live frame and thumbnail color progress use the shared duration. Hosted expiration still comes from the server. Renamed the demo button to reflect immediate expiry, and kept saved expiration timestamps. A focused Swift check passed at the window boundaries and midpoint, and the iOS simulator build passed. Visual retest remains open. [References](SOURCES.md#2026-12-04--apply-the-one-hour-deadline-throughout-the-app) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--apply-the-one-hour-deadline-throughout-the-app).
+
+### 2026-12-04 — Following search TODO and sticker storage
+
+Round 2.7 documentation-only. Added a [Following search TODO](docs/backend/Curio_Supabase_Migration_2026-12-03.md) and verified sticker storage from source. Search implementation remains pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--following-search-todo-and-sticker-storage) · [Sources](SOURCES.md#2026-12-04--following-search-todo-and-sticker-storage).
