@@ -1314,3 +1314,12 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** Apply the approved title artwork, Patrick Hand Dynamic Type styles, ivory shell, and localized accessible headings to the active iOS target, then verify the rendered pages, fallback fonts, and project records.
 
 **Assistant response summary (English):** Integrated the artwork and registered font, retained theme canvases and existing note formats, inspected all four pages at default and maximum Dynamic Type in an iPhone 17 simulator, verified PingFang Chinese fallback, and checked the VoiceOver heading implementation in source without running spoken navigation.
+
+### 2026-12-04 — First Supabase migration and local acceptance
+
+**User instruction (verbatim)**
+> 那就开始做吧，先把 Supabase CLI 和本地环境配好，按我们定的表结构写第一份 migration，用测试数据跑通一小时截止、最后一席和访客权限。通过以后再部署到独立的 Supabase 测试项目，过程也记进 dialogue。
+
+**User request summary (English):** Configure the CLI and local Supabase, implement the first migration, validate the deadline, final seat and visitor access, then deploy to a separate test project and record the process.
+
+**Assistant response summary (English):** Installed CLI 3.5.0, launched the Apple Silicon native stack, replayed the initial migration and passed the three local database scenarios; hosted deployment awaits Supabase authentication and a confirmed test project.
