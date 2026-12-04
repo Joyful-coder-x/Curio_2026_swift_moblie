@@ -648,3 +648,21 @@ Current deliverables: [checkpoint](../progress/Curio_Current_Checkpoint_2026-12-
 **User request summary (English):** Find, install and run the GitHub fun-isometric skill.
 
 **Assistant response summary (English):** Installed the pinned skill in the workspace, ran its pen check and exported a verified three-second matcha animation and poster.
+
+### 2026-12-03 — Combine the paper and motion studies; evaluate design tools
+
+**User instruction (verbatim)**
+> Uh,这个 loose leaf 和前面和这个我给你的 fine asymmetric这两个一起在弄出一个新的，这叫什么 然后还有几个 skill, gathered sense thing skill G-A-T-H E-R E-D dash S-C-E-N-E-S dash G-I-N-E dash skill。应该也是 GitHub的 然后还有这个应该是叫 brand D，这应该是一本设计的书 然后还有 rough dash R-O-U-G-H dash G-S S-H-A-D-C-N dash UI R-A-D-I-X colors R-A-D-I-X dash UI dash斜杠 colors 结构化图叫生成 M E R M A I D横杠 JS斜杠 M E R M A I D。然后 simple icon，simple横杠 icons斜杠 simple横杠 icons 你帮我看一下这些有没有合用的。然后装一下
+
+**User request summary (English):** Combine loose-leaf paper with fun-isometric and install suitable visual design tools.
+
+**Assistant response summary (English):** Installed the personal-use Gathered Scenes static-photo skill and tested Rough.js, Radix Colors, Mermaid and Simple Icons in an isolated design workspace; Brand D remains unidentified.
+
+### 2026-12-03 — Add frontend-design
+
+**User instruction (verbatim)**
+> 呃，还有一个 front end横杠 design，这个你能装吗？
+
+**User request summary (English):** Also install frontend-design.
+
+**Assistant response summary (English):** Installed the Anthropic skill in the workspace, applied its design guidance to the loose-leaf pen study, and verified tap-to-play and return to a static frame in Chromium.
