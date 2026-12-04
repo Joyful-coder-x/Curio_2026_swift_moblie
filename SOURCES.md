@@ -183,3 +183,8 @@ Reviewed current Swift persistence and expiry in CurioStore.swift, the initial S
 ### 2026-12-04 — Round 2 interaction-test baseline
 
 Internal sources: owner decision in the dialogue, Git commit subjects linked in [the ledger](VERSION_HISTORY.md#documented-project-checkpoints), CurioStore.swift, the initial Supabase migration and the earlier Week 12 report. No external reference used.
+
+
+### 2026-12-04 — Reusable AI project workflow
+
+Internal references: project dialogue, milestone ledger, Week 12 review, typography rules and project lessons. These supplied the examples and decision boundaries. No external material used.

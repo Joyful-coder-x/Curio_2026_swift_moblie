@@ -151,3 +151,8 @@ These round-based labels were assigned on December 4 to selected commits. The qu
 | 2.5 | [98e0648](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/98e0648) | Expanded sticker packs and shapes |
 
 **2.6 — current decision checkpoint (December 4).** One hour for interaction testing and Supabase as the backend. This is a documentation checkpoint following app checkpoint 2.5. No iOS build or runtime change in this entry. [Sources](SOURCES.md#2026-12-04--round-2-interaction-test-baseline) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--round-2-interaction-test-baseline).
+
+
+### 2026-12-04 — Reusable AI project workflow
+
+Round 2.6 documentation. Added the [reusable project workflow](docs/process/AI_Project_Workflow.md) and linked it from the README and lessons. Source review only. [Sources](SOURCES.md#2026-12-04--reusable-ai-project-workflow) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--reusable-ai-project-workflow).

@@ -85,3 +85,6 @@ Source baseline `6e4ca64`: [code/record checkpoint](docs/progress/Curio_Current_
 - [Style and Firebase decision questionnaire](docs/plans/Curio_Next_Decisions_Questionnaire.md)
 
 These are test plans, not executed passes. The root dialogue contains the latest original instructions and the correction of the earlier wrong-project review.
+
+
+[Reusable AI project workflow](docs/process/AI_Project_Workflow.md)

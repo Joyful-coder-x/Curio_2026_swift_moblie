@@ -1439,3 +1439,13 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** Preserve previous decisions, document the one-hour testing window and Supabase choice, and identify version checkpoints only where Git evidence exists.
 
 **Assistant response summary (English):** Added a retrospective commit-linked index, recorded the current test decision and remaining implementation gap, and created a separate project lesson for future version tracking.
+
+
+### 2026-12-04 — Reusable AI project workflow
+
+**User instruction (verbatim)**
+> 还有对咱们目前为止做的这个 process做一个就是记录，把它生成一个类似 skill一样的总结。包括前面这个怎么做 version control就是基于咱们的 conversation和结果去看哪些情况，哪些是可复制的，就是哪些我的问题是可复制的，哪些问题是可以 avoid的，哪些 assumption是可以媚的的。然后再比如说开始一个 project的时候，应该自动就是存储哪些信息？比如说像 AI dialogue，像我后面提到的 version control，像提到的这个 source dialogue。然后还有 to-do plan等等
+
+**User request summary (English):** Extract a repeatable AI-assisted project process, including versioning, reusable questions, avoidable problems, assumptions and startup records.
+
+**Assistant response summary (English):** Created a reusable Chinese playbook with a kickoff prompt, record templates and concrete examples grounded in CURIO.
