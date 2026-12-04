@@ -38,11 +38,11 @@ struct SquareCropView: View {
                     .contentShape(Rectangle())
                     .gesture(cropGesture(side: side))
                     Text("Pinch to zoom and drag to position your square.")
-                        .font(.callout)
+                        .font(.curio(.callout))
                         .foregroundStyle(.secondary)
                     if let errorMessage {
                         Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
-                            .font(.callout)
+                            .font(.curio(.callout))
                             .foregroundStyle(.red)
                     }
                     Spacer(minLength: 0)
@@ -62,8 +62,7 @@ struct SquareCropView: View {
                     }
                 }
             }
-            .navigationTitle("Crop photo")
-            .navigationBarTitleDisplayMode(.inline)
+            .curioNavigationTitle("Crop photo")
         }
         .presentationBackground(Color(.systemBackground))
         .interactiveDismissDisabled()

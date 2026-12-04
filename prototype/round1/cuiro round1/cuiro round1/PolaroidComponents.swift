@@ -20,7 +20,7 @@ struct ThreadPolaroid: View {
                 .padding(.top, 7)
 
                 Text(thread.prompt)
-                    .font(.system(size: 15, design: .serif).italic())
+                    .font(.curio(.subheadline, size: 15).italic())
                     .foregroundStyle(captionColor)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
@@ -36,17 +36,17 @@ struct ThreadPolaroid: View {
             if showsMetadata {
                 HStack(spacing: 5) {
                     Text(String(store.name(for: thread.creatorID).prefix(1)))
-                        .font(.caption2.weight(.semibold))
+                        .font(.curio(.caption2).weight(.semibold))
                         .frame(width: 19, height: 19)
                         .background(Color.curioAvatar, in: Circle())
                     Text(store.name(for: thread.creatorID))
-                        .font(.system(size: 12, weight: .semibold))
+                        .font(.curio(.caption).weight(.semibold))
                     Spacer(minLength: 2)
                 }
                 .foregroundStyle(Color.curioInk)
 
                 Text("\(thread.photos.count)/9 · \(statusText)")
-                    .font(.system(size: 11))
+                    .font(.curio(.caption2))
                     .foregroundStyle(Color.curioSecondary)
             }
         }
@@ -208,7 +208,7 @@ struct PhotoTile: View {
                 }
                 if !name.isEmpty {
                     Text(name)
-                        .font(.caption.bold())
+                        .font(.curio(.caption).bold())
                         .foregroundStyle(.white)
                         .shadow(radius: 2)
                         .padding(8)

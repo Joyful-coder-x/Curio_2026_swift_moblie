@@ -60,7 +60,7 @@ struct ContributorList: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Contributors")
-                .font(.title2.bold())
+                .font(.curio(.title2).bold())
             ForEach(photos) { photo in
                 Label(store.name(for: photo.userID), systemImage: "person.crop.circle.fill")
             }

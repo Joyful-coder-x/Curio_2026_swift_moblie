@@ -35,7 +35,7 @@ struct PhotoSourceButtons: View {
             }
             if !UIImagePickerController.isSourceTypeAvailable(.camera) {
                 Text("Camera capture requires a physical iPhone. Use Photo Library or a sample in the simulator.")
-                    .font(.caption)
+                    .font(.curio(.caption))
                     .foregroundStyle(.secondary)
             }
         }

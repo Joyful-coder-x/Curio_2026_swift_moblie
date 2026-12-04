@@ -130,6 +130,14 @@ enum HomeSection: String, CaseIterable, Identifiable {
 
     var id: Self { self }
 
+    var localizedTitle: LocalizedStringKey {
+        switch self {
+        case .discover: "Home"
+        case .inbox: "Inbox"
+        case .mine: "Mine"
+        }
+    }
+
     var pencilIcon: CurioPencilIcon {
         switch self {
         case .discover: .home
@@ -152,6 +160,13 @@ enum DiscoverFilter: String, CaseIterable, Identifiable {
     case following = "Following"
 
     var id: Self { self }
+
+    var localizedTitle: LocalizedStringKey {
+        switch self {
+        case .random: "Discover"
+        case .following: "Following"
+        }
+    }
 }
 
 @MainActor
@@ -585,7 +600,7 @@ final class CurioStore {
 }
 
 extension Color {
-    static let curioCanvas = Color(hex: 0xF3F0E9)
+    static let curioCanvas = Color(hex: 0xFEF8EC)
     static let curioPaper = Color(hex: 0xFFFCF5)
     static let curioInk = Color(hex: 0x49392F)
     static let curioPlum = Color(hex: 0x59434D)

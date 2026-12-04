@@ -6,7 +6,14 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		AD680277A5F34D0098121103 /* PatrickHand-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AD680277A5F34D0098121101 /* PatrickHand-Regular.ttf */; };
+		AD680277A5F34D0098121104 /* OFL-PatrickHand.txt in Resources */ = {isa = PBXBuildFile; fileRef = AD680277A5F34D0098121102 /* OFL-PatrickHand.txt */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		AD680277A5F34D0098121101 /* PatrickHand-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "PatrickHand-Regular.ttf"; path = "../../../resources/journal-shared/fonts/PatrickHand-Regular.ttf"; sourceTree = SOURCE_ROOT; };
+		AD680277A5F34D0098121102 /* OFL-PatrickHand.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = "OFL-PatrickHand.txt"; path = "../../../resources/journal-shared/fonts/OFL-PatrickHand.txt"; sourceTree = SOURCE_ROOT; };
 		FD43E6ED30AFDD89000B0B55 /* cuiro round1.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "cuiro round1.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -31,6 +38,8 @@
 			isa = PBXGroup;
 			children = (
 				FD43E6EF30AFDD89000B0B55 /* cuiro round1 */,
+				AD680277A5F34D0098121101 /* PatrickHand-Regular.ttf */,
+				AD680277A5F34D0098121102 /* OFL-PatrickHand.txt */,
 				FD43E6EE30AFDD89000B0B55 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -85,6 +94,8 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
+				"zh-Hant",
 			);
 			mainGroup = FD43E6E430AFDD89000B0B55;
 			minimizedProjectReferenceProxies = 1;
@@ -105,6 +116,8 @@
 		FD43E6EB30AFDD89000B0B55 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				AD680277A5F34D0098121103 /* PatrickHand-Regular.ttf in Resources */,
+				AD680277A5F34D0098121104 /* OFL-PatrickHand.txt in Resources */,
 			);
 		};
 /* End PBXResourcesBuildPhase section */
@@ -249,6 +262,7 @@
 				DEVELOPMENT_TEAM = GS2GV87MK5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Curio-Info.plist";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Curio uses the camera so you can contribute a photo to a shared journal.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -282,6 +296,7 @@
 				DEVELOPMENT_TEAM = GS2GV87MK5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Curio-Info.plist";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Curio uses the camera so you can contribute a photo to a shared journal.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

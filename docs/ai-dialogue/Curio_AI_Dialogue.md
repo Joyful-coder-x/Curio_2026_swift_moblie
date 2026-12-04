@@ -1299,3 +1299,18 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 **User request summary (English):** Export the second title study, identify its background, document Patrick Hand for other text and provide an AI implementation prompt.
 
 **Assistant response summary (English):** Exported four transparent titles, sampled the ivory paper and documented the new typography rules and Xcode handoff.
+
+### 2026-12-04 — Integrate the approved native typography
+
+**User instruction (verbatim)**
+> 请按照 docs/design/Curio_Typography.md，把已批准的排版接入当前运行的 CURIO SwiftUI target。\
+> \
+> 1\. 将 Home、Discover、Inbox、Mine 四个页面顶部的英文标题替换成现有资源 CurioTitleHome、CurioTitleDiscover、CurioTitleInbox、CurioTitleMine。保留原色、透明背景和宽高比，让四个标题看起来一样高。底部导航标签继续用文字。\
+> 2\. 将仓库中的 PatrickHand-Regular.ttf 注册到 iOS target。建立共享文字样式，让导航、按钮、提示、输入框和正文使用 PatrickHand-Regular，并随 Dynamic Type 缩放。中文等缺少的字形使用系统回退字体。\
+> 3\. App 外层的米纸背景使用 #FEF8EC。各手帐主题继续使用自己的画布背景，已有手帐里保存的文字样式也要保留。\
+> 4\. 为标题图片设置本地化的 VoiceOver 名称和 heading 标记。用 iPhone 模拟器检查四个页面、最大辅助字号和中英文混排，确认标题完整、按钮文字清晰、字体实际加载成功。\
+> 5\. 按 AGENTS.md 更新 SOURCES.md、VERSION_HISTORY.md 和项目 dialogue，记录改动及实际测试结果。
+
+**User request summary (English):** Apply the approved title artwork, Patrick Hand Dynamic Type styles, ivory shell, and localized accessible headings to the active iOS target, then verify the rendered pages, fallback fonts, and project records.
+
+**Assistant response summary (English):** Integrated the artwork and registered font, retained theme canvases and existing note formats, inspected all four pages at default and maximum Dynamic Type in an iPhone 17 simulator, verified PingFang Chinese fallback, and checked the VoiceOver heading implementation in source without running spoken navigation.

@@ -95,12 +95,12 @@ struct JournalEditorSectionTitle: View {
     var body: some View {
         HStack(spacing: 8) {
             Text("\(number)")
-                .font(.caption.bold())
+                .font(.curio(.caption).bold())
                 .foregroundStyle(.white)
                 .frame(width: 24, height: 24)
                 .background(Color.curioAction, in: Circle())
             Text(title)
-                .font(.headline)
+                .font(.curio(.headline))
         }
     }
 }
@@ -119,8 +119,8 @@ struct JournalThemeRow: View {
                         .foregroundStyle(Color(journalHex: theme.accentHex))
                 }
             VStack(alignment: .leading, spacing: 2) {
-                Text(theme.title).font(.subheadline.bold())
-                Text(theme.subtitle).font(.caption).foregroundStyle(.secondary)
+                Text(theme.title).font(.curio(.subheadline).bold())
+                Text(theme.subtitle).font(.curio(.caption)).foregroundStyle(.secondary)
             }
             Spacer()
             Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
@@ -201,10 +201,10 @@ private struct JournalThemeNativePreview: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     Text(theme.title)
-                        .font(.caption.bold())
+                        .font(.curio(.caption).bold())
                         .foregroundStyle(Color(journalHex: theme.accentHex))
                     Text("What made you pause today?")
-                        .font(.largeTitle.bold())
+                        .font(.curio(.largeTitle).bold())
                         .foregroundStyle(Color.curioInk)
                     RoundedRectangle(cornerRadius: 16)
                         .fill(Color.white.opacity(0.72))
@@ -223,7 +223,7 @@ private struct JournalThemeNativePreview: View {
                         }
                     }
                     Text("Maya's first page")
-                        .font(.headline)
+                        .font(.curio(.headline))
                         .padding(12)
                         .background(Color.white.opacity(0.62), in: RoundedRectangle(cornerRadius: 8))
                 }

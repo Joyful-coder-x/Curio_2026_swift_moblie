@@ -70,6 +70,7 @@ struct JournalColor: Codable {
 
 struct JournalNoteFormat: Codable {
     enum Family: String, Codable, CaseIterable {
+        case patrickHand = "Patrick Hand"
         case standard = "System"
         case serif = "Serif"
         case rounded = "Rounded"
@@ -77,7 +78,7 @@ struct JournalNoteFormat: Codable {
 
         var design: Font.Design {
             switch self {
-            case .standard: .default
+            case .patrickHand, .standard: .default
             case .serif: .serif
             case .rounded: .rounded
             case .monospaced: .monospaced
@@ -98,7 +99,9 @@ struct JournalNoteFormat: Codable {
     }
 
     var font: Font {
-        let base = Font.system(size: CGFloat(size), weight: bold ? .bold : .regular, design: family.design)
+        let base = family == .patrickHand
+            ? Font.curio(.body, size: CGFloat(size)).weight(bold ? .bold : .regular)
+            : Font.system(size: CGFloat(size), weight: bold ? .bold : .regular, design: family.design)
         return italic ? base.italic() : base
     }
 
@@ -176,7 +179,7 @@ struct JournalArtView: View {
                         photoSpine(thread: thread)
                         if !editable {
                             Text("This saved journal is read-only.")
-                                .font(.footnote)
+                                .font(.curio(.footnote))
                                 .foregroundStyle(Color.curioSecondary)
                                 .frame(maxWidth: .infinity, alignment: .center)
                         }
@@ -257,8 +260,7 @@ struct JournalArtView: View {
                     }
                 }
             }
-            .navigationTitle("Journal")
-            .navigationBarTitleDisplayMode(.inline)
+            .curioNavigationTitle("Journal")
             .onChange(of: mode) {
                 if mode != .browse { selectedMarkID = nil }
                 if mode == .note && !["paper", "tape", "label"].contains(noteStyle) { noteStyle = "paper" }
@@ -456,6 +458,7 @@ struct JournalArtView: View {
         editedNoteID = nil
         noteDraft = ""
         noteFormat = .standard(for: noteStyle)
+        noteFormat.family = .patrickHand
         showsNoteComposer = true
     }
 
@@ -661,7 +664,7 @@ struct JournalScrollRail: View {
                     .fill(Color.curioAction)
                     .overlay {
                         Image(systemName: "arrow.up.and.down")
-                            .font(.caption.bold())
+                            .font(.curio(.caption).bold())
                             .foregroundStyle(.white)
                     }
                     .overlay { Circle().strokeBorder(.white, lineWidth: 1) }
@@ -699,13 +702,13 @@ struct JournalPageHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(thread.appearance.themeID.title)
-                .font(.caption.bold())
+                .font(.curio(.caption).bold())
                 .foregroundStyle(Color(journalHex: thread.appearance.themeID.accentHex))
             Text(thread.prompt)
-                .font(.largeTitle.bold())
+                .font(.curio(.largeTitle).bold())
                 .foregroundStyle(Color.curioInk)
             Text("Started by \(store.name(for: thread.creatorID)) · \(thread.photos.count)/9 photos")
-                .font(.subheadline)
+                .font(.curio(.subheadline))
                 .foregroundStyle(Color.curioSecondary)
         }
     }
@@ -787,11 +790,11 @@ struct JournalToolShelf: View {
                     Spacer()
                     Button("Delete", systemImage: "trash", role: .destructive, action: onDelete)
                 }
-                .font(.caption)
+                .font(.curio(.caption))
                 .padding(.horizontal)
                 .accessibilityElement(children: .contain)
                 Text("Drag to move · drag a blue corner to resize · drag the top circle to rotate")
-                    .font(.caption2)
+                    .font(.curio(.caption2))
                     .foregroundStyle(Color.curioSecondary)
             }
 
@@ -801,7 +804,7 @@ struct JournalToolShelf: View {
                     Button("Move Forward", systemImage: "square.2.layers.3d.top.filled") { onMovePhoto(true) }
                     Spacer()
                 }
-                .font(.caption)
+                .font(.curio(.caption))
                 .padding(.horizontal)
             }
 
@@ -854,7 +857,7 @@ struct JournalToolShelf: View {
             HStack(spacing: 5) {
                 icon.image(size: 25)
                 Text(title)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.curio(.subheadline).weight(.semibold))
                     .foregroundStyle(Color.curioInk)
             }
             CurioPencilUnderline(active: active)
@@ -920,7 +923,7 @@ struct JournalPhotoEditor: View {
             }
             .overlay(alignment: .bottom) {
                 Text(contributor)
-                    .font(.system(size: min(13, max(8, strip * 0.55)), weight: .medium))
+                    .font(.curio(.caption, size: min(13, max(8, strip * 0.55))).weight(.medium))
                     .foregroundStyle(Color(white: 0.3))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -1423,8 +1426,7 @@ struct JournalNoteComposer: View {
                 }
                 .padding()
             }
-            .navigationTitle(existing ? "Format text box" : "New text box")
-            .navigationBarTitleDisplayMode(.inline)
+            .curioNavigationTitle(existing ? "Format text box" : "New text box")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -1454,7 +1456,7 @@ struct JournalInvitationCover: View {
         ScrollView {
             VStack(spacing: 18) {
                 Text(thread.appearance.themeID.title)
-                    .font(.caption.bold())
+                    .font(.curio(.caption).bold())
                 if let creatorPhoto = thread.photos.first(where: { $0.userID == thread.creatorID }) {
                     PhotoTile(photo: creatorPhoto, name: store.name(for: thread.creatorID))
                         .aspectRatio(1, contentMode: .fit)
@@ -1462,17 +1464,16 @@ struct JournalInvitationCover: View {
                         .background(Color.white.opacity(0.65), in: RoundedRectangle(cornerRadius: 18))
                 }
                 Text(thread.prompt)
-                    .font(.largeTitle.bold())
+                    .font(.curio(.largeTitle).bold())
                     .multilineTextAlignment(.center)
                 Label("Join with one photo to open the shared journal", systemImage: "lock.fill")
-                    .font(.subheadline)
+                    .font(.curio(.subheadline))
                     .foregroundStyle(Color.curioSecondary)
             }
             .padding(22)
         }
         .background { JournalPaperBackground(appearance: thread.appearance).ignoresSafeArea() }
-        .navigationTitle("Invitation")
-        .navigationBarTitleDisplayMode(.inline)
+        .curioNavigationTitle("Invitation")
     }
 }
 

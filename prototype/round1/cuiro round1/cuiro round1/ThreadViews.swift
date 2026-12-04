@@ -40,7 +40,7 @@ struct PhotoFormView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 Text(isConfirmed ? "Ready to send?" : "Choose your photo")
-                    .font(.title.bold())
+                    .font(.curio(.title).bold())
                 PhotoTile(
                     photo: CurioPhoto(
                         id: draftPhotoID,
@@ -79,7 +79,7 @@ struct PhotoFormView: View {
                         isLoading: isLoadingPhoto
                     )
                     Text("Or choose a simulator sample")
-                        .font(.headline)
+                        .font(.curio(.headline))
                     HStack {
                         ForEach(choices, id: \.0) { symbol, color in
                             Button {
@@ -89,7 +89,7 @@ struct PhotoFormView: View {
                                 photoError = nil
                             } label: {
                                 Image(systemName: symbol)
-                                    .font(.title2)
+                                    .font(.curio(.title2))
                                     .frame(maxWidth: .infinity, minHeight: 64)
                                     .background(Color.curio(color).opacity(selectedSymbol == symbol && imageData == nil ? 0.8 : 0.18), in: RoundedRectangle(cornerRadius: 14))
                             }
@@ -115,8 +115,7 @@ struct PhotoFormView: View {
             }
             .padding()
         }
-        .navigationTitle(modeTitle)
-        .navigationBarTitleDisplayMode(.inline)
+        .curioNavigationTitle(LocalizedStringKey(modeTitle))
         .sheet(isPresented: $showsCamera, onDismiss: finishCameraCapture) {
             CameraPicker { data in
                 pendingCameraData = data
@@ -214,7 +213,7 @@ struct PromptSuggestionButtons: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Try a prompt")
-                .font(.caption.weight(.semibold))
+                .font(.curio(.caption).weight(.semibold))
                 .foregroundStyle(.secondary)
             ScrollView(.horizontal) {
                 HStack(spacing: 8) {
@@ -258,7 +257,7 @@ struct ConfirmedPhotoForm: View {
                     }
                 }
             Text("\(prompt.count)/140")
-                .font(.caption.monospacedDigit())
+                .font(.curio(.caption).monospacedDigit())
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .trailing)
             PromptSuggestionButtons(prompt: $prompt)
@@ -269,16 +268,16 @@ struct ConfirmedPhotoForm: View {
             }
             .pickerStyle(.segmented)
             Text(isPrivate ? "Followers receive it. A signed-in link holder can view." : "Delivered to every other test account.")
-                .font(.caption)
+                .font(.curio(.caption))
                 .foregroundStyle(.secondary)
         case .join(let threadID):
             if let thread = store.thread(id: threadID) {
                 Text(thread.prompt)
-                    .font(.title2.bold())
+                    .font(.curio(.title2).bold())
             }
         }
         Label("Once accepted, your photo is permanent.", systemImage: "lock.fill")
-            .font(.footnote)
+            .font(.curio(.footnote))
             .foregroundStyle(.secondary)
         Button(submitTitle, action: onSubmit)
             .buttonStyle(.borderedProminent)
@@ -332,16 +331,16 @@ struct ThreadSummary: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("\(store.name(for: thread.creatorID)) · \(thread.isPrivate ? "Private" : "Public")")
-                .font(.caption)
+                .font(.curio(.caption))
                 .foregroundStyle(.secondary)
             Text(thread.prompt)
-                .font(.largeTitle.bold())
+                .font(.curio(.largeTitle).bold())
             HStack {
                 Label("\(thread.photos.count)/9 people", systemImage: "person.2.fill")
                 Spacer()
                 Label(thread.isExpired ? "Saved" : "10 min round", systemImage: "clock.fill")
             }
-            .font(.subheadline.weight(.semibold))
+            .font(.curio(.subheadline).weight(.semibold))
         }
     }
 }
@@ -370,7 +369,7 @@ struct ConversationView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Conversation")
-                .font(.title2.bold())
+                .font(.curio(.title2).bold())
             if messages.isEmpty {
                 Text("No messages yet. Say what you noticed.")
                     .foregroundStyle(.secondary)
@@ -402,9 +401,9 @@ struct ConversationMessageBubble: View {
             VStack(alignment: isCurrentUser ? .trailing : .leading, spacing: 4) {
                 HStack(spacing: 6) {
                     Text(isCurrentUser ? "You" : authorName)
-                        .font(.caption.bold())
+                        .font(.curio(.caption).bold())
                     Text(sentAt, style: .time)
-                        .font(.caption2)
+                        .font(.curio(.caption2))
                         .foregroundStyle(Color.curioSecondary)
                 }
                 Text(messageText)

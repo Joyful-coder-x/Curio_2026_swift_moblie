@@ -7,14 +7,18 @@ struct ContentView: View {
         NavigationStack(path: $store.path) {
             HomeView(store: store)
                 .navigationDestination(for: CurioRoute.self) { route in
-                    switch route {
-                    case .create: PhotoFormView(store: store, mode: .create)
-                    case .join(let threadID): PhotoFormView(store: store, mode: .join(threadID))
-                    case .thread(let threadID): ThreadView(store: store, threadID: threadID)
-                    case .journal(let threadID): JournalView(store: store, threadID: threadID)
+                    Group {
+                        switch route {
+                        case .create: PhotoFormView(store: store, mode: .create)
+                        case .join(let threadID): PhotoFormView(store: store, mode: .join(threadID))
+                        case .thread(let threadID): ThreadView(store: store, threadID: threadID)
+                        case .journal(let threadID): JournalView(store: store, threadID: threadID)
+                        }
                     }
+                    .background(Color.curioCanvas.ignoresSafeArea())
                 }
         }
+        .font(.curio(.body))
         .tint(Color.curioAction)
     }
 }
@@ -23,31 +27,36 @@ struct HomeView: View {
     let store: CurioStore
 
     var body: some View {
-        Group {
-            switch store.selectedSection {
-            case .discover: DiscoverView(store: store)
-            case .inbox: InboxView(store: store)
-            case .mine: MineView(store: store)
-            }
-        }
-        .background(Color.curioCanvas.ignoresSafeArea())
-        .navigationTitle(title)
-        .navigationBarTitleDisplayMode(.large)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+        VStack(spacing: 8) {
+            HStack(alignment: .top, spacing: 8) {
+                CurioPageHeading(page: pageHeading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 SettingsAccountMenu(store: store)
             }
+            .padding(.horizontal, 22)
+            .padding(.top, 8)
+
+            Group {
+                switch store.selectedSection {
+                case .discover: DiscoverView(store: store)
+                case .inbox: InboxView(store: store)
+                case .mine: MineView(store: store)
+                }
+            }
+            .frame(maxHeight: .infinity, alignment: .top)
         }
+        .background(Color.curioCanvas.ignoresSafeArea())
+        .toolbar(.hidden, for: .navigationBar)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             CurioBottomNavigation(store: store)
         }
     }
 
-    private var title: String {
+    private var pageHeading: CurioPageHeading.Page {
         switch store.selectedSection {
-        case .discover: "Discover"
-        case .inbox: "Inbox"
-        case .mine: "Mine"
+        case .discover: store.discoverFilter == .following ? .home : .discover
+        case .inbox: .inbox
+        case .mine: .mine
         }
     }
 }
@@ -62,12 +71,8 @@ struct DiscoverView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
-                Picker("Discover source", selection: Bindable(store).discoverFilter) {
-                    ForEach(DiscoverFilter.allCases) { filter in
-                        Text(filter.rawValue).tag(filter)
-                    }
-                }
-                .pickerStyle(.segmented)
+                CurioSegments(choices: DiscoverFilter.allCases, selection: Bindable(store).discoverFilter,
+                              label: "Discover source", title: \.localizedTitle)
 
                 let threads = store.discoverThreads()
                 LazyVGrid(columns: columns, alignment: .leading, spacing: 18) {
@@ -80,11 +85,13 @@ struct DiscoverView: View {
                 }
 
                 if threads.isEmpty {
-                    ContentUnavailableView(
-                        "No open invitations",
-                        systemImage: "person.2.slash",
-                        description: Text("People you follow have no open threads right now.")
-                    )
+                    ContentUnavailableView {
+                        Label("No open invitations", systemImage: "person.2.slash")
+                            .font(.curio(.title2))
+                    } description: {
+                        Text("People you follow have no open threads right now.")
+                            .font(.curio(.body))
+                    }
                     .padding(.vertical, 50)
                 }
             }
@@ -119,11 +126,13 @@ struct InboxView: View {
                     InboxThreadRow(store: store, thread: thread)
                 }
                 if threads.isEmpty {
-                    ContentUnavailableView(
-                        "No activity yet",
-                        systemImage: "tray",
-                        description: Text("Threads appear here after you contribute and someone adds a photo or message.")
-                    )
+                    ContentUnavailableView {
+                        Label("No activity yet", systemImage: "tray")
+                            .font(.curio(.title2))
+                    } description: {
+                        Text("Threads appear here after you contribute and someone adds a photo or message.")
+                            .font(.curio(.body))
+                    }
                     .padding(.top, 80)
                 }
             }
@@ -135,25 +144,32 @@ struct InboxView: View {
 struct InboxThreadRow: View {
     let store: CurioStore
     let thread: CurioThread
+    @Environment(\.dynamicTypeSize) private var dynamicType
 
     var body: some View {
         Button { store.open(thread) } label: {
-            HStack(spacing: 12) {
+            let metadataLayout = dynamicType.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 5))
+                : AnyLayout(HStackLayout(spacing: 12))
+            HStack(alignment: dynamicType.isAccessibilitySize ? .top : .center, spacing: 12) {
                 CompactThreadThumbnail(thread: thread)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(thread.prompt)
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.curioInk)
-                        .lineLimit(1)
-                    Text(store.latestActivityText(for: thread))
-                        .font(.caption)
+                metadataLayout {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(thread.prompt)
+                            .font(.curio(.subheadline).weight(.semibold))
+                            .foregroundStyle(Color.curioInk)
+                            .lineLimit(dynamicType.isAccessibilitySize ? nil : 1)
+                        Text(store.latestActivityText(for: thread))
+                            .font(.curio(.caption))
+                            .foregroundStyle(Color.curioSecondary)
+                            .lineLimit(dynamicType.isAccessibilitySize ? nil : 2)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    Text(thread.latestActivityAt, style: .relative)
+                        .font(.curio(.caption2))
                         .foregroundStyle(Color.curioSecondary)
-                        .lineLimit(2)
+                        .fixedSize(horizontal: !dynamicType.isAccessibilitySize, vertical: true)
                 }
-                Spacer(minLength: 4)
-                Text(thread.latestActivityAt, style: .relative)
-                    .font(.caption2)
-                    .foregroundStyle(Color.curioSecondary)
             }
             .padding(.vertical, 14)
             .overlay(alignment: .bottom) { Divider().foregroundStyle(Color.curioEdge) }
@@ -180,18 +196,14 @@ struct MineView: View {
                         Text("\(store.followedUsers.count)")
                         Image(systemName: "chevron.right")
                     }
-                    .font(.subheadline.weight(.semibold))
+                    .font(.curio(.subheadline).weight(.semibold))
                     .foregroundStyle(Color.curioInk)
                     .padding(14)
                     .background(Color.curioPaper, in: RoundedRectangle(cornerRadius: 14))
                 }
                 .buttonStyle(.plain)
-                Picker("Thread role", selection: Bindable(store).mineFilter) {
-                    ForEach(MineFilter.allCases) { filter in
-                        Text(filter.rawValue).tag(filter)
-                    }
-                }
-                .pickerStyle(.segmented)
+                CurioSegments(choices: MineFilter.allCases, selection: Bindable(store).mineFilter,
+                              label: "Thread role", title: { LocalizedStringKey($0.rawValue) })
                 MineSection(title: "Active", threads: store.mineThreads(saved: false), store: store, archived: false, columns: columns)
                 MineSection(title: "Saved journals", threads: store.mineThreads(saved: true), store: store, archived: true, columns: columns)
                 DemoControls(store: store)
@@ -214,19 +226,19 @@ struct FollowingListView: View {
             List(store.followedUsers) { user in
                 HStack(spacing: 12) {
                     Text(String(user.name.prefix(1)))
-                        .font(.headline)
+                        .font(.curio(.headline))
                         .frame(width: 38, height: 38)
                         .foregroundStyle(Color.curioPlum)
                         .background(Color.curioAvatar, in: Circle())
                     VStack(alignment: .leading) {
-                        Text(user.name).font(.headline)
+                        Text(user.name).font(.curio(.headline))
                         Text("\(user.id) · Test \(user.testRole.lowercased())")
-                            .font(.caption)
+                            .font(.curio(.caption))
                             .foregroundStyle(Color.curioSecondary)
                     }
                 }
             }
-            .navigationTitle("Following")
+            .curioNavigationTitle("Following")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
@@ -243,14 +255,14 @@ struct MineProfileHeader: View {
     var body: some View {
         HStack(spacing: 14) {
             Text(String(store.selectedUser.name.prefix(1)))
-                .font(.title2.bold())
+                .font(.curio(.title2).bold())
                 .frame(width: 52, height: 52)
                 .foregroundStyle(Color.curioPlum)
                 .background(Color.curioAvatar, in: Circle())
             VStack(alignment: .leading, spacing: 3) {
-                Text(store.selectedUser.name).font(.title2.bold())
+                Text(store.selectedUser.name).font(.curio(.title2).bold())
                 Text("\(store.selectedUser.id) · Test \(store.selectedUser.testRole.lowercased())")
-                    .font(.caption)
+                    .font(.curio(.caption))
                     .foregroundStyle(.white.opacity(0.8))
             }
             .foregroundStyle(.white)
@@ -271,9 +283,9 @@ struct MineSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(title).font(.title2.bold()).foregroundStyle(Color.curioInk)
+            Text(title).font(.curio(.title2).bold()).foregroundStyle(Color.curioInk)
             if threads.isEmpty {
-                Text("Nothing here yet.").font(.subheadline).foregroundStyle(Color.curioSecondary)
+                Text("Nothing here yet.").font(.curio(.subheadline)).foregroundStyle(Color.curioSecondary)
             } else {
                 LazyVGrid(columns: columns, spacing: 18) {
                     ForEach(threads) { thread in
@@ -300,8 +312,10 @@ struct SettingsAccountMenu: View {
                     } label: {
                         if user.id == store.selectedUserID {
                             Label("\(user.id) · \(user.name) — \(user.testRole)", systemImage: "checkmark")
+                                .font(.curio(.body))
                         } else {
                             Text("\(user.id) · \(user.name) — \(user.testRole)")
+                                .font(.curio(.body))
                         }
                     }
                 }
@@ -329,7 +343,7 @@ struct CurioBottomNavigation: View {
                 } label: {
                     VStack(spacing: 3) {
                         section.pencilIcon.image(size: 32)
-                        Text(section.rawValue).font(.footnote.weight(active ? .semibold : .medium))
+                        Text(section.rawValue).font(.curio(.footnote).weight(active ? .semibold : .medium))
                         CurioPencilUnderline(active: active)
                     }
                     .frame(maxWidth: .infinity, minHeight: 44)
@@ -387,7 +401,7 @@ struct DemoControls: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Round-one test controls").font(.headline)
+            Text("Round-one test controls").font(.curio(.headline))
             HStack {
                 Button("Advance 10 min") { store.advanceDemoClock() }
                 Button("Reset samples") { store.resetFixtures() }

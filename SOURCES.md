@@ -125,3 +125,8 @@ The installed Supabase and Postgres best-practices skills and [Supabase local de
 ### 2026-12-03 — Approved typography
 
 Approved second lettering study (Playful pencil app labels), generated for CURIO. [Patrick Hand font and matching OFL notice](https://github.com/google/fonts/tree/main/ofl/patrickhand). Pillow and NumPy were used for paper sampling and transparent exports.
+
+### 2026-12-04 — Integrate the approved native typography
+
+- [Approved typography and title artwork](docs/design/Curio_Typography.md), [checked-in Patrick Hand and its license](resources/journal-shared/fonts/README.md) ([OFL notice](resources/journal-shared/fonts/OFL-PatrickHand.txt)) and asset commit `8fa83ed` supply the existing artwork, color and font. The target refers to the existing font and notice directly.
+- [Apple’s UIAppFonts documentation](https://developer.apple.com/documentation/bundleresources/information-property-list/uiappfonts) and [SwiftUI’s relative custom font API](https://developer.apple.com/documentation/swiftui/font/custom(_:size:relativeto:)) informed font registration and Dynamic Type. Internal evidence: [CurioTypography.swift](<prototype/round1/cuiro round1/cuiro round1/CurioTypography.swift>), [ContentView.swift](<prototype/round1/cuiro round1/cuiro round1/ContentView.swift>) and the iPhone 17 simulator verification in the [version entry](VERSION_HISTORY.md#2026-12-04--integrate-the-approved-native-typography). [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--integrate-the-approved-native-typography).
