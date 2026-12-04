@@ -208,3 +208,7 @@ No external references used. Checked [Swift persistence](<prototype/round1/cuiro
 ### 2026-12-04 — Connect the iPhone app to the Supabase test project
 
 Supabase [anonymous Auth](https://supabase.com/docs/guides/auth/auth-anonymous), [Storage access control](https://supabase.com/docs/guides/storage/security/access-control), [changelog](https://supabase.com/changelog.md), and the installed Supabase/Postgres skills informed anonymous sessions, immutable upload paths, trusted writes and conflict checks. Internal evidence: [Swift cloud client](<prototype/round1/cuiro round1/cuiro round1/CurioCloud.swift>), [phone-sync migration](supabase/migrations/20261204142627_curio_phone_sync.sql), [HTTP integration runner](supabase/tests/phone_sync.py), and [local database regression runner](supabase/tests/initial_backend.py). No third-party code was copied.
+
+### 2026-12-04 — Verify server seat count in the connected app
+
+No new external references used. Compared the simulator's hosted feed with the HTTP test's two accepted contributions and the [feed and count implementation](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>).

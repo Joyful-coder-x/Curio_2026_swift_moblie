@@ -45,14 +45,14 @@ struct ThreadPolaroid: View {
                 }
                 .foregroundStyle(Color.curioInk)
 
-                Text("\(thread.photos.count)/9 · \(statusText)")
+                Text("\(thread.participantCount)/9 · \(statusText)")
                     .font(.curio(.caption2))
                     .foregroundStyle(Color.curioSecondary)
             }
         }
         .frame(width: width, alignment: .leading)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(thread.prompt), by \(store.name(for: thread.creatorID)), \(thread.photos.count) of 9 people, \(statusText)")
+        .accessibilityLabel("\(thread.prompt), by \(store.name(for: thread.creatorID)), \(thread.participantCount) of 9 people, \(statusText)")
     }
 
     private var statusText: String {

@@ -770,7 +770,7 @@ struct JournalPageHeader: View {
             Text(thread.prompt)
                 .font(.curio(.largeTitle).bold())
                 .foregroundStyle(Color.curioInk)
-            Text("Started by \(store.name(for: thread.creatorID)) · \(thread.photos.count)/9 photos")
+            Text("Started by \(store.name(for: thread.creatorID)) · \(thread.participantCount)/9 photos")
                 .font(.curio(.subheadline))
                 .foregroundStyle(Color.curioSecondary)
         }

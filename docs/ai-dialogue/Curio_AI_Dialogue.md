@@ -1494,3 +1494,5 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 > in chinese quick updata what are you doing and conitiune what you are doing
 
 **Assistant response summary (English):** Gave a brief progress update in Chinese and continued verification and repository records.
+
+**Verification follow-up:** The signed app installed and launched on the paired physical iPhone. The simulator displayed the hosted test invitation and its downloaded image; this revealed that the cover card used the count of downloaded photos, so the card and journal header were updated to show the server's participant count. Only one physical iPhone was available.
