@@ -52,7 +52,9 @@ struct CurioThread: Codable, Identifiable, Hashable {
     var appearance: JournalAppearanceSnapshot = .compatibilityDefault
 
     var isExpired: Bool { Date() >= expiresAt }
-    var isFull: Bool { photos.count >= 9 }
+    var cloudMemberCount: Int? = nil
+    var participantCount: Int { cloudMemberCount ?? photos.count }
+    var isFull: Bool { participantCount >= 9 }
     var latestActivityAt: Date {
         max(photos.map(\.acceptedAt).max() ?? .distantPast, messages.map(\.sentAt).max() ?? .distantPast)
     }
@@ -194,9 +196,151 @@ final class CurioStore {
     var notice: String?
     private(set) var journalMarks: [String: [JournalMark]]
 
+    private let cloud: CurioCloud?
+    private var cloudNames: [String: String] = [:]
+    private var cloudFollowing: Set<String> = []
+    private var revisions: [String: [UUID: Int]] = [:]
+    private var refreshing = false
+    private var syncGeneration = 0
+    private var pendingEdits = 0
+    private var editQueue: Task<Void, Never>?
+    private(set) var cloudOnline = false
+    private(set) var submitting = false
+    var usesCloud: Bool { cloud != nil }
+
     init() {
-        threads = CurioStore.readThreads() ?? CurioStore.fixtures()
-        journalMarks = CurioStore.readMarks()
+        let demo = ProcessInfo.processInfo.arguments.contains("-CurioLocalDemo")
+            || ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
+        cloud = demo ? nil : CurioCloud()
+        threads = demo ? (Self.readThreads() ?? Self.fixtures()) : []
+        journalMarks = demo ? Self.readMarks() : [:]
+    }
+
+    func pollCloud() async {
+        guard usesCloud else { return }
+        while !Task.isCancelled {
+            await refreshCloud()
+            try? await Task.sleep(for: .seconds(3))
+        }
+    }
+
+    private func refreshCloud() async {
+        guard let cloud, !refreshing else { return }
+        refreshing = true
+        let generation = syncGeneration
+        defer { refreshing = false }
+        do {
+            let feed = try await cloud.feed()
+            let opened = path.reversed().compactMap { route -> String? in
+                switch route {
+                case .thread(let id), .journal(let id), .join(let id): return id
+                case .create: return nil
+                }
+            }.first
+            var updated: [CurioThread] = []
+            for entry in feed.entries {
+                var photos = [entry.cover]
+                if entry.member, entry.id == opened {
+                    let interior = try await cloud.interior(entry.id)
+                    photos = interior.photos
+                    if generation == syncGeneration, pendingEdits == 0 {
+                        journalMarks[entry.id] = interior.elements.map(\.payload)
+                        revisions[entry.id] = Dictionary(uniqueKeysWithValues: interior.elements.map {
+                            ($0.payload.id, $0.revision)
+                        })
+                    }
+                }
+                var loaded: [CurioPhoto] = []
+                for photo in photos {
+                    cloudNames[photo.authorID] = photo.authorLabel
+                    let data = try? await cloud.image(photo.imagePath)
+                    loaded.append(CurioPhoto(id: photo.id, userID: photo.authorID, symbol: "photo",
+                                            colorName: "paper", imageData: data, acceptedAt: photo.acceptedAt))
+                }
+                var thread = CurioThread(id: entry.id, creatorID: entry.creator, prompt: entry.prompt,
+                                        isPrivate: false, expiresAt: entry.closesAt, photos: loaded,
+                                        messages: [], deliveredTo: [], appearance: entry.appearance)
+                thread.cloudMemberCount = entry.count
+                if entry.member, entry.id != opened, let cached = self.thread(id: entry.id),
+                   cached.photos.count > loaded.count {
+                    thread.photos = cached.photos
+                }
+                updated.append(thread)
+            }
+            guard generation == syncGeneration, !Task.isCancelled else { return }
+            selectedUserID = feed.viewer
+            cloudMembership = Set(feed.entries.filter(\.member).map(\.id))
+            cloudFollowing = Set(feed.entries.filter(\.following).map(\.creator))
+            threads = updated
+            cloudOnline = true
+        } catch {
+            guard !Task.isCancelled else { return }
+            if cloudOnline || notice == nil { notice = error.localizedDescription }
+            cloudOnline = false
+        }
+    }
+
+    private var cloudMembership: Set<String> = []
+
+    private func submitCloud(prompt: String?, journal: String?, image: Data?,
+                             appearance: JournalAppearanceSnapshot) {
+        guard let cloud, !submitting, let image else { return }
+        submitting = true
+        Task {
+            defer { submitting = false }
+            do {
+                let path = try await cloud.upload(image)
+                let id: String
+                if let journal {
+                    try await cloud.join(journal, photo: path)
+                    id = journal
+                } else {
+                    id = try await cloud.publish(prompt: prompt ?? "", appearance: appearance, photo: path)
+                }
+                syncGeneration += 1
+                while refreshing && !Task.isCancelled {
+                    try? await Task.sleep(for: .milliseconds(50))
+                }
+                self.path = [.thread(id)]
+                await refreshCloud()
+            } catch {
+                notice = error.localizedDescription
+            }
+        }
+    }
+
+    private func editCloud(_ mark: JournalMark, threadID: String, action: String) {
+        guard let cloud, cloudOnline, let thread = thread(id: threadID),
+              let anchor = thread.photos.first(where: { $0.userID == mark.photoOwner })?.id,
+              mark.author == selectedUserID, !thread.isExpired else { return }
+        let previous = editQueue
+        pendingEdits += 1
+        syncGeneration += 1
+        editQueue = Task {
+            await previous?.value
+            defer {
+                pendingEdits -= 1
+                syncGeneration += 1
+            }
+            do {
+                let revision = revisions[threadID]?[mark.id] ?? 0
+                let next = try await cloud.edit(threadID, mark: mark, anchor: anchor,
+                                                revision: revision, action: action)
+                revisions[threadID, default: [:]][mark.id] = next
+                var marks = journalMarks[threadID, default: []]
+                let existing = marks.firstIndex(where: { $0.id == mark.id })
+                if let existing { marks.remove(at: existing) }
+                switch action {
+                case "delete": break
+                case "back": marks.insert(mark, at: 0)
+                case "front": marks.append(mark)
+                default: marks.insert(mark, at: existing ?? marks.endIndex)
+                }
+                journalMarks[threadID] = marks
+            } catch {
+                notice = error.localizedDescription
+            }
+        }
     }
 
     private static var marksFile: URL {
@@ -223,6 +367,10 @@ final class CurioStore {
     }
 
     func saveMark(_ mark: JournalMark, threadID: String) {
+        if usesCloud {
+            editCloud(mark, threadID: threadID, action: "save")
+            return
+        }
         guard let thread = thread(id: threadID), !thread.isExpired, isMember(of: thread),
               mark.author == selectedUserID, thread.photos.contains(where: { $0.userID == mark.photoOwner }) else { return }
         var marks = journalMarks[threadID] ?? []
@@ -258,6 +406,7 @@ final class CurioStore {
     }
 
     func moveOwnPhotoLayer(threadID: String, forward: Bool) {
+        guard !usesCloud else { return }
         guard let thread = thread(id: threadID), !thread.isExpired,
               let photo = thread.photos.first(where: { $0.userID == selectedUserID }) else { return }
         var layers = journalLayers(for: thread)
@@ -271,18 +420,36 @@ final class CurioStore {
     }
 
     func deleteMark(id: UUID, threadID: String) {
+        if usesCloud {
+            if let mark = journalMarks[threadID]?.first(where: { $0.id == id }) {
+                editCloud(mark, threadID: threadID, action: "delete")
+            }
+            return
+        }
         mutateOwnedMark(id: id, threadID: threadID) { marks, index in
             marks.remove(at: index)
         }
     }
 
     func moveMarkToFront(id: UUID, threadID: String) {
+        if usesCloud {
+            if let mark = journalMarks[threadID]?.first(where: { $0.id == id }) {
+                editCloud(mark, threadID: threadID, action: "front")
+            }
+            return
+        }
         mutateOwnedMark(id: id, threadID: threadID) { marks, index in
             marks.append(marks.remove(at: index))
         }
     }
 
     func sendMarkToBack(id: UUID, threadID: String) {
+        if usesCloud {
+            if let mark = journalMarks[threadID]?.first(where: { $0.id == id }) {
+                editCloud(mark, threadID: threadID, action: "back")
+            }
+            return
+        }
         mutateOwnedMark(id: id, threadID: threadID) { marks, index in
             marks.insert(marks.remove(at: index), at: 0)
         }
@@ -328,11 +495,15 @@ final class CurioStore {
     ]
 
     var selectedUser: CurioUser {
-        Self.users.first { $0.id == selectedUserID } ?? Self.users[0]
+        if usesCloud {
+            return CurioUser(id: selectedUserID, name: name(for: selectedUserID), testRole: "Cloud")
+        }
+        return Self.users.first { $0.id == selectedUserID } ?? Self.users[0]
     }
 
     func name(for userID: String) -> String {
-        Self.users.first { $0.id == userID }?.name ?? userID
+        if usesCloud { return cloudNames[userID] ?? (cloudOnline ? "Curio tester" : "Connecting…") }
+        return Self.users.first { $0.id == userID }?.name ?? userID
     }
 
     func discoverThreads() -> [CurioThread] {
@@ -344,7 +515,7 @@ final class CurioStore {
     }
 
     var followingUserIDs: Set<String> {
-        followingByUser[selectedUserID] ?? []
+        usesCloud ? cloudFollowing : (followingByUser[selectedUserID] ?? [])
     }
 
     var followedUsers: [CurioUser] {
@@ -377,7 +548,7 @@ final class CurioStore {
     }
 
     func isMember(of thread: CurioThread) -> Bool {
-        thread.photos.contains { $0.userID == selectedUserID }
+        usesCloud ? cloudMembership.contains(thread.id) : thread.photos.contains { $0.userID == selectedUserID }
     }
 
     func timeline(for thread: CurioThread) -> [CurioTimelineEntry] {
@@ -407,6 +578,10 @@ final class CurioStore {
         imageData: Data?,
         appearance: JournalAppearanceSnapshot = .compatibilityDefault
     ) {
+        if usesCloud {
+            submitCloud(prompt: prompt, journal: nil, image: imageData, appearance: appearance)
+            return
+        }
         let id = String(UUID().uuidString.prefix(8))
         let recipients = Set(Self.users.map(\.id).filter { $0 != selectedUserID })
         let thread = CurioThread(
@@ -432,6 +607,10 @@ final class CurioStore {
     }
 
     func join(threadID: String, symbol: String, colorName: String, imageData: Data?) {
+        if usesCloud {
+            submitCloud(prompt: nil, journal: threadID, image: imageData, appearance: .compatibilityDefault)
+            return
+        }
         guard let index = threads.firstIndex(where: { $0.id == threadID }),
               !threads[index].isExpired,
               !threads[index].isFull,
@@ -453,6 +632,7 @@ final class CurioStore {
     }
 
     func sendMessage(_ body: String, threadID: String) {
+        guard !usesCloud else { return }
         let cleaned = body.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleaned.isEmpty,
               let index = threads.firstIndex(where: { $0.id == threadID }),

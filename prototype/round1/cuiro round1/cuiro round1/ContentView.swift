@@ -18,6 +18,15 @@ struct ContentView: View {
                     .background(Color.curioCanvas.ignoresSafeArea())
                 }
         }
+        .task { await store.pollCloud() }
+        .alert("Curio", isPresented: Binding(
+            get: { store.notice != nil },
+            set: { if !$0 { store.notice = nil } }
+        )) {
+            Button("OK") { store.notice = nil }
+        } message: {
+            Text(store.notice ?? "")
+        }
         .font(.curio(.body))
         .tint(Color.curioAction)
     }
@@ -206,7 +215,7 @@ struct MineView: View {
                               label: "Thread role", title: { LocalizedStringKey($0.rawValue) })
                 MineSection(title: "Active", threads: store.mineThreads(saved: false), store: store, archived: false, columns: columns)
                 MineSection(title: "Saved journals", threads: store.mineThreads(saved: true), store: store, archived: true, columns: columns)
-                DemoControls(store: store)
+                if !store.usesCloud { DemoControls(store: store) }
             }
             .padding(.horizontal, 22)
             .padding(.bottom, 24)
@@ -306,7 +315,10 @@ struct SettingsAccountMenu: View {
     var body: some View {
         Menu {
             Section("Signed in as \(store.selectedUser.name)") {
-                ForEach(CurioStore.users) { user in
+                if store.usesCloud {
+                    Text(store.cloudOnline ? "Connected to Curio Test" : "Connecting to Curio Test")
+                }
+                ForEach(store.usesCloud ? [] : CurioStore.users) { user in
                     Button {
                         store.switchAccount(to: user.id)
                     } label: {

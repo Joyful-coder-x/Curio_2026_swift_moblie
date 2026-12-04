@@ -262,14 +262,16 @@ struct ConfirmedPhotoForm: View {
                 .frame(maxWidth: .infinity, alignment: .trailing)
             PromptSuggestionButtons(prompt: $prompt)
             JournalAppearanceEditor(appearance: $appearance)
-            Picker("Audience", selection: $isPrivate) {
-                Text("Public").tag(false)
-                Text("Private").tag(true)
+            if !store.usesCloud {
+                Picker("Audience", selection: $isPrivate) {
+                    Text("Public").tag(false)
+                    Text("Private").tag(true)
+                }
+                .pickerStyle(.segmented)
+                Text(isPrivate ? "Followers receive it. A signed-in link holder can view." : "Delivered to every other test account.")
+                    .font(.curio(.caption))
+                    .foregroundStyle(.secondary)
             }
-            .pickerStyle(.segmented)
-            Text(isPrivate ? "Followers receive it. A signed-in link holder can view." : "Delivered to every other test account.")
-                .font(.curio(.caption))
-                .foregroundStyle(.secondary)
         case .join(let threadID):
             if let thread = store.thread(id: threadID) {
                 Text(thread.prompt)
@@ -281,7 +283,7 @@ struct ConfirmedPhotoForm: View {
             .foregroundStyle(.secondary)
         Button(submitTitle, action: onSubmit)
             .buttonStyle(.borderedProminent)
-            .disabled(!canSubmit || (mode == .create && prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
+            .disabled(store.submitting || (store.usesCloud && !store.cloudOnline) || !canSubmit || (mode == .create && prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
             .frame(maxWidth: .infinity)
     }
 
@@ -336,7 +338,7 @@ struct ThreadSummary: View {
             Text(thread.prompt)
                 .font(.curio(.largeTitle).bold())
             HStack {
-                Label("\(thread.photos.count)/9 people", systemImage: "person.2.fill")
+                Label("\(thread.participantCount)/9 people", systemImage: "person.2.fill")
                 Spacer()
                 Label(thread.isExpired ? "Saved" : "10 min round", systemImage: "clock.fill")
             }

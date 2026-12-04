@@ -227,12 +227,12 @@ struct JournalArtView: View {
     var body: some View {
         if let thread = store.thread(id: threadID), store.isMember(of: thread) {
             TimelineView(.periodic(from: .now, by: 1)) { clock in
-                let editable = clock.date < thread.expiresAt
+                let editable = clock.date < thread.expiresAt && (!store.usesCloud || store.cloudOnline)
                 ScrollView {
                     VStack(alignment: .leading, spacing: 22) {
                         JournalPageHeader(store: store, thread: thread)
                         photoSpine(thread: thread)
-                        if !editable {
+                        if clock.date >= thread.expiresAt {
                             Text("This saved journal is read-only.")
                                 .font(.curio(.footnote))
                                 .foregroundStyle(Color.curioSecondary)
@@ -289,7 +289,7 @@ struct JournalArtView: View {
                             ),
                             selectedMark: selectedMark(in: thread),
                             photoSelected: selectedPhotoOwner == store.selectedUserID && selectedMarkID == nil && mode == .browse,
-                            onMovePhoto: { store.moveOwnPhotoLayer(threadID: thread.id, forward: $0) },
+                            onMovePhoto: store.usesCloud ? nil : { store.moveOwnPhotoLayer(threadID: thread.id, forward: $0) },
                             onSelectPhoto: {
                                 selectedPhotoOwner = store.selectedUserID
                                 selectedMarkID = nil
@@ -785,7 +785,7 @@ struct JournalToolShelf: View {
     @Binding var stickerPack: JournalThemeID
     let selectedMark: JournalMark?
     let photoSelected: Bool
-    let onMovePhoto: (Bool) -> Void
+    let onMovePhoto: ((Bool) -> Void)?
     let onSelectPhoto: () -> Void
     let onAddNote: () -> Void
     let onEditNote: () -> Void
@@ -866,8 +866,10 @@ struct JournalToolShelf: View {
 
             if photoSelected {
                 HStack(spacing: 16) {
-                    Button("Move Back", systemImage: "square.2.layers.3d.bottom.filled") { onMovePhoto(false) }
-                    Button("Move Forward", systemImage: "square.2.layers.3d.top.filled") { onMovePhoto(true) }
+                    if let onMovePhoto {
+                        Button("Move Back", systemImage: "square.2.layers.3d.bottom.filled") { onMovePhoto(false) }
+                        Button("Move Forward", systemImage: "square.2.layers.3d.top.filled") { onMovePhoto(true) }
+                    }
                     Spacer()
                 }
                 .font(.curio(.caption))

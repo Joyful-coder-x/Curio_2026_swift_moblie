@@ -1,0 +1,212 @@
+import Foundation
+import Security
+
+@MainActor
+final class CurioCloud {
+    struct Photo: Decodable {
+        let id: UUID
+        let authorID: String
+        let authorLabel: String
+        let acceptedAt: Date
+        let imagePath: String
+        enum CodingKeys: String, CodingKey {
+            case id, authorID = "author_id", authorLabel = "author_label"
+            case acceptedAt = "accepted_at", imagePath = "image_path"
+        }
+    }
+
+    struct Entry: Decodable {
+        let id: String
+        let creator: String
+        let prompt: String
+        let appearance: JournalAppearanceSnapshot
+        let closesAt: Date
+        let count: Int
+        let member: Bool
+        let following: Bool
+        let cover: Photo
+        enum CodingKeys: String, CodingKey {
+            case id, creator, prompt, appearance, closesAt = "closes_at", count, member, following, cover
+        }
+    }
+
+    struct Feed: Decodable {
+        let viewer: String
+        let entries: [Entry]
+    }
+
+    struct Element: Decodable {
+        let payload: JournalMark
+        let revision: Int
+    }
+
+    struct Interior: Decodable {
+        let photos: [Photo]
+        let elements: [Element]
+    }
+
+    private struct Session: Codable {
+        let accessToken: String
+        let refreshToken: String
+        let expiresAt: TimeInterval
+        enum CodingKeys: String, CodingKey {
+            case accessToken = "access_token", refreshToken = "refresh_token", expiresAt = "expires_at"
+        }
+    }
+
+    private struct HTTPError: LocalizedError {
+        let status: Int
+        let body: Data
+        var errorDescription: String? {
+            let message = (try? JSONSerialization.jsonObject(with: body) as? [String: Any])?["message"] as? String
+            switch message {
+            case "journal_closed": return "This journal has closed."
+            case "journal_full": return "The last spot has already been taken."
+            case "revision_conflict": return "This item changed on another device. Try again."
+            default: return "Curio Test could not complete the request (HTTP \(status))."
+            }
+        }
+    }
+
+    private let baseURL = URL(string: "https://tblnqmeofofpuargdjmh.supabase.co")!
+    private let publishableKey = "sb_publishable_zDQ0JpPPygrupn3ONI7rcA_b80cuMrP"
+    private let credential: [String: Any] = [
+        kSecClass as String: kSecClassGenericPassword,
+        kSecAttrService as String: "CurioSupabaseTest",
+        kSecAttrAccount as String: "anonymous-session"
+    ]
+    private var session: Session?
+    private var signIn: Task<Session, Error>?
+    private let images = NSCache<NSString, NSData>()
+
+    func feed() async throws -> Feed {
+        try await rpc("curio_phone_feed", [:])
+    }
+
+    func interior(_ journal: String) async throws -> Interior {
+        try await rpc("curio_journal_interior", ["target": journal])
+    }
+
+    func upload(_ data: Data) async throws -> String {
+        let session = try await activeSession()
+        let jwt = session.accessToken.split(separator: ".")
+        guard jwt.count == 3 else { throw URLError(.userAuthenticationRequired) }
+        let encoded = jwt[1].replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+        let padded = encoded.padding(toLength: (encoded.count + 3) / 4 * 4, withPad: "=", startingAt: 0)
+        guard let claims = Data(base64Encoded: padded),
+              let fields = try JSONSerialization.jsonObject(with: claims) as? [String: Any],
+              let subject = fields["sub"] as? String, let id = UUID(uuidString: subject) else {
+            throw URLError(.userAuthenticationRequired)
+        }
+        let path = "\(id.uuidString.lowercased())/\(UUID().uuidString.lowercased()).jpg"
+        _ = try await request("/storage/v1/object/curio-media/\(path)",
+                              method: "POST", body: data, type: "image/jpeg", token: session.accessToken)
+        return path
+    }
+
+    func image(_ path: String) async throws -> Data {
+        if let cached = images.object(forKey: path as NSString) { return cached as Data }
+        let token = try await activeSession().accessToken
+        let data = try await request("/storage/v1/object/authenticated/curio-media/\(path)", token: token)
+        images.setObject(data as NSData, forKey: path as NSString, cost: data.count)
+        return data
+    }
+
+    func publish(prompt: String, appearance: JournalAppearanceSnapshot, photo: String) async throws -> String {
+        let theme = try JSONSerialization.jsonObject(with: JSONEncoder().encode(appearance))
+        return try await rpc("curio_phone_publish", [
+            "operation": UUID().uuidString, "question": prompt, "theme": theme, "photo": photo
+        ])
+    }
+
+    func join(_ journal: String, photo: String) async throws {
+        let _: UUID = try await rpc("curio_phone_join", [
+            "target": journal, "operation": UUID().uuidString, "photo": photo
+        ])
+    }
+
+    func edit(_ journal: String, mark: JournalMark, anchor: UUID, revision: Int, action: String) async throws -> Int {
+        let kind: String
+        switch mark.art {
+        case .ink: kind = "stroke"
+        case .block: kind = "shape"
+        case .botanical, .sticker: kind = "sticker"
+        case .note: kind = mark.isPhotoLayer ? "photo_presentation" : "text"
+        }
+        return try await rpc("curio_phone_edit", [
+            "target": journal, "element": mark.id.uuidString, "anchor": anchor.uuidString,
+            "element_kind": kind, "expected": revision,
+            "mark": try JSONSerialization.jsonObject(with: JSONEncoder().encode(mark)), "action": action
+        ])
+    }
+
+    private func rpc<T: Decodable>(_ name: String, _ fields: [String: Any]) async throws -> T {
+        let token = try await activeSession().accessToken
+        let data = try await request("/rest/v1/rpc/\(name)", method: "POST",
+                                     body: JSONSerialization.data(withJSONObject: fields), token: token)
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .custom { decoder in
+            let value = try decoder.singleValueContainer().decode(String.self)
+            let formatter = ISO8601DateFormatter()
+            formatter.formatOptions.insert(.withFractionalSeconds)
+            if let date = formatter.date(from: value) { return date }
+            formatter.formatOptions.remove(.withFractionalSeconds)
+            guard let date = formatter.date(from: value) else { throw URLError(.cannotParseResponse) }
+            return date
+        }
+        return try decoder.decode(T.self, from: data)
+    }
+
+    private func activeSession() async throws -> Session {
+        if session == nil {
+            var result: CFTypeRef?
+            var query = credential
+            query[kSecReturnData as String] = true
+            if SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess, let data = result as? Data {
+                session = try JSONDecoder().decode(Session.self, from: data)
+            }
+        }
+        if let session, session.expiresAt > Date().timeIntervalSince1970 + 60 { return session }
+        if let signIn { return try await signIn.value }
+
+        let refreshToken = session?.refreshToken
+        let task = Task { () throws -> Session in
+            let path = refreshToken == nil ? "/auth/v1/signup" : "/auth/v1/token?grant_type=refresh_token"
+            let body = try JSONSerialization.data(withJSONObject: refreshToken.map { ["refresh_token": $0] } ?? [:])
+            let data = try await request(path, method: "POST", body: body)
+            let next = try JSONDecoder().decode(Session.self, from: data)
+            let values = [kSecValueData as String: try JSONEncoder().encode(next)]
+            let update = SecItemUpdate(credential as CFDictionary, values as CFDictionary)
+            if update == errSecItemNotFound {
+                let item = credential.merging(values) { _, new in new }
+                guard SecItemAdd(item as CFDictionary, nil) == errSecSuccess else {
+                    throw URLError(.cannotWriteToFile)
+                }
+            } else if update != errSecSuccess {
+                throw URLError(.cannotWriteToFile)
+            }
+            session = next
+            return next
+        }
+        signIn = task
+        defer { signIn = nil }
+        return try await task.value
+    }
+
+    private func request(
+        _ path: String, method: String = "GET", body: Data? = nil,
+        type: String = "application/json", token: String? = nil
+    ) async throws -> Data {
+        guard let url = URL(string: path, relativeTo: baseURL) else { throw URLError(.badURL) }
+        var request = URLRequest(url: url, timeoutInterval: 15)
+        request.httpMethod = method
+        request.httpBody = body
+        request.setValue(publishableKey, forHTTPHeaderField: "apikey")
+        if let token { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
+        if body != nil { request.setValue(type, forHTTPHeaderField: "Content-Type") }
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let status = (response as? HTTPURLResponse)?.statusCode else { throw URLError(.badServerResponse) }
+        guard (200..<300).contains(status) else { throw HTTPError(status: status, body: data) }
+        return data
+    }
+}
