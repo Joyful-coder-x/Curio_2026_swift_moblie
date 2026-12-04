@@ -64,3 +64,7 @@ Documentation-only. Verified two upstream skill paths and inspected local skill 
 ### 2026-12-03 — Install Supabase skills and define the data model
 
 Documentation-only repository change. Added the [schema and query baseline](docs/backend/Curio_Supabase_Schema_2026-12-03.md) and linked the migration plan and Supabase dialogue history. Verified both skills were installed locally and reviewed links and design against owner decisions. SQL migrations, database tests, private invite policy and final archive format remain open. [References](SOURCES.md#2026-12-03--install-supabase-skills-and-define-the-data-model) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--install-supabase-skills-and-define-the-data-model).
+
+### 2026-12-04 — Supabase deployment readiness
+
+Documentation-only. Checked local tooling and migration inventory against the existing schema specification. Initial migration, local validation and hosted test target remain outstanding. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--supabase-deployment-readiness) · [Sources](SOURCES.md#2026-12-04--supabase-deployment-readiness).

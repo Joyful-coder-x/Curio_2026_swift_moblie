@@ -1281,3 +1281,12 @@ Codex delivered a matching graphite-brown and ochre icon sheet and individual tr
 4. [Skill discovery](#2026-12-03--data-modeling-and-supabase-skills) records the two official upstream skills. This entry records their installation and the [schema and query specification](../backend/Curio_Supabase_Schema_2026-12-03.md).
 
 The repository search did not surface a separate 3PO rubric. This index follows the root working rules and references existing original dialogue entries without duplicating them.
+
+### 2026-12-04 — Supabase deployment readiness
+
+**User instruction (verbatim)**
+> 下一步是什么？可以开始部署 Supabase吗？
+
+**User request summary (English):** Identify the next step and assess whether Curio can start Supabase deployment.
+
+**Assistant response summary (English):** Verified that the schema specification is present and the workspace has no Supabase migration, available local CLI/runtime, or identified hosted test target; recommended preparing and validating the initial migration before applying it to a dedicated test project.
