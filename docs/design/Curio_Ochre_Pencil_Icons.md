@@ -8,3 +8,5 @@ The eight transparent PNGs are stored as original-color Xcode image sets in the 
 | Warm ochre | #DFB150 | Roof, envelope flap, scarf and other accent patches |
 
 The paper shows through transparent pixels. The textured strokes contain many shades. To obtain these two samples, pool pixels with alpha ≥ 240 from the eight PNGs. Separate ochre pixels where R − B > 85 and G > 125. For each group choose the observed RGB nearest its channel-wise median.
+
+The native navigation, Settings, Create New, and journal tool shelf use these assets at their original colors. Home, Inbox, Mine, Select, Insert, and Draw use a separate pencil-brown underline for the active state. Insert remains active for its text, shape, and sticker modes. See the [visual guide](Curio_Visual_Guide.md#paper-inspired-ui-with-hand-drawn-pencil-iconography).

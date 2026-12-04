@@ -40,3 +40,7 @@ Created a visual study with seven new controls plus a matching Home. Verified al
 ### 2026-12-03 — Approved ochre pencil icons
 
 Added eight original-color Xcode image sets and their [measured palette](docs/design/Curio_Ochre_Pencil_Icons.md). The PNGs were copied directly from the approved archive and decoded to check transparency. Screen integration and simulator rendering remain untested. [Sources](SOURCES.md#2026-12-03--approved-ochre-pencil-icons) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--approved-ochre-pencil-icons).
+
+### 2026-12-03 — Apply the ochre pencil button system
+
+Wired all eight approved PNGs into native controls and added a separate underline for selected navigation and journal tools. Recorded the app-shell design language in the [visual guide](docs/design/Curio_Visual_Guide.md#paper-inspired-ui-with-hand-drawn-pencil-iconography). The iPhone 17 simulator build, install, launch, and visual inspection of Home, Inbox, Mine, Settings, and Create New passed. The journal editor compiled; interactive preview of Select, Insert, and Draw and physical-device checks remain open. [References](SOURCES.md#2026-12-03--apply-the-ochre-pencil-button-system) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--define-the-hand-drawn-app-shell-design-language).

@@ -732,7 +732,7 @@ struct JournalToolShelf: View {
         VStack(spacing: 8) {
             HStack(spacing: 12) {
                 Button { mode = .browse } label: {
-                    toolLabel("Select", icon: "cursorarrow", active: mode == .browse)
+                    toolLabel("Select", icon: .select, active: mode == .browse)
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(mode == .browse ? .isSelected : [])
@@ -745,13 +745,13 @@ struct JournalToolShelf: View {
                     }
                     Button { mode = .sticker } label: { Label("Sticker", systemImage: "sparkles") }
                 } label: {
-                    toolLabel("Insert", icon: "plus", active: isInsertActive)
+                    toolLabel("Insert", icon: .insert, active: isInsertActive)
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(isInsertActive ? .isSelected : [])
 
                 Button { mode = .ink } label: {
-                    toolLabel("Draw", icon: "pencil.tip", active: mode == .ink)
+                    toolLabel("Draw", icon: .draw, active: mode == .ink)
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(mode == .ink ? .isSelected : [])
@@ -849,21 +849,20 @@ struct JournalToolShelf: View {
         mode == .note || mode == .square || mode == .rectangle || mode == .sticker
     }
 
-    private func toolLabel(_ title: String, icon: String, active: Bool) -> some View {
-        let accent = Color.curioAction
-        let surface = Color(uiColor: .systemBackground)
-        return Label(title, systemImage: icon)
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(active ? surface : accent)
-            .padding(.horizontal, 12)
-            .frame(minHeight: 44)
-            .background(active ? accent : surface, in: RoundedRectangle(cornerRadius: 10))
-            .overlay {
-                RoundedRectangle(cornerRadius: 10)
-                    .strokeBorder(accent, lineWidth: 1)
+    private func toolLabel(_ title: String, icon: CurioPencilIcon, active: Bool) -> some View {
+        VStack(spacing: 2) {
+            HStack(spacing: 5) {
+                icon.image(size: 25)
+                Text(title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.curioInk)
             }
+            CurioPencilUnderline(active: active)
+        }
+        .padding(.horizontal, 8)
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
     }
-
 
 }
 

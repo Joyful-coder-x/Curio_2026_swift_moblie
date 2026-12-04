@@ -1180,3 +1180,50 @@ Codex delivered a matching graphite-brown and ochre icon sheet and individual tr
 **User request summary (English):** Add the approved latest icon set to CURIO and identify its colors.
 
 **Assistant response summary (English):** Added eight transparent original-color PNG assets and sampled their representative pencil brown and ochre colors.
+
+### 2026-12-03 — Receive approved ochre pencil icon assets
+
+**User instruction (verbatim)**
+> 你确认的最新版 **8 个手绘图标**已提交到 CURIO 的 `main` 分支，放在 Xcode 的 `Assets.xcassets/OchrePencil` 里。每个图标都是独立的透明 PNG，保留了原来的笔触和色块。[查看图标文件夹](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/tree/main/prototype/round1/cuiro%20round1/cuiro%20round1/Assets.xcassets/OchrePencil)
+>
+> | 代表色 | Hex       | 用在图标哪里           |
+> | --- | --------- | ---------------- |
+> | 铅笔棕 | `#79593D` | 小屋轮廓、人物线条、斜线和圆点  |
+> | 暖赭黄 | `#DFB150` | 屋顶一侧、信封封口、小领巾和笔杆 |
+>
+> 这两个色号直接取自最新版 PNG。铅笔颗粒会产生深浅变化，后续画新按钮时可以用它们作为基准色。**留白处是透明的**，放到米黄色页面上就会透出页面底色。[查看色卡和取样方法](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/blob/main/docs/design/Curio_Ochre_Pencil_Icons.md)
+>
+>
+>
+> 目前已完成素材入库和透明度检查，实际界面的按钮替换与模拟器预览仍待完成。[本次提交](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/7f037d4c9b03aa3809bf90d37eb288a5415985f4)
+
+**User request summary (English):** Use the eight approved transparent pencil icons and measured palette for the pending native button replacement and simulator preview.
+
+**Assistant response summary (English):** Integrated all eight assets and verified the five Home-screen controls in the iPhone 17 simulator, with visual testing of the three journal tools still open.
+
+### 2026-12-03 — Define the hand-drawn app-shell design language
+
+**User instruction (verbatim)**
+> 就 CURIO 目前定下来的 App 外层 UI 和这套按钮，我会把它概括为 **纸感手帐界面与手绘铅笔图标系统**。英文可以写成 **Paper-inspired UI with hand-drawn pencil iconography**。这个描述适合放进项目的 design guide，也能和手帐内页各自的主题区分开。
+>
+> | 设计维度       | 专业表述                                                             | 在 CURIO 里的具体表现                                                                               |
+> | ---------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+> | **整体视觉语言** | **纸张隐喻 · Paper metaphor**                                        | 界面以暖米色纸面为基础，图标像直接画在页边的手帐符号。笔触、留白和底色共同建立纸感。                                                   |
+> | **图标造型**   | **开放轮廓图标 · Open-contour iconography**                            | 用少量线段勾出可识别的形状。Home 只靠屋顶和拱形门洞就能成立，线条之间的空隙也是造型的一部分。                                            |
+> | **线条表现**   | **自由手绘线条与可变线重 · Freehand linework with variable stroke weight**  | 轮廓轻微起伏，落笔、转折和收笔处有粗细变化。小幅不对称、断笔和略微出头的笔端，保留了随手画下来的感觉。                                          |
+> | **材质与纹样**  | **干性铅笔纹理、排线与点纹 · Dry-pencil texture, hatching and dot patterns** | 铅笔颗粒体现在笔画边缘和内部。斜排线顺着屋顶或笔杆的方向走，小圆点集中在领巾和照片角，纹样跟着物件的形状变化。                                      |
+> | **色彩系统**   | **限制色盘与局部点色 · Limited palette with spot-color accents**          | 铅笔棕 `#79593D` 承担主要轮廓，暖赭黄 `#DFB150` 集中在信封封口、屋顶一侧等局部。两种颜色有明确分工，方便后续扩展整套图标。                     |
+> | **留白与层次**  | **负空间 · Negative space**                                         | 头像内部、门洞和箭头中心大面积透明，让页面底色穿过图形。即使笔触较粗，图标仍然有轻盈感。                                                 |
+> | **交互语义**   | **熟悉的图形隐喻 · Familiar icon metaphors**                            | 信封托盘表示 Inbox，铅笔表示 Draw，叠放的照片表示 Insert，独立加号表示 Create New。尤其是后两者，从轮廓上就能区分“往当前页添加素材”和“发起一篇新手帐”。 |
+>
+> **需要保留的一条 UX 规则**是给按钮的选中状态单独做标识。暖赭黄已经出现在每个默认图标里，用户无法只凭“有没有黄色”判断当前工具。比如选中 **Draw** 时，可以在整个按钮下方加一小段手绘下划线。这样既延续铅笔语言，也让状态变化有清楚的位置。
+>
+>
+>
+> **可以直接放进英文项目文档的版本：**
+>
+> > CURIO uses a paper-inspired interface with hand-drawn pencil icons. Warm brown outlines vary in weight, with slight wobbles, open contours, and visible pencil grain. Small ochre accents pick out details such as an envelope flap or a roof edge. Hatching and dots add texture, while transparent interiors let the journal page show through. Familiar silhouettes give each action a distinct visual identity.
+
+**User request summary (English):** Document the app shell’s paper-inspired design language and give active controls a dedicated pencil underline independent of the ochre accent.
+
+**Assistant response summary (English):** Added the supplied English description to the visual guide and wired the separate underline and accessibility selection state into the native navigation and journal tool shelf.

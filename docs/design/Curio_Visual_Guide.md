@@ -2,6 +2,23 @@
 
 ![Curio interface palette with twelve labeled sRGB swatches](Curio_Palette.png)
 
+## Paper-inspired UI with hand-drawn pencil iconography
+
+CURIO uses a paper-inspired interface with hand-drawn pencil icons. Warm brown outlines vary in weight, with slight wobbles, open contours, and visible pencil grain. Small ochre accents pick out details such as an envelope flap or a roof edge. Hatching and dots add texture, while transparent interiors let the journal page show through. Familiar silhouettes give each action a distinct visual identity.
+
+This visual system applies to the app shell and its editor controls. The journal paper, decorations, and layouts follow the active journal theme.
+
+| Design dimension | Application |
+| --- | --- |
+| Paper metaphor | Warm paper surfaces and icons that feel drawn in the margin. |
+| Open contours and negative space | Keep recognizable silhouettes with a few strokes and leave interiors transparent. |
+| Freehand lines and variable weight | Preserve slight asymmetry, breaks, and tapering at turns and endpoints. |
+| Dry-pencil texture | Let grain, directional hatching, and dots follow the object’s shape. |
+| Spot color | Use pencil brown `#79593D` for outlines and warm ochre `#DFB150` for details. |
+| Action meaning | Use the stacked photos for Insert and a standalone plus for Create New. |
+
+Use the eight PNGs in their original colors. Mark the selected navigation item or journal tool with a short, curved pencil-brown underline below the whole label and expose the selected state to accessibility. The ochre marks are present in the default artwork. [Approved assets and color sampling](Curio_Ochre_Pencil_Icons.md)
+
 ## Light appearance
 
 Use these sRGB hex values as named colors in the Xcode asset catalog. The thread’s placeholder tiles draw colors from the contributed photos; the fixed colors below belong to the interface.
@@ -13,7 +30,7 @@ Use these sRGB hex values as named colors in the Xcode asset catalog. The thread
 | Ink | `#49392F` | Titles and prompt captions |
 | Plum | `#59434D` | Mine profile header |
 | Action | `#502653` | Primary buttons and filters; final print-frame color at expiry and for saved journals. |
-| Selected | `#982E50` | Active navigation label |
+| Selected | `#982E50` | Existing selection accents elsewhere in the interface |
 | Secondary | `#635866` | Supporting text |
 | Edge | `#DFD9CE` | Print outline |
 | Received | `#EDE7E0` | Incoming message bubble |

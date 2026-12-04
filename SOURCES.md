@@ -92,3 +92,7 @@ Reference: Joyce’s selected leftmost Home pencil glyph. OpenAI ImageGen genera
 ### 2026-12-03 — Approved ochre pencil icons
 
 Owner-approved ChatGPT ImageGen export Curio-Ochre-Pencil-Icons.zip supplied all eight PNGs. Pillow and NumPy were used to verify transparency and sample the [palette](docs/design/Curio_Ochre_Pencil_Icons.md).
+
+### 2026-12-03 — Apply the ochre pencil button system
+
+Used the owner-approved original PNGs from [commit 7f037d4](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/7f037d4c9b03aa3809bf90d37eb288a5415985f4), the [icon color and sampling guide](docs/design/Curio_Ochre_Pencil_Icons.md), and the owner’s supplied design description. The existing artwork was reused without new external assets. [Version entry](VERSION_HISTORY.md#2026-12-03--apply-the-ochre-pencil-button-system) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-03--define-the-hand-drawn-app-shell-design-language).

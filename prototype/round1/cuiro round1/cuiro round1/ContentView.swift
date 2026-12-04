@@ -94,13 +94,13 @@ struct DiscoverView: View {
         }
         .overlay(alignment: .bottomTrailing) {
             Button { store.path.append(.create) } label: {
-                Image(systemName: "plus")
-                    .font(.title2.weight(.semibold))
+                CurioPencilIcon.createNew.image(size: 34)
                     .frame(width: 52, height: 52)
-                    .foregroundStyle(.white)
-                    .background(Color.curioAction, in: Circle())
-                    .shadow(color: .black.opacity(0.15), radius: 5, y: 3)
+                    .background(Color.curioPaper, in: Circle())
+                    .overlay { Circle().strokeBorder(Color.curioEdge) }
+                    .shadow(color: .black.opacity(0.13), radius: 4, y: 2)
             }
+            .buttonStyle(.plain)
             .accessibilityLabel("New invitation")
             .padding(.trailing, 22)
             .padding(.bottom, 18)
@@ -307,9 +307,11 @@ struct SettingsAccountMenu: View {
                 }
             }
         } label: {
-            Image(systemName: "gearshape")
+            CurioPencilIcon.settings.image(size: 32)
                 .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
         .accessibilityLabel("Settings and account")
     }
 }
@@ -320,23 +322,63 @@ struct CurioBottomNavigation: View {
     var body: some View {
         HStack {
             ForEach(HomeSection.allCases) { section in
+                let active = store.selectedSection == section
                 Button {
                     store.selectedSection = section
                     store.path.removeAll()
                 } label: {
                     VStack(spacing: 3) {
-                        Image(systemName: store.selectedSection == section ? "\(section.symbol).fill" : section.symbol)
-                        Text(section.rawValue).font(.system(size: 13, weight: .medium))
+                        section.pencilIcon.image(size: 32)
+                        Text(section.rawValue).font(.footnote.weight(active ? .semibold : .medium))
+                        CurioPencilUnderline(active: active)
                     }
                     .frame(maxWidth: .infinity, minHeight: 44)
-                    .foregroundStyle(store.selectedSection == section ? Color.curioSelected : Color.curioSecondary)
+                    .foregroundStyle(active ? Color.curioInk : Color.curioSecondary)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityAddTraits(active ? .isSelected : [])
             }
         }
         .padding(.horizontal, 8)
         .padding(.top, 6)
         .background(Color.curioPaper.shadow(.drop(color: .black.opacity(0.08), radius: 2, y: -1)))
+    }
+}
+
+enum CurioPencilIcon: String {
+    case home = "Home"
+    case inbox = "Inbox"
+    case mine = "Mine"
+    case settings = "Settings"
+    case createNew = "CreateNew"
+    case select = "Select"
+    case insert = "Insert"
+    case draw = "Draw"
+
+    func image(size: CGFloat) -> some View {
+        Image("CurioPencil" + rawValue)
+            .renderingMode(.original)
+            .resizable()
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
+    }
+}
+
+struct CurioPencilUnderline: View {
+    let active: Bool
+
+    var body: some View {
+        Path { path in
+            path.move(to: CGPoint(x: 1, y: 2.6))
+            path.addQuadCurve(to: CGPoint(x: 14, y: 1.1), control: CGPoint(x: 7, y: 0.9))
+            path.addQuadCurve(to: CGPoint(x: 31, y: 2), control: CGPoint(x: 24, y: 0.3))
+        }
+        .stroke(Color(hex: 0x79593D), style: StrokeStyle(lineWidth: 1.7, lineCap: .round))
+        .frame(width: 32, height: 4)
+        .opacity(active ? 1 : 0)
+        .accessibilityHidden(true)
     }
 }
 

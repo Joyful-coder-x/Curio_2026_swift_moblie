@@ -130,11 +130,11 @@ enum HomeSection: String, CaseIterable, Identifiable {
 
     var id: Self { self }
 
-    var symbol: String {
+    var pencilIcon: CurioPencilIcon {
         switch self {
-        case .discover: "house"
-        case .inbox: "tray"
-        case .mine: "person"
+        case .discover: .home
+        case .inbox: .inbox
+        case .mine: .mine
         }
     }
 }
