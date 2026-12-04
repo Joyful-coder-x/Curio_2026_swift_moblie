@@ -184,3 +184,7 @@ Round 2.7 follow-up. The simulator displayed the hosted test invitation and down
 ### 2026-12-04 — Keep the sticker picker at the bottom
 
 Round 2.7 layout fix. Constrained the sticker row to its button height in the bottom safe-area shelf. Signed iPhone build passed, installed and launched on the paired phone. Visual retest of Insert mode remains pending. [References](SOURCES.md#2026-12-04--keep-the-sticker-picker-at-the-bottom) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--keep-the-sticker-picker-at-the-bottom).
+
+### 2026-12-04 — Identify oversized yellow test note
+
+Round 2.7 documentation-only. Compared fixture text, color and sizing against the screenshot. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-04--identify-oversized-yellow-test-note) · [Sources](SOURCES.md#2026-12-04--identify-oversized-yellow-test-note).

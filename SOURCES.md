@@ -216,3 +216,7 @@ No new external references used. Compared the simulator's hosted feed with the H
 ### 2026-12-04 — Keep the sticker picker at the bottom
 
 No external references used. The owner's iPhone screenshot and the [journal shelf layout](<prototype/round1/cuiro round1/cuiro round1/JournalArt.swift>) identified the expanding horizontal picker.
+
+### 2026-12-04 — Identify oversized yellow test note
+
+Owner screenshot, [fixture](supabase/tests/phone_sync.py) and [renderer](<prototype/round1/cuiro round1/cuiro round1/JournalArt.swift>) informed the identification. No external references.

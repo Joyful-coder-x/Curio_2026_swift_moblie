@@ -1505,3 +1505,10 @@ The repository search did not surface a separate 3PO rubric. This index follows 
 The attached iPhone screenshot shows the Insert sticker picker expanding into the middle of the screen.
 
 **Assistant response summary (English):** Constrained the horizontal picker to one row so the journal shelf remains at the bottom safe area.
+
+### 2026-12-04 — Identify oversized yellow test note
+
+**User instruction (verbatim)**
+> What is this yellow sticker?
+
+**Assistant response summary (English):** Identified the likely paper-style Hello note from the integration fixture and explained its oversized dimensions using the Swift renderer.
