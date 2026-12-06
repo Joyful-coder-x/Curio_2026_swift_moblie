@@ -1630,3 +1630,10 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 **User request summary (English):** Organize Curio around navigation, journal content, and current action, with clearer invitation and creation flows and surface-aware text contrast.
 
 **Assistant response summary (English):** Updated the visual guide and implemented the invitation, join and creation hierarchy and journal contrast changes; compilation and representative contrast calculations passed, while the first-use test and Inbox and Settings reorganization remain open.
+
+### 2026-12-06 — Pull current repository state
+
+**User instruction (verbatim)**
+> pull
+
+**Assistant response summary (English):** Pulled origin/main with rebase and automatic stashing enabled; Git confirmed main was current at commit ae7db7a while preserving the existing DS_Store and Xcode UI-state changes.

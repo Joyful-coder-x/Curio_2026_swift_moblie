@@ -222,3 +222,7 @@ Revised the [current invitation](prototype/ui/index.html) as a photo-first mobil
 ### 2026-12-06 — Establish three layers of interface hierarchy
 
 **Round 2.11.** Added the three-layer hierarchy to the visual guide. The native invitation uses a compact Discover heading, a 10-point gap between the print and question, a 28-point question, a combined status with final-five-minute emphasis, and one join action. Join confirmation prioritizes the new photo and creation proceeds through photo, question, and style. Background controls are grouped in a disclosure. The journal uses independent ivory bars and contrast-aware header text, with a solid backing over patterns and contrasting backing for custom colors where needed. Simulator compilation and sample contrast checks passed. The five-second participant test, dedicated Settings categories, and pending-invitation Inbox ordering remain open. [References](SOURCES.md#2026-12-06--establish-three-layers-of-interface-hierarchy) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--establish-three-layers-of-interface-hierarchy).
+
+### 2026-12-06 — Pull current repository state
+
+Round 2.11 documentation-only bookkeeping. Confirmed local main and origin/main at `ae7db7a` without changing app source or running a build. Existing `.DS_Store` and Xcode UI-state changes were preserved and excluded. [References](SOURCES.md#2026-12-06--pull-current-repository-state) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--pull-current-repository-state).
