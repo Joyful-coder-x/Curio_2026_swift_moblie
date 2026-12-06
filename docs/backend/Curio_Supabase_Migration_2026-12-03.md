@@ -7,7 +7,7 @@
 ## 本轮范围与待定方案
 
 - 成员封面使用一张预渲染拼图缩略图。新成员的照片被服务端成功接受后重生成；以单调递增的版本发布，避免旧任务覆盖新封面，失败时继续显示上个版本并重试。成员拼图遵循内页权限；访客继续使用发起人照片与问题组成的邀请封面。
-- **后续 TODO：**在 Mine → Following 中按名字或用户 ID 搜索并关注用户。
+- **Dec 6 status:** Mine → Following implements search by name or profile ID and follow/unfollow. The local demo and local Postgres checks passed. Applying the migration and retesting against the hosted project remain open.
 - **后续 TODO：**列表分页与画布分段加载。本轮不实现、不提交功能。现在保留稳定 ID 和排序字段，方便未来加游标。
 - 在线编辑逐元素保存。一笔写完或一次贴纸操作完成后即可提交和同步。不同元素并存，无需等待两个人完成后做批量合并；同元素通过版本检查处理冲突。到期后只归档服务端接受的版本。
 - **归档格式待定，建议 PDF。** 图像嵌入 PDF 简单；PDF 也能按页渲染为图片，但需指定尺寸与分辨率。长日记用分页 PDF 更易保持阅读与打印质量，图片导出可按页生成。可编辑窗口仍需要元素位置；若最终选择单一扁平归档，归档后可用 PDF 作为画布的长期成品，保留成员权限、封面与归档元数据。先验证归档渲染、权限、恢复与两种导出，再决定源元素的保留期，当前无清理授权。

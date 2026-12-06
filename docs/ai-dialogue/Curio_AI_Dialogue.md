@@ -1560,3 +1560,21 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 **User request summary (English):** Redesign the layout and archive the prior prototype.
 
 **Assistant response summary (English):** Added a photo-first responsive prototype and tested the previous layout at its archive path.
+
+### 2026-12-06 — Bring the invitation design to iPhone and begin the remaining work
+
+**User instruction (verbatim)**
+> 这样几个点，一个是把三，bring the latest invitation design。然后四，close remaining iPhone UI checks。然后五，一个个把它做，就是开始 work on it，然后告诉我你遇到了什么问题。
+
+**User request summary (English):** Port the latest invitation design, close the remaining iPhone UI checks, and start implementing the outstanding cloud features in order while reporting blockers.
+
+**Assistant response summary (English):** Ported the photo-first invitation and completed the first Following implementation and local database tests, while physical verification was blocked by the unavailable iPhone and simulator capture stalled.
+
+### 2026-12-06 — Allow color-only editing of the journal title
+
+**User instruction (verbatim)**
+> 还有一个要改的就是，就是 title，日记页的 title。要允许这个，允许这个 user 自己去改。就是你可以像 select，就是像其他一样点一下是可以改颜色的，但是不能改位置，不能改大小，不能改任何其他东西，只能改颜色。
+
+**User request summary (English):** Let the user select the journal title and change only its color, keeping its position, size, text, and all other properties fixed.
+
+**Assistant response summary (English):** Added creator-only selection and a color control for the title while retaining its text and layout, and verified local round-trip persistence with an iPhone simulator fixture.

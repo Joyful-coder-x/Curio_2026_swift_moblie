@@ -23,6 +23,11 @@ struct JournalMark: Codable, Identifiable {
     var noteFormat: JournalNoteFormat? = nil
     var shapeKind: JournalShapeKind? = nil
 
+    var isTitleColor: Bool {
+        if case .note(_, "journal-title-color", _) = art { return true }
+        return false
+    }
+
     var isPhotoLayer: Bool {
         if case .note(_, "photo-layer", _) = art { return true }
         return false
@@ -220,6 +225,8 @@ struct JournalArtView: View {
     @State private var showsNoteComposer = false
     @State private var draftRect: CGRect?
     @State private var selectedMarkID: UUID?
+    @State private var titleSelected = false
+    @State private var titleColorDraft = Color.curioInk
     @State private var scrollPosition = ScrollPosition(edge: .top)
     @State private var scrollRange: CGFloat = 0
     @State private var scrollOffset: CGFloat = 0
@@ -230,7 +237,15 @@ struct JournalArtView: View {
                 let editable = clock.date < thread.expiresAt && (!store.usesCloud || store.cloudOnline)
                 ScrollView {
                     VStack(alignment: .leading, spacing: 22) {
-                        JournalPageHeader(store: store, thread: thread)
+                        JournalPageHeader(
+                            store: store, thread: thread, titleColor: titleColorMark(in: thread)?.noteFormat?.ink?.color ?? .curioInk,
+                            titleSelected: titleSelected,
+                            onSelectTitle: editable && mode == .browse && thread.creatorID == store.selectedUserID ? {
+                                selectedMarkID = nil
+                                titleColorDraft = titleColorMark(in: thread)?.noteFormat?.ink?.color ?? .curioInk
+                                titleSelected = true
+                            } : nil
+                        )
                         photoSpine(thread: thread)
                         if clock.date >= thread.expiresAt {
                             Text("This saved journal is read-only.")
@@ -288,11 +303,17 @@ struct JournalArtView: View {
                                 set: { stickerPack = $0 }
                             ),
                             selectedMark: selectedMark(in: thread),
-                            photoSelected: selectedPhotoOwner == store.selectedUserID && selectedMarkID == nil && mode == .browse,
+                            titleColor: titleSelected ? $titleColorDraft : nil,
+                            onSaveTitleColor: {
+                                saveTitleColor(to: thread)
+                                titleSelected = false
+                            },
+                            photoSelected: !titleSelected && selectedPhotoOwner == store.selectedUserID && selectedMarkID == nil && mode == .browse,
                             onMovePhoto: store.usesCloud ? nil : { store.moveOwnPhotoLayer(threadID: thread.id, forward: $0) },
                             onSelectPhoto: {
                                 selectedPhotoOwner = store.selectedUserID
                                 selectedMarkID = nil
+                                titleSelected = false
                             },
                             onAddNote: beginNote,
                             onEditNote: editSelectedNote,
@@ -309,7 +330,7 @@ struct JournalArtView: View {
                         .accessibilityHidden(true)
                 }
                 .onChange(of: editable) {
-                    if !editable { mode = .browse; selectedMarkID = nil; resetTransientState() }
+                    if !editable { mode = .browse; selectedMarkID = nil; titleSelected = false; resetTransientState() }
                 }
                 .sheet(isPresented: $showsNoteComposer) {
                     JournalNoteComposer(text: $noteDraft, format: $noteFormat, style: noteStyle, existing: editedNoteID != nil) {
@@ -320,7 +341,7 @@ struct JournalArtView: View {
             }
             .curioNavigationTitle("Journal")
             .onChange(of: mode) {
-                if mode != .browse { selectedMarkID = nil }
+                if mode != .browse { selectedMarkID = nil; titleSelected = false }
                 if mode == .note && !["paper", "tape", "label"].contains(noteStyle) { noteStyle = "paper" }
                 resetTransientState()
             }
@@ -375,11 +396,12 @@ struct JournalArtView: View {
             side: side,
             scale: photoScale(for: photo, threadID: threadID),
             rotation: photoRotation(for: photo, threadID: threadID),
-            isSelected: canEdit && selectedPhotoOwner == photo.userID && selectedMarkID == nil,
+            isSelected: canEdit && !titleSelected && selectedPhotoOwner == photo.userID && selectedMarkID == nil,
             canEdit: canEdit,
             onSelect: {
                 selectedPhotoOwner = photo.userID
                 selectedMarkID = nil
+                titleSelected = false
             },
             onTransform: { scale, rotation in
                 savePhotoTransform(photo, scale: scale, rotation: rotation, threadID: threadID)
@@ -458,6 +480,7 @@ struct JournalArtView: View {
             onSelect: {
                 selectedPhotoOwner = mark.photoOwner
                 selectedMarkID = mark.id
+                titleSelected = false
             },
             onUpdate: { store.saveMark($0, threadID: threadID) },
             pageHeight: pageHeight
@@ -605,6 +628,24 @@ struct JournalArtView: View {
         )
         property.art = .note(text: value, style: style, rect: .zero)
         store.saveMark(property, threadID: threadID)
+    }
+
+    private func titleColorMark(in thread: CurioThread) -> JournalMark? {
+        store.journalMarks[thread.id, default: []].last {
+            $0.isTitleColor && $0.author == thread.creatorID && $0.photoOwner == thread.creatorID
+        }
+    }
+
+    private func saveTitleColor(to thread: CurioThread) {
+        guard thread.creatorID == store.selectedUserID, !thread.isExpired else { return }
+        var mark = titleColorMark(in: thread) ?? JournalMark(
+            id: UUID(), photoOwner: thread.creatorID, author: thread.creatorID,
+            art: .note(text: "", style: "journal-title-color", rect: .zero)
+        )
+        var format = JournalNoteFormat()
+        format.ink = JournalColor(titleColorDraft)
+        mark.noteFormat = format
+        store.saveMark(mark, threadID: thread.id)
     }
 
     private func resetTransientState() {
@@ -761,19 +802,43 @@ struct JournalScrollRail: View {
 struct JournalPageHeader: View {
     let store: CurioStore
     let thread: CurioThread
+    let titleColor: Color
+    let titleSelected: Bool
+    let onSelectTitle: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(thread.appearance.themeID.title)
                 .font(.curio(.caption).bold())
                 .foregroundStyle(Color(journalHex: thread.appearance.themeID.accentHex))
-            Text(thread.prompt)
-                .font(.curio(.largeTitle).bold())
-                .foregroundStyle(Color.curioInk)
+            Group {
+                if let onSelectTitle {
+                    Button(action: onSelectTitle) { title }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Select to change the title color")
+                        .accessibilityAddTraits(titleSelected ? .isSelected : [])
+                } else {
+                    title
+                }
+            }
+            .accessibilityAddTraits(.isHeader)
             Text("Started by \(store.name(for: thread.creatorID)) · \(thread.participantCount)/9 photos")
                 .font(.curio(.subheadline))
                 .foregroundStyle(Color.curioSecondary)
         }
+    }
+    private var title: some View {
+        Text(thread.prompt)
+            .font(.curio(.largeTitle).bold())
+            .foregroundStyle(titleColor)
+            .overlay {
+                if titleSelected {
+                    RoundedRectangle(cornerRadius: 4)
+                        .strokeBorder(Color.curioPencilBrown, style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
+                        .padding(-4)
+                        .allowsHitTesting(false)
+                }
+            }
     }
 }
 
@@ -784,6 +849,8 @@ struct JournalToolShelf: View {
     @Binding var noteStyle: String
     @Binding var stickerPack: JournalThemeID
     let selectedMark: JournalMark?
+    let titleColor: Binding<Color>?
+    let onSaveTitleColor: () -> Void
     let photoSelected: Bool
     let onMovePhoto: ((Bool) -> Void)?
     let onSelectPhoto: () -> Void
@@ -836,6 +903,14 @@ struct JournalToolShelf: View {
                 }
             }
             .padding(.horizontal)
+
+            if let titleColor {
+                HStack {
+                    ColorPicker("Title color", selection: titleColor, supportsOpacity: false)
+                    Button("Done", action: onSaveTitleColor)
+                }
+                .padding(.horizontal)
+            }
 
             if let selectedMark {
                 HStack(spacing: 12) {
@@ -1531,29 +1606,98 @@ struct JournalNoteComposer: View {
 struct JournalInvitationCover: View {
     let store: CurioStore
     let thread: CurioThread
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicType
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 18) {
-                Text(thread.appearance.themeID.title)
-                    .font(.curio(.caption).bold())
-                if let creatorPhoto = thread.photos.first(where: { $0.userID == thread.creatorID }) {
-                    PhotoTile(photo: creatorPhoto, name: store.name(for: thread.creatorID))
-                        .aspectRatio(1, contentMode: .fit)
-                        .padding(12)
-                        .background(Color.white.opacity(0.65), in: RoundedRectangle(cornerRadius: 18))
+        TimelineView(.periodic(from: .now, by: 1)) { clock in
+            let spread = sizeClass == .regular && !dynamicType.isAccessibilitySize
+            let layout = spread
+                ? AnyLayout(HStackLayout(alignment: .center, spacing: 24))
+                : AnyLayout(VStackLayout(alignment: .leading, spacing: 24))
+
+            ScrollView {
+                layout {
+                    coverPhoto(wide: spread)
+                        .frame(maxWidth: .infinity)
+
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text(thread.prompt)
+                            .font(.curio(.largeTitle))
+                            .accessibilityAddTraits(.isHeader)
+                        status(at: clock.date)
+                            .font(.curio(.subheadline))
+                            .foregroundStyle(Color.curioSecondary)
+                        if thread.expiresAt > clock.date && !thread.isFull {
+                            Button {
+                                store.path.append(.join(thread.id))
+                            } label: {
+                                Text("Join with a photo")
+                                    .font(.curio(.headline))
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .frame(maxWidth: .infinity, minHeight: 46)
+                                    .padding(.horizontal, 14)
+                            }
+                            .buttonStyle(.plain)
+                            .background(Color(hex: 0xDFB150), in: RoundedRectangle(cornerRadius: 8))
+                            .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(Color.curioPencilBrown) }
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                Text(thread.prompt)
-                    .font(.curio(.largeTitle).bold())
-                    .multilineTextAlignment(.center)
-                Label("Join with one photo to open the shared journal", systemImage: "lock.fill")
-                    .font(.curio(.subheadline))
-                    .foregroundStyle(Color.curioSecondary)
+                .padding(22)
+                .background(Color.curioCanvas, in: RoundedRectangle(cornerRadius: 12))
+                .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color.curioEdge) }
+                .shadow(color: Color.curioPencilBrown.opacity(0.16), radius: 8, y: 5)
+                .frame(maxWidth: 900)
+                .padding(16)
+                .frame(maxWidth: .infinity)
             }
-            .padding(22)
         }
-        .background { JournalPaperBackground(appearance: thread.appearance).ignoresSafeArea() }
+        .foregroundStyle(Color.curioInk)
+        .background(Color(hex: 0xEAE2D4).ignoresSafeArea())
         .curioNavigationTitle("Invitation")
+    }
+
+    private func coverPhoto(wide: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 7) {
+            GeometryReader { geometry in
+                if let photo = thread.photos.first(where: { $0.userID == thread.creatorID }) {
+                    PhotoTile(photo: photo, name: "")
+                        .frame(width: geometry.size.width, height: geometry.size.height)
+                        .clipped()
+                        .accessibilityLabel("Cover photo")
+                } else {
+                    Rectangle().fill(Color.curioEmpty)
+                        .overlay { Image(systemName: "photo").accessibilityHidden(true) }
+                        .accessibilityLabel("Cover photo unavailable")
+                }
+            }
+            .aspectRatio(wide ? 1.2 : 1.56, contentMode: .fit)
+            Text("\(store.name(for: thread.creatorID))’s photo")
+                .font(.curio(.caption))
+                .foregroundStyle(Color.curioPencilBrown)
+        }
+        .padding(8)
+        .background(Color(hex: 0xFFFDF7))
+        .shadow(color: Color.curioPencilBrown.opacity(0.24), radius: 4, y: 3)
+        .overlay(alignment: .top) {
+            Rectangle()
+                .fill(Color(hex: 0xDFB150).opacity(0.45))
+                .frame(width: 68, height: 16)
+                .rotationEffect(.degrees(3))
+                .offset(y: -7)
+                .accessibilityHidden(true)
+                .allowsHitTesting(false)
+        }
+        .rotationEffect(.degrees(-1.5))
+    }
+
+    private func status(at now: Date) -> Text {
+        if thread.expiresAt <= now { return Text("Journal closed") }
+        if thread.isFull { return Text("Journal full · \(thread.participantCount) of 9 joined") }
+        let minutes = max(1, Int(ceil(thread.expiresAt.timeIntervalSince(now) / 60)))
+        return Text("\(thread.participantCount) of 9 joined · \(minutes) min left")
     }
 }
 

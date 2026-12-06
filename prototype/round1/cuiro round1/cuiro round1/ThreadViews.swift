@@ -305,20 +305,7 @@ struct ThreadView: View {
                 JournalArtView(store: store, threadID: thread.id)
             } else {
                 JournalInvitationCover(store: store, thread: thread)
-                    .safeAreaInset(edge: .bottom) {
-                        if !thread.isFull && !thread.isExpired {
-                            Button {
-                                store.path.append(.join(threadID))
-                            } label: {
-                                Label("Add a photo to join", systemImage: "camera.fill")
-                                    .frame(maxWidth: .infinity)
-                            }
-                            .buttonStyle(.borderedProminent)
-                            .controlSize(.large)
-                            .padding()
-                            .background(.regularMaterial)
-                        }
-                    }
+
             }
         } else {
             ContentUnavailableView("Thread unavailable", systemImage: "exclamationmark.triangle")

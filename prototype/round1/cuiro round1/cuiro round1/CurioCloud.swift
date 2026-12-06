@@ -96,6 +96,22 @@ final class CurioCloud {
     private var blockedSignIn: (until: Date, error: HTTPError)?
     private let images = NSCache<NSString, NSData>()
 
+    private struct FollowingDirectoryUnavailable: LocalizedError {
+        var errorDescription: String? { "Following search is not available on this test server yet." }
+    }
+
+    func followingDirectory(_ query: String) async throws -> [CurioDirectoryEntry] {
+        do {
+            return try await rpc("curio_following_directory", ["term": query])
+        } catch let error as HTTPError where error.status == 404 {
+            throw FollowingDirectoryUnavailable()
+        }
+    }
+
+    func setFollowing(_ id: String, enabled: Bool) async throws {
+        let _: Bool = try await rpc("curio_set_following", ["target": id, "enabled": enabled])
+    }
+
     func feed() async throws -> Feed {
         try await rpc("curio_phone_feed", [:])
     }

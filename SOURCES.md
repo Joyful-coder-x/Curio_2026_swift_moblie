@@ -240,3 +240,7 @@ Reused the repository’s approved Discover title, Patrick Hand font and journal
 ### 2026-12-04 — Photo-first layout
 
 Adapted the preceding invitation flow, approved Discover artwork, shared Patrick Hand font and existing coffee/park photo assets. Layout follows the owner’s visual hierarchy review.
+
+### 2026-12-06 — Native invitation, title, and Following
+
+Adapted the approved [photo-first browser prototype](prototype/ui/index.html) at `80b818a) using the existing SwiftUI components, journal mark store and invitation route. Used the installed Supabase and Supabase Postgres Best Practices skills, the [Supabase changelog](https://supabase.com/changelog.md), and the [database functions guide](https://supabase.com/docs/guides/database/functions) for the authenticated Following RPC boundary. Reused existing profile and follows tables. [Version](VERSION_HISTORY.md#2026-12-06--native-invitation-title-and-following) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--bring-the-invitation-design-to-iphone-and-begin-the-remaining-work).

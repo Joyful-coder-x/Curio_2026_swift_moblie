@@ -8,6 +8,12 @@ struct CurioUser: Identifiable, Hashable {
     let testRole: String
 }
 
+struct CurioDirectoryEntry: Decodable, Identifiable {
+    let id: String
+    let name: String
+    var following: Bool
+}
+
 struct CurioPhoto: Codable, Identifiable, Hashable {
     let id: UUID
     let userID: String
@@ -206,6 +212,9 @@ final class CurioStore {
     private let cloud: CurioCloud?
     private var cloudNames: [String: String] = [:]
     private var cloudFollowing: Set<String> = []
+    private var cloudDirectoryFollows: Set<String> = []
+    private var cloudFollowOverrides: [String: Bool] = [:]
+    private var localFollowOverrides = UserDefaults.standard.dictionary(forKey: "curio-demo-follows") as? [String: [String]] ?? [:]
     private var revisions: [String: [UUID: Int]] = [:]
     private var refreshing = false
     private var reportedSyncError = false
@@ -407,7 +416,7 @@ final class CurioStore {
         let marks = journalMarks[thread.id, default: []]
         let placedPhotoIDs = Set(marks.filter(\.isPhotoLayer).map(\.id))
         let unplacedPhotos = thread.photos.filter { !placedPhotoIDs.contains($0.id) }
-        let layers = marks.filter { !$0.isPhotoProperty || $0.isPhotoLayer }
+        let layers = marks.filter { !$0.isTitleColor && (!$0.isPhotoProperty || $0.isPhotoLayer) }
         let defaultPhotos = unplacedPhotos.map(JournalMark.photoLayer)
         // Older journals rendered photo-local decorations below all page decorations.
         if placedPhotoIDs.isEmpty {
@@ -427,7 +436,9 @@ final class CurioStore {
         guard layers.indices.contains(destination) else { return }
         layers.swapAt(index, destination)
 
-        let photoProperties = journalMarks[threadID, default: []].filter { $0.isPhotoProperty && !$0.isPhotoLayer }
+        let photoProperties = journalMarks[threadID, default: []].filter {
+            $0.isTitleColor || ($0.isPhotoProperty && !$0.isPhotoLayer)
+        }
         writeUpdatedMarks(photoProperties + layers, threadID: threadID)
     }
 
@@ -527,11 +538,42 @@ final class CurioStore {
     }
 
     var followingUserIDs: Set<String> {
-        usesCloud ? cloudFollowing : (followingByUser[selectedUserID] ?? [])
+        if usesCloud {
+            let known = cloudFollowing.union(cloudDirectoryFollows)
+            return known.subtracting(cloudFollowOverrides.filter { !$0.value }.keys)
+                .union(cloudFollowOverrides.filter(\.value).keys)
+        }
+        if let saved = localFollowOverrides[selectedUserID] { return Set(saved) }
+        return followingByUser[selectedUserID] ?? []
     }
 
-    var followedUsers: [CurioUser] {
-        Self.users.filter { followingUserIDs.contains($0.id) }
+    func followingDirectory(query: String) async throws -> [CurioDirectoryEntry] {
+        let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let cloud {
+            let entries = try await cloud.followingDirectory(query)
+            try Task.checkCancellation()
+            if query.isEmpty { cloudDirectoryFollows = Set(entries.map(\.id)) }
+            return entries
+        }
+        return Self.users.filter { user in
+            guard user.id != selectedUserID else { return false }
+            if query.isEmpty { return followingUserIDs.contains(user.id) }
+            return user.id.caseInsensitiveCompare(query) == .orderedSame || user.name.localizedCaseInsensitiveContains(query)
+        }.map { CurioDirectoryEntry(id: $0.id, name: $0.name, following: followingUserIDs.contains($0.id)) }
+    }
+
+    func setFollowing(_ id: String, enabled: Bool) async throws {
+        guard id != selectedUserID else { return }
+        if let cloud {
+            try await cloud.setFollowing(id, enabled: enabled)
+            cloudFollowOverrides[id] = enabled
+        } else {
+            guard Self.users.contains(where: { $0.id == id }) else { return }
+            var ids = followingUserIDs
+            if enabled { ids.insert(id) } else { ids.remove(id) }
+            localFollowOverrides[selectedUserID] = ids.sorted()
+            UserDefaults.standard.set(localFollowOverrides, forKey: "curio-demo-follows")
+        }
     }
 
     func inboxThreads() -> [CurioThread] {

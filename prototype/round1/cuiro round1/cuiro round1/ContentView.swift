@@ -202,7 +202,7 @@ struct MineView: View {
                     HStack {
                         Label("Following", systemImage: "person.2")
                         Spacer()
-                        Text("\(store.followedUsers.count)")
+                        Text("\(store.followingUserIDs.count)")
                         Image(systemName: "chevron.right")
                     }
                     .font(.curio(.subheadline).weight(.semibold))
@@ -229,23 +229,49 @@ struct MineView: View {
 struct FollowingListView: View {
     let store: CurioStore
     @Environment(\.dismiss) private var dismiss
+    @State private var query = ""
+    @State private var people: [CurioDirectoryEntry] = []
+    @State private var loading = true
+    @State private var saving = false
+    @State private var errorMessage: String?
 
     var body: some View {
         NavigationStack {
-            List(store.followedUsers) { user in
-                HStack(spacing: 12) {
-                    Text(String(user.name.prefix(1)))
-                        .font(.curio(.headline))
-                        .frame(width: 38, height: 38)
-                        .foregroundStyle(Color.curioPlum)
-                        .background(Color.curioAvatar, in: Circle())
-                    VStack(alignment: .leading) {
-                        Text(user.name).font(.curio(.headline))
-                        Text("\(user.id) · Test \(user.testRole.lowercased())")
-                            .font(.curio(.caption))
-                            .foregroundStyle(Color.curioSecondary)
+            VStack {
+                if let errorMessage {
+                    Text(errorMessage).font(.curio(.caption)).padding(.horizontal)
+                }
+                List {
+                    if loading {
+                        ProgressView()
+                    } else if people.isEmpty && errorMessage == nil {
+                        Text(query.isEmpty ? "No people followed yet" : "No matching people")
+                    }
+                    ForEach(people) { person in
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text(person.name).font(.curio(.headline))
+                                Text(person.id).font(.curio(.caption)).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Button(person.following ? "Unfollow" : "Follow") {
+                                saving = true
+                                Task {
+                                    defer { saving = false }
+                                    do {
+                                        try await store.setFollowing(person.id, enabled: !person.following)
+                                        await load(query)
+                                    } catch {
+                                        errorMessage = error.localizedDescription
+                                    }
+                                }
+                            }
+                            .buttonStyle(.bordered)
+                            .disabled(saving)
+                        }
                     }
                 }
+                .searchable(text: $query, prompt: "Name or user ID")
             }
             .curioNavigationTitle("Following")
             .toolbar {
@@ -254,7 +280,29 @@ struct FollowingListView: View {
                 }
             }
         }
+        .task(id: query) {
+            let currentQuery = query
+            do {
+                if !currentQuery.isEmpty { try await Task.sleep(for: .milliseconds(250)) }
+                await load(currentQuery)
+            } catch {}
+        }
         .presentationDetents([.medium, .large])
+    }
+
+    private func load(_ currentQuery: String) async {
+        loading = true
+        errorMessage = nil
+        do {
+            let results = try await store.followingDirectory(query: currentQuery)
+            guard !Task.isCancelled, query == currentQuery else { return }
+            people = results
+        } catch {
+            guard !Task.isCancelled, query == currentQuery else { return }
+            people = []
+            errorMessage = error.localizedDescription
+        }
+        loading = false
     }
 }
 
