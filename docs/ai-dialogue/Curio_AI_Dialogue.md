@@ -1653,3 +1653,12 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 **User request summary (English):** Preview four-corner photo resizing with the opposite corner fixed and the diagonal determining the size before deployment.
 
 **Assistant response summary (English):** Built an interactive aspect-ratio-preserving preview and verified the scale and opposite-corner position for all four handles; the iOS implementation awaits review.
+
+### 2026-12-06 — Apply four-corner resizing in the iOS app
+
+**User instruction (verbatim)**
+> 对，但是，呃，就是不需要把这个虚线和这个圆圈画出来，就是你只要知道底层逻辑是怎么运转的就可以了，把这个，把这个逻辑部署到APP上。
+
+**User request summary (English):** Implement the approved opposite-corner resize gesture in the iOS app without adding the preview's dashed line or anchor marker.
+
+**Assistant response summary (English):** Enabled all four corner handles and persisted their compensated scale and position in the native editor, passing 48 geometry checks and simulator compilation; the physical iPhone was unavailable.

@@ -33,9 +33,14 @@ struct JournalMark: Codable, Identifiable {
         return false
     }
 
+    var photoPropertyStyle: String? {
+        if case .note(_, let style, _) = art { return style }
+        return nil
+    }
+
     var isPhotoProperty: Bool {
         guard case .note(_, let style, _) = art else { return false }
-        return isPhotoLayer || style == "photo-rotation" || style == "photo-scale"
+        return isPhotoLayer || style == "photo-rotation" || style == "photo-scale" || style == "photo-transform"
     }
 
     static func photoLayer(_ photo: CurioPhoto) -> JournalMark {
@@ -225,6 +230,7 @@ struct JournalArtView: View {
     @State private var showsNoteComposer = false
     @State private var draftRect: CGRect?
     @State private var selectedMarkID: UUID?
+    @State private var photoTransformIDs: [UUID: UUID] = [:]
     @State private var titleSelected = false
     @State private var titleColorDraft = Color.curioInk
     @State private var scrollPosition = ScrollPosition(edge: .top)
@@ -396,8 +402,7 @@ struct JournalArtView: View {
             photo: photo,
             contributor: store.name(for: photo.userID),
             side: side,
-            scale: photoScale(for: photo, threadID: threadID),
-            rotation: photoRotation(for: photo, threadID: threadID),
+            transform: photoTransform(for: photo),
             isSelected: canEdit && !titleSelected && selectedPhotoOwner == photo.userID && selectedMarkID == nil,
             canEdit: canEdit,
             onSelect: {
@@ -405,9 +410,7 @@ struct JournalArtView: View {
                 selectedMarkID = nil
                 titleSelected = false
             },
-            onTransform: { scale, rotation in
-                savePhotoTransform(photo, scale: scale, rotation: rotation, threadID: threadID)
-            }
+            onTransform: { savePhotoTransform(photo, transform: $0) }
         )
     }
 
@@ -590,46 +593,45 @@ struct JournalArtView: View {
         }
     }
 
-    private func photoRotation(for photo: CurioPhoto, threadID: String) -> Angle {
-        guard let mark = store.journalMarks[threadID, default: []].last(where: { mark in
-            guard mark.photoOwner == photo.userID, mark.author == photo.userID else { return false }
-            if case .note(_, let style, _) = mark.art {
-                return style == "photo-rotation"
-            }
-            return false
-        }), case let .note(text, _, _) = mark.art else { return .zero }
-        return .degrees(Double(text) ?? 0)
+    private func photoProperties(for photo: CurioPhoto) -> [JournalMark] {
+        store.journalMarks[threadID, default: []].filter {
+            $0.photoOwner == photo.userID && $0.author == photo.userID && $0.isPhotoProperty
+        }
     }
 
-    private func photoScale(for photo: CurioPhoto, threadID: String) -> CGFloat {
-        guard let mark = store.journalMarks[threadID, default: []].last(where: { mark in
-            guard mark.photoOwner == photo.userID, mark.author == photo.userID else { return false }
-            if case .note(_, let style, _) = mark.art { return style == "photo-scale" }
-            return false
-        }), case let .note(text, _, _) = mark.art else { return 1 }
-        return max(0.4, min(1.6, CGFloat(Double(text) ?? 1)))
-    }
-
-    private func savePhotoTransform(_ photo: CurioPhoto, scale: CGFloat, rotation: Angle, threadID: String) {
-        guard photo.userID == store.selectedUserID else { return }
-        savePhotoProperty(photo, style: "photo-rotation", value: String(rotation.degrees), threadID: threadID)
-        savePhotoProperty(photo, style: "photo-scale", value: String(Double(scale)), threadID: threadID)
-    }
-
-    private func savePhotoProperty(_ photo: CurioPhoto, style: String, value: String, threadID: String) {
-        let existing = store.journalMarks[threadID, default: []].last(where: { mark in
-            guard mark.photoOwner == photo.userID, mark.author == store.selectedUserID else { return false }
-            if case .note(_, let savedStyle, _) = mark.art { return savedStyle == style }
-            return false
-        })
-        var property = existing ?? JournalMark(
-            id: UUID(),
-            photoOwner: photo.userID,
-            author: store.selectedUserID,
-            art: .note(text: value, style: style, rect: .zero)
+    private func photoTransform(for photo: CurioPhoto) -> JournalPhotoTransform {
+        let properties = photoProperties(for: photo)
+        if let mark = properties.last(where: { $0.photoPropertyStyle == "photo-transform" }) {
+            return JournalPhotoTransform(
+                scale: JournalPhotoTransform.clamped(mark.effectiveScale),
+                rotation: mark.effectiveRotation,
+                offset: mark.effectiveOffset
+            )
+        }
+        func legacyValue(_ key: String) -> Double? {
+            guard let mark = properties.last(where: { $0.photoPropertyStyle == key }),
+                  case .note(let value, _, _) = mark.art else { return nil }
+            return Double(value)
+        }
+        return JournalPhotoTransform(
+            scale: JournalPhotoTransform.clamped(CGFloat(legacyValue("photo-scale") ?? 1)),
+            rotation: .degrees(legacyValue("photo-rotation") ?? 0),
+            offset: .zero
         )
-        property.art = .note(text: value, style: style, rect: .zero)
-        store.saveMark(property, threadID: threadID)
+    }
+
+    private func savePhotoTransform(_ photo: CurioPhoto, transform: JournalPhotoTransform) {
+        guard photo.userID == store.selectedUserID else { return }
+        let existing = photoProperties(for: photo).last { $0.photoPropertyStyle == "photo-transform" }
+        let id = existing?.id ?? photoTransformIDs[photo.id] ?? UUID()
+        photoTransformIDs[photo.id] = id
+        var mark = existing ?? JournalMark(id: id, photoOwner: photo.userID, author: photo.userID,
+                                           art: .note(text: "", style: "photo-transform", rect: .zero))
+        mark.scale = transform.scale
+        mark.rotationDegrees = transform.rotation.degrees
+        mark.offsetX = transform.offset.width
+        mark.offsetY = transform.offset.height
+        store.saveMark(mark, threadID: threadID)
     }
 
     private func titleColorMark(in thread: CurioThread) -> JournalMark? {
@@ -1058,17 +1060,46 @@ struct JournalToolShelf: View {
 
 }
 
+struct JournalPhotoTransform {
+    var scale: CGFloat
+    var rotation: Angle
+    // Position relative to the artboard width so it survives layout changes.
+    var offset: CGSize
+
+    static func clamped(_ scale: CGFloat) -> CGFloat {
+        min(1.6, max(0.4, scale))
+    }
+
+    func resized(grabbed: CGPoint, opposite: CGPoint, travel: CGSize, side: CGFloat) -> Self {
+        let angle = rotation.radians
+        func rotate(_ point: CGPoint) -> CGPoint {
+            CGPoint(x: point.x * cos(angle) - point.y * sin(angle),
+                    y: point.x * sin(angle) + point.y * cos(angle))
+        }
+        let diagonal = rotate(CGPoint(x: grabbed.x - opposite.x, y: grabbed.y - opposite.y))
+        let lengthSquared = diagonal.x * diagonal.x + diagonal.y * diagonal.y
+        guard side > 0, lengthSquared > 0 else { return self }
+        let delta = (travel.width * diagonal.x + travel.height * diagonal.y) / lengthSquared
+        let nextScale = Self.clamped(scale + delta)
+        let anchor = rotate(opposite)
+        // Compensate for scaling around the image center so the opposite corner stays put.
+        let compensation = (scale - nextScale) / side
+        return Self(scale: nextScale, rotation: rotation,
+                    offset: CGSize(width: offset.width + anchor.x * compensation,
+                                   height: offset.height + anchor.y * compensation))
+    }
+}
+
 struct JournalPhotoEditor: View {
     let photo: CurioPhoto
     let contributor: String
     let side: CGFloat
-    let scale: CGFloat
-    let rotation: Angle
+    let transform: JournalPhotoTransform
     let isSelected: Bool
     let canEdit: Bool
     let onSelect: () -> Void
-    let onTransform: (CGFloat, Angle) -> Void
-    @GestureState private var liveScale: CGFloat?
+    let onTransform: (JournalPhotoTransform) -> Void
+    @GestureState private var liveResize: JournalPhotoTransform?
     @GestureState private var liveRotation = Angle.zero
 
     @Namespace private var photoCoordinates
@@ -1078,22 +1109,23 @@ struct JournalPhotoEditor: View {
     private var captionHeight: CGFloat { basePhotoSide * 0.082 }
 
     var body: some View {
-        let displayedScale = liveScale ?? scale
-        let displayedRotation = rotation + liveRotation
+        let placement = liveResize ?? transform
+        let displayedRotation = placement.rotation + liveRotation
 
         ZStack {
-            photoCard(scale: displayedScale)
+            photoCard(scale: placement.scale)
                 .rotationEffect(displayedRotation)
                 .allowsHitTesting(canEdit)
                 .onTapGesture(perform: onSelect)
 
             if isSelected {
-                selectionControls(scale: displayedScale)
+                selectionControls(scale: placement.scale)
                     .frame(width: side, height: side)
                     .rotationEffect(displayedRotation)
             }
         }
         .frame(width: side, height: side)
+        .offset(x: placement.offset.width * side, y: placement.offset.height * side)
         .coordinateSpace(name: photoCoordinates)
     }
 
@@ -1146,14 +1178,14 @@ struct JournalPhotoEditor: View {
             .stroke(Color.blue, lineWidth: 2)
             .allowsHitTesting(false)
 
-            handle.position(x: left, y: top)
-            handle.position(x: right, y: top)
-            handle.position(x: left, y: bottom)
-            handle
-                .frame(width: 44, height: 44)
-                .contentShape(Rectangle())
-                .highPriorityGesture(resizeGesture)
-                .position(x: right, y: bottom)
+            ForEach(0..<4) { corner in
+                let point = cornerPoint(corner)
+                handle
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+                    .highPriorityGesture(resizeGesture(corner: corner))
+                    .position(x: center + point.x * scale, y: center + point.y * scale)
+            }
 
             Circle()
                 .fill(.white)
@@ -1166,7 +1198,7 @@ struct JournalPhotoEditor: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Selected photo")
-        .accessibilityHint("The photo center is locked. Drag the lower-right handle to resize or the top handle to rotate.")
+        .accessibilityHint("Drag any corner to resize with its opposite corner fixed, or use the top handle to rotate.")
     }
 
     private var handle: some View {
@@ -1176,24 +1208,23 @@ struct JournalPhotoEditor: View {
             .frame(width: 16, height: 16)
     }
 
-    private var resizeGesture: some Gesture {
-        DragGesture(minimumDistance: 0, coordinateSpace: .named(photoCoordinates))
-            .updating($liveScale) { value, state, _ in
-                state = resizedScale(for: value.translation)
-            }
-            .onEnded { value in
-                onTransform(resizedScale(for: value.translation), rotation)
-            }
+    private func cornerPoint(_ corner: Int) -> CGPoint {
+        let edge = basePhotoSide / 2 + border
+        return CGPoint(x: corner.isMultiple(of: 2) ? -edge : edge,
+                       y: corner < 2 ? -edge : edge + captionHeight)
     }
 
-    private func resizedScale(for translation: CGSize) -> CGFloat {
-        let cornerX = basePhotoSide / 2 + border
-        let cornerY = cornerX + captionHeight
-        let diagonal = rotation.radians + atan2(cornerY, cornerX)
-        let outwardTravel = translation.width * cos(diagonal) + translation.height * sin(diagonal)
-        let cornerRadius = max(1, hypot(cornerX, cornerY))
-        let sensitivity: CGFloat = 1.1
-        return min(1.6, max(0.4, scale + sensitivity * outwardTravel / cornerRadius))
+    private func resizeGesture(corner: Int) -> some Gesture {
+        let grabbed = cornerPoint(corner)
+        let opposite = cornerPoint(3 - corner)
+        return DragGesture(minimumDistance: 0, coordinateSpace: .named(photoCoordinates))
+            .updating($liveResize) { value, state, _ in
+                state = transform.resized(grabbed: grabbed, opposite: opposite, travel: value.translation, side: side)
+            }
+            .onEnded { value in
+                guard value.translation != .zero else { return }
+                onTransform(transform.resized(grabbed: grabbed, opposite: opposite, travel: value.translation, side: side))
+            }
     }
 
     private var rotationGesture: some Gesture {
@@ -1202,12 +1233,15 @@ struct JournalPhotoEditor: View {
                 state = angle(from: value.startLocation, to: value.location)
             }
             .onEnded { value in
-                onTransform(scale, rotation + angle(from: value.startLocation, to: value.location))
+                var next = transform
+                next.rotation += angle(from: value.startLocation, to: value.location)
+                onTransform(next)
             }
     }
 
     private func angle(from start: CGPoint, to end: CGPoint) -> Angle {
-        let center = CGPoint(x: side / 2, y: side / 2)
+        let center = CGPoint(x: side * (0.5 + transform.offset.width),
+                             y: side * (0.5 + transform.offset.height))
         return .radians(
             atan2(end.y - center.y, end.x - center.x)
                 - atan2(start.y - center.y, start.x - center.x)

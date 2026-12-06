@@ -234,3 +234,7 @@ Round 2.11 deployment fix. Applied the two pending migrations and confirmed a ge
 ### 2026-12-06 — Preview opposite-corner photo resizing
 
 Round 2.11 interaction study. Built a conversational preview with four handles, a fixed opposite corner and preserved aspect ratio. A geometry check passed for all four corners. The existing native editor still uses its prior resize implementation. The fixed opposite corner would supersede fixed-center scaling during a corner drag if approved; photos remain locked against direct dragging. [References](SOURCES.md#2026-12-06--preview-opposite-corner-photo-resizing) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--preview-opposite-corner-photo-resizing).
+
+### 2026-12-06 — Apply four-corner resizing in the iOS app
+
+**Round 2.12.** All four square handles now keep the opposite corner fixed while preserving the photo's aspect ratio and angle. The compensation changes the photo center without allowing a direct move gesture. The editor keeps its existing selection and rotation controls and adds no preview guides. A single mark saves scale, angle and normalized offset, with compatibility for earlier scale and angle marks. Forty-eight geometry checks and iOS Simulator compilation passed. The connected physical device was unavailable, so installation and a gesture retest remain open. [References](SOURCES.md#2026-12-06--apply-four-corner-resizing-in-the-ios-app) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--apply-four-corner-resizing-in-the-ios-app).

@@ -4,7 +4,7 @@
 
 [Approved typography and Xcode instructions](docs/design/Curio_Typography.md)
 
-## Current checkpoint · December 6, 2026 · Round 2.11
+## Current checkpoint · December 6, 2026 · Round 2.12
 
 For this round of interaction testing, a journal stays open for one hour from publication. Participants can join and decorate during that same window. The longer session gives testers time to respond to one another and revisit the page. The earlier 12-hour concept, 10-minute demo override and proposed split windows remain part of the design history. Supabase is the selected backend for this stage, replacing the earlier Firebase plan. The hosted test database enforces one hour. The connected iPhone build uses Supabase email and password sign-in for public invitations, photo joins and shared canvas edits. Hosted profile saves were verified on December 6 with a test display name and JPEG avatar. The local demo also gives new journals one hour. See the [backend setup and test scope](supabase/README.md). Physical two-phone acceptance remains outstanding.
 

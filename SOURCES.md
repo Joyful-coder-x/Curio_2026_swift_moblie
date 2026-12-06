@@ -264,3 +264,7 @@ Owner screenshot, [account migration](supabase/migrations/20261206160000_curio_a
 ### 2026-12-06 — Preview opposite-corner photo resizing
 
 Used the visualization skill, the owner’s opposite-corner requirement, and the existing [coffee preview photo credit](docs/design/journal-previews/PREVIEW_PHOTO_SOURCES.md). No new external asset was fetched. [Version](VERSION_HISTORY.md#2026-12-06--preview-opposite-corner-photo-resizing) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--preview-opposite-corner-photo-resizing).
+
+### 2026-12-06 — Apply four-corner resizing in the iOS app
+
+Used the owner-approved [opposite-corner interaction](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--preview-opposite-corner-photo-resizing) and the existing photo editor and mark persistence. No new external assets or references used. [Version](VERSION_HISTORY.md#2026-12-06--apply-four-corner-resizing-in-the-ios-app) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--apply-four-corner-resizing-in-the-ios-app).
