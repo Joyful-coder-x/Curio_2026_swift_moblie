@@ -1662,3 +1662,10 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 **User request summary (English):** Implement the approved opposite-corner resize gesture in the iOS app without adding the preview's dashed line or anchor marker.
 
 **Assistant response summary (English):** Enabled all four corner handles and persisted their compensated scale and position in the native editor, passing 48 geometry checks and simulator compilation; the physical iPhone was unavailable.
+
+### 2026-12-06 — Pull after four-corner resize update
+
+**User instruction (verbatim)**
+> pull
+
+**Assistant response summary (English):** Pulled origin/main with rebase and automatic stashing enabled; Git confirmed main was current at commit cee2439 while preserving existing DS_Store and Xcode UI-state changes.

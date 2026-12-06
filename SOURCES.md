@@ -268,3 +268,7 @@ Used the visualization skill, the owner’s opposite-corner requirement, and the
 ### 2026-12-06 — Apply four-corner resizing in the iOS app
 
 Used the owner-approved [opposite-corner interaction](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--preview-opposite-corner-photo-resizing) and the existing photo editor and mark persistence. No new external assets or references used. [Version](VERSION_HISTORY.md#2026-12-06--apply-four-corner-resizing-in-the-ios-app) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--apply-four-corner-resizing-in-the-ios-app).
+
+### 2026-12-06 — Pull after four-corner resize update
+
+No external material used. Git remote state and internal repository instructions governed synchronization and record keeping. [Version](VERSION_HISTORY.md#2026-12-06--pull-after-four-corner-resize-update) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--pull-after-four-corner-resize-update).
