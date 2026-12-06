@@ -284,3 +284,7 @@ Used the owner’s gesture correction and screenshot, the current native editor 
 ### 2026-12-06 — Rotate stickers around their visible center
 
 Used the owner’s clarification, the existing [journal decision log](docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md), and the [native mark rendering and gesture code](<prototype/round1/cuiro round1/cuiro round1/JournalArt.swift>). No external material was used. [Version](VERSION_HISTORY.md#2026-12-06--rotate-stickers-around-their-visible-center) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--rotate-stickers-around-their-visible-center).
+
+### 2026-12-06 — Keep dropped stickers in place
+
+The owner's drag report and the Mine/Inbox screenshots informed the issue records. The [gesture renderer](<prototype/round1/cuiro round1/cuiro round1/JournalArt.swift>) and [store](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>) established how the gesture hands off to cloud persistence. A temporary Swift harness used the store’s edit and display code with controlled acknowledgements. No external material was used. [Version](VERSION_HISTORY.md#2026-12-06--keep-dropped-stickers-in-place) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--keep-dropped-stickers-in-place).

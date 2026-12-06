@@ -212,7 +212,16 @@ final class CurioStore {
     var path: [CurioRoute] = []
     var threads: [CurioThread]
     var notice: String?
-    private(set) var journalMarks: [String: [JournalMark]]
+    private var confirmedMarks: [String: [JournalMark]]
+    private var pendingStickerMoves: [String: [UUID: (token: UUID, mark: JournalMark)]] = [:]
+
+    var journalMarks: [String: [JournalMark]] {
+        var displayed = confirmedMarks
+        for (threadID, moves) in pendingStickerMoves {
+            displayed[threadID] = confirmedMarks[threadID]?.map { moves[$0.id]?.mark ?? $0 }
+        }
+        return displayed
+    }
 
     private let cloud: CurioCloud?
     private var cloudNames: [String: String] = [:]
@@ -254,7 +263,7 @@ final class CurioStore {
         emailSignedIn = false
         accountProfile = nil
         threads = []
-        journalMarks = [:]
+        confirmedMarks = [:]
         revisions = [:]
         cloudNames = [:]
         cloudFollowing = []
@@ -286,7 +295,7 @@ final class CurioStore {
         cloud = demo ? nil : CurioCloud()
         emailSignedIn = cloud?.hasEmailSession ?? false
         threads = demo ? (Self.readThreads() ?? Self.fixtures()) : []
-        journalMarks = demo ? Self.readMarks() : [:]
+        confirmedMarks = demo ? Self.readMarks() : [:]
     }
 
     func pollCloud() async {
@@ -323,7 +332,7 @@ final class CurioStore {
                     let interior = try await cloud.interior(entry.id)
                     photos = interior.photos
                     if generation == syncGeneration, pendingEdits == 0 {
-                        journalMarks[entry.id] = interior.elements.map(\.payload)
+                        confirmedMarks[entry.id] = interior.elements.map(\.payload)
                         revisions[entry.id] = Dictionary(uniqueKeysWithValues: interior.elements.map {
                             ($0.payload.id, $0.revision)
                         })
@@ -397,12 +406,27 @@ final class CurioStore {
         guard let cloud, cloudOnline, let thread = thread(id: threadID),
               let anchor = thread.photos.first(where: { $0.userID == mark.photoOwner })?.id,
               mark.author == selectedUserID, !thread.isExpired else { return }
+        let token = UUID()
+        if action == "save", confirmedMarks[threadID]?.contains(where: { $0.id == mark.id }) == true {
+            switch mark.art {
+            case .sticker, .botanical:
+                pendingStickerMoves[threadID, default: [:]][mark.id] = (token, mark)
+            default:
+                break
+            }
+        }
         let previous = editQueue
         pendingEdits += 1
         syncGeneration += 1
         editQueue = Task {
             await previous?.value
             defer {
+                if pendingStickerMoves[threadID]?[mark.id]?.token == token {
+                    pendingStickerMoves[threadID]?.removeValue(forKey: mark.id)
+                    if pendingStickerMoves[threadID]?.isEmpty == true {
+                        pendingStickerMoves.removeValue(forKey: threadID)
+                    }
+                }
                 pendingEdits -= 1
                 syncGeneration += 1
             }
@@ -411,7 +435,7 @@ final class CurioStore {
                 let next = try await cloud.edit(threadID, mark: mark, anchor: anchor,
                                                 revision: revision, action: action)
                 revisions[threadID, default: [:]][mark.id] = next
-                var marks = journalMarks[threadID, default: []]
+                var marks = confirmedMarks[threadID, default: []]
                 let existing = marks.firstIndex(where: { $0.id == mark.id })
                 if let existing { marks.remove(at: existing) }
                 switch action {
@@ -420,7 +444,7 @@ final class CurioStore {
                 case "front": marks.append(mark)
                 default: marks.insert(mark, at: existing ?? marks.endIndex)
                 }
-                journalMarks[threadID] = marks
+                confirmedMarks[threadID] = marks
             } catch {
                 notice = error.localizedDescription
             }
@@ -469,7 +493,7 @@ final class CurioStore {
         do {
             try FileManager.default.createDirectory(at: Self.marksFile.deletingLastPathComponent(), withIntermediateDirectories: true)
             try JSONEncoder().encode(updated).write(to: Self.marksFile, options: .atomic)
-            journalMarks = updated
+            confirmedMarks = updated
         } catch {
             notice = "Could not save this drawing on this device."
         }
@@ -560,7 +584,7 @@ final class CurioStore {
         do {
             try FileManager.default.createDirectory(at: Self.marksFile.deletingLastPathComponent(), withIntermediateDirectories: true)
             try JSONEncoder().encode(updated).write(to: Self.marksFile, options: .atomic)
-            journalMarks = updated
+            confirmedMarks = updated
         } catch {
             notice = "Could not update this journal object on this device."
         }
@@ -782,7 +806,7 @@ final class CurioStore {
         do {
             if FileManager.default.fileExists(atPath: Self.marksFile.path) { try FileManager.default.removeItem(at: Self.marksFile) }
             if FileManager.default.fileExists(atPath: Self.threadsFile.path) { try FileManager.default.removeItem(at: Self.threadsFile) }
-            journalMarks = [:]
+            confirmedMarks = [:]
         } catch {
             notice = "Could not reset the saved journal art."
             return

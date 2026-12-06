@@ -1536,6 +1536,13 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 
 **Assistant response summary (English):** Checked the renderer and cloud client and explained that bundled sticker art is local while each shared placement is stored online.
 
+### 2026-12-04 — Mine and Inbox timer report
+
+**User instruction (verbatim)**
+> Timer count done is not aline？
+
+**Assistant response summary (English):** Retrospective record from the two screenshots. Mine showed time left to join and Inbox showed a time next to the latest activity. A change to the Inbox label has not been verified.
+
 ### 2026-12-04 — Use pencil brown for deadline frames
 
 **User instruction (verbatim)**
@@ -1716,3 +1723,35 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Rotate stickers around their own center instead of their lower-right corner.
 
 **Assistant response summary (English):** Aligned the rotation handle and two-finger rotation with the displayed sticker center, preserving existing placements and passing 180 geometry cases and both Xcode builds; the iPhone was unavailable for installation.
+
+### 2026-12-06 — Explain sticker drag release
+
+**User instruction (verbatim)**
+> 现在的版本，在我把一个 sticker 拖拽出去新的位置以后，它会闪回到拖拽以前，然后再闪到拖拽的目的地。这是什么原因？现在你是怎么保存显示的？你先不要做任何改动，只是给我讲逻辑。
+
+**User request summary (English):** Explain the existing display and save sequence that makes a dropped sticker flash back.
+
+**Assistant response summary (English):** The gesture offset ends on release, exposing the previously saved mark until the cloud edit returns.
+
+**User instruction (verbatim)**
+> 有没有办法把这个闪回的这个处理掉。
+
+**User request summary (English):** Explain how to eliminate the flash.
+
+**Assistant response summary (English):** The proposed fix keeps the latest dropped position on screen while the cloud save is pending.
+
+**User instruction (verbatim)**
+> 你先不要做改动，先解释。
+
+**User request summary (English):** Explain the approach before making changes.
+
+**Assistant response summary (English):** The explanation distinguished the displayed position from the confirmed position used for rollback.
+
+### 2026-12-06 — Keep dropped stickers in place
+
+**User instruction (verbatim)**
+> 可以按照这个计划进行部署和改动。然后把前面咱们的对话都就是记录到那个 repo里头啊，根据 repository的要求，记录 dialogue，记录我们遇到过的问题，记录 version等等。
+
+**User request summary (English):** Implement and deploy the proposed change and record the preceding conversation, issues and version history.
+
+**Assistant response summary (English):** Implemented the client-side sticker update and tested delayed saves, successive drops and rejection rollback. The signed iOS build passed. Physical installation was attempted and blocked by CoreDevice error 4016.
