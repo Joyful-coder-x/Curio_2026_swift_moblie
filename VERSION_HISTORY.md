@@ -226,3 +226,7 @@ Revised the [current invitation](prototype/ui/index.html) as a photo-first mobil
 ### 2026-12-06 — Pull current repository state
 
 Round 2.11 documentation-only bookkeeping. Confirmed local main and origin/main at `ae7db7a` without changing app source or running a build. Existing `.DS_Store` and Xcode UI-state changes were preserved and excluded. [References](SOURCES.md#2026-12-06--pull-current-repository-state) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--pull-current-repository-state).
+
+### 2026-12-06 — Repair hosted profile save
+
+Round 2.11 deployment fix. Applied the two pending migrations and confirmed a generated JPEG avatar and display name round-tripped through the hosted profile RPCs. Owner-device retry pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--repair-hosted-profile-save) · [Sources](SOURCES.md#2026-12-06--repair-hosted-profile-save).

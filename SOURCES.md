@@ -256,3 +256,7 @@ Used the owner’s hierarchy and contrast specifications, the existing [photo-fi
 ### 2026-12-06 — Pull current repository state
 
 No external material used. Git remote state and the internal [AGENTS.md](AGENTS.md) governed synchronization and record keeping. [Version](VERSION_HISTORY.md#2026-12-06--pull-current-repository-state) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--pull-current-repository-state).
+
+### 2026-12-06 — Repair hosted profile save
+
+Owner screenshot, [account migration](supabase/migrations/20261206160000_curio_account_profile.sql), [Following migration](supabase/migrations/20261206150000_curio_following.sql), hosted migration preview and authenticated HTTP requests established the missing endpoint and repair. No external material used.

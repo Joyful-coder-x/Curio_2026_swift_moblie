@@ -1637,3 +1637,10 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 > pull
 
 **Assistant response summary (English):** Pulled origin/main with rebase and automatic stashing enabled; Git confirmed main was current at commit ae7db7a while preserving the existing DS_Store and Xcode UI-state changes.
+
+### 2026-12-06 — Repair hosted profile save
+
+**User instruction (verbatim)**
+> Courtesy.
+
+**Assistant response summary (English):** Interpreted the attached Edit profile HTTP 404 as a save failure, deployed the pending Following and account profile migrations, and verified name and JPEG avatar save and readback over hosted HTTP with a synthetic account.
