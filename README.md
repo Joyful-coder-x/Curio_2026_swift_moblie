@@ -1,5 +1,9 @@
 # Curio
 
+**Week 12 · Peer testing**
+
+This snapshot of CURIO is for Week 12 peer testing.
+
 [Current interactive invitation layout](prototype/ui/index.html) · [Previous centered invitation](prototype/ui/past/centered-invitation/index.html) · [Archived Round One UI](prototype/ui/past/round1/index.html)
 
 [Approved typography and Xcode instructions](docs/design/Curio_Typography.md)

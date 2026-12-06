@@ -1578,3 +1578,21 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 **User request summary (English):** Let the user select the journal title and change only its color, keeping its position, size, text, and all other properties fixed.
 
 **Assistant response summary (English):** Added creator-only selection and a color control for the title while retaining its text and layout, and verified local round-trip persistence with an iPhone simulator fixture.
+
+### 2026-12-06 — Create a separate peer-testing version
+
+**User instruction (verbatim)**
+> 帮我出一个可以临时给别人从git下载测试的分版本，这样我可以找人测试多手机，同时我们还可以接着改main
+
+**User request summary (English):** Publish a separate Git version for peer testing on multiple phones while development continues on main.
+
+**Assistant response summary (English):** Prepared the separate Week 12 peer-testing branch from commit de85d0d without changing the app code.
+
+### 2026-12-06 — Label the testing version in the README
+
+**User instruction (verbatim)**
+> 不用下载、Xcode 启动和双机测试步骤，直接在readme说明这是week12版本，用于peer testing
+
+**User request summary (English):** Label the branch as the Week 12 peer-testing version in the README and omit setup and test instructions.
+
+**Assistant response summary (English):** Added the requested Week 12 peer-testing notice at the top of the branch README.
