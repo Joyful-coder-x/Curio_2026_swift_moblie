@@ -60,3 +60,15 @@ These are measurements from the current browser prototype in CSS pixels. Use the
 The 390 pt example uses the prototype's edge-to-edge mobile viewport. Final native typography at accessibility sizes and dark-appearance colors are open design decisions.
 
 [Current page decisions and open questions](../../prototype/round1/UI_INVENTORY.md) · [Prototype stylesheet](../../prototype/round1/ui/style.css)
+
+## Navigation, journal content, and current action
+
+The navigation tells people where they are, the content shows what the journal is about, and the current action tells them what they can do. Lead with the cover photo in Discover, with the photo and its adjacent question on an invitation, and with the selected object on the editor canvas.
+
+On compact invitation pages, use a short Discover header, the taped print with its attribution on the lower edge, then a 28 pt Patrick Hand question about 10 pt below the print. Follow with the combined participant count and countdown and one ochre join action. Emphasize the time in the last five minutes. Full and closed invitations put a status message in place of joining. Preserve the wider spread on regular-width layouts.
+
+Joining confirmation leads with the user's photo. Place the permanence copy immediately before Add my photo, and use a secondary text action to choose a different photo. Creation progresses from photo to question to style. Group paper color, pattern, and pattern color in an expandable background section. Keep author, participation and time secondary on feed cards and show their question once.
+
+App navigation and the editing toolbar sit on separate ivory surfaces. Plain journal paper uses contrast-aware light or dark app text. Patterned paper gives the header a solid paper backing. Explicit title colors are retained with a contrasting backing when needed, and authored notes keep their own text and paper settings. Keep the account and profile controls together in Mine when reorganizing Settings. Reserve the gear for appearance and notifications once those settings are available; prioritize pending invitations when adding the corresponding Inbox data.
+
+Use a five-second first-impression test on ivory, deep green, and dark grid paper. Ask what the page is asking, what to tap next, and whether joining is still open. Test this on-device before treating the hierarchy as validated.

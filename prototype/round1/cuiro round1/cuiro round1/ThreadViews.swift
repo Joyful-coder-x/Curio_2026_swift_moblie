@@ -28,6 +28,7 @@ struct PhotoFormView: View {
     @State private var photoError: String?
     @State private var showsCamera = false
     @State private var isConfirmed = false
+    @State private var showsAppearance = false
     @State private var submitIsArmed = false
     @State private var appearance = JournalAppearanceSnapshot.recommended(for: .dailyNotebook)
 
@@ -39,21 +40,28 @@ struct PhotoFormView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text(isConfirmed ? "Ready to send?" : "Choose your photo")
-                    .font(.curio(.title).bold())
-                PhotoTile(
-                    photo: CurioPhoto(
-                        id: draftPhotoID,
-                        userID: store.selectedUserID,
-                        symbol: selectedSymbol,
-                        colorName: selectedColor,
-                        imageData: imageData
-                    ),
-                    name: store.selectedUser.name
-                )
-                .aspectRatio(1, contentMode: .fit)
-                .frame(maxWidth: 420)
-                .frame(maxWidth: .infinity)
+                if isConfirmed && mode == .create {
+                    Text(showsAppearance ? "Style your journal" : "Write your question")
+                        .font(.curio(.title).bold())
+                        .accessibilityAddTraits(.isHeader)
+                } else {
+                    if !isConfirmed {
+                        Text("Choose your photo").font(.curio(.title).bold())
+                    }
+                    PhotoTile(
+                        photo: CurioPhoto(
+                            id: draftPhotoID,
+                            userID: store.selectedUserID,
+                            symbol: selectedSymbol,
+                            colorName: selectedColor,
+                            imageData: imageData
+                        ),
+                        name: store.selectedUser.name
+                    )
+                    .aspectRatio(1, contentMode: .fit)
+                    .frame(maxWidth: 420)
+                    .frame(maxWidth: .infinity)
+                }
                 if let photoError {
                     Label(photoError, systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.red)
@@ -65,10 +73,12 @@ struct PhotoFormView: View {
                         prompt: $prompt,
                         isPrivate: $isPrivate,
                         appearance: $appearance,
+                        showsAppearance: $showsAppearance,
                         canSubmit: submitIsArmed,
                         onRetake: {
                             submitIsArmed = false
                             isConfirmed = false
+                            showsAppearance = false
                         },
                         onSubmit: submit
                     )
@@ -237,40 +247,54 @@ struct ConfirmedPhotoForm: View {
     @Binding var prompt: String
     @Binding var isPrivate: Bool
     @Binding var appearance: JournalAppearanceSnapshot
+    @Binding var showsAppearance: Bool
     let canSubmit: Bool
     let onRetake: () -> Void
     let onSubmit: () -> Void
     @FocusState private var promptIsFocused: Bool
 
     var body: some View {
-        Button("Retake", action: onRetake)
-            .buttonStyle(.bordered)
+        if mode == .create {
+            Button(showsAppearance ? "Back to question" : "Choose another photo") {
+                if showsAppearance { showsAppearance = false } else { onRetake() }
+            }
+            .buttonStyle(.plain)
+            .underline()
+        }
         switch mode {
         case .create:
-            TextField("Find something yellow.", text: $prompt, axis: .vertical)
-                .textFieldStyle(.roundedBorder)
-                .focused($promptIsFocused)
-                .onAppear { promptIsFocused = true }
-                .onChange(of: prompt) {
-                    if prompt.count > 140 {
-                        prompt = String(prompt.prefix(140))
+            if !showsAppearance {
+                VStack(alignment: .leading, spacing: 12) {
+                    TextField("Find something yellow.", text: $prompt, axis: .vertical)
+                        .textFieldStyle(.roundedBorder)
+                        .focused($promptIsFocused)
+                        .onAppear { promptIsFocused = true }
+                        .onChange(of: prompt) {
+                            if prompt.count > 140 {
+                                prompt = String(prompt.prefix(140))
+                            }
+                        }
+                    Text("\(prompt.count)/140")
+                        .font(.curio(.caption).monospacedDigit())
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                    PromptSuggestionButtons(prompt: $prompt)
+                    Button("Continue to style") { showsAppearance = true }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+            } else {
+                JournalAppearanceEditor(appearance: $appearance)
+                if !store.usesCloud {
+                    Picker("Audience", selection: $isPrivate) {
+                        Text("Public").tag(false)
+                        Text("Private").tag(true)
                     }
+                    .pickerStyle(.segmented)
+                    Text(isPrivate ? "Followers receive it. A signed-in link holder can view." : "Delivered to every other test account.")
+                        .font(.curio(.caption))
+                        .foregroundStyle(.secondary)
                 }
-            Text("\(prompt.count)/140")
-                .font(.curio(.caption).monospacedDigit())
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .trailing)
-            PromptSuggestionButtons(prompt: $prompt)
-            JournalAppearanceEditor(appearance: $appearance)
-            if !store.usesCloud {
-                Picker("Audience", selection: $isPrivate) {
-                    Text("Public").tag(false)
-                    Text("Private").tag(true)
-                }
-                .pickerStyle(.segmented)
-                Text(isPrivate ? "Followers receive it. A signed-in link holder can view." : "Delivered to every other test account.")
-                    .font(.curio(.caption))
-                    .foregroundStyle(.secondary)
             }
         case .join(let threadID):
             if let thread = store.thread(id: threadID) {
@@ -278,19 +302,30 @@ struct ConfirmedPhotoForm: View {
                     .font(.curio(.title2).bold())
             }
         }
-        Label("Once accepted, your photo is permanent.", systemImage: "lock.fill")
-            .font(.curio(.footnote))
-            .foregroundStyle(.secondary)
-        Button(submitTitle, action: onSubmit)
+        if mode != .create || showsAppearance {
+            Label("After you add it, your photo stays in the journal.", systemImage: "lock.fill")
+                .font(.curio(.footnote))
+                .foregroundStyle(.secondary)
+            Button(action: onSubmit) {
+                Text(submitTitle).frame(maxWidth: .infinity)
+            }
             .buttonStyle(.borderedProminent)
-            .disabled(store.submitting || (store.usesCloud && !store.cloudOnline) || !canSubmit || (mode == .create && prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
-            .frame(maxWidth: .infinity)
+            .tint(Color(hex: 0xDFB150))
+            .foregroundStyle(Color.curioInk)
+            .controlSize(.large)
+            .disabled(store.submitting || (store.usesCloud && !store.cloudOnline) || !canSubmit)
+            if mode != .create {
+                Button("Choose another photo", action: onRetake)
+                    .buttonStyle(.plain)
+                    .underline()
+            }
+        }
     }
 
     private var submitTitle: String {
         switch mode {
         case .create: "Publish invitation"
-        case .join: "Send photo & join"
+        case .join: "Add my photo"
         }
     }
 }

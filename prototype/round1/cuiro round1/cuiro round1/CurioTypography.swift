@@ -45,11 +45,13 @@ struct CurioPageHeading: View {
     }
 
     let page: Page
+    var compact = false
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicType
     @ScaledMetric(relativeTo: .title) private var artworkHeight = 46.0
 
     var body: some View {
+        let height = compact ? min(26, artworkHeight) : artworkHeight
         ViewThatFits(in: .horizontal) {
             if !dynamicType.isAccessibilitySize, locale.language.languageCode?.identifier == "en",
                let image = UIImage(named: page.asset), image.size.height > 0 {
@@ -57,10 +59,10 @@ struct CurioPageHeading: View {
                     .renderingMode(.original)
                     .resizable()
                     .scaledToFit()
-                    .frame(width: artworkHeight * image.size.width / image.size.height, height: artworkHeight)
+                    .frame(width: height * image.size.width / image.size.height, height: height)
             }
             Text(page.title)
-                .font(.curio(.largeTitle))
+                .font(.curio(compact ? .headline : .largeTitle))
                 .foregroundStyle(Color.curioInk)
                 .fixedSize(horizontal: false, vertical: true)
         }

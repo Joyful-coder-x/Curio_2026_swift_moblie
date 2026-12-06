@@ -238,11 +238,11 @@ struct JournalArtView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 22) {
                         JournalPageHeader(
-                            store: store, thread: thread, titleColor: titleColorMark(in: thread)?.noteFormat?.ink?.color ?? .curioInk,
+                            store: store, thread: thread, titleColor: titleColorMark(in: thread)?.noteFormat?.ink?.color,
                             titleSelected: titleSelected,
                             onSelectTitle: editable && mode == .browse && thread.creatorID == store.selectedUserID ? {
                                 selectedMarkID = nil
-                                titleColorDraft = titleColorMark(in: thread)?.noteFormat?.ink?.color ?? .curioInk
+                                titleColorDraft = titleColorMark(in: thread)?.noteFormat?.ink?.color ?? JournalPageHeader.ink(for: thread.appearance)
                                 titleSelected = true
                             } : nil
                         )
@@ -340,6 +340,8 @@ struct JournalArtView: View {
                 }
             }
             .curioNavigationTitle("Journal")
+            .toolbarBackground(Color.curioCanvas, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .onChange(of: mode) {
                 if mode != .browse { selectedMarkID = nil; titleSelected = false }
                 if mode == .note && !["paper", "tape", "label"].contains(noteStyle) { noteStyle = "paper" }
@@ -802,7 +804,7 @@ struct JournalScrollRail: View {
 struct JournalPageHeader: View {
     let store: CurioStore
     let thread: CurioThread
-    let titleColor: Color
+    let titleColor: Color?
     let titleSelected: Bool
     let onSelectTitle: (() -> Void)?
 
@@ -810,7 +812,7 @@ struct JournalPageHeader: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(thread.appearance.themeID.title)
                 .font(.curio(.caption).bold())
-                .foregroundStyle(Color(journalHex: thread.appearance.themeID.accentHex))
+                .foregroundStyle(paperInk)
             Group {
                 if let onSelectTitle {
                     Button(action: onSelectTitle) { title }
@@ -824,13 +826,46 @@ struct JournalPageHeader: View {
             .accessibilityAddTraits(.isHeader)
             Text("Started by \(store.name(for: thread.creatorID)) · \(thread.participantCount)/9 photos")
                 .font(.curio(.subheadline))
-                .foregroundStyle(Color.curioSecondary)
+                .foregroundStyle(paperInk)
         }
+        .padding(needsPaperStrip ? 8 : 0)
+        .background(needsPaperStrip ? Color.curioCanvas : .clear, in: RoundedRectangle(cornerRadius: 5))
     }
+
+    private var paper: Color { Color(journalHex: thread.appearance.baseColorHex) }
+    private var needsPaperStrip: Bool { thread.appearance.patternID != .none }
+    private var paperInk: Color { needsPaperStrip ? .curioInk : Self.ink(for: thread.appearance) }
+
+    static func ink(for appearance: JournalAppearanceSnapshot) -> Color {
+        if appearance.patternID != .none { return .curioInk }
+        return luminance(Color(journalHex: appearance.baseColorHex)) > 0.179 ? .black : .white
+    }
+
+    private static func luminance(_ color: Color) -> Double {
+        let rgb = JournalColor(color)
+        func linear(_ channel: Double) -> Double {
+            channel <= 0.04045 ? channel / 12.92 : pow((channel + 0.055) / 1.055, 2.4)
+        }
+        return 0.2126 * linear(rgb.red) + 0.7152 * linear(rgb.green) + 0.0722 * linear(rgb.blue)
+    }
+
+    private var titleBacking: Color? {
+        guard let titleColor else { return nil }
+        let ink = Self.luminance(titleColor)
+        let surface = Self.luminance(needsPaperStrip ? .curioCanvas : paper)
+        guard (max(ink, surface) + 0.05) / (min(ink, surface) + 0.05) < 4.5 else { return nil }
+        return ink > 0.179 ? .black : .white
+    }
+
     private var title: some View {
         Text(thread.prompt)
             .font(.curio(.largeTitle).bold())
-            .foregroundStyle(titleColor)
+            .foregroundStyle(titleColor ?? paperInk)
+            .background {
+                if let titleBacking {
+                    RoundedRectangle(cornerRadius: 4).fill(titleBacking).padding(-3)
+                }
+            }
             .overlay {
                 if titleSelected {
                     RoundedRectangle(cornerRadius: 4)
@@ -999,7 +1034,7 @@ struct JournalToolShelf: View {
             }
         }
         .padding(.vertical, 10)
-        .background(.regularMaterial)
+        .background { Color.curioCanvas.ignoresSafeArea(edges: .bottom) }
     }
 
     private var isInsertActive: Bool {
@@ -1614,16 +1649,17 @@ struct JournalInvitationCover: View {
             let spread = sizeClass == .regular && !dynamicType.isAccessibilitySize
             let layout = spread
                 ? AnyLayout(HStackLayout(alignment: .center, spacing: 24))
-                : AnyLayout(VStackLayout(alignment: .leading, spacing: 24))
+                : AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
 
             ScrollView {
                 layout {
                     coverPhoto(wide: spread)
                         .frame(maxWidth: .infinity)
 
-                    VStack(alignment: .leading, spacing: 14) {
+                    VStack(alignment: .leading, spacing: 10) {
                         Text(thread.prompt)
-                            .font(.curio(.largeTitle))
+                            .font(.curio(.title2, size: 28))
+                            .fixedSize(horizontal: false, vertical: true)
                             .accessibilityAddTraits(.isHeader)
                         status(at: clock.date)
                             .font(.curio(.subheadline))
@@ -1656,7 +1692,16 @@ struct JournalInvitationCover: View {
         }
         .foregroundStyle(Color.curioInk)
         .background(Color(hex: 0xEAE2D4).ignoresSafeArea())
-        .curioNavigationTitle("Invitation")
+        .navigationTitle("Invitation")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
+        .toolbarBackground(Color.curioCanvas, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                CurioPageHeading(page: .discover, compact: true)
+            }
+        }
     }
 
     private func coverPhoto(wide: Bool) -> some View {
@@ -1697,7 +1742,10 @@ struct JournalInvitationCover: View {
         if thread.expiresAt <= now { return Text("Journal closed") }
         if thread.isFull { return Text("Journal full · \(thread.participantCount) of 9 joined") }
         let minutes = max(1, Int(ceil(thread.expiresAt.timeIntervalSince(now) / 60)))
-        return Text("\(thread.participantCount) of 9 joined · \(minutes) min left")
+        let count = Text("\(thread.participantCount) of 9 joined · ")
+        let time = Text("\(minutes) min left")
+        let emphasizedTime = minutes <= 5 ? time.bold().foregroundColor(.curioPencilBrown) : time
+        return Text("\(count)\(emphasizedTime)")
     }
 }
 

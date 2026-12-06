@@ -47,26 +47,30 @@ struct JournalAppearanceEditor: View {
                 .buttonStyle(.plain)
             }
 
-            JournalEditorSectionTitle(number: 2, title: "Customize the paper")
-            ColorPicker("Paper color", selection: $paperColor, supportsOpacity: false)
-                .onChange(of: paperColor) {
-                    appearance.baseColorHex = paperColor.journalHex
-                    appearance.explicitlyChangedPaper = true
-                }
-            Picker("Paper pattern", selection: $appearance.patternID) {
-                ForEach(JournalPatternID.allCases) { pattern in
-                    Text(pattern.title).tag(pattern)
-                }
-            }
-            .onChange(of: appearance.patternID) {
-                appearance.explicitlyChangedPattern = true
-            }
-            if appearance.patternID != .none {
-                ColorPicker("Pattern color", selection: $patternColor, supportsOpacity: false)
-                    .onChange(of: patternColor) {
-                        appearance.patternColorHex = patternColor.journalHex
+            DisclosureGroup("Paper & background") {
+                VStack(alignment: .leading, spacing: 10) {
+                    ColorPicker("Paper color", selection: $paperColor, supportsOpacity: false)
+                        .onChange(of: paperColor) {
+                            appearance.baseColorHex = paperColor.journalHex
+                            appearance.explicitlyChangedPaper = true
+                        }
+                    Picker("Paper pattern", selection: $appearance.patternID) {
+                        ForEach(JournalPatternID.allCases) { pattern in
+                            Text(pattern.title).tag(pattern)
+                        }
+                    }
+                    .onChange(of: appearance.patternID) {
                         appearance.explicitlyChangedPattern = true
                     }
+                    if appearance.patternID != .none {
+                        ColorPicker("Pattern color", selection: $patternColor, supportsOpacity: false)
+                            .onChange(of: patternColor) {
+                                appearance.patternColorHex = patternColor.journalHex
+                                appearance.explicitlyChangedPattern = true
+                            }
+                    }
+                }
+                .padding(.vertical, 6)
             }
 
             JournalPaperBackground(appearance: appearance)

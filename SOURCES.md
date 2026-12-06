@@ -248,3 +248,7 @@ Adapted the approved [photo-first browser prototype](prototype/ui/index.html) at
 ### 2026-12-06 — Add email login and editable profiles
 
 Used the Supabase and Supabase Postgres Best Practices skills, [Supabase changelog](https://supabase.com/changelog.md) and [password authentication guide](https://supabase.com/docs/guides/auth/passwords). Reused the native REST and Keychain plumbing and the existing profile table. [Local SQL checks](supabase/tests/account_profile.sql) · [Version](VERSION_HISTORY.md#2026-12-06--add-email-login-and-editable-profiles) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--add-email-login-and-editable-profiles).
+
+### 2026-12-06 — Establish three layers of interface hierarchy
+
+Used the owner’s hierarchy and contrast specifications, the existing [photo-first prototype](prototype/ui/index.html), and the approved [typography](docs/design/Curio_Typography.md) and [pencil palette](docs/design/Curio_Ochre_Pencil_Icons.md). No external assets were used. [Version](VERSION_HISTORY.md#2026-12-06--establish-three-layers-of-interface-hierarchy) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--establish-three-layers-of-interface-hierarchy).

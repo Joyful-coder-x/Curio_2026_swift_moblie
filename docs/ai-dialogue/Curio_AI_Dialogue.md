@@ -1587,3 +1587,46 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 **User request summary (English):** Implement email login and let users customize their avatar and username.
 
 **Assistant response summary (English):** Added email/password registration and sign-in, account-scoped display-name and avatar editing, and verified the simulator build and local Supabase integration; hosted deployment and confirmation email delivery remain unverified.
+
+### 2026-12-06 — Establish three layers of interface hierarchy
+
+**User instruction (verbatim)**
+> 我建议把 CURIO 的 UI 层级整理成三层：App 导航、手帐内容、当前操作。导航告诉用户“我在哪里”，手帐内容回答“这本手帐在记录什么”，当前操作告诉用户“我现在能做什么”。三层的重要性随页面变化：浏览时照片优先，准备加入时问题和按钮优先，进入编辑后画布优先。
+>
+> 1. 每个页面先看什么
+>
+> 页面或状态	第一眼	第二眼	次要信息与操作
+> Home / Discover	发起者的封面照片	与照片紧邻的提问	发起者、参与人数、剩余时间。手写页名留在页眉，每张卡只展示一次提问
+> 邀请封面 · 尚未加入	照片与提问组成一个整体	唯一主按钮 Join with a photo	3 of 9 joined · 42 min left 合成一行。访客在这里看发起者的封面
+> 确认加入	用户即将提交的照片	Add my photo	把“发布后照片将保留在手帐中”放在确认按钮上方；Choose another photo 用次要文字按钮
+> 创建手帐	当前步骤的内容：依次是照片、提问、风格与背景	当前步骤的预览和继续按钮	背景颜色、图案、线条颜色放进同一组；只在配置背景时展开
+> 手帐内页 · 浏览 / 编辑	浏览时是照片时间线；编辑时是当前选中的对象	浏览时看照片旁的手写内容；编辑时看选中对象的控制柄	Select / Insert / Draw 固定在工具栏。选中贴纸后再出现缩放、旋转等操作
+> Inbox / Mine / Settings	Inbox 优先显示待回应邀请；Mine 优先显示个人资料和自己的手帐；Settings 按设置类别组织	与当前内容直接相关的操作	显示名称、关注者与账号管理归入 Mine；外观和通知归入右上角齿轮
+>
+> 2. 深色背景下，按文字所在的位置决定颜色
+>
+> 这是最值得先定下的规则。用户选择的手帐纸色只控制画布。每段文字的颜色，由它正下方的表面决定。
+>
+> 文字所在位置	建议的视觉规则
+> App 页眉与工具栏	使用独立底色。浅色外观沿用米纸 #FEF8EC，搭配原有手写标题图和铅笔棕 #79593D。用户把某本手帐换成深绿时，导航仍保持可读。
+> 直接写在手帐纸上的提问、人数、倒计时	Patrick Hand 随实际纸色切换深墨或浅墨。遇到方格、照片或明暗混杂的纹理，给文字垫一小条纯色纸底。
+> 必须放在画布上的手绘标题图	优先保留原图的棕色颗粒与赭黄点。深色背景下，在字后面垫一条贴合字宽的米色撕纸。
+> 用户自己的文字贴纸	保留创作者选的字色。编辑时提供可选纸底，让用户决定这张便签在深色画布上怎么呈现。
+>
+> 3. 邀请页的具体排版
+>
+> 沿用上一版的照片优先方向，我会保留轻微倾斜的照片框，把提问移到照片下方紧邻的位置。最值得调整的是照片与问题之间的距离：一旦中间插入署名、人数和倒计时，用户就需要自己判断这句话在问哪张照片。
+>
+> 建议手机端从上到下这样排：
+>
+> 1. 紧凑页眉：手写 Discover，下方留出首张照片的位置。
+> 2. 封面照片：居中，占据首屏最大的连续面积。发起者署名可以写在相框下沿。
+> 3. 提问：与照片共用左边线，间距先试 8–12 pt。Patrick Hand 从 24–28 pt 起稿，长问题自然换行。
+> 4. 参与状态：一行小字显示人数和剩余时间。临近截止时只强调时间；额满或截止后，把主操作位置换成清楚的状态说明。
+> 5. 加入按钮：Join with a photo 使用本屏面积最大的一块赭黄 #DFB150。用户读完问题，拇指就能找到下一步。
+>
+> 这套层级可以用一个很具体的问题验收：把背景依次换成米白、深绿和深色方格，让第一次使用的人看五秒。他能不能说出“这页问了什么、我该点哪里、这本手帐还能不能加入”？ 这三件事清楚，纸纹、贴纸和手写风格就有空间保留。
+
+**User request summary (English):** Organize Curio around navigation, journal content, and current action, with clearer invitation and creation flows and surface-aware text contrast.
+
+**Assistant response summary (English):** Updated the visual guide and implemented the invitation, join and creation hierarchy and journal contrast changes; compilation and representative contrast calculations passed, while the first-use test and Inbox and Settings reorganization remain open.
