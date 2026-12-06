@@ -4,9 +4,9 @@
 
 [Approved typography and Xcode instructions](docs/design/Curio_Typography.md)
 
-## Current checkpoint · December 6, 2026 · Round 2.9
+## Current checkpoint · December 6, 2026 · Round 2.10
 
-For this round of interaction testing, a journal stays open for one hour from publication. Participants can join and decorate during that same window. The longer session gives testers time to respond to one another and revisit the page. The earlier 12-hour concept, 10-minute demo override and proposed split windows remain part of the design history. Supabase is the selected backend for this stage, replacing the earlier Firebase plan. The hosted test database enforces one hour. The iPhone test build now uses Supabase anonymous sessions for public invitations, photo joins and shared canvas edits. The local demo also gives new journals one hour. See the [backend setup and test scope](supabase/README.md). Physical two-phone acceptance remains outstanding.
+For this round of interaction testing, a journal stays open for one hour from publication. Participants can join and decorate during that same window. The longer session gives testers time to respond to one another and revisit the page. The earlier 12-hour concept, 10-minute demo override and proposed split windows remain part of the design history. Supabase is the selected backend for this stage, replacing the earlier Firebase plan. The hosted test database enforces one hour. The connected iPhone build uses Supabase email and password sign-in for public invitations, photo joins and shared canvas edits. The hosted profile feature requires the new account migration. The local demo also gives new journals one hour. See the [backend setup and test scope](supabase/README.md). Physical two-phone acceptance remains outstanding.
 
 The native invitation uses the photo-first layout. Journal creators can select their prompt title and change only its color. Following search and follow/unfollow are implemented locally and in a tested Supabase migration. Hosted Following requires applying that migration to the test project. [December 6 verification](VERSION_HISTORY.md#2026-12-06--native-invitation-title-and-following)
 

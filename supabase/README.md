@@ -42,3 +42,9 @@ For the physical acceptance test, run the same connected Xcode build on two iPho
 ## Following directory (Round 2.9)
 
 The follow directory and mutation migration `20261206150000_curio_following.sql` passed on the local test database. It has not been applied to the hosted project in this round. The directory returns only authenticated profile IDs, display names and the caller’s relationship state, with up to 50 results. Run `supabase/tests/following.sql` with local `psql` after applying the migration to verify access, search and follow/unfollow. Its fixture rows roll back.
+
+## Email accounts and profile (Round 2.10)
+
+The connected build uses email and password sign-in. When Supabase requires signup confirmation, confirm via email and return to the app to sign in. Mine → Edit profile lets an account change its display name and choose or remove its avatar. The display name is not a unique sign-in identifier; the email remains private. The native app downsamples avatars before sending them to the account-scoped RPC.
+
+Apply `20261206160000_curio_account_profile.sql` to the hosted test project before testing profile editing there, and verify hosted confirmation email delivery and the configured destination. Local HTTP signup, password sign-in, profile read/write and sign-out passed with local confirmation disabled. `supabase/tests/account_profile.sql` checks profile ownership and avatar behavior using rolled-back local fixtures. Existing anonymous test data is not transferred automatically to email accounts. The Week 12 peer-testing branch retains its previous auth flow.

@@ -1578,3 +1578,12 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 **User request summary (English):** Let the user select the journal title and change only its color, keeping its position, size, text, and all other properties fixed.
 
 **Assistant response summary (English):** Added creator-only selection and a color control for the title while retaining its text and layout, and verified local round-trip persistence with an iPhone simulator fixture.
+
+### 2026-12-06 — Add email login and editable profiles
+
+**User instruction (verbatim)**
+> 现在需要吧email登陆落实，允许头像和用户名自定义，
+
+**User request summary (English):** Implement email login and let users customize their avatar and username.
+
+**Assistant response summary (English):** Added email/password registration and sign-in, account-scoped display-name and avatar editing, and verified the simulator build and local Supabase integration; hosted deployment and confirmation email delivery remain unverified.

@@ -75,6 +75,14 @@ final class CurioCloud {
         var errorDescription: String? {
             let message = (try? JSONSerialization.jsonObject(with: body) as? [String: Any])?["message"] as? String
             if status == 429 { return "Curio Test is limiting sign-ins. It will retry automatically." }
+            if let code = (try? JSONSerialization.jsonObject(with: body) as? [String: Any])?["error_code"] as? String {
+                switch code {
+                case "invalid_credentials": return "Check your email and password."
+                case "email_not_confirmed": return "Confirm your email, then sign in."
+                case "weak_password": return "Choose a stronger password."
+                default: break
+                }
+            }
             switch message {
             case "journal_closed": return "This journal has closed."
             case "journal_full": return "The last spot has already been taken."
@@ -89,7 +97,7 @@ final class CurioCloud {
     private let credential: [String: Any] = [
         kSecClass as String: kSecClassGenericPassword,
         kSecAttrService as String: "CurioSupabaseTest",
-        kSecAttrAccount as String: "anonymous-session"
+        kSecAttrAccount as String: "email-session"
     ]
     private var session: Session?
     private var signIn: Task<Session, Error>?
@@ -190,59 +198,118 @@ final class CurioCloud {
         return try decoder.decode(T.self, from: data)
     }
 
-    private func activeSession() async throws -> Session {
+    private func restoreSession() {
         if session == nil {
             var result: CFTypeRef?
             var query = credential
             query[kSecReturnData as String] = true
             if SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess, let data = result as? Data {
-                session = try JSONDecoder().decode(Session.self, from: data)
+                session = try? JSONDecoder().decode(Session.self, from: data)
             }
 #if targetEnvironment(simulator)
-            if session == nil, let data = UserDefaults.standard.data(forKey: "CurioSimulatorCloudSession") {
-                session = try JSONDecoder().decode(Session.self, from: data)
+            if session == nil, let data = UserDefaults.standard.data(forKey: "CurioSimulatorEmailSession") {
+                session = try? JSONDecoder().decode(Session.self, from: data)
             }
 #endif
         }
+    }
+
+    var hasEmailSession: Bool {
+        restoreSession()
+        return session != nil
+    }
+
+    func authenticate(email: String, password: String, create: Bool) async throws -> Bool {
+        let body = try JSONSerialization.data(withJSONObject: ["email": email, "password": password])
+        let data = try await request(create ? "/auth/v1/signup" : "/auth/v1/token?grant_type=password",
+                                     method: "POST", body: body)
+        if create, let response = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+           response["access_token"] == nil { return false }
+        try persistSession(JSONDecoder().decode(Session.self, from: data))
+        return true
+    }
+
+    func signOut() async throws {
+        let token = session?.accessToken
+        signIn?.cancel()
+        signIn = nil
+        blockedSignIn = nil
+        try clearSession()
+        if let token {
+            _ = try? await request("/auth/v1/logout?scope=local", method: "POST", token: token)
+        }
+    }
+
+    private func clearSession() throws {
+        let status = SecItemDelete(credential as CFDictionary)
+        guard status == errSecSuccess || status == errSecItemNotFound else { throw URLError(.cannotWriteToFile) }
+        session = nil
+        images.removeAllObjects()
+#if targetEnvironment(simulator)
+        UserDefaults.standard.removeObject(forKey: "CurioSimulatorEmailSession")
+#endif
+    }
+
+    func accountProfile() async throws -> CurioAccountProfile {
+        try await rpc("curio_account_profile", [:])
+    }
+
+    func saveAccountProfile(name: String, avatar: Data?, replaceAvatar: Bool) async throws -> CurioAccountProfile {
+        let encoded: Any = avatar.map { $0.base64EncodedString() as Any } ?? NSNull()
+        return try await rpc("curio_update_account_profile",
+                             ["username": name, "avatar": encoded, "replace_avatar": replaceAvatar])
+    }
+
+    private func activeSession() async throws -> Session {
+        restoreSession()
         if let session, session.expiresAt > Date().timeIntervalSince1970 + 60 { return session }
         if let signIn { return try await signIn.value }
         if let blockedSignIn, blockedSignIn.until > Date() { throw blockedSignIn.error }
 
-        let refreshToken = session?.refreshToken
+        guard let refreshToken = session?.refreshToken else { throw URLError(.userAuthenticationRequired) }
         let task = Task { () throws -> Session in
-            let path = refreshToken == nil ? "/auth/v1/signup" : "/auth/v1/token?grant_type=refresh_token"
-            let body = try JSONSerialization.data(withJSONObject: refreshToken.map { ["refresh_token": $0] } ?? [:])
+            let path = "/auth/v1/token?grant_type=refresh_token"
+            let body = try JSONSerialization.data(withJSONObject: ["refresh_token": refreshToken])
             let data: Data
             do {
                 data = try await request(path, method: "POST", body: body)
             } catch let error as HTTPError where error.status == 429 {
                 blockedSignIn = (Date().addingTimeInterval(max(error.retryAfter ?? 120, 15)), error)
                 throw error
+            } catch let error as HTTPError where [400, 401].contains(error.status) {
+                try Task.checkCancellation()
+                try clearSession()
+                throw error
             }
             let next = try JSONDecoder().decode(Session.self, from: data)
-            session = next
-            let dataToSave = try JSONEncoder().encode(next)
-            let values = [kSecValueData as String: dataToSave]
-            let update = SecItemUpdate(credential as CFDictionary, values as CFDictionary)
-            let status: OSStatus
-            if update == errSecItemNotFound {
-                status = SecItemAdd(credential.merging(values) { _, new in new } as CFDictionary, nil)
-            } else {
-                status = update
-            }
-            if status != errSecSuccess {
-#if targetEnvironment(simulator)
-                // Unsigned simulator builds can lack a Keychain access group.
-                UserDefaults.standard.set(dataToSave, forKey: "CurioSimulatorCloudSession")
-#else
-                throw URLError(.cannotWriteToFile)
-#endif
-            }
+            try Task.checkCancellation()
+            try persistSession(next)
             return next
         }
         signIn = task
         defer { signIn = nil }
         return try await task.value
+    }
+
+    private func persistSession(_ next: Session) throws {
+        let dataToSave = try JSONEncoder().encode(next)
+        let values = [kSecValueData as String: dataToSave]
+        let update = SecItemUpdate(credential as CFDictionary, values as CFDictionary)
+        let status: OSStatus
+        if update == errSecItemNotFound {
+            status = SecItemAdd(credential.merging(values) { _, new in new } as CFDictionary, nil)
+        } else {
+            status = update
+        }
+        if status != errSecSuccess {
+#if targetEnvironment(simulator)
+            // Unsigned simulator builds can lack a Keychain access group.
+            UserDefaults.standard.set(dataToSave, forKey: "CurioSimulatorEmailSession")
+#else
+            throw URLError(.cannotWriteToFile)
+#endif
+        }
+        session = next
     }
 
     private func request(

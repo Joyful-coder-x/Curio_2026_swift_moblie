@@ -8,6 +8,11 @@ struct CurioUser: Identifiable, Hashable {
     let testRole: String
 }
 
+struct CurioAccountProfile: Decodable {
+    let name: String
+    let avatar: String?
+}
+
 struct CurioDirectoryEntry: Decodable, Identifiable {
     let id: String
     let name: String
@@ -224,30 +229,87 @@ final class CurioStore {
     private(set) var cloudOnline = false
     private(set) var submitting = false
     var usesCloud: Bool { cloud != nil }
+    private(set) var emailSignedIn = false
+    private(set) var accountProfile: CurioAccountProfile?
+    private(set) var accountChanging = false
+
+    func authenticate(email: String, password: String, create: Bool) async throws -> Bool {
+        guard let cloud else { return false }
+        let signedIn = try await cloud.authenticate(email: email, password: password, create: create)
+        emailSignedIn = signedIn
+        return signedIn
+    }
+
+    func signOut() async {
+        guard let cloud, !accountChanging else { return }
+        accountChanging = true
+        defer { accountChanging = false }
+        await editQueue?.value
+        while submitting { try? await Task.sleep(for: .milliseconds(50)) }
+        do { try await cloud.signOut() } catch {
+            notice = error.localizedDescription
+            return
+        }
+        syncGeneration += 1
+        emailSignedIn = false
+        accountProfile = nil
+        threads = []
+        journalMarks = [:]
+        revisions = [:]
+        cloudNames = [:]
+        cloudFollowing = []
+        cloudDirectoryFollows = []
+        cloudFollowOverrides = [:]
+        cloudMembership = []
+        cloudOnline = false
+        reportedSyncError = false
+        selectedUserID = ""
+        selectedSection = .discover
+        path = []
+    }
+
+    func loadAccountProfile() async throws {
+        guard let cloud else { return }
+        let profile = try await cloud.accountProfile()
+        try Task.checkCancellation()
+        accountProfile = profile
+    }
+
+    func saveAccountProfile(name: String, avatar: Data?, replaceAvatar: Bool) async throws {
+        guard let cloud else { return }
+        accountProfile = try await cloud.saveAccountProfile(name: name, avatar: avatar, replaceAvatar: replaceAvatar)
+    }
 
     init() {
         let demo = ProcessInfo.processInfo.arguments.contains("-CurioLocalDemo")
             || ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
         cloud = demo ? nil : CurioCloud()
+        emailSignedIn = cloud?.hasEmailSession ?? false
         threads = demo ? (Self.readThreads() ?? Self.fixtures()) : []
         journalMarks = demo ? Self.readMarks() : [:]
     }
 
     func pollCloud() async {
-        guard usesCloud else { return }
-        while !Task.isCancelled {
+        guard usesCloud, emailSignedIn, !accountChanging else { return }
+        try? await loadAccountProfile()
+        while !Task.isCancelled && emailSignedIn && !accountChanging {
             await refreshCloud()
+            if !Task.isCancelled, cloud?.hasEmailSession == false {
+                await signOut()
+                return
+            }
             try? await Task.sleep(for: .seconds(3))
         }
     }
 
     private func refreshCloud() async {
-        guard let cloud, !refreshing else { return }
+        guard let cloud, emailSignedIn, !accountChanging, !refreshing else { return }
         refreshing = true
         let generation = syncGeneration
         defer { refreshing = false }
         do {
             let feed = try await cloud.feed()
+            guard generation == syncGeneration, !Task.isCancelled else { return }
             let opened = path.reversed().compactMap { route -> String? in
                 switch route {
                 case .thread(let id), .journal(let id), .join(let id): return id
@@ -269,8 +331,9 @@ final class CurioStore {
                 }
                 var loaded: [CurioPhoto] = []
                 for photo in photos {
-                    cloudNames[photo.authorID] = photo.authorLabel
                     let data = try? await cloud.image(photo.imagePath)
+                    guard generation == syncGeneration, !Task.isCancelled else { return }
+                    cloudNames[photo.authorID] = photo.authorLabel
                     loaded.append(CurioPhoto(id: photo.id, userID: photo.authorID, symbol: "photo",
                                             colorName: "paper", imageData: data, acceptedAt: photo.acceptedAt))
                 }
@@ -519,12 +582,13 @@ final class CurioStore {
 
     var selectedUser: CurioUser {
         if usesCloud {
-            return CurioUser(id: selectedUserID, name: name(for: selectedUserID), testRole: "Cloud")
+            return CurioUser(id: selectedUserID, name: accountProfile?.name ?? name(for: selectedUserID), testRole: "Cloud")
         }
         return Self.users.first { $0.id == selectedUserID } ?? Self.users[0]
     }
 
     func name(for userID: String) -> String {
+        if usesCloud && userID == selectedUserID, let accountProfile { return accountProfile.name }
         if usesCloud { return cloudNames[userID] ?? (cloudOnline ? "Curio tester" : "Connecting…") }
         return Self.users.first { $0.id == userID }?.name ?? userID
     }

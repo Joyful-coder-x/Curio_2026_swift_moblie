@@ -244,3 +244,7 @@ Adapted the preceding invitation flow, approved Discover artwork, shared Patrick
 ### 2026-12-06 — Native invitation, title, and Following
 
 Adapted the approved [photo-first browser prototype](prototype/ui/index.html) at `80b818a) using the existing SwiftUI components, journal mark store and invitation route. Used the installed Supabase and Supabase Postgres Best Practices skills, the [Supabase changelog](https://supabase.com/changelog.md), and the [database functions guide](https://supabase.com/docs/guides/database/functions) for the authenticated Following RPC boundary. Reused existing profile and follows tables. [Version](VERSION_HISTORY.md#2026-12-06--native-invitation-title-and-following) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--bring-the-invitation-design-to-iphone-and-begin-the-remaining-work).
+
+### 2026-12-06 — Add email login and editable profiles
+
+Used the Supabase and Supabase Postgres Best Practices skills, [Supabase changelog](https://supabase.com/changelog.md) and [password authentication guide](https://supabase.com/docs/guides/auth/passwords). Reused the native REST and Keychain plumbing and the existing profile table. [Local SQL checks](supabase/tests/account_profile.sql) · [Version](VERSION_HISTORY.md#2026-12-06--add-email-login-and-editable-profiles) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--add-email-login-and-editable-profiles).

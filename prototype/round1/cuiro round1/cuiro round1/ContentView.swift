@@ -4,6 +4,29 @@ struct ContentView: View {
     @State private var store = CurioStore()
 
     var body: some View {
+        Group {
+            if store.accountChanging {
+                ProgressView("Signing out…")
+            } else if store.usesCloud && !store.emailSignedIn {
+                CurioEmailLogin(store: store)
+            } else {
+                journalNavigation
+            }
+        }
+        .task(id: store.emailSignedIn && !store.accountChanging) { await store.pollCloud() }
+        .alert("Curio", isPresented: Binding(
+            get: { store.notice != nil },
+            set: { if !$0 { store.notice = nil } }
+        )) {
+            Button("OK") { store.notice = nil }
+        } message: {
+            Text(store.notice ?? "")
+        }
+        .font(.curio(.body))
+        .tint(Color.curioAction)
+    }
+
+    private var journalNavigation: some View {
         NavigationStack(path: $store.path) {
             HomeView(store: store)
                 .navigationDestination(for: CurioRoute.self) { route in
@@ -18,17 +41,7 @@ struct ContentView: View {
                     .background(Color.curioCanvas.ignoresSafeArea())
                 }
         }
-        .task { await store.pollCloud() }
-        .alert("Curio", isPresented: Binding(
-            get: { store.notice != nil },
-            set: { if !$0 { store.notice = nil } }
-        )) {
-            Button("OK") { store.notice = nil }
-        } message: {
-            Text(store.notice ?? "")
-        }
-        .font(.curio(.body))
-        .tint(Color.curioAction)
+
     }
 }
 
@@ -308,14 +321,12 @@ struct FollowingListView: View {
 
 struct MineProfileHeader: View {
     let store: CurioStore
+    @State private var editsProfile = false
 
     var body: some View {
         HStack(spacing: 14) {
-            Text(String(store.selectedUser.name.prefix(1)))
-                .font(.curio(.title2).bold())
-                .frame(width: 52, height: 52)
-                .foregroundStyle(Color.curioPlum)
-                .background(Color.curioAvatar, in: Circle())
+            CurioProfileAvatar(data: store.accountProfile?.avatar.flatMap { Data(base64Encoded: $0) },
+                               name: store.selectedUser.name, size: 52)
             VStack(alignment: .leading, spacing: 3) {
                 Text(store.selectedUser.name).font(.curio(.title2).bold())
                 Text("\(store.selectedUser.id) · Test \(store.selectedUser.testRole.lowercased())")
@@ -324,10 +335,17 @@ struct MineProfileHeader: View {
             }
             .foregroundStyle(.white)
             Spacer()
+            if store.usesCloud {
+                Button("Edit profile", systemImage: "pencil") { editsProfile = true }
+                    .labelStyle(.iconOnly)
+                    .foregroundStyle(.white)
+                    .frame(minWidth: 44, minHeight: 44)
+            }
         }
         .padding(.horizontal, 18)
         .padding(.vertical, 14)
         .background(Color.curioPlum, in: RoundedRectangle(cornerRadius: 16))
+        .sheet(isPresented: $editsProfile) { CurioProfileEditor(store: store) }
     }
 }
 
@@ -365,6 +383,7 @@ struct SettingsAccountMenu: View {
             Section("Signed in as \(store.selectedUser.name)") {
                 if store.usesCloud {
                     Text(store.cloudOnline ? "Connected to Curio Test" : "Connecting to Curio Test")
+                    Button("Sign out", role: .destructive) { Task { await store.signOut() } }
                 }
                 ForEach(store.usesCloud ? [] : CurioStore.users) { user in
                     Button {
