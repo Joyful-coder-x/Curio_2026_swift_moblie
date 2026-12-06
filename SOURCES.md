@@ -280,3 +280,7 @@ No external material used. Evidence was the owner-provided Xcode alert screensho
 ### 2026-12-06 — Lock photo centers and show creation progress
 
 Used the owner’s gesture correction and screenshot, the current native editor and creation flow, and the internal [pencil palette](docs/design/Curio_Ochre_Pencil_Icons.md). No external material was used. [JournalArt.swift](<prototype/round1/cuiro round1/cuiro round1/JournalArt.swift>) · [ThreadViews.swift](<prototype/round1/cuiro round1/cuiro round1/ThreadViews.swift>) · [Version](VERSION_HISTORY.md#2026-12-06--lock-photo-centers-and-show-creation-progress) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--lock-photo-centers-and-show-creation-progress).
+
+### 2026-12-06 — Rotate stickers around their visible center
+
+Used the owner’s clarification, the existing [journal decision log](docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md), and the [native mark rendering and gesture code](<prototype/round1/cuiro round1/cuiro round1/JournalArt.swift>). No external material was used. [Version](VERSION_HISTORY.md#2026-12-06--rotate-stickers-around-their-visible-center) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--rotate-stickers-around-their-visible-center).

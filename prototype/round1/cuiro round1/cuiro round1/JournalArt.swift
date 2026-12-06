@@ -1258,6 +1258,25 @@ struct JournalPhotoEditor: View {
     }
 }
 
+private struct JournalMarkRotationPivot {
+    let center: CGPoint
+    let scaleAnchor: CGPoint
+
+    func scaledCenter(at scale: CGFloat) -> CGPoint {
+        CGPoint(x: scaleAnchor.x + (center.x - scaleAnchor.x) * scale,
+                y: scaleAnchor.y + (center.y - scaleAnchor.y) * scale)
+    }
+
+    // Existing offsets were saved with rotation around the unscaled center.
+    func savedOffsetCorrection(at scale: CGFloat, angle: Angle) -> CGSize {
+        let scaled = scaledCenter(at: scale)
+        let x = scaled.x - center.x
+        let y = scaled.y - center.y
+        return CGSize(width: x * cos(angle.radians) - y * sin(angle.radians) - x,
+                      height: x * sin(angle.radians) + y * cos(angle.radians) - y)
+    }
+}
+
 struct JournalMarkView: View {
     let mark: JournalMark
     let side: CGFloat
@@ -1278,8 +1297,10 @@ struct JournalMarkView: View {
     var body: some View {
         let rect = selectionRect
         let scale = displayedScale
-        let anchorRect = originalStickerRect ?? rect
+        let pivot = rotationPivot
+        let center = pivot.scaledCenter(at: scale)
         let offset = handleResize?.offset ?? mark.effectiveOffset
+        let correction = pivot.savedOffsetCorrection(at: scale, angle: mark.effectiveRotation)
         let height = pageHeight ?? side
         let verticalAnchorScale = side / max(1, height)
         ZStack {
@@ -1297,19 +1318,20 @@ struct JournalMarkView: View {
             .frame(width: side, height: height)
             .scaleEffect(
                 scale,
-                anchor: UnitPoint(x: anchorRect.minX, y: anchorRect.minY * verticalAnchorScale)
+                anchor: UnitPoint(x: pivot.scaleAnchor.x, y: pivot.scaleAnchor.y * verticalAnchorScale)
             )
             .rotationEffect(
                 mark.effectiveRotation + rotation + handleRotation,
-                anchor: UnitPoint(x: rect.midX, y: rect.midY * verticalAnchorScale)
+                anchor: UnitPoint(x: center.x, y: center.y * verticalAnchorScale)
             )
             .offset(
-                x: (offset.width + drag.width) * side,
-                y: (offset.height + drag.height) * side
+                x: (offset.width + drag.width + correction.width) * side,
+                y: (offset.height + drag.height + correction.height) * side
             )
             .allowsHitTesting(isOwner)
             .onTapGesture(perform: onSelect)
             .gesture(transformGesture)
+            .frame(width: side, height: height)
             .coordinateSpace(name: markCoordinates)
     }
 
@@ -1374,6 +1396,12 @@ struct JournalMarkView: View {
         }
     }
 
+    private var rotationPivot: JournalMarkRotationPivot {
+        let rect = selectionRect
+        return JournalMarkRotationPivot(center: CGPoint(x: rect.midX, y: rect.midY),
+                                        scaleAnchor: (originalStickerRect ?? rect).origin)
+    }
+
     private var selectionRect: CGRect {
         switch mark.art {
         case .block(let rect, _, _, _), .note(_, _, let rect):
@@ -1429,16 +1457,20 @@ struct JournalMarkView: View {
                 state = rotationDelta(from: value.startLocation, to: value.location)
             }
             .onEnded { value in
+                guard value.translation != .zero else { return }
                 var updated = mark
-                updated.rotationDegrees = (mark.rotationDegrees ?? 0) + rotationDelta(from: value.startLocation, to: value.location).degrees
+                applyRotation(rotationDelta(from: value.startLocation, to: value.location), to: &updated)
                 onUpdate(updated)
             }
     }
 
     private func rotationDelta(from start: CGPoint, to end: CGPoint) -> Angle {
+        let pivot = rotationPivot
+        let scaled = pivot.scaledCenter(at: mark.effectiveScale)
+        let correction = pivot.savedOffsetCorrection(at: mark.effectiveScale, angle: mark.effectiveRotation)
         let offset = mark.effectiveOffset
-        let center = CGPoint(x: (selectionRect.midX + offset.width) * side,
-                             y: (selectionRect.midY + offset.height) * side)
+        let center = CGPoint(x: (scaled.x + offset.width + correction.width) * side,
+                             y: (scaled.y + offset.height + correction.height) * side)
         let startAngle = atan2(start.y - center.y, start.x - center.x)
         let endAngle = atan2(end.y - center.y, end.x - center.x)
         return .radians(endAngle - startAngle)
@@ -1472,10 +1504,22 @@ struct JournalMarkView: View {
                     updated.scale = min(4, max(0.25, mark.effectiveScale * zoom.magnification))
                 }
                 if let turn = value.second {
-                    updated.rotationDegrees = mark.effectiveRotation.degrees + turn.rotation.degrees
+                    applyRotation(turn.rotation, to: &updated)
                 }
                 onUpdate(updated)
             }
+    }
+
+    private func applyRotation(_ delta: Angle, to updated: inout JournalMark) {
+        let angle = mark.effectiveRotation + delta
+        let scale = updated.effectiveScale
+        let pivot = rotationPivot
+        let before = pivot.savedOffsetCorrection(at: scale, angle: mark.effectiveRotation)
+        let after = pivot.savedOffsetCorrection(at: scale, angle: angle)
+        let offset = updated.effectiveOffset
+        updated.rotationDegrees = angle.degrees
+        updated.offsetX = offset.width + before.width - after.width
+        updated.offsetY = offset.height + before.height - after.height
     }
 
     private func relativeTranslation(_ translation: CGSize) -> CGSize {

@@ -1707,3 +1707,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Restore the fixed position of photos and make all four corners scale symmetrically by the dragged corner’s distance from the photo center.
 
 **Assistant response summary (English):** Restored fixed-center photo resizing and rotation, ignored saved photo shifts from the superseded gesture, and passed 96 geometry checks covering photos and stickers; real-device gesture verification remains open.
+
+### 2026-12-06 — Rotate stickers around their visible center
+
+**User instruction (verbatim)**
+> 这个贴纸转圈的逻辑是围绕着贴纸的中心，不是贴纸右下角。
+
+**User request summary (English):** Rotate stickers around their own center instead of their lower-right corner.
+
+**Assistant response summary (English):** Aligned the rotation handle and two-finger rotation with the displayed sticker center, preserving existing placements and passing 180 geometry cases and both Xcode builds; the iPhone was unavailable for installation.
