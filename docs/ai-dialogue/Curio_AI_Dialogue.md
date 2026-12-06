@@ -1669,3 +1669,12 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 > pull
 
 **Assistant response summary (English):** Pulled origin/main with rebase and automatic stashing enabled; Git confirmed main was current at commit cee2439 while preserving existing DS_Store and Xcode UI-state changes.
+
+### 2026-12-06 — Diagnose LLDB RPC Server exit
+
+**User instruction (verbatim)**
+> ?
+
+Attachment: Screenshot 2026-12-06 at 3.54.02 PM.png, showing Xcode’s “LLDB RPC Server has exited” alert.
+
+**Assistant response summary (English):** Identified the alert as an Xcode debugger-process exit rather than a Curio compiler failure and confirmed the current project still builds successfully; restart steps were provided for recurrence.

@@ -242,3 +242,7 @@ Round 2.11 interaction study. Built a conversational preview with four handles, 
 ### 2026-12-06 — Pull after four-corner resize update
 
 Round 2.12 documentation-only bookkeeping. Confirmed local main and origin/main at `cee2439`; no app source was changed and no build was run. Existing `.DS_Store` and Xcode UI-state changes were preserved and excluded. [References](SOURCES.md#2026-12-06--pull-after-four-corner-resize-update) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--pull-after-four-corner-resize-update).
+
+### 2026-12-06 — Diagnose LLDB RPC Server exit
+
+Round 2.12 documentation-only diagnosis. The owner supplied an Xcode alert showing that LLDB RPC Server exited; a fresh Xcode project build passed in 0.124 seconds with no errors, so no app source was changed. App launch/debugger reconnection remains to be retried if the alert recurs. [References](SOURCES.md#2026-12-06--diagnose-lldb-rpc-server-exit) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--diagnose-lldb-rpc-server-exit).

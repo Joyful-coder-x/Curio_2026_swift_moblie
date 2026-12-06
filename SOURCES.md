@@ -272,3 +272,7 @@ Used the owner-approved [opposite-corner interaction](docs/ai-dialogue/Curio_AI_
 ### 2026-12-06 — Pull after four-corner resize update
 
 No external material used. Git remote state and internal repository instructions governed synchronization and record keeping. [Version](VERSION_HISTORY.md#2026-12-06--pull-after-four-corner-resize-update) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--pull-after-four-corner-resize-update).
+
+### 2026-12-06 — Diagnose LLDB RPC Server exit
+
+No external material used. Evidence was the owner-provided Xcode alert screenshot and a successful current-project Xcode build. [Version](VERSION_HISTORY.md#2026-12-06--diagnose-lldb-rpc-server-exit) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--diagnose-lldb-rpc-server-exit).
