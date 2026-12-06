@@ -260,3 +260,7 @@ No external material used. Git remote state and the internal [AGENTS.md](AGENTS.
 ### 2026-12-06 — Repair hosted profile save
 
 Owner screenshot, [account migration](supabase/migrations/20261206160000_curio_account_profile.sql), [Following migration](supabase/migrations/20261206150000_curio_following.sql), hosted migration preview and authenticated HTTP requests established the missing endpoint and repair. No external material used.
+
+### 2026-12-06 — Preview opposite-corner photo resizing
+
+Used the visualization skill, the owner’s opposite-corner requirement, and the existing [coffee preview photo credit](docs/design/journal-previews/PREVIEW_PHOTO_SOURCES.md). No new external asset was fetched. [Version](VERSION_HISTORY.md#2026-12-06--preview-opposite-corner-photo-resizing) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--preview-opposite-corner-photo-resizing).

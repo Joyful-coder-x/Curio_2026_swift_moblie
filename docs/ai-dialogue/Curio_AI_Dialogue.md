@@ -1644,3 +1644,12 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 > Courtesy.
 
 **Assistant response summary (English):** Interpreted the attached Edit profile HTTP 404 as a save failure, deployed the pending Following and account profile migrations, and verified name and JPEG avatar save and readback over hosted HTTP with a synthetic account.
+
+### 2026-12-06 — Preview opposite-corner photo resizing
+
+**User instruction (verbatim)**
+> 那个照片的拖动，你帮我allow 四个角都能缩放大小。然后逻辑是每一个角，比如说我选的是右上角，那么左下角就不动。然后就等于说对角不动，通过对角和挪动角的距离来计算照片的大小。可以理解我的逻辑吗？给我一个示例，大概会什么样，在部署以前。
+
+**User request summary (English):** Preview four-corner photo resizing with the opposite corner fixed and the diagonal determining the size before deployment.
+
+**Assistant response summary (English):** Built an interactive aspect-ratio-preserving preview and verified the scale and opposite-corner position for all four handles; the iOS implementation awaits review.

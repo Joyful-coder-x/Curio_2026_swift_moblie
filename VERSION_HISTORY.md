@@ -230,3 +230,7 @@ Round 2.11 documentation-only bookkeeping. Confirmed local main and origin/main 
 ### 2026-12-06 — Repair hosted profile save
 
 Round 2.11 deployment fix. Applied the two pending migrations and confirmed a generated JPEG avatar and display name round-tripped through the hosted profile RPCs. Owner-device retry pending. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--repair-hosted-profile-save) · [Sources](SOURCES.md#2026-12-06--repair-hosted-profile-save).
+
+### 2026-12-06 — Preview opposite-corner photo resizing
+
+Round 2.11 interaction study. Built a conversational preview with four handles, a fixed opposite corner and preserved aspect ratio. A geometry check passed for all four corners. The existing native editor still uses its prior resize implementation. The fixed opposite corner would supersede fixed-center scaling during a corner drag if approved; photos remain locked against direct dragging. [References](SOURCES.md#2026-12-06--preview-opposite-corner-photo-resizing) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--preview-opposite-corner-photo-resizing).
