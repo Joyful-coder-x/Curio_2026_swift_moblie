@@ -605,7 +605,7 @@ struct JournalArtView: View {
             return JournalPhotoTransform(
                 scale: JournalPhotoTransform.clamped(mark.effectiveScale),
                 rotation: mark.effectiveRotation,
-                offset: mark.effectiveOffset
+                offset: .zero
             )
         }
         func legacyValue(_ key: String) -> Double? {
@@ -629,8 +629,8 @@ struct JournalArtView: View {
                                            art: .note(text: "", style: "photo-transform", rect: .zero))
         mark.scale = transform.scale
         mark.rotationDegrees = transform.rotation.degrees
-        mark.offsetX = transform.offset.width
-        mark.offsetY = transform.offset.height
+        mark.offsetX = nil
+        mark.offsetY = nil
         store.saveMark(mark, threadID: threadID)
     }
 
@@ -1070,7 +1070,19 @@ struct JournalPhotoTransform {
         min(1.6, max(0.4, scale))
     }
 
-    func resized(grabbed: CGPoint, opposite: CGPoint, travel: CGSize, side: CGFloat) -> Self {
+    func centeredResize(corner: CGPoint, travel: CGSize) -> Self {
+        let angle = rotation.radians
+        let x = corner.x * cos(angle) - corner.y * sin(angle)
+        let y = corner.x * sin(angle) + corner.y * cos(angle)
+        let radius = hypot(x, y)
+        guard radius > 0 else { return self }
+        let target = CGPoint(x: x * scale + travel.width, y: y * scale + travel.height)
+        let nextScale = hypot(target.x, target.y) / radius
+        return Self(scale: Self.clamped(nextScale), rotation: rotation, offset: .zero)
+    }
+
+    func resized(grabbed: CGPoint, opposite: CGPoint, travel: CGSize, side: CGFloat,
+                 limits: ClosedRange<CGFloat> = 0.4...1.6) -> Self {
         let angle = rotation.radians
         func rotate(_ point: CGPoint) -> CGPoint {
             CGPoint(x: point.x * cos(angle) - point.y * sin(angle),
@@ -1080,7 +1092,7 @@ struct JournalPhotoTransform {
         let lengthSquared = diagonal.x * diagonal.x + diagonal.y * diagonal.y
         guard side > 0, lengthSquared > 0 else { return self }
         let delta = (travel.width * diagonal.x + travel.height * diagonal.y) / lengthSquared
-        let nextScale = Self.clamped(scale + delta)
+        let nextScale = min(limits.upperBound, max(limits.lowerBound, scale + delta))
         let anchor = rotate(opposite)
         // Compensate for scaling around the image center so the opposite corner stays put.
         let compensation = (scale - nextScale) / side
@@ -1125,7 +1137,6 @@ struct JournalPhotoEditor: View {
             }
         }
         .frame(width: side, height: side)
-        .offset(x: placement.offset.width * side, y: placement.offset.height * side)
         .coordinateSpace(name: photoCoordinates)
     }
 
@@ -1160,7 +1171,7 @@ struct JournalPhotoEditor: View {
         let center = side / 2
         let halfWidth = (basePhotoSide / 2 + border) * scale
         let top = center - halfWidth
-        let bottom = center + halfWidth + captionHeight * scale
+        let bottom = center + halfWidth
         let left = center - halfWidth
         let right = center + halfWidth
 
@@ -1198,7 +1209,7 @@ struct JournalPhotoEditor: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Selected photo")
-        .accessibilityHint("Drag any corner to resize with its opposite corner fixed, or use the top handle to rotate.")
+        .accessibilityHint("Drag any corner to resize around the fixed photo center, or use the top handle to rotate.")
     }
 
     private var handle: some View {
@@ -1211,19 +1222,18 @@ struct JournalPhotoEditor: View {
     private func cornerPoint(_ corner: Int) -> CGPoint {
         let edge = basePhotoSide / 2 + border
         return CGPoint(x: corner.isMultiple(of: 2) ? -edge : edge,
-                       y: corner < 2 ? -edge : edge + captionHeight)
+                       y: corner < 2 ? -edge : edge)
     }
 
     private func resizeGesture(corner: Int) -> some Gesture {
         let grabbed = cornerPoint(corner)
-        let opposite = cornerPoint(3 - corner)
         return DragGesture(minimumDistance: 0, coordinateSpace: .named(photoCoordinates))
             .updating($liveResize) { value, state, _ in
-                state = transform.resized(grabbed: grabbed, opposite: opposite, travel: value.translation, side: side)
+                state = transform.centeredResize(corner: grabbed, travel: value.translation)
             }
             .onEnded { value in
                 guard value.translation != .zero else { return }
-                onTransform(transform.resized(grabbed: grabbed, opposite: opposite, travel: value.translation, side: side))
+                onTransform(transform.centeredResize(corner: grabbed, travel: value.translation))
             }
     }
 
@@ -1240,8 +1250,7 @@ struct JournalPhotoEditor: View {
     }
 
     private func angle(from start: CGPoint, to end: CGPoint) -> Angle {
-        let center = CGPoint(x: side * (0.5 + transform.offset.width),
-                             y: side * (0.5 + transform.offset.height))
+        let center = CGPoint(x: side / 2, y: side / 2)
         return .radians(
             atan2(end.y - center.y, end.x - center.x)
                 - atan2(start.y - center.y, start.x - center.x)
@@ -1261,7 +1270,7 @@ struct JournalMarkView: View {
     @GestureState private var drag = CGSize.zero
     @GestureState private var magnification: CGFloat = 1
     @GestureState private var rotation = Angle.zero
-    @GestureState private var handleScale: CGFloat = 1
+    @GestureState private var handleResize: JournalPhotoTransform?
     @GestureState private var handleRotation = Angle.zero
 
     @Namespace private var markCoordinates
@@ -1270,6 +1279,7 @@ struct JournalMarkView: View {
         let rect = selectionRect
         let scale = displayedScale
         let anchorRect = originalStickerRect ?? rect
+        let offset = handleResize?.offset ?? mark.effectiveOffset
         let height = pageHeight ?? side
         let verticalAnchorScale = side / max(1, height)
         ZStack {
@@ -1294,8 +1304,8 @@ struct JournalMarkView: View {
                 anchor: UnitPoint(x: rect.midX, y: rect.midY * verticalAnchorScale)
             )
             .offset(
-                x: (mark.effectiveOffset.width + drag.width) * side,
-                y: (mark.effectiveOffset.height + drag.height) * side
+                x: (offset.width + drag.width) * side,
+                y: (offset.height + drag.height) * side
             )
             .allowsHitTesting(isOwner)
             .onTapGesture(perform: onSelect)
@@ -1304,7 +1314,7 @@ struct JournalMarkView: View {
     }
 
     private var displayedScale: CGFloat {
-        min(4, max(0.25, mark.effectiveScale * magnification * handleScale))
+        handleResize?.scale ?? min(4, max(0.25, mark.effectiveScale * magnification))
     }
 
     private var selectionControls: some View {
@@ -1326,14 +1336,13 @@ struct JournalMarkView: View {
             }
             .stroke(Color.blue, lineWidth: 2 / displayedScale)
 
-            selectionHandle.position(x: left, y: top)
-            selectionHandle.position(x: right, y: top)
-            selectionHandle.position(x: left, y: bottom)
-            selectionHandle
-                .frame(width: 44 / displayedScale, height: 44 / displayedScale)
-                .contentShape(Rectangle())
-                .highPriorityGesture(resizeHandleGesture)
-                .position(x: right, y: bottom)
+            ForEach(0..<4) { corner in
+                selectionHandle
+                    .frame(width: 44 / displayedScale, height: 44 / displayedScale)
+                    .contentShape(Rectangle())
+                    .highPriorityGesture(resizeHandleGesture(corner: corner))
+                    .position(x: corner.isMultiple(of: 2) ? left : right, y: corner < 2 ? top : bottom)
+            }
 
             Circle()
                 .fill(.white)
@@ -1347,7 +1356,7 @@ struct JournalMarkView: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Selected journal object")
-        .accessibilityHint("Drag the object to move it. Drag the lower-right handle to resize, or the top handle to rotate.")
+        .accessibilityHint("Drag the object to move it. Drag any corner handle to resize, or the top handle to rotate.")
     }
 
     private var selectionHandle: some View {
@@ -1386,25 +1395,32 @@ struct JournalMarkView: View {
         }
     }
 
-    private var resizeHandleGesture: some Gesture {
-        DragGesture(minimumDistance: 0, coordinateSpace: .named(markCoordinates))
-            .updating($handleScale) { value, state, _ in
-                state = resizedScale(for: value.translation) / mark.effectiveScale
+    private func resizeHandleGesture(corner: Int) -> some Gesture {
+        let rect = selectionRect
+        let pivot = originalStickerRect ?? rect
+        func point(_ index: Int) -> CGPoint {
+            CGPoint(x: ((index.isMultiple(of: 2) ? rect.minX : rect.maxX) - pivot.minX) * side,
+                    y: ((index < 2 ? rect.minY : rect.maxY) - pivot.minY) * side)
+        }
+        let baseline = JournalPhotoTransform(scale: mark.effectiveScale, rotation: mark.effectiveRotation,
+                                             offset: mark.effectiveOffset)
+        func resized(_ translation: CGSize) -> JournalPhotoTransform {
+            baseline.resized(grabbed: point(corner), opposite: point(3 - corner),
+                             travel: translation, side: side, limits: 0.25...4)
+        }
+        return DragGesture(minimumDistance: 0, coordinateSpace: .named(markCoordinates))
+            .updating($handleResize) { value, state, _ in
+                state = resized(value.translation)
             }
             .onEnded { value in
+                guard value.translation != .zero else { return }
+                let result = resized(value.translation)
                 var updated = mark
-                updated.scale = resizedScale(for: value.translation)
+                updated.scale = result.scale
+                updated.offsetX = result.offset.width
+                updated.offsetY = result.offset.height
                 onUpdate(updated)
             }
-    }
-
-    private func resizedScale(for translation: CGSize) -> CGFloat {
-        let rect = selectionRect
-        let diagonal = CGVector(dx: rect.width * side, dy: rect.height * side)
-        let length = hypot(diagonal.dx, diagonal.dy)
-        let direction = atan2(diagonal.dy, diagonal.dx) + mark.effectiveRotation.radians
-        let travel = translation.width * cos(direction) + translation.height * sin(direction)
-        return min(4, max(0.25, mark.effectiveScale + 1.1 * travel / max(44, length)))
     }
 
     private var rotationHandleGesture: some Gesture {

@@ -246,3 +246,7 @@ Round 2.12 documentation-only bookkeeping. Confirmed local main and origin/main 
 ### 2026-12-06 — Diagnose LLDB RPC Server exit
 
 Round 2.12 documentation-only diagnosis. The owner supplied an Xcode alert showing that LLDB RPC Server exited; a fresh Xcode project build passed in 0.124 seconds with no errors, so no app source was changed. App launch/debugger reconnection remains to be retried if the alert recurs. [References](SOURCES.md#2026-12-06--diagnose-lldb-rpc-server-exit) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--diagnose-lldb-rpc-server-exit).
+
+### 2026-12-06 — Lock photo centers and show creation progress
+
+**Round 2.13.** Restored fixed-center photo scaling and rotation. All four handles scale proportionally by their distance to the image center. The editor ignores saved photo offsets from Round 2.12 to restore the original position. Connected all four decoration handles and kept the opposite corner fixed during decoration resizing. Added a top progress bar for Photo, Question, and Style. Ninety-six geometry checks, a signed iOS build, and an iOS Simulator build passed. Simulator launch and interactive verification were not confirmed. The physical iPhone was unavailable during installation, so on-device gesture and visual checks remain open. [References](SOURCES.md#2026-12-06--lock-photo-centers-and-show-creation-progress) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--lock-photo-centers-and-show-creation-progress).

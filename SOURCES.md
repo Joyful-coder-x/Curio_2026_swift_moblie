@@ -276,3 +276,7 @@ No external material used. Git remote state and internal repository instructions
 ### 2026-12-06 — Diagnose LLDB RPC Server exit
 
 No external material used. Evidence was the owner-provided Xcode alert screenshot and a successful current-project Xcode build. [Version](VERSION_HISTORY.md#2026-12-06--diagnose-lldb-rpc-server-exit) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--diagnose-lldb-rpc-server-exit).
+
+### 2026-12-06 — Lock photo centers and show creation progress
+
+Used the owner’s gesture correction and screenshot, the current native editor and creation flow, and the internal [pencil palette](docs/design/Curio_Ochre_Pencil_Icons.md). No external material was used. [JournalArt.swift](<prototype/round1/cuiro round1/cuiro round1/JournalArt.swift>) · [ThreadViews.swift](<prototype/round1/cuiro round1/cuiro round1/ThreadViews.swift>) · [Version](VERSION_HISTORY.md#2026-12-06--lock-photo-centers-and-show-creation-progress) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--lock-photo-centers-and-show-creation-progress).

@@ -1678,3 +1678,32 @@ The attached iPhone screenshot shows the Insert sticker picker expanding into th
 Attachment: Screenshot 2026-12-06 at 3.54.02 PM.png, showing Xcode’s “LLDB RPC Server has exited” alert.
 
 **Assistant response summary (English):** Identified the alert as an Xcode debugger-process exit rather than a Curio compiler failure and confirmed the current project still builds successfully; restart steps were provided for recurrence.
+
+### 2026-12-06 — Diagnose why only one sticker handle works
+
+**User instruction (verbatim)**
+> 这个你部署了吗？好像还是旧的版本啊，没有进行改，就是还是只能拖drag右下角的那一个。
+
+Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue corner handles.
+
+**User request summary (English):** Check whether four-corner resizing was installed and investigate why only the bottom-right corner works on the pictured object.
+
+**Assistant response summary (English):** Identified the selected object as a sticker outside the previous photo-only change, enabled all four decoration resize handles, and verified the geometry; physical iPhone installation was blocked by device unavailability.
+
+### 2026-12-06 — Add a three-step creation progress bar
+
+**User instruction (verbatim)**
+> 还有在生成的时候，在上面帮我形成一个进度条，就是第一步，第二步，第三步。然后色系用APP色系，从左往右。
+
+**User request summary (English):** Add a left-to-right progress bar above the creation flow with three steps in the app’s colors.
+
+**Assistant response summary (English):** Added a top progress bar for Photo, Question, and Style using the Curio paper, pencil-brown, and ochre palette and a VoiceOver step label.
+
+### 2026-12-06 — Lock photo centers and show creation progress
+
+**User instruction (verbatim)**
+> 你给我把图片改回去，图片的位置是不能动的。图片的逻辑应该是四个角任意一个角离图片中心的距离进行计算，然后把它和其他角进行相等。
+
+**User request summary (English):** Restore the fixed position of photos and make all four corners scale symmetrically by the dragged corner’s distance from the photo center.
+
+**Assistant response summary (English):** Restored fixed-center photo resizing and rotation, ignored saved photo shifts from the superseded gesture, and passed 96 geometry checks covering photos and stickers; real-device gesture verification remains open.

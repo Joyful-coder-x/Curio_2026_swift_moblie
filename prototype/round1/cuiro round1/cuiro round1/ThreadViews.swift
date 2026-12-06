@@ -125,6 +125,11 @@ struct PhotoFormView: View {
             }
             .padding()
         }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if mode == .create {
+                JournalCreationProgress(current: !isConfirmed ? 1 : (showsAppearance ? 3 : 2))
+            }
+        }
         .curioNavigationTitle(LocalizedStringKey(modeTitle))
         .sheet(isPresented: $showsCamera, onDismiss: finishCameraCapture) {
             CameraPicker { data in
@@ -208,6 +213,35 @@ struct PhotoFormView: View {
                 imageData: imageData
             )
         }
+    }
+}
+
+private struct JournalCreationProgress: View {
+    let current: Int
+    private let steps: [LocalizedStringKey] = ["Photo", "Question", "Style"]
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            ForEach(steps.indices, id: \.self) { index in
+                let number = index + 1
+                VStack(alignment: .leading, spacing: 5) {
+                    Capsule()
+                        .fill(number == current ? Color(hex: 0xDFB150)
+                            : number < current ? Color.curioPencilBrown : Color.curioEdge)
+                        .frame(height: 5)
+                    Text("\(number). \(Text(steps[index]))")
+                        .font(.curio(.caption).weight(number == current ? .bold : .regular))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+        .padding(.horizontal)
+        .padding(.vertical, 8)
+        .foregroundStyle(Color.curioInk)
+        .background(Color.curioCanvas)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Step \(current) of 3, \(Text(steps[current - 1]))")
     }
 }
 
