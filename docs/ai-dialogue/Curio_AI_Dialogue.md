@@ -1834,3 +1834,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Should a small test dataset need a noticeable loading wait?
 
 **Assistant response summary (English):** Distinguished the original cover-only query from cold-launch latency. The completion gate introduces no fixed delay, but sequential profile, feed, interior and image requests can accumulate network waits. No device latency measurement was taken.
+
+### 2026-12-09 — Assess a bounded startup feed
+
+**User instruction (verbatim)**
+> 就不能统一取吗？就是我通过我的这个账号一下子把 active 的，全部 active 的信息全部取出来，然后把三天内的，呃不是，把一周内的旧的日记全部取出来。啊不是，这样，你听一下这个逻辑合不合理，和其他的，然后告诉我其他 APP 有没有类似的，他们怎么做的。就是等于说我每次打开 APP 的时候，它通过，如果没有缓存哈，它通过我的账号去取 active 的，就是我已经加入的，正在 ongoing 的日记，和至少六个 random 的 discovery 的日记。就是如果不到，如果一共只有六个，怎么说，最多六个 discovery 的日记，就是我可以选择加入的日记，来填满这个页，就是打开的那个页面，界面。然后和最多六个，啊不对，都改成十个吧，最多十个 discovery，最多十个那个封存日记。然后如果客户开始往下滑，再慢慢地就是去取更多的日记。就是你尽量让它快，就是我不希望我需要等。我说那个，就是目标是咱们刚才的那个请求界面，它最好就不要出现。
+
+**User request summary (English):** Evaluate an account-scoped startup fetch for all ongoing cards, ten discovery cards and ten archives, followed by scroll-based loading.
+
+**Assistant response summary (English):** Compared public app designs and proposed prioritizing complete visible covers, stable discovery pagination and on-demand interiors.

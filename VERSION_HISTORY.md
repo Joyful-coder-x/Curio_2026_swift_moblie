@@ -290,3 +290,7 @@ Round 2.15. Signed-in startup and foreground return wait for the profile, visibl
 ### 2026-12-09 — Explain small-feed startup latency
 
 Round 2.15 documentation only. Clarified why a small feed can wait on sequential network requests and that the three-second poll interval follows the first fetch. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-09--explain-small-feed-startup-latency) · [Sources](SOURCES.md#2026-12-09--explain-small-feed-startup-latency).
+
+### 2026-12-09 — Assess a bounded startup feed
+
+Round 2.15 documentation-only external study. Proposed one startup summary response with independent Discovery and Archive cursors. No app changes or timing measurements. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-09--assess-a-bounded-startup-feed) · [Sources](SOURCES.md#2026-12-09--assess-a-bounded-startup-feed).

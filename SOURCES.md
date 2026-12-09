@@ -320,3 +320,7 @@ Reviewed the Supabase and Supabase Postgres best-practices skills and existing [
 ### 2026-12-09 — Explain small-feed startup latency
 
 Internal evidence from CurioStore.pollCloud, refreshCloud and CurioCloud.image. No external material used. [Version](VERSION_HISTORY.md#2026-12-09--explain-small-feed-startup-latency).
+
+### 2026-12-09 — Assess a bounded startup feed
+
+Reviewed [Matrix sync](https://matrix.org/blog/2024/10/29/matrix-2.0-is-here/) and [Mastodon timelines](https://docs.joinmastodon.org/methods/timelines/) for incremental loading. [Version](VERSION_HISTORY.md#2026-12-09--assess-a-bounded-startup-feed).
