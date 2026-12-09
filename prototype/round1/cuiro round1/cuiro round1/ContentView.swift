@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var store = CurioStore()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         Group {
@@ -9,11 +10,23 @@ struct ContentView: View {
                 ProgressView("Signing out…")
             } else if store.usesCloud && !store.emailSignedIn {
                 CurioEmailLogin(store: store)
+            } else if store.usesCloud && !store.cloudOnline {
+                VStack(spacing: 14) {
+                    ProgressView()
+                    Text(store.syncFailed ? "Couldn’t load your journals. Retrying…" : "Loading your journals…")
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color.curioCanvas.ignoresSafeArea())
             } else {
                 journalNavigation
             }
         }
-        .task(id: store.emailSignedIn && !store.accountChanging) { await store.pollCloud() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { store.requireFreshLaunch() }
+        }
+        .task(id: store.emailSignedIn && !store.accountChanging && scenePhase != .background) {
+            if scenePhase != .background { await store.pollCloud() }
+        }
         .alert("Curio", isPresented: Binding(
             get: { store.notice != nil },
             set: { if !$0 { store.notice = nil } }

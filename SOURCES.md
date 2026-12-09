@@ -312,3 +312,7 @@ Used the approved [in-chat navigation study](#2026-12-09--explore-an-ongoing-hom
 ### 2026-12-09 — Research a repository layout by purpose
 
 [GitHub repository best practices](https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/best-practices-for-repositories) and [About READMEs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) informed the root navigation recommendation. [Day Journal](https://github.com/tylorschafer/Day-Journal#project-structure) provided a small SwiftUI example with a named app directory and a direct Xcode entry link. [Ente](https://github.com/ente/ente) provided a larger photo product example organized by client, server and docs. Compared the current Curio tree, README, inventory and Xcode project font references. No assets or code copied.
+
+### 2026-12-09 — Wait for complete cloud journals on opening
+
+Reviewed the Supabase and Supabase Postgres best-practices skills and existing [backend migrations](supabase/migrations) for member-only interior access, contribution order and Storage permissions. Used the [native app sources](<prototype/round1/cuiro round1/cuiro round1>) for startup, polling and cover layout. A temporary Swift harness exercised the production refresh and grid code using controlled responses. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-09--wait-for-complete-cloud-journals-on-opening) · [Version](VERSION_HISTORY.md#2026-12-09--wait-for-complete-cloud-journals-on-opening).

@@ -198,7 +198,7 @@ final class CurioStore {
     private var localFollowOverrides = UserDefaults.standard.dictionary(forKey: "curio-demo-follows") as? [String: [String]] ?? [:]
     private var revisions: [String: [UUID: Int]] = [:]
     private var refreshing = false
-    private var reportedSyncError = false
+    private(set) var syncFailed = false
     private var syncGeneration = 0
     private var pendingEdits = 0
     private var editQueue: Task<Void, Never>?
@@ -236,9 +236,10 @@ final class CurioStore {
         cloudFollowing = []
         cloudDirectoryFollows = []
         cloudFollowOverrides = [:]
+        sealedInteriors = []
         cloudMembership = []
         cloudOnline = false
-        reportedSyncError = false
+        syncFailed = false
         selectedUserID = ""
         discoverFilter = .random
         mineFilter = .all
@@ -266,9 +267,14 @@ final class CurioStore {
         confirmedMarks = demo ? Self.readMarks() : [:]
     }
 
+    func requireFreshLaunch() {
+        syncGeneration += 1
+        cloudOnline = false
+        syncFailed = false
+    }
+
     func pollCloud() async {
         guard usesCloud, emailSignedIn, !accountChanging else { return }
-        try? await loadAccountProfile()
         while !Task.isCancelled && emailSignedIn && !accountChanging {
             await refreshCloud()
             if !Task.isCancelled, cloud?.hasEmailSession == false {
@@ -285,32 +291,37 @@ final class CurioStore {
         let generation = syncGeneration
         defer { refreshing = false }
         do {
+            if !cloudOnline { try await loadAccountProfile() }
             let feed = try await cloud.feed()
             guard generation == syncGeneration, !Task.isCancelled else { return }
-            let opened = path.reversed().compactMap { route -> String? in
-                switch route {
-                case .thread(let id), .journal(let id), .join(let id): return id
-                case .create, .mine: return nil
-                }
-            }.first
+            let refreshStarted = Date()
             var updated: [CurioThread] = []
+            var marks = confirmedMarks
+            var nextRevisions = revisions
+            var names = cloudNames
             for entry in feed.entries {
+                // Once sealed and fully fetched, the server disallows further edits.
+                // Re-read on foreground so startup always verifies the member interior.
+                if cloudOnline, entry.member, sealedInteriors.contains(entry.id),
+                   let previous = thread(id: entry.id), previous.photos.count == entry.count {
+                    updated.append(previous)
+                    continue
+                }
                 var photos = [entry.cover]
-                if entry.member, entry.id == opened {
+                if entry.member {
                     let interior = try await cloud.interior(entry.id)
+                    guard interior.photos.count == entry.count else { throw URLError(.cannotParseResponse) }
                     photos = interior.photos
-                    if generation == syncGeneration, pendingEdits == 0 {
-                        confirmedMarks[entry.id] = interior.elements.map(\.payload)
-                        revisions[entry.id] = Dictionary(uniqueKeysWithValues: interior.elements.map {
-                            ($0.payload.id, $0.revision)
-                        })
-                    }
+                    marks[entry.id] = interior.elements.map(\.payload)
+                    nextRevisions[entry.id] = Dictionary(uniqueKeysWithValues: interior.elements.map {
+                        ($0.payload.id, $0.revision)
+                    })
                 }
                 var loaded: [CurioPhoto] = []
                 for photo in photos {
-                    let data = try? await cloud.image(photo.imagePath)
+                    let data = try await cloud.image(photo.imagePath)
                     guard generation == syncGeneration, !Task.isCancelled else { return }
-                    cloudNames[photo.authorID] = photo.authorLabel
+                    names[photo.authorID] = photo.authorLabel
                     loaded.append(CurioPhoto(id: photo.id, userID: photo.authorID, symbol: "photo",
                                             colorName: "paper", imageData: data, acceptedAt: photo.acceptedAt))
                 }
@@ -318,30 +329,30 @@ final class CurioStore {
                                         isPrivate: false, expiresAt: entry.closesAt, photos: loaded,
                                         messages: [], deliveredTo: [], appearance: entry.appearance)
                 thread.cloudMemberCount = entry.count
-                if entry.member, entry.id != opened, let cached = self.thread(id: entry.id),
-                   cached.photos.count > loaded.count {
-                    thread.photos = cached.photos
-                }
                 updated.append(thread)
             }
             guard generation == syncGeneration, !Task.isCancelled else { return }
+            guard pendingEdits == 0 else { return }
+            sealedInteriors = Set(feed.entries.filter { $0.member && $0.closesAt <= refreshStarted }.map(\.id))
+            cloudNames = names
+            confirmedMarks = marks
+            revisions = nextRevisions
             selectedUserID = feed.viewer
             cloudMembership = Set(feed.entries.filter(\.member).map(\.id))
             cloudFollowing = Set(feed.entries.filter(\.following).map(\.creator))
             rememberInitialCloudActivity(in: updated)
             threads = updated
             cloudOnline = true
-            reportedSyncError = false
+            syncFailed = false
         } catch {
             guard !Task.isCancelled else { return }
-            if !reportedSyncError {
-                notice = error.localizedDescription
-                reportedSyncError = true
-            }
+            guard generation == syncGeneration else { return }
+            syncFailed = true
             cloudOnline = false
         }
     }
 
+    private var sealedInteriors: Set<String> = []
     private var cloudMembership: Set<String> = []
 
     private func submitCloud(prompt: String?, journal: String?, image: Data?,

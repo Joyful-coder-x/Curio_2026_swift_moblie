@@ -1809,3 +1809,19 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Research repository organization practices and examples, then recommend a navigable layout with a stable home for the current Curio source, archived early prototypes, and round numbers kept in version history.
 
 **Assistant response summary (English):** Checked GitHub guidance and public repository layouts, identified the early prototype image and Xcode path dependencies, and proposed a move map while recording the owner's decision to stop using rounds for current navigation.
+
+### 2026-12-09 — Wait for complete cloud journals on opening
+
+**User instruction (verbatim)**
+> 可以，我统计你这个发起人的照片，去中其他照片，按加入顺序填格。 如果我把东西存成…… OK，咱就封面小图，然后页面图片存一，做一把。对，fluttering。 咱们现在这个APP先不讨论手机缓存的问题，这事太复杂了。咱们现在就只是说云端存储的是一个 snapshot，一个封面小图和一个多个张照片拼成的那一页。然后现在有一个问题就是，能不能在我这个APP协议就是打开以前，我可以加一个 loading page，就是告诉 user说我现在在 load up data，我不是坏了。因为现在每一次打开的时候，它都是只剩一两张图，或者是什么问题的。所以如果我想，就是我需要让这个APP等所有东西都 load 到比后，才开始显示。能懂我的要求需求吗？
+
+**User request summary (English):** Use one creator-centered cover, keep joining order and a flattened inner page, defer device caching and explain a complete-data loading screen.
+
+**Assistant response summary (English):** Confirmed the proposed archive format and distinguished the launch gate from fetching complete member data.
+
+**User instruction (verbatim)**
+> 那就改，反正现在你要解决我现在一打开APP只会显示一个东西的这个问题。就是我应该丝滑地一打开APP，所有信息都是 up to date，最新的。它要是没有 up to date，就不要显示，就卡在加载页面也可以。
+
+**User request summary (English):** Fix partial startup content and wait on a loading screen for a successful current refresh.
+
+**Assistant response summary (English):** Implemented a foreground and launch gate, complete member-interior loading and a common creator-centered archived grid. Tested failure and recovery, built, installed and launched on the paired iPhone. The owner's screen and network latency were not measured. Server-rendered archive files remain pending.

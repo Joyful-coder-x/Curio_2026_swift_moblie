@@ -1,5 +1,6 @@
 import Foundation
 import Security
+import UIKit
 
 @MainActor
 final class CurioCloud {
@@ -149,6 +150,7 @@ final class CurioCloud {
         if let cached = images.object(forKey: path as NSString) { return cached as Data }
         let token = try await activeSession().accessToken
         let data = try await request("/storage/v1/object/authenticated/curio-media/\(path)", token: token)
+        guard UIImage(data: data)?.cgImage != nil else { throw URLError(.cannotDecodeContentData) }
         images.setObject(data as NSData, forKey: path as NSString, cost: data.count)
         return data
     }

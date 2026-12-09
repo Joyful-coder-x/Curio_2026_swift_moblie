@@ -23,7 +23,7 @@ struct ThreadPolaroid: View {
         return VStack(alignment: .leading, spacing: 7) {
             VStack(spacing: 0) {
                 ThreadCollage(
-                    photos: archived ? personalizedPhotos : thread.photos.map(Optional.some),
+                    photos: archived ? thread.archivedCoverSlots : thread.photos.map(Optional.some),
                     isArchived: archived
                 )
                 .frame(width: width - 16, height: width - 16)
@@ -73,16 +73,7 @@ struct ThreadPolaroid: View {
         return "\(minutes) min left"
     }
 
-    private var personalizedPhotos: [CurioPhoto?] {
-        let centerUserID = thread.photos.contains { $0.userID == store.selectedUserID }
-            ? store.selectedUserID
-            : thread.creatorID
-        let center = thread.photos.first { $0.userID == centerUserID }
-        var others = thread.photos.filter { $0.id != center?.id }.map(Optional.some)
-        while others.count < 8 { others.append(nil) }
-        others.insert(center, at: 4)
-        return Array(others.prefix(9))
-    }
+
 }
 
 struct ThreadCollage: View {

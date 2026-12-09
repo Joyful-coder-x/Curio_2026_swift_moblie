@@ -23,7 +23,7 @@ struct JournalCover: View {
 
     var body: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
-            ForEach(Array(arrangedPhotos.enumerated()), id: \.offset) { _, photo in
+            ForEach(Array(thread.archivedCoverSlots.enumerated()), id: \.offset) { _, photo in
                 if let photo {
                     PhotoTile(photo: photo, name: store.name(for: photo.userID))
                         .aspectRatio(1, contentMode: .fit)
@@ -41,12 +41,12 @@ struct JournalCover: View {
         .accessibilityLabel("Nine-photo journal cover")
     }
 
-    private var arrangedPhotos: [CurioPhoto?] {
-        let centerUserID = thread.photos.contains { $0.userID == store.selectedUserID }
-            ? store.selectedUserID
-            : thread.creatorID
-        let center = thread.photos.first { $0.userID == centerUserID }
-        var others = thread.photos.filter { $0.id != center?.id }.map(Optional.some)
+}
+
+extension CurioThread {
+    var archivedCoverSlots: [CurioPhoto?] {
+        let center = photos.first { $0.userID == creatorID }
+        var others = photos.filter { $0.id != center?.id }.map(Optional.some)
         while others.count < 8 { others.append(nil) }
         others.insert(center, at: 4)
         return Array(others.prefix(9))
