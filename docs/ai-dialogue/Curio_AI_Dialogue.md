@@ -1791,3 +1791,21 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Explain each project and file on the current main branch and identify which remain in use and which are historical or outdated.
 
 **Assistant response summary (English):** Classified all 496 tracked files and the projects on main, checked Xcode and source references for active and legacy dependencies, and marked the documents with superseded guidance.
+
+### 2026-12-09 — Ship the Ongoing home and preserve the Inbox version
+
+**User instruction (verbatim)**
+> 大概意思是对的。你帮我把现在已经有的，就是旧的版本存成一个，就是存成单独一个版本。然后在 Neing 上把这个现在新的这个版本做出来。然后有几点要改，一个是这个加号，这个加 New Journal 这个功能还是保存在右下角。
+
+**User request summary (English):** Preserve the current app as a separate version, implement the approved new home on main, and keep the New Journal plus button at the bottom right.
+
+**Assistant response summary (English):** Interpreted “Neing” as main, preserved the Inbox version on a separate branch, implemented the Ongoing home with the bottom-right create button, and built, installed, and launched it on the paired iPhone.
+
+### 2026-12-09 — Research a repository layout by purpose
+
+**User instruction (verbatim)**
+> 我记得 GitHub 里，首先比如说我现在 Git 的这个 code 本身在 QR Round 1 里，这个名字就不再合理了，所以应该给它改成 QR code 或者是什么的。然后比如说这个 ChatGPT M 2021，这个实际上是第一版 Proto Type，它应该已经 outdated 了，应该放在，就是 history，就是应该就不应该在这个外面，它应该收起来。你帮我看一下，就是有没有，比如说 GitHub 有没有推荐怎么 organize project，或者是这种大公司有没有什么 organize project 的建议，或者你看一下有没有其他，就是其他人的 Git，比较 organized 的，他们是怎么，就是功能相似的，他们是怎么 organize 的，看一下。因为现在我感觉我有点找不着东西。就比如说，咱这个实际上虽然叫 Proto Type，但咱们没有 Round 1，Round 2 的概念了已经。就 Version History 有，但是 Round 1 的这个 Version，实际上是 Version History 里头的 Round 1 到 2.3，13，都在它底下。能懂我的问题吗？
+
+**User request summary (English):** Research repository organization practices and examples, then recommend a navigable layout with a stable home for the current Curio source, archived early prototypes, and round numbers kept in version history.
+
+**Assistant response summary (English):** Checked GitHub guidance and public repository layouts, identified the early prototype image and Xcode path dependencies, and proposed a move map while recording the owner's decision to stop using rounds for current navigation.

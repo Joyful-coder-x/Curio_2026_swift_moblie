@@ -304,3 +304,11 @@ Used the visualization skill for the in-chat study. [Meta’s Instagram Stories 
 ### 2026-12-09 — Classify active and historical files on main
 
 Used `git ls-files`, the existing repository inventory, the Xcode `project.pbxproj` and `Package.resolved`, `CurioCloud.swift`, `CurioStore.swift`, `JournalTheme.swift`, `JournalAppearanceViews.swift`, the journal preview HTML, and the root README and version history to identify active code, assets, build references and archived material. No external materials used.
+
+### 2026-12-09 — Ship the Ongoing home and preserve the Inbox version
+
+Used the approved [in-chat navigation study](#2026-12-09--explore-an-ongoing-home-without-an-inbox-tab), the [native views](<prototype/round1/cuiro round1/cuiro round1/ContentView.swift>), [store](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>), and existing [pencil icons](docs/design/Curio_Ochre_Pencil_Icons.md). No new external materials were used. [Version](VERSION_HISTORY.md#2026-12-09--ship-the-ongoing-home-and-preserve-the-inbox-version) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-09--ship-the-ongoing-home-and-preserve-the-inbox-version).
+
+### 2026-12-09 — Research a repository layout by purpose
+
+[GitHub repository best practices](https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/best-practices-for-repositories) and [About READMEs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) informed the root navigation recommendation. [Day Journal](https://github.com/tylorschafer/Day-Journal#project-structure) provided a small SwiftUI example with a named app directory and a direct Xcode entry link. [Ente](https://github.com/ente/ente) provided a larger photo product example organized by client, server and docs. Compared the current Curio tree, README, inventory and Xcode project font references. No assets or code copied.
