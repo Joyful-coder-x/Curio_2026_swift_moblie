@@ -1799,7 +1799,7 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 
 **User request summary (English):** Preserve the current app as a separate version, implement the approved new home on main, and keep the New Journal plus button at the bottom right.
 
-**Assistant response summary (English):** Interpreted “Neing” as main, preserved the Inbox version on a separate branch, implemented the Ongoing home with the bottom-right create button, and built, installed, and launched it on the paired iPhone.
+**Assistant response summary (English):** Interpreted “Neing” as main, preserved the Inbox version on a separate branch, implemented the Ongoing home with the bottom-right create button, passed the Swift behavior checks, and installed and launched it on the paired iPhone; manual touch testing remains open.
 
 ### 2026-12-09 — Research a repository layout by purpose
 

@@ -117,54 +117,12 @@ struct CurioThread: Codable, Identifiable, Hashable {
     }
 }
 
-enum CurioTimelineEntry: Identifiable {
-    case photo(CurioPhoto)
-    case message(CurioMessage)
-
-    var id: String {
-        switch self {
-        case .photo(let photo): "photo-\(photo.id)"
-        case .message(let message): "message-\(message.id)"
-        }
-    }
-
-    var date: Date {
-        switch self {
-        case .photo(let photo): photo.acceptedAt
-        case .message(let message): message.sentAt
-        }
-    }
-}
-
 enum CurioRoute: Hashable {
+    case mine
     case create
     case join(String)
     case thread(String)
     case journal(String)
-}
-
-enum HomeSection: String, CaseIterable, Identifiable {
-    case discover = "Home"
-    case inbox = "Inbox"
-    case mine = "Mine"
-
-    var id: Self { self }
-
-    var localizedTitle: LocalizedStringKey {
-        switch self {
-        case .discover: "Home"
-        case .inbox: "Inbox"
-        case .mine: "Mine"
-        }
-    }
-
-    var pencilIcon: CurioPencilIcon {
-        switch self {
-        case .discover: .home
-        case .inbox: .inbox
-        case .mine: .mine
-        }
-    }
 }
 
 enum MineFilter: String, CaseIterable, Identifiable {
@@ -206,12 +164,21 @@ final class CurioStore {
     ]
 
     var selectedUserID = "B"
-    var selectedSection: HomeSection = .discover
     var discoverFilter: DiscoverFilter = .random
     var mineFilter: MineFilter = .all
     var path: [CurioRoute] = []
     var threads: [CurioThread]
     var notice: String?
+    private struct JournalActivityRead: Codable, Equatable {
+        let participantCount: Int
+        let latestActivity: Date
+    }
+
+    private static let activityReadsKey = "curio-journal-activity-reads"
+    private var activityReads: [String: [String: JournalActivityRead]] = {
+        guard let data = UserDefaults.standard.data(forKey: activityReadsKey) else { return [:] }
+        return (try? JSONDecoder().decode([String: [String: JournalActivityRead]].self, from: data)) ?? [:]
+    }()
     private var confirmedMarks: [String: [JournalMark]]
     private var pendingStickerMoves: [String: [UUID: (token: UUID, mark: JournalMark)]] = [:]
 
@@ -273,7 +240,8 @@ final class CurioStore {
         cloudOnline = false
         reportedSyncError = false
         selectedUserID = ""
-        selectedSection = .discover
+        discoverFilter = .random
+        mineFilter = .all
         path = []
     }
 
@@ -322,7 +290,7 @@ final class CurioStore {
             let opened = path.reversed().compactMap { route -> String? in
                 switch route {
                 case .thread(let id), .journal(let id), .join(let id): return id
-                case .create: return nil
+                case .create, .mine: return nil
                 }
             }.first
             var updated: [CurioThread] = []
@@ -360,6 +328,7 @@ final class CurioStore {
             selectedUserID = feed.viewer
             cloudMembership = Set(feed.entries.filter(\.member).map(\.id))
             cloudFollowing = Set(feed.entries.filter(\.following).map(\.creator))
+            rememberInitialCloudActivity(in: updated)
             threads = updated
             cloudOnline = true
             reportedSyncError = false
@@ -617,9 +586,14 @@ final class CurioStore {
         return Self.users.first { $0.id == userID }?.name ?? userID
     }
 
-    func discoverThreads() -> [CurioThread] {
+    var journalDeadlineUpdates: [Date] {
+        let now = Date()
+        return [now] + Set(threads.map(\.expiresAt).filter { $0 > now }).sorted()
+    }
+
+    func discoverThreads(at now: Date = .now) -> [CurioThread] {
         threads.filter { thread in
-            guard !thread.isExpired, !thread.isFull else { return false }
+            guard thread.expiresAt > now, !thread.isFull, !isMember(of: thread) else { return false }
             return discoverFilter == .random || followingUserIDs.contains(thread.creatorID)
         }
         .sorted { $0.latestActivityAt > $1.latestActivityAt }
@@ -664,14 +638,62 @@ final class CurioStore {
         }
     }
 
-    func inboxThreads() -> [CurioThread] {
-        threads.filter { isMember(of: $0) && $0.latestActivityAt > contributionDate(in: $0) }
-            .sorted { $0.latestActivityAt > $1.latestActivityAt }
+    func ongoingThreads(at now: Date = .now) -> [CurioThread] {
+        threads.filter { $0.expiresAt > now && isMember(of: $0) }
+            .sorted {
+                if $0.latestActivityAt != $1.latestActivityAt { return $0.latestActivityAt > $1.latestActivityAt }
+                return $0.expiresAt < $1.expiresAt
+            }
     }
 
-    func mineThreads(saved: Bool) -> [CurioThread] {
+    func hasNewJournalActivity(_ thread: CurioThread) -> Bool {
+        guard isMember(of: thread) else { return false }
+        let seen = activityReads[selectedUserID]?[thread.id]
+        if usesCloud {
+            // The feed includes a participant total even when it only has the cover photo.
+            let ownPosition = thread.photos.firstIndex { $0.userID == selectedUserID }.map { $0 + 1 }
+            return thread.participantCount > (seen?.participantCount ?? ownPosition ?? thread.participantCount)
+        }
+        let joined = thread.photos.first { $0.userID == selectedUserID }?.acceptedAt ?? .distantFuture
+        return thread.latestActivityAt > max(joined, seen?.latestActivity ?? .distantPast)
+    }
+
+    func markJournalActivitySeen(_ thread: CurioThread) {
+        guard isMember(of: thread), !selectedUserID.isEmpty else { return }
+        let old = activityReads[selectedUserID]?[thread.id]
+        let read = JournalActivityRead(
+            participantCount: max(thread.participantCount, old?.participantCount ?? 0),
+            latestActivity: max(thread.latestActivityAt, old?.latestActivity ?? .distantPast)
+        )
+        guard old != read else { return }
+        activityReads[selectedUserID, default: [:]][thread.id] = read
+        persistJournalActivityReads()
+    }
+
+    private func rememberInitialCloudActivity(in threads: [CurioThread]) {
+        guard !selectedUserID.isEmpty else { return }
+        var reads = activityReads[selectedUserID] ?? [:]
+        let count = reads.count
+        for thread in threads where reads[thread.id] == nil && isMember(of: thread) {
+            // For a cover-only member feed, use the first available count until we know their join position.
+            guard !thread.photos.contains(where: { $0.userID == selectedUserID }) else { continue }
+            reads[thread.id] = JournalActivityRead(participantCount: thread.participantCount,
+                                                  latestActivity: thread.latestActivityAt)
+        }
+        guard reads.count != count else { return }
+        activityReads[selectedUserID] = reads
+        persistJournalActivityReads()
+    }
+
+    private func persistJournalActivityReads() {
+        if let data = try? JSONEncoder().encode(activityReads) {
+            UserDefaults.standard.set(data, forKey: Self.activityReadsKey)
+        }
+    }
+
+    func mineThreads(saved: Bool, at now: Date = .now) -> [CurioThread] {
         threads.filter { thread in
-            guard isMember(of: thread), thread.isExpired == saved else { return false }
+            guard isMember(of: thread), (thread.expiresAt <= now) == saved else { return false }
             switch mineFilter {
             case .all: return true
             case .created: return thread.creatorID == selectedUserID
@@ -693,21 +715,10 @@ final class CurioStore {
         usesCloud ? cloudMembership.contains(thread.id) : thread.photos.contains { $0.userID == selectedUserID }
     }
 
-    func timeline(for thread: CurioThread) -> [CurioTimelineEntry] {
-        (thread.photos.map(CurioTimelineEntry.photo) + thread.messages.map(CurioTimelineEntry.message))
-            .sorted { $0.date < $1.date }
-    }
-
-    func latestActivityText(for thread: CurioThread) -> String {
-        guard let latest = timeline(for: thread).last else { return "Invitation created" }
-        switch latest {
-        case .photo(let photo): return "\(name(for: photo.userID)) joined with a photo"
-        case .message(let message): return "\(name(for: message.userID)): \(message.body)"
-        }
-    }
-
     func switchAccount(to userID: String) {
         selectedUserID = userID
+        discoverFilter = .random
+        mineFilter = .all
         path.removeAll()
         notice = "Signed in locally as \(selectedUser.name)."
     }
@@ -797,8 +808,7 @@ final class CurioStore {
             notice = "Could not save the demo clock change."
             return
         }
-        path.removeAll()
-        selectedSection = .mine
+        path = [.mine]
         notice = "Demo clock advanced. Active threads are now saved journals."
     }
 
@@ -812,13 +822,12 @@ final class CurioStore {
             return
         }
         threads = Self.fixtures()
+        for user in Self.users { activityReads.removeValue(forKey: user.id) }
+        persistJournalActivityReads()
         path.removeAll()
-        selectedSection = .discover
+        discoverFilter = .random
+        mineFilter = .all
         notice = "Round-one sample data restored."
-    }
-
-    private func contributionDate(in thread: CurioThread) -> Date {
-        thread.photos.first { $0.userID == selectedUserID }?.acceptedAt ?? .distantFuture
     }
 
     private static func fixtures() -> [CurioThread] {

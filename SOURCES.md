@@ -307,7 +307,7 @@ Used `git ls-files`, the existing repository inventory, the Xcode `project.pbxpr
 
 ### 2026-12-09 — Ship the Ongoing home and preserve the Inbox version
 
-Used the approved [in-chat navigation study](#2026-12-09--explore-an-ongoing-home-without-an-inbox-tab), the [native views](<prototype/round1/cuiro round1/cuiro round1/ContentView.swift>), [store](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>), and existing [pencil icons](docs/design/Curio_Ochre_Pencil_Icons.md). No new external materials were used. [Version](VERSION_HISTORY.md#2026-12-09--ship-the-ongoing-home-and-preserve-the-inbox-version) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-09--ship-the-ongoing-home-and-preserve-the-inbox-version).
+Used the approved [in-chat navigation study](#2026-12-09--explore-an-ongoing-home-without-an-inbox-tab), the [native views](<prototype/round1/cuiro round1/cuiro round1/ContentView.swift>), [store](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>), [journal surface](<prototype/round1/cuiro round1/cuiro round1/JournalArt.swift>) for marking observed activity, and existing [pencil icons](docs/design/Curio_Ochre_Pencil_Icons.md). Verified the branch snapshot with Git and the install and launch with Xcode CoreDevice. No new external materials were used. [Version](VERSION_HISTORY.md#2026-12-09--ship-the-ongoing-home-and-preserve-the-inbox-version) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-09--ship-the-ongoing-home-and-preserve-the-inbox-version).
 
 ### 2026-12-09 — Research a repository layout by purpose
 

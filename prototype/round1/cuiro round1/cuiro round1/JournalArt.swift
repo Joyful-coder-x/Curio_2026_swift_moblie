@@ -353,6 +353,8 @@ struct JournalArtView: View {
                 if mode == .note && !["paper", "tape", "label"].contains(noteStyle) { noteStyle = "paper" }
                 resetTransientState()
             }
+            .onChange(of: thread.participantCount, initial: true) { store.markJournalActivitySeen(thread) }
+            .onChange(of: thread.latestActivityAt) { store.markJournalActivitySeen(thread) }
             .onAppear {
                 if selectedPhotoOwner.isEmpty {
                     selectedPhotoOwner = thread.photos.first?.userID ?? ""

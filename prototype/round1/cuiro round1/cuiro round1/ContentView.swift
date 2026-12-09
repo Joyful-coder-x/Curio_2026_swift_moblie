@@ -32,6 +32,7 @@ struct ContentView: View {
                 .navigationDestination(for: CurioRoute.self) { route in
                     Group {
                         switch route {
+                        case .mine: MineView(store: store)
                         case .create: PhotoFormView(store: store, mode: .create)
                         case .join(let threadID): PhotoFormView(store: store, mode: .join(threadID))
                         case .thread(let threadID): ThreadView(store: store, threadID: threadID)
@@ -47,80 +48,39 @@ struct ContentView: View {
 
 struct HomeView: View {
     let store: CurioStore
+    @Environment(\.dynamicTypeSize) private var dynamicType
+    @State private var screenWidth: CGFloat = 390
 
     var body: some View {
         VStack(spacing: 8) {
-            HStack(alignment: .top, spacing: 8) {
-                CurioPageHeading(page: pageHeading)
+            HStack {
+                CurioPageHeading(page: .discover)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                SettingsAccountMenu(store: store)
+                Button { store.path.append(.mine) } label: {
+                    CurioPencilIcon.mine.image(size: 32)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Mine")
             }
             .padding(.horizontal, 22)
             .padding(.top, 8)
 
-            Group {
-                switch store.selectedSection {
-                case .discover: DiscoverView(store: store)
-                case .inbox: InboxView(store: store)
-                case .mine: MineView(store: store)
-                }
-            }
-            .frame(maxHeight: .infinity, alignment: .top)
-        }
-        .background(Color.curioCanvas.ignoresSafeArea())
-        .toolbar(.hidden, for: .navigationBar)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            CurioBottomNavigation(store: store)
-        }
-    }
-
-    private var pageHeading: CurioPageHeading.Page {
-        switch store.selectedSection {
-        case .discover: store.discoverFilter == .following ? .home : .discover
-        case .inbox: .inbox
-        case .mine: .mine
-        }
-    }
-}
-
-struct DiscoverView: View {
-    let store: CurioStore
-    private let columns = [
-        GridItem(.flexible(), spacing: 14, alignment: .top),
-        GridItem(.flexible(), spacing: 14, alignment: .top)
-    ]
-
-    var body: some View {
-        ScrollView {
-            VStack(spacing: 18) {
-                CurioSegments(choices: DiscoverFilter.allCases, selection: Bindable(store).discoverFilter,
-                              label: "Discover source", title: \.localizedTitle)
-
-                let threads = store.discoverThreads()
-                LazyVGrid(columns: columns, alignment: .leading, spacing: 18) {
-                    ForEach(threads) { thread in
-                        Button { store.open(thread) } label: {
-                            ThreadPolaroid(store: store, thread: thread)
-                        }
-                        .buttonStyle(.plain)
+            TimelineView(.explicit(store.journalDeadlineUpdates)) { clock in
+                ScrollView {
+                    VStack(spacing: 18) {
+                        OngoingJournals(store: store, now: clock.date)
+                        CurioSegments(choices: DiscoverFilter.allCases, selection: Bindable(store).discoverFilter,
+                                      label: "Discover source", title: \.localizedTitle)
+                        invitations(at: clock.date)
                     }
+                    .padding(.vertical, 8)
                 }
-
-                if threads.isEmpty {
-                    ContentUnavailableView {
-                        Label("No open invitations", systemImage: "person.2.slash")
-                            .font(.curio(.title2))
-                    } description: {
-                        Text("People you follow have no open threads right now.")
-                            .font(.curio(.body))
-                    }
-                    .padding(.vertical, 50)
-                }
+                .safeAreaPadding(.bottom, 72)
             }
-            .padding(.horizontal, 22)
-            .padding(.top, 8)
-            .padding(.bottom, 24)
         }
+        .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { screenWidth = $0 }
         .overlay(alignment: .bottomTrailing) {
             Button { store.path.append(.create) } label: {
                 CurioPencilIcon.createNew.image(size: 34)
@@ -130,73 +90,114 @@ struct DiscoverView: View {
                     .shadow(color: .black.opacity(0.13), radius: 4, y: 2)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("New invitation")
+            .accessibilityLabel("New journal")
             .padding(.trailing, 22)
             .padding(.bottom, 18)
         }
+        .background(Color.curioCanvas.ignoresSafeArea())
+        .toolbar(.hidden, for: .navigationBar)
     }
-}
 
-struct InboxView: View {
-    let store: CurioStore
-
-    var body: some View {
-        ScrollView {
-            LazyVStack(spacing: 0) {
-                let threads = store.inboxThreads()
-                ForEach(threads) { thread in
-                    InboxThreadRow(store: store, thread: thread)
-                }
-                if threads.isEmpty {
-                    ContentUnavailableView {
-                        Label("No activity yet", systemImage: "tray")
-                            .font(.curio(.title2))
-                    } description: {
-                        Text("Threads appear here after you contribute and someone adds a photo or message.")
+    private func invitations(at now: Date) -> some View {
+        let threads = store.discoverThreads(at: now)
+        let columnCount = dynamicType.isAccessibilitySize ? 1 : 2
+        let width = max(1, min(224, (screenWidth - 44 - CGFloat(columnCount - 1) * 14) / CGFloat(columnCount)))
+        return Group {
+            if threads.isEmpty {
+                ContentUnavailableView {
+                    Label("No open invitations", systemImage: "photo")
+                        .font(.curio(.title2))
+                } description: {
+                    if store.discoverFilter == .following {
+                        Text("People you follow have no open invitations right now.")
                             .font(.curio(.body))
                     }
-                    .padding(.top, 80)
+                }
+                .padding(.vertical, 24)
+            } else {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top),
+                                         count: columnCount), spacing: 18) {
+                    ForEach(threads) { thread in
+                        Button { store.open(thread) } label: {
+                            ThreadPolaroid(store: store, thread: thread, width: width)
+                        }
+                        .buttonStyle(.plain)
+                    }
                 }
             }
-            .padding(.horizontal, 22)
         }
+        .padding(.horizontal, 22)
     }
 }
 
-struct InboxThreadRow: View {
+private struct OngoingJournals: View {
     let store: CurioStore
-    let thread: CurioThread
-    @Environment(\.dynamicTypeSize) private var dynamicType
+    let now: Date
+    @ScaledMetric(relativeTo: .subheadline) private var cardWidth = 110.0
 
     var body: some View {
-        Button { store.open(thread) } label: {
-            let metadataLayout = dynamicType.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 5))
-                : AnyLayout(HStackLayout(spacing: 12))
-            HStack(alignment: dynamicType.isAccessibilitySize ? .top : .center, spacing: 12) {
-                CompactThreadThumbnail(thread: thread)
-                metadataLayout {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(thread.prompt)
-                            .font(.curio(.subheadline).weight(.semibold))
-                            .foregroundStyle(Color.curioInk)
-                            .lineLimit(dynamicType.isAccessibilitySize ? nil : 1)
-                        Text(store.latestActivityText(for: thread))
-                            .font(.curio(.caption))
-                            .foregroundStyle(Color.curioSecondary)
-                            .lineLimit(dynamicType.isAccessibilitySize ? nil : 2)
+        let threads = store.ongoingThreads(at: now)
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Ongoing")
+                .font(.curio(.title2))
+                .accessibilityAddTraits(.isHeader)
+                .padding(.horizontal, 22)
+            if threads.isEmpty {
+                Text("Journals you create or join appear here while they’re open.")
+                    .font(.curio(.subheadline))
+                    .foregroundStyle(Color.curioSecondary)
+                    .padding(.horizontal, 22)
+            } else {
+                ScrollView(.horizontal) {
+                    LazyHStack(alignment: .top, spacing: 10) {
+                        ForEach(threads) { thread in
+                            let hasActivity = store.hasNewJournalActivity(thread)
+                            Button { store.open(thread) } label: {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    if let cover = thread.photos.first(where: { $0.userID == thread.creatorID }) {
+                                        PhotoTile(photo: cover, name: "")
+                                            .frame(height: 60)
+                                            .clipShape(.rect(cornerRadius: 5))
+                                            .accessibilityHidden(true)
+                                    }
+                                    Text(thread.prompt)
+                                        .font(.curio(.subheadline))
+                                        .lineLimit(2)
+                                    Text(timerInterval: now...thread.expiresAt, countsDown: true)
+                                        .font(.curio(.caption))
+                                        .monospacedDigit()
+                                        .foregroundStyle(Color.curioSecondary)
+                                }
+                                .padding(6)
+                                .frame(width: min(190, cardWidth), alignment: .leading)
+                                .background(Color.curioPaper, in: .rect(cornerRadius: 8))
+                                .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(Color.curioEdge) }
+                                .overlay(alignment: .topTrailing) {
+                                    if hasActivity { JournalActivityDot().padding(9) }
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityElement(children: .combine)
+                            .accessibilityHint(hasActivity ? Text("New activity") : Text(""))
+                        }
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    Text(thread.latestActivityAt, style: .relative)
-                        .font(.curio(.caption2))
-                        .foregroundStyle(Color.curioSecondary)
-                        .fixedSize(horizontal: !dynamicType.isAccessibilitySize, vertical: true)
+                    .padding(.horizontal, 22)
                 }
             }
-            .padding(.vertical, 14)
-            .overlay(alignment: .bottom) { Divider().foregroundStyle(Color.curioEdge) }
         }
-        .buttonStyle(.plain)
+        .foregroundStyle(Color.curioInk)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+private struct JournalActivityDot: View {
+    var body: some View {
+        Circle()
+            .fill(Color(hex: 0xDFB150))
+            .overlay { Circle().strokeBorder(Color.curioInk, lineWidth: 1) }
+            .frame(width: 10, height: 10)
+            .accessibilityHidden(true)
+            .allowsHitTesting(false)
     }
 }
 
@@ -206,32 +207,38 @@ struct MineView: View {
     private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                MineProfileHeader(store: store)
-                Button {
-                    showsFollowing = true
-                } label: {
-                    HStack {
-                        Label("Following", systemImage: "person.2")
-                        Spacer()
-                        Text("\(store.followingUserIDs.count)")
-                        Image(systemName: "chevron.right")
+        TimelineView(.explicit(store.journalDeadlineUpdates)) { clock in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    MineProfileHeader(store: store)
+                    Button {
+                        showsFollowing = true
+                    } label: {
+                        HStack {
+                            Label("Following", systemImage: "person.2")
+                            Spacer()
+                            Text("\(store.followingUserIDs.count)")
+                            Image(systemName: "chevron.right")
+                        }
+                        .font(.curio(.subheadline).weight(.semibold))
+                        .foregroundStyle(Color.curioInk)
+                        .padding(14)
+                        .background(Color.curioPaper, in: RoundedRectangle(cornerRadius: 14))
                     }
-                    .font(.curio(.subheadline).weight(.semibold))
-                    .foregroundStyle(Color.curioInk)
-                    .padding(14)
-                    .background(Color.curioPaper, in: RoundedRectangle(cornerRadius: 14))
+                    .buttonStyle(.plain)
+                    CurioSegments(choices: MineFilter.allCases, selection: Bindable(store).mineFilter,
+                                  label: "Thread role", title: { LocalizedStringKey($0.rawValue) })
+                    MineSection(title: "Active", threads: store.mineThreads(saved: false, at: clock.date), store: store, archived: false, columns: columns)
+                    MineSection(title: "Saved journals", threads: store.mineThreads(saved: true, at: clock.date), store: store, archived: true, columns: columns)
+                    if !store.usesCloud { DemoControls(store: store) }
                 }
-                .buttonStyle(.plain)
-                CurioSegments(choices: MineFilter.allCases, selection: Bindable(store).mineFilter,
-                              label: "Thread role", title: { LocalizedStringKey($0.rawValue) })
-                MineSection(title: "Active", threads: store.mineThreads(saved: false), store: store, archived: false, columns: columns)
-                MineSection(title: "Saved journals", threads: store.mineThreads(saved: true), store: store, archived: true, columns: columns)
-                if !store.usesCloud { DemoControls(store: store) }
+                .padding(.horizontal, 22)
+                .padding(.bottom, 24)
             }
-            .padding(.horizontal, 22)
-            .padding(.bottom, 24)
+        }
+        .curioNavigationTitle("Mine")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) { SettingsAccountMenu(store: store) }
         }
         .sheet(isPresented: $showsFollowing) {
             FollowingListView(store: store)
@@ -364,10 +371,15 @@ struct MineSection: View {
             } else {
                 LazyVGrid(columns: columns, spacing: 18) {
                     ForEach(threads) { thread in
+                        let hasActivity = store.hasNewJournalActivity(thread)
                         Button { store.open(thread) } label: {
                             ThreadPolaroid(store: store, thread: thread, archived: archived)
+                                .overlay(alignment: .topTrailing) {
+                                    if hasActivity { JournalActivityDot().padding(9) }
+                                }
                         }
                         .buttonStyle(.plain)
+                        .accessibilityHint(hasActivity ? Text("New activity") : Text(""))
                     }
                 }
             }
@@ -406,36 +418,6 @@ struct SettingsAccountMenu: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Settings and account")
-    }
-}
-
-struct CurioBottomNavigation: View {
-    let store: CurioStore
-
-    var body: some View {
-        HStack {
-            ForEach(HomeSection.allCases) { section in
-                let active = store.selectedSection == section
-                Button {
-                    store.selectedSection = section
-                    store.path.removeAll()
-                } label: {
-                    VStack(spacing: 3) {
-                        section.pencilIcon.image(size: 32)
-                        Text(section.rawValue).font(.curio(.footnote).weight(active ? .semibold : .medium))
-                        CurioPencilUnderline(active: active)
-                    }
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .foregroundStyle(active ? Color.curioInk : Color.curioSecondary)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(active ? .isSelected : [])
-            }
-        }
-        .padding(.horizontal, 8)
-        .padding(.top, 6)
-        .background(Color.curioPaper.shadow(.drop(color: .black.opacity(0.08), radius: 2, y: -1)))
     }
 }
 

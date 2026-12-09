@@ -4,7 +4,7 @@
 
 [Approved typography and Xcode instructions](docs/design/Curio_Typography.md)
 
-## Current checkpoint · December 6, 2026 · Round 2.13
+## Current native app · December 9, 2026
 
 For this round of interaction testing, a journal stays open for one hour from publication. Participants can join and decorate during that same window. The longer session gives testers time to respond to one another and revisit the page. The earlier 12-hour concept, 10-minute demo override and proposed split windows remain part of the design history. Supabase is the selected backend for this stage, replacing the earlier Firebase plan. The hosted test database enforces one hour. The connected iPhone build uses Supabase email and password sign-in for public invitations, photo joins and shared canvas edits. Hosted profile saves were verified on December 6 with a test display name and JPEG avatar. The local demo also gives new journals one hour. See the [backend setup and test scope](supabase/README.md). Physical two-phone acceptance remains outstanding.
 
@@ -12,11 +12,13 @@ The native invitation uses the photo-first layout and [three-layer UI hierarchy]
 
 The journal editor locks each photo at its original center and supports resizing from all four corners. Creation shows a three-step progress bar for Photo, Question, and Style. [Interaction checkpoint](VERSION_HISTORY.md#2026-12-06--lock-photo-centers-and-show-creation-progress)
 
+The default Discover home includes a swipable Ongoing strip, a Following filter, and Mine in the top-right corner. New Journal is at bottom right. [Current navigation](VERSION_HISTORY.md#2026-12-09--ship-the-ongoing-home-and-preserve-the-inbox-version) · [Previous Inbox version](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/tree/legacy-inbox-round-2.13)
+
 [Version checkpoints](VERSION_HISTORY.md#documented-project-checkpoints) · [Project lesson](docs/progress/Things_I_Learned_for_Next_Time.md)
 
 ## Native app snapshot before the December 4 decision
 
-CURIO is a photo-led collaborative journal. The SwiftUI target under the Round One project directory now runs the Round Two journal. Members see a growing paper canvas; visitors see an invitation cover. Three native themes and local on-device saves are implemented. A fourth theme was explored in a browser prototype. Firebase cross-device sync and server-enforced expiry still require end-to-end verification. The final join/edit timing split and Inbox direction remain open.
+CURIO is a photo-led collaborative journal. The SwiftUI target under the Round One project directory now runs the Round Two journal. Members see a growing paper canvas; visitors see an invitation cover. Three native themes and local on-device saves are implemented. A fourth theme was explored in a browser prototype. Firebase cross-device sync and server-enforced expiry still require end-to-end verification. At this historical checkpoint, the final join/edit timing split and Inbox direction were still open.
 
 [AI rules](AGENTS.md) · [Version history](VERSION_HISTORY.md) · [Reference register](SOURCES.md) · [Project dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md) · [Current implementation](docs/progress/Curio_Round_2_Implementation_2026-12-03.md) · [Product decisions](docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md)
 
