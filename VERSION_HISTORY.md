@@ -259,6 +259,10 @@ Round 2.13 gesture fix in `JournalArt.swift`. Rotation previously applied to the
 
 Round 2.13 client fix. The editor immediately displays a moved sticker while saving. A delayed acknowledgement for an earlier move preserves the latest drop. A rejected final move restores the last confirmed position and sets the existing error notice. A controlled Swift regression check passed for immediate display, two rapid moves, rollback and success. Signed iOS and Simulator builds passed. Physical installation was blocked by CoreDevice error 4016. On-device visual verification remains open. The dialogue also backfills the earlier timer report. [References](SOURCES.md#2026-12-06--keep-dropped-stickers-in-place) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--keep-dropped-stickers-in-place).
 
+### 2026-12-09 — Curio repository inventory
+
+Round 2.13 documentation-only. Added the [Chinese repository inventory](docs/progress/Curio_Repository_Inventory_2026-12-09.md) for the 495-file baseline at `0ec0c46`, covering the active app, Week 12 branch, historical prototypes, assets and backend. Verified the GitHub branches, tags and fork list and checked the inventory targets against the tracked tree. Historical app test gaps remain open. [References](SOURCES.md#2026-12-09--curio-repository-inventory) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-09--curio-repository-inventory).
+
 ### 2026-12-09 — Inspect saved covers and refresh timing
 
 Round 2.13 documentation-only diagnosis. Checked the three archived cards against hosted database and Storage metadata. Each photo contribution had a matching object, while each list entry supplied one invitation photo. Confirmed shared polling, sequential image loads and on-open member detail lookup from source. No device timing trace or image decoding test. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-09--inspect-saved-covers-and-refresh-timing) · [References](SOURCES.md#2026-12-09--inspect-saved-covers-and-refresh-timing).

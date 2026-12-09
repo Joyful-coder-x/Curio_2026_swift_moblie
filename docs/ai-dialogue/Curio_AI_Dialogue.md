@@ -1756,6 +1756,15 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 
 **Assistant response summary (English):** Implemented the client-side sticker update and tested delayed saves, successive drops and rejection rollback. The signed iOS build passed. Physical installation was attempted and blocked by CoreDevice error 4016.
 
+### 2026-12-09 — Curio repository inventory
+
+**User instruction (verbatim)**
+> 对于现在Qura的状态做一个整理，它现在有哪些 folder，有哪些 fork，有哪些版本，分别都是干什么用的，有哪些 file，每个 file 是干什么用的。
+
+**User request summary (English):** Inventory the current Curio repository and explain its folders, forks, versions, and the purpose of every file.
+
+**Assistant response summary (English):** Added a Chinese repository inventory anchored to main at `0ec0c46`, checked live GitHub branches, tags and forks, and indexed all 495 files at that baseline without rebuilding the app.
+
 ### 2026-12-09 — Inspect saved covers and refresh timing
 
 **User instruction (verbatim)**
