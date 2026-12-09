@@ -1755,3 +1755,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Implement and deploy the proposed change and record the preceding conversation, issues and version history.
 
 **Assistant response summary (English):** Implemented the client-side sticker update and tested delayed saves, successive drops and rejection rollback. The signed iOS build passed. Physical installation was attempted and blocked by CoreDevice error 4016.
+
+### 2026-12-09 — Inspect saved covers and refresh timing
+
+**User instruction (verbatim)**
+> 查一下现在这个数据是怎么存的，为什么这几个好像只存储了一张图。就是我一个东西，它封存了以后是怎么存储的。因为它现在更新很慢，我现在整个APP的更新都有很慢的这个问题。你告诉我它不同部分是怎么更新的，就是我在打开的时候它怎么刷新，不是更新，就是怎么刷新。
+
+**User request summary (English):** Check the pictured archived journals and explain how storage and refresh work across the app.
+
+**Assistant response summary (English):** A hosted read-only count confirmed 3, 1 and 2 photo objects for the three cards, with no collage or export paths. Traced the cover-only feed, member detail load, image cache and serial polling. Device latency was not measured.

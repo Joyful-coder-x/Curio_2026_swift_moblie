@@ -288,3 +288,7 @@ Used the owner’s clarification, the existing [journal decision log](docs/desig
 ### 2026-12-06 — Keep dropped stickers in place
 
 The owner's drag report and the Mine/Inbox screenshots informed the issue records. The [gesture renderer](<prototype/round1/cuiro round1/cuiro round1/JournalArt.swift>) and [store](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>) established how the gesture hands off to cloud persistence. A temporary Swift harness used the store’s edit and display code with controlled acknowledgements. No external material was used. [Version](VERSION_HISTORY.md#2026-12-06--keep-dropped-stickers-in-place) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-06--keep-dropped-stickers-in-place).
+
+### 2026-12-09 — Inspect saved covers and refresh timing
+
+Used the owner's screenshot, the installed Supabase skill, the hosted read-only contribution and Storage object counts, the initial and phone-sync SQL in [migrations](supabase/migrations), and CurioStore.swift, CurioCloud.swift, ContentView.swift and PolaroidComponents.swift in the [iOS target](<prototype/round1/cuiro round1/cuiro round1>). [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-09--inspect-saved-covers-and-refresh-timing).
