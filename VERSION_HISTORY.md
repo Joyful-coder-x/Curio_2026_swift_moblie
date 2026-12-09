@@ -286,3 +286,7 @@ Documentation-only external study and owner decision record. Round labels remain
 ### 2026-12-09 — Wait for complete cloud journals on opening
 
 Round 2.15. Signed-in startup and foreground return wait for the profile, visible feed, member interiors and readable images. An interrupted image fetch or membership-count mismatch keeps the loading screen up for retry. Visitors receive the invitation photo. Archived grid placement now uses the creator as the common center, superseding viewer-specific placement. An isolated Swift check exercised failed image, retry, count mismatch, complete three-photo layout, visitor data and foreground revalidation. Signed device build, install and launch succeeded. Real-account visual acceptance and pre-rendered Storage files remain open. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-09--wait-for-complete-cloud-journals-on-opening) · [Sources](SOURCES.md#2026-12-09--wait-for-complete-cloud-journals-on-opening).
+
+### 2026-12-09 — Explain small-feed startup latency
+
+Round 2.15 documentation only. Clarified why a small feed can wait on sequential network requests and that the three-second poll interval follows the first fetch. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-09--explain-small-feed-startup-latency) · [Sources](SOURCES.md#2026-12-09--explain-small-feed-startup-latency).

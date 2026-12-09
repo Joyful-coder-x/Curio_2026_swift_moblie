@@ -1825,3 +1825,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Fix partial startup content and wait on a loading screen for a successful current refresh.
 
 **Assistant response summary (English):** Implemented a foreground and launch gate, complete member-interior loading and a common creator-centered archived grid. Tested failure and recovery, built, installed and launched on the paired iPhone. The owner's screen and network latency were not measured. Server-rendered archive files remain pending.
+
+### 2026-12-09 — Explain small-feed startup latency
+
+**User instruction (verbatim)**
+> 我能问个问题吗？理论上来说我现在APP测试阶段没有很多数据，应该没有卡到需要loading吧。
+
+**User request summary (English):** Should a small test dataset need a noticeable loading wait?
+
+**Assistant response summary (English):** Distinguished the original cover-only query from cold-launch latency. The completion gate introduces no fixed delay, but sequential profile, feed, interior and image requests can accumulate network waits. No device latency measurement was taken.

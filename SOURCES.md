@@ -316,3 +316,7 @@ Used the approved [in-chat navigation study](#2026-12-09--explore-an-ongoing-hom
 ### 2026-12-09 — Wait for complete cloud journals on opening
 
 Reviewed the Supabase and Supabase Postgres best-practices skills and existing [backend migrations](supabase/migrations) for member-only interior access, contribution order and Storage permissions. Used the [native app sources](<prototype/round1/cuiro round1/cuiro round1>) for startup, polling and cover layout. A temporary Swift harness exercised the production refresh and grid code using controlled responses. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-09--wait-for-complete-cloud-journals-on-opening) · [Version](VERSION_HISTORY.md#2026-12-09--wait-for-complete-cloud-journals-on-opening).
+
+### 2026-12-09 — Explain small-feed startup latency
+
+Internal evidence from CurioStore.pollCloud, refreshCloud and CurioCloud.image. No external material used. [Version](VERSION_HISTORY.md#2026-12-09--explain-small-feed-startup-latency).
