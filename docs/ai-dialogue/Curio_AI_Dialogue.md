@@ -1782,3 +1782,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Evaluate whether CURIO needs the Inbox and prototype a single home with a Stories-style horizontal strip for joined journals, a Discover and Following feed, and Mine in the top-right profile position, without changing the app.
 
 **Assistant response summary (English):** Built and tested an in-chat prototype that replaces the Inbox tab with Ongoing shortcuts, per-journal activity, and Mine archives, while preserving the native app.
+
+### 2026-12-09 — Classify active and historical files on main
+
+**User instruction (verbatim)**
+> 当前ming的这个版本里面的所有 file 和所有 project 分别干什么？有哪些是现在就是还在用的，有哪些是已经就是是属于过去的记录，不再，不再，它就是 outdated，有哪些。
+
+**User request summary (English):** Explain each project and file on the current main branch and identify which remain in use and which are historical or outdated.
+
+**Assistant response summary (English):** Classified all 496 tracked files and the projects on main, checked Xcode and source references for active and legacy dependencies, and marked the documents with superseded guidance.
