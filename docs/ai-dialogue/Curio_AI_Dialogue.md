@@ -1773,3 +1773,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Check the pictured archived journals and explain how storage and refresh work across the app.
 
 **Assistant response summary (English):** A hosted read-only count confirmed 3, 1 and 2 photo objects for the three cards, with no collage or export paths. Traced the cover-only feed, member detail load, image cache and serial polling. Device latency was not measured.
+
+### 2026-12-09 — Explore an Ongoing home without an Inbox tab
+
+**User instruction (verbatim)**
+> 根据现在 Quora 的逻辑，你帮我看一下，我还有必要留存这个 inbox 吗？或者我是不是可以直接把 inbox 改成 activated？你能帮我做一个测试吗？就是做一个在不改动我现在这个我的 App 的情况下，你帮我在 Chat 里做一个样例。就是如果我只有一个主界面，就是 Discover，Home 这个界面。然后我把它分成 Discover、Following 和 Activate，就是 activated。然后默认是点开。 呃，不是这样，有点像，那叫什么，Instagram的那个逻辑。就是你的 homepage 可以往下，可以向，就是 discover，现在咱们 APP 的 discover 的逻辑。但是上面加一排，就是类似 ongoing 的那一排。然后就是我已经加入的。如果我已经加入了一个日记，它就要 show up on the top。然后可以左右滑动来看更多。 然后 My 那个 page 在右上角，把代替齿轮的位置，就是齿轮点开会回到 My 里头，My 那个 page。然后把它，就把齿轮的那个图案也改成 My 的那个图案。然后 Inbox 就直接删掉。你帮我按照这个逻辑推一下，具体哪些功能应该放在哪里合适，以 Instagram 为案例。然后给我一个就是 prototype，我可以测试的。
+
+**User request summary (English):** Evaluate whether CURIO needs the Inbox and prototype a single home with a Stories-style horizontal strip for joined journals, a Discover and Following feed, and Mine in the top-right profile position, without changing the app.
+
+**Assistant response summary (English):** Built and tested an in-chat prototype that replaces the Inbox tab with Ongoing shortcuts, per-journal activity, and Mine archives, while preserving the native app.
