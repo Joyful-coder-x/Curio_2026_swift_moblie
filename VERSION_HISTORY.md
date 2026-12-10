@@ -294,3 +294,7 @@ Round 2.15 documentation only. Clarified why a small feed can wait on sequential
 ### 2026-12-09 — Assess a bounded startup feed
 
 Round 2.15 documentation-only external study. Proposed one startup summary response with independent Discovery and Archive cursors. No app changes or timing measurements. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-09--assess-a-bounded-startup-feed) · [Sources](SOURCES.md#2026-12-09--assess-a-bounded-startup-feed).
+
+### 2026-12-10 — Trial a bounded startup feed
+
+Experimental Round 2.16, isolated from main at 2286a28. Implemented an authenticated summary RPC, session-seeded Discovery and independent archive cursors, concurrent cover retrieval, delayed loading indicator, member-only details on demand and optional 320 px upload thumbnails. The first request returned 3 ongoing, 10 of 23 eligible discovery and 10 of 14 saved summaries. The Swift harness loaded 9 complete priority covers and no interiors in one 48 ms local run, paged to 40 unique cards, retained them across refresh, then opened one archived detail. HTTP checks validated eligibility, member thumbnail reads and stranger denial after correcting the Storage prefix. Simulator build passed. Install and device creation timed out, so visual behavior, scrolling and real network launch latency remain unverified. This trial uses per-photo thumbnails and keeps existing originals. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-10--trial-a-bounded-startup-feed) · [References](SOURCES.md#2026-12-10--trial-a-bounded-startup-feed).

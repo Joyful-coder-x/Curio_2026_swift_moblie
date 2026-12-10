@@ -1843,3 +1843,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Evaluate an account-scoped startup fetch for all ongoing cards, ten discovery cards and ten archives, followed by scroll-based loading.
 
 **Assistant response summary (English):** Compared public app designs and proposed prioritizing complete visible covers, stable discovery pagination and on-demand interiors.
+
+### 2026-12-10 — Trial a bounded startup feed
+
+**User instruction (verbatim)**
+> 你帮我在不影响命的情况下，你开一个分支，然后把这个就是方案落实试一下。
+
+**User request summary (English):** Implement and trial the proposed startup flow on an isolated branch while preserving main.
+
+**Assistant response summary (English):** Created experiment/bounded-startup-feed from 2286a28 in its own worktree, with a separate Simulator bundle and local Supabase stack. Exercised bounded summaries, thumbnail access, pagination and on-demand interiors. One local Swift run prepared nine cards in 48 ms. Xcode built the Simulator target, but CoreSimulator timed out before interactive verification.

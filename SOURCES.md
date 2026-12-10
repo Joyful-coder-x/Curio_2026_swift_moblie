@@ -324,3 +324,7 @@ Internal evidence from CurioStore.pollCloud, refreshCloud and CurioCloud.image. 
 ### 2026-12-09 — Assess a bounded startup feed
 
 Reviewed [Matrix sync](https://matrix.org/blog/2024/10/29/matrix-2.0-is-here/) and [Mastodon timelines](https://docs.joinmastodon.org/methods/timelines/) for incremental loading. [Version](VERSION_HISTORY.md#2026-12-09--assess-a-bounded-startup-feed).
+
+### 2026-12-10 — Trial a bounded startup feed
+
+Used the installed Supabase and Supabase Postgres best-practices skills, including the RLS guidance, the [prior feed proposal](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-09--assess-a-bounded-startup-feed), [existing migrations](supabase/migrations), [phone HTTP tests](supabase/tests/phone_sync.py) and the [iOS source](<prototype/round1/cuiro round1/cuiro round1>). Synthetic local test accounts, trial images from the earlier Curio prototype study and temporary HTTP and Swift harnesses informed the checks. No external assets were added to the branch. [Version](VERSION_HISTORY.md#2026-12-10--trial-a-bounded-startup-feed).

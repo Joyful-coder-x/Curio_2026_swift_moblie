@@ -9,10 +9,11 @@ final class CurioCloud {
         let authorID: String
         let authorLabel: String
         let acceptedAt: Date
+        let thumbnailPath: String?
         let imagePath: String
         enum CodingKeys: String, CodingKey {
             case id, authorID = "author_id", authorLabel = "author_label"
-            case acceptedAt = "accepted_at", imagePath = "image_path"
+            case acceptedAt = "accepted_at", imagePath = "image_path", thumbnailPath = "thumbnail_path"
         }
     }
 
@@ -25,8 +26,12 @@ final class CurioCloud {
         let count: Int
         let member: Bool
         let following: Bool
+        let key: String
+        let shelf: String
+        let photos: [Photo]
         let cover: Photo
         enum CodingKeys: String, CodingKey {
+            case key, shelf, photos
             case id, creator, prompt, appearance, closesAt = "closes_at", count, member, following, cover
         }
 
@@ -41,6 +46,9 @@ final class CurioCloud {
             count = try fields.decode(Int.self, forKey: .count)
             member = try fields.decode(Bool.self, forKey: .member)
             following = try fields.decode(Bool.self, forKey: .following)
+            key = try fields.decode(String.self, forKey: .key)
+            shelf = try fields.decode(String.self, forKey: .shelf)
+            photos = try fields.decode([Photo].self, forKey: .photos)
             cover = try fields.decode(Photo.self, forKey: .cover)
         }
     }
@@ -48,6 +56,8 @@ final class CurioCloud {
     struct Feed: Decodable {
         let viewer: String
         let entries: [Entry]
+        let moreDiscovery: Bool
+        let moreArchive: Bool
     }
 
     struct Element: Decodable {
@@ -93,11 +103,11 @@ final class CurioCloud {
         }
     }
 
-    private let baseURL = URL(string: "https://tblnqmeofofpuargdjmh.supabase.co")!
-    private let publishableKey = "sb_publishable_zDQ0JpPPygrupn3ONI7rcA_b80cuMrP"
+    private let baseURL = URL(string: "http://127.0.0.1:56321")!
+    private let publishableKey = ProcessInfo.processInfo.environment["CURIO_LOCAL_PUBLISHABLE_KEY"] ?? "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH"
     private let credential: [String: Any] = [
         kSecClass as String: kSecClassGenericPassword,
-        kSecAttrService as String: "CurioSupabaseTest",
+        kSecAttrService as String: "CurioBoundedFeedTest",
         kSecAttrAccount as String: "email-session"
     ]
     private var session: Session?
@@ -121,8 +131,9 @@ final class CurioCloud {
         let _: Bool = try await rpc("curio_set_following", ["target": id, "enabled": enabled])
     }
 
-    func feed() async throws -> Feed {
-        try await rpc("curio_phone_feed", [:])
+    func feed(seed: UUID, section: String, cursor: String?, retained: [String]) async throws -> Feed {
+        try await rpc("curio_bounded_feed", ["seed": seed.uuidString, "section": section,
+                      "after_key": cursor as Any? ?? NSNull(), "retained": retained])
     }
 
     func interior(_ journal: String) async throws -> Interior {
@@ -143,6 +154,12 @@ final class CurioCloud {
         let path = "\(id.uuidString.lowercased())/\(UUID().uuidString.lowercased()).jpg"
         _ = try await request("/storage/v1/object/curio-media/\(path)",
                               method: "POST", body: data, type: "image/jpeg", token: session.accessToken)
+        if let thumbnail = UIImage(data: data)?.preparingThumbnail(of: CGSize(width: 320, height: 320)),
+           let jpeg = thumbnail.jpegData(compressionQuality: 0.78) {
+            // Older contributions and uploads without a thumbnail use their original.
+            _ = try? await request("/storage/v1/object/curio-media/thumb/\(path)",
+                                   method: "POST", body: jpeg, type: "image/jpeg", token: session.accessToken)
+        }
         return path
     }
 

@@ -3,6 +3,7 @@ import SwiftUI
 struct ContentView: View {
     @State private var store = CurioStore()
     @Environment(\.scenePhase) private var scenePhase
+    @State private var showLoading = false
 
     var body: some View {
         Group {
@@ -12,8 +13,15 @@ struct ContentView: View {
                 CurioEmailLogin(store: store)
             } else if store.usesCloud && !store.cloudOnline {
                 VStack(spacing: 14) {
-                    ProgressView()
-                    Text(store.syncFailed ? "Couldn’t load your journals. Retrying…" : "Loading your journals…")
+                    if showLoading || store.syncFailed {
+                        ProgressView()
+                        Text(store.syncFailed ? "Couldn’t load your journals. Retrying…" : "Loading your journals…")
+                    }
+                }
+                .task {
+                    showLoading = false
+                    try? await Task.sleep(for: .milliseconds(220))
+                    if !Task.isCancelled { showLoading = true }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(Color.curioCanvas.ignoresSafeArea())
@@ -132,11 +140,19 @@ struct HomeView: View {
                                          count: columnCount), spacing: 18) {
                     ForEach(threads) { thread in
                         Button { store.open(thread) } label: {
-                            ThreadPolaroid(store: store, thread: thread, width: width)
+                            FeedCard(store: store, thread: thread) {
+                                ThreadPolaroid(store: store, thread: thread, width: width)
+                            }
                         }
                         .buttonStyle(.plain)
+                        .task(id: threads.count) {
+                            if thread.id == threads.dropLast(2).last?.id { await store.nextPage("discovery") }
+                        }
                     }
                 }
+            }
+            if store.moreDiscovery {
+                Button("More invitations") { Task { await store.nextPage("discovery") } }
             }
         }
         .padding(.horizontal, 22)
@@ -167,11 +183,9 @@ private struct OngoingJournals: View {
                             let hasActivity = store.hasNewJournalActivity(thread)
                             Button { store.open(thread) } label: {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    if let cover = thread.photos.first(where: { $0.userID == thread.creatorID }) {
-                                        PhotoTile(photo: cover, name: "")
+                                    FeedCard(store: store, thread: thread) {
+                                        ThreadCollage(photos: thread.archivedCoverSlots, isArchived: true)
                                             .frame(height: 60)
-                                            .clipShape(.rect(cornerRadius: 5))
-                                            .accessibilityHidden(true)
                                     }
                                     Text(thread.prompt)
                                         .font(.curio(.subheadline))
@@ -249,6 +263,7 @@ struct MineView: View {
                 .padding(.bottom, 24)
             }
         }
+        .task { if store.usesCloud { try? await store.loadAccountProfile() } }
         .curioNavigationTitle("Mine")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) { SettingsAccountMenu(store: store) }
@@ -386,15 +401,23 @@ struct MineSection: View {
                     ForEach(threads) { thread in
                         let hasActivity = store.hasNewJournalActivity(thread)
                         Button { store.open(thread) } label: {
-                            ThreadPolaroid(store: store, thread: thread, archived: archived)
+                            FeedCard(store: store, thread: thread) {
+                                ThreadPolaroid(store: store, thread: thread, archived: archived)
+                            }
                                 .overlay(alignment: .topTrailing) {
                                     if hasActivity { JournalActivityDot().padding(9) }
                                 }
                         }
                         .buttonStyle(.plain)
+                        .task(id: threads.count) {
+                            if archived && thread.id == threads.dropLast(2).last?.id { await store.nextPage("archive") }
+                        }
                         .accessibilityHint(hasActivity ? Text("New activity") : Text(""))
                     }
                 }
+            }
+            if archived && store.moreArchive {
+                Button("More saved journals") { Task { await store.nextPage("archive") } }
             }
         }
     }
@@ -488,3 +511,24 @@ struct DemoControls: View {
 }
 
 #Preview { ContentView() }
+
+private struct FeedCard<Content: View>: View {
+    let store: CurioStore
+    let thread: CurioThread
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        if store.usesCloud && thread.photos.contains(where: { $0.imageData == nil }) {
+            ProgressView()
+                .frame(maxWidth: .infinity, minHeight: 60)
+                .task(id: thread.photos.map(\.id)) {
+                    while !Task.isCancelled && store.thread(id: thread.id)?.photos.contains(where: { $0.imageData == nil }) == true {
+                        await store.loadCard(thread.id)
+                        try? await Task.sleep(for: .seconds(3))
+                    }
+                }
+        } else {
+            content()
+        }
+    }
+}

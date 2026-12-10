@@ -371,7 +371,7 @@ struct ThreadView: View {
     var body: some View {
         if let thread = store.thread(id: threadID) {
             if store.isMember(of: thread) {
-                JournalArtView(store: store, threadID: thread.id)
+                MemberJournalContent(store: store, threadID: thread.id)
             } else {
                 JournalInvitationCover(store: store, thread: thread)
 

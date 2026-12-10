@@ -1,5 +1,11 @@
 # Curio
 
+## Experimental branch · Bounded startup feed
+
+This branch targets the isolated local Supabase API on port 56321 and a separate Simulator app ID. Start the native stack from this worktree using the [local setup](supabase/README.md#start-locally). Supply its publishable key with the Xcode scheme environment variable `CURIO_LOCAL_PUBLISHABLE_KEY` if the stack generates a different key. Run the app on an iOS Simulator and use a local test account. The loopback URL points to the simulator host. It would point to the phone itself on hardware.
+
+Opening Home requests the signed-in account’s ongoing summaries and up to ten entries each from Discovery and Saved. The initial image budget is four ongoing and six discovery cards. Remaining cards fetch photos as they appear. Entering a member journal loads its full photos and canvas. New uploads include small JPEGs when available. Existing contributions can use their original images. The shared deployment described below is the baseline for main.
+
 [Current interactive invitation layout](prototype/ui/index.html) · [Previous centered invitation](prototype/ui/past/centered-invitation/index.html) · [Archived Round One UI](prototype/ui/past/round1/index.html)
 
 [Approved typography and Xcode instructions](docs/design/Curio_Typography.md)

@@ -236,7 +236,9 @@ final class CurioStore {
         cloudFollowing = []
         cloudDirectoryFollows = []
         cloudFollowOverrides = [:]
-        sealedInteriors = []
+        cardEntries = [:]
+        feedSeed = UUID()
+        openedDetail = nil
         cloudMembership = []
         cloudOnline = false
         syncFailed = false
@@ -270,6 +272,7 @@ final class CurioStore {
     func requireFreshLaunch() {
         syncGeneration += 1
         cloudOnline = false
+        openedDetail = nil
         syncFailed = false
     }
 
@@ -291,59 +294,32 @@ final class CurioStore {
         let generation = syncGeneration
         defer { refreshing = false }
         do {
-            if !cloudOnline { try await loadAccountProfile() }
-            let feed = try await cloud.feed()
+            let feed = try await cloud.feed(seed: feedSeed, section: "home", cursor: nil,
+                                            retained: cloudOnline ? Array(cardEntries.keys) : [])
             guard generation == syncGeneration, !Task.isCancelled else { return }
-            let refreshStarted = Date()
-            var updated: [CurioThread] = []
-            var marks = confirmedMarks
-            var nextRevisions = revisions
-            var names = cloudNames
-            for entry in feed.entries {
-                // Once sealed and fully fetched, the server disallows further edits.
-                // Re-read on foreground so startup always verifies the member interior.
-                if cloudOnline, entry.member, sealedInteriors.contains(entry.id),
-                   let previous = thread(id: entry.id), previous.photos.count == entry.count {
-                    updated.append(previous)
-                    continue
-                }
-                var photos = [entry.cover]
-                if entry.member {
-                    let interior = try await cloud.interior(entry.id)
-                    guard interior.photos.count == entry.count else { throw URLError(.cannotParseResponse) }
-                    photos = interior.photos
-                    marks[entry.id] = interior.elements.map(\.payload)
-                    nextRevisions[entry.id] = Dictionary(uniqueKeysWithValues: interior.elements.map {
-                        ($0.payload.id, $0.revision)
-                    })
-                }
-                var loaded: [CurioPhoto] = []
-                for photo in photos {
-                    let data = try await cloud.image(photo.imagePath)
-                    guard generation == syncGeneration, !Task.isCancelled else { return }
-                    names[photo.authorID] = photo.authorLabel
-                    loaded.append(CurioPhoto(id: photo.id, userID: photo.authorID, symbol: "photo",
-                                            colorName: "paper", imageData: data, acceptedAt: photo.acceptedAt))
-                }
-                var thread = CurioThread(id: entry.id, creatorID: entry.creator, prompt: entry.prompt,
-                                        isPrivate: false, expiresAt: entry.closesAt, photos: loaded,
-                                        messages: [], deliveredTo: [], appearance: entry.appearance)
-                thread.cloudMemberCount = entry.count
-                updated.append(thread)
-            }
-            guard generation == syncGeneration, !Task.isCancelled else { return }
-            guard pendingEdits == 0 else { return }
-            sealedInteriors = Set(feed.entries.filter { $0.member && $0.closesAt <= refreshStarted }.map(\.id))
-            cloudNames = names
-            confirmedMarks = marks
-            revisions = nextRevisions
+            let ready = loadedImages()
+            let cards = feed.entries.map { summary($0, images: ready) }
+            // Fetch only the first shelf viewport and discovery rows before presenting.
+            let ongoingIDs = Set(feed.entries.filter { $0.shelf == "ongoing" }.map(\.id))
+            let ongoing = cards.filter { ongoingIDs.contains($0.id) }.sorted { $0.latestActivityAt > $1.latestActivityAt }
+            let priority = Set(ongoing.prefix(4).map(\.id) +
+                feed.entries.filter { $0.shelf == "discovery" }.prefix(6).map(\.id))
+            let required = feed.entries.filter { priority.contains($0.id) }.flatMap(\.photos)
+            let images = try await coverImages(required, existing: ready)
+            guard generation == syncGeneration, !Task.isCancelled, pendingEdits == 0 else { return }
+            let currentImages = loadedImages().merging(images) { current, _ in current }
             selectedUserID = feed.viewer
-            cloudMembership = Set(feed.entries.filter(\.member).map(\.id))
-            cloudFollowing = Set(feed.entries.filter(\.following).map(\.creator))
-            rememberInitialCloudActivity(in: updated)
-            threads = updated
+            cardEntries = Dictionary(uniqueKeysWithValues: feed.entries.map { ($0.id, $0) })
+            threads = feed.entries.map { summary($0, images: currentImages) }
+            updateRelationships(feed.entries)
+            moreDiscovery = feed.moreDiscovery
+            moreArchive = feed.moreArchive
+            rememberInitialCloudActivity(in: threads)
             cloudOnline = true
             syncFailed = false
+            if let id = detailOnScreen, openedDetail == id, thread(id: id)?.isExpired == false {
+                try await readDetail(id, generation: generation)
+            }
         } catch {
             guard !Task.isCancelled else { return }
             guard generation == syncGeneration else { return }
@@ -352,7 +328,130 @@ final class CurioStore {
         }
     }
 
-    private var sealedInteriors: Set<String> = []
+    private var cardEntries: [String: CurioCloud.Entry] = [:]
+    private var feedSeed = UUID()
+    private(set) var moreDiscovery = false
+    private(set) var moreArchive = false
+    private(set) var openedDetail: String?
+    private var detailOnScreen: String? {
+        switch path.last {
+        case .thread(let id), .journal(let id): return cloudMembership.contains(id) ? id : nil
+        default: return nil
+        }
+    }
+
+    private func loadedImages() -> [UUID: Data] {
+        Dictionary(uniqueKeysWithValues: threads.flatMap(\.photos).compactMap { photo in
+            photo.imageData.map { (photo.id, $0) }
+        })
+    }
+
+    private func summary(_ entry: CurioCloud.Entry, images: [UUID: Data]) -> CurioThread {
+        let photos = entry.photos.map { photo in
+            CurioPhoto(id: photo.id, userID: photo.authorID, symbol: "photo", colorName: "paper",
+                       imageData: images[photo.id], acceptedAt: photo.acceptedAt)
+        }
+        var result = CurioThread(id: entry.id, creatorID: entry.creator, prompt: entry.prompt,
+                                 isPrivate: false, expiresAt: entry.closesAt, photos: photos,
+                                 messages: [], deliveredTo: [], appearance: entry.appearance)
+        result.cloudMemberCount = entry.count
+        return result
+    }
+
+    private func updateRelationships(_ entries: [CurioCloud.Entry]) {
+        cloudMembership = Set(entries.filter(\.member).map(\.id))
+        cloudFollowing = Set(entries.filter(\.following).map(\.creator))
+        for photo in entries.flatMap(\.photos) { cloudNames[photo.authorID] = photo.authorLabel }
+    }
+
+    private func coverImages(_ photos: [CurioCloud.Photo], existing: [UUID: Data]) async throws -> [UUID: Data] {
+        guard let cloud else { return [:] }
+        let missing = photos.filter { existing[$0.id] == nil }
+        var images = existing
+        try await withThrowingTaskGroup(of: (UUID, Data).self) { group in
+            for (index, photo) in missing.enumerated() {
+                if index >= 6, let (id, data) = try await group.next() {
+                    images[id] = data
+                }
+                group.addTask {
+                    try Task.checkCancellation()
+                    let data = try await cloud.image(photo.thumbnailPath ?? photo.imagePath)
+                    return (photo.id, data)
+                }
+            }
+            for try await (id, data) in group {
+                images[id] = data
+            }
+        }
+        return images
+    }
+
+    func loadCard(_ id: String) async {
+        guard let entry = cardEntries[id], thread(id: id)?.photos.contains(where: { $0.imageData == nil }) == true else { return }
+        do {
+            let images = try await coverImages(entry.photos, existing: loadedImages())
+            guard !Task.isCancelled, cardEntries[id]?.photos.map(\.id) == entry.photos.map(\.id),
+                  let index = threads.firstIndex(where: { $0.id == id }) else { return }
+            threads[index] = summary(entry, images: images)
+        } catch {
+            // The visible card retries without replacing the rest of the feed.
+            return
+        }
+    }
+
+    private var pagingShelves: Set<String> = []
+
+    func nextPage(_ shelf: String) async {
+        guard pagingShelves.insert(shelf).inserted else { return }
+        defer { pagingShelves.remove(shelf) }
+        while refreshing && !Task.isCancelled { try? await Task.sleep(for: .milliseconds(40)) }
+        guard !Task.isCancelled, let cloud, cloudOnline,
+              shelf == "archive" ? moreArchive : moreDiscovery,
+              let cursor = cardEntries.values.filter({ $0.shelf == shelf }).map(\.key).min() else { return }
+        refreshing = true
+        defer { refreshing = false }
+        let generation = syncGeneration
+        do {
+            let page = try await cloud.feed(seed: feedSeed, section: shelf, cursor: cursor, retained: [])
+            guard !Task.isCancelled, page.viewer == selectedUserID, generation == syncGeneration else { return }
+            let images = loadedImages()
+            for entry in page.entries where cardEntries[entry.id] == nil {
+                cardEntries[entry.id] = entry
+                threads.append(summary(entry, images: images))
+            }
+            updateRelationships(Array(cardEntries.values))
+            if shelf == "archive" { moreArchive = page.moreArchive } else { moreDiscovery = page.moreDiscovery }
+        } catch { if !Task.isCancelled { notice = error.localizedDescription } }
+    }
+
+    func openDetail(_ id: String) async {
+        guard usesCloud else { return }
+        while !Task.isCancelled && detailOnScreen == id && openedDetail != id {
+            do {
+                try await readDetail(id, generation: syncGeneration)
+            } catch {
+                if Task.isCancelled { return }
+            }
+            if openedDetail != id { try? await Task.sleep(for: .seconds(2)) }
+        }
+    }
+
+    private func readDetail(_ id: String, generation: Int) async throws {
+        guard let cloud, detailOnScreen == id else { return }
+        let interior = try await cloud.interior(id)
+        let images = try await coverImages(interior.photos, existing: [:])
+        guard !Task.isCancelled, pendingEdits == 0, generation == syncGeneration, detailOnScreen == id,
+              let index = threads.firstIndex(where: { $0.id == id }) else { return }
+        threads[index].photos = interior.photos.map { photo in
+            CurioPhoto(id: photo.id, userID: photo.authorID, symbol: "photo", colorName: "paper",
+                       imageData: images[photo.id], acceptedAt: photo.acceptedAt)
+        }
+        threads[index].cloudMemberCount = interior.photos.count
+        confirmedMarks[id] = interior.elements.map(\.payload)
+        revisions[id] = Dictionary(uniqueKeysWithValues: interior.elements.map { ($0.payload.id, $0.revision) })
+        openedDetail = id
+    }
+
     private var cloudMembership: Set<String> = []
 
     private func submitCloud(prompt: String?, journal: String?, image: Data?,
@@ -603,11 +702,12 @@ final class CurioStore {
     }
 
     func discoverThreads(at now: Date = .now) -> [CurioThread] {
-        threads.filter { thread in
+        let eligible = threads.filter { thread in
             guard thread.expiresAt > now, !thread.isFull, !isMember(of: thread) else { return false }
             return discoverFilter == .random || followingUserIDs.contains(thread.creatorID)
         }
-        .sorted { $0.latestActivityAt > $1.latestActivityAt }
+        if usesCloud { return eligible.sorted { (cardEntries[$0.id]?.key ?? "") > (cardEntries[$1.id]?.key ?? "") } }
+        return eligible.sorted { $0.latestActivityAt > $1.latestActivityAt }
     }
 
     var followingUserIDs: Set<String> {
@@ -719,6 +819,7 @@ final class CurioStore {
     }
 
     func open(_ thread: CurioThread) {
+        openedDetail = nil
         path.append(thread.isExpired ? .journal(thread.id) : .thread(thread.id))
     }
 

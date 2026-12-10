@@ -7,7 +7,7 @@ struct JournalView: View {
     var body: some View {
         if let thread = store.thread(id: threadID) {
             if store.isMember(of: thread) {
-                JournalArtView(store: store, threadID: thread.id)
+                MemberJournalContent(store: store, threadID: thread.id)
             } else {
                 JournalInvitationCover(store: store, thread: thread)
             }
@@ -65,5 +65,21 @@ struct ContributorList: View {
                 Label(store.name(for: photo.userID), systemImage: "person.crop.circle.fill")
             }
         }
+    }
+}
+
+struct MemberJournalContent: View {
+    let store: CurioStore
+    let threadID: String
+
+    var body: some View {
+        Group {
+            if store.usesCloud && store.openedDetail != threadID {
+                ProgressView("Opening journal…")
+            } else {
+                JournalArtView(store: store, threadID: threadID)
+            }
+        }
+        .task(id: threadID) { await store.openDetail(threadID) }
     }
 }
