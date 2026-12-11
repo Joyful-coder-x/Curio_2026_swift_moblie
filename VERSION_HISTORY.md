@@ -410,3 +410,7 @@ Round 2.18 documentation only. Edited the local Final Report slide 11 and notes.
 ### 2026-12-11 — Slide selection deck
 
 Round 2.18 documentation only. Local Curio_Slide_Options.pptx groups 36 alternatives from ten decks. All 36 matched their source XML and rendered pixels. Final choices remain open. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--slide-selection-deck) · [Sources](SOURCES.md#2026-12-11--slide-selection-deck).
+
+### 2026-12-11 — Final slide selection
+
+Round 2.18 documentation only. Saved Curio_Final_Selection.pptx locally. Verified all 11 renders against the selection deck, with differences confined to the requested caption row. Original footers retained. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--final-slide-selection) · [Sources](SOURCES.md#2026-12-11--final-slide-selection).

@@ -442,3 +442,7 @@ Presentations skill and local Curio_Final_Report.pptx supplied the editing workf
 ### 2026-12-11 — Slide selection deck
 
 Used the local Presentations skill for PowerPoint validation and rendering. Sources were Curio_Final_Report.pptx, Curio_Final_v2.pptx, Curio_Notebooks.pptx, the uploaded CURIO_Final_Presentation.pptx and six earlier copies from cp11, curio-page8-v2 and curio-v2-story (including v3 and draft 1). No external content added.
+
+### 2026-12-11 — Final slide selection
+
+Used local Curio_Slide_Options.pptx pages 2, 4, 10, 15, 18, 24, 23, 29, 33, 35 and 36 in order, the owner's wording and the Presentations skill for rendering and validation. No external content.

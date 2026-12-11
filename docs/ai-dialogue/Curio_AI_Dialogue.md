@@ -2183,3 +2183,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Group all visually distinct alternatives by original slide number in a separate deck without changing content.
 
 **Assistant response summary (English):** Compared 130 slides across ten files and saved 36 editable options locally, verifying slide XML and rendered pixels against the sources.
+
+### 2026-12-11 — Final slide selection
+
+**User instruction (verbatim)**
+> 行，我现在会告诉你哪些我喜欢，哪些我不喜欢，然后去把最终版本做出来。首先第二页留一和三删掉第四页留然后第十页第十页把那个把这排小字改成 Choose a photo Post a question. Choose a style and wait for company然后十二页留把十二页换成十五页吧然后十八页然后二十一页二十四，二十三页把二十四放在二十三页前面啊那个把二十一页删掉，只要二十四页，然后是二十三页然后二十九页三十三页，三十五，三十六
+
+**User request summary (English):** Assemble the final slides in the revised order and change the experience captions.
+
+**Assistant response summary (English):** Saved the 11-slide final deck and verified that only four captions on slide 3 differed visually from the selected originals.
