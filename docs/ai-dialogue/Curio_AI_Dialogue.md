@@ -2023,3 +2023,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Redesign the plus button at the bottom right of Home.
 
 **Assistant response summary (English):** Reused the hand-drawn plus in white with an ivory rim and an offset ochre backing, reviewed the simulator preview over sample photos and verified the signed build while preserving the installed phone version.
+
+### 2026-12-11 — Install build 21703
+
+**User instruction (verbatim)**
+> 呃你在现有的手机，就是把你这个，把最新的版本落实到手机上。
+
+**User request summary (English):** Install the latest version on the currently paired phone, superseding the earlier hold.
+
+**Assistant response summary (English):** Built and installed the latest workspace as 1.0 (21703), verified launch and the running process, and passed rail calculations without visually testing the phone editor.

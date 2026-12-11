@@ -95,3 +95,7 @@ In one [Mac request comparison](../../VERSION_HISTORY.md#2026-12-11--measure-ret
 The owner supplied two screenshots showing an early stop with two and three photos. The installed 1.0 (1) metadata cannot distinguish source revisions, so the screenshots cannot establish which fix was installed. The previous endpoint inferred available height from insets. The new calculation compares the lowest measured card edge and shelf top in global coordinates and adds the remaining distance to the current offset. It retains a range fallback while layout is pending.
 
 The Swift rail script passed for both counts with the edge above, touching and below the shelf. An isolated signed iPhone build used CURRENT_PROJECT_VERSION=21702 and omitted concurrent uncommitted work. The owner requested keeping the installed app. No device installation or visual retest. On a later test build compare both layouts, shelf expansion, drag back to the title and live joins.
+
+## 2026-12-11 — Install build 21703
+
+The owner lifted the installation hold. Signed build 21703 included [5f9fb85](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/5f9fb85) with the rail correction and updated home, plus the local ContentView.swift New Journal button styling (blob 7dab138). Xcode build, installation and launch passed. devicectl reported 1.0 (21703) and the running process matched the installed container. The build number was supplied at build time. Rail calculation tests passed. The two- and three-photo visual checks on the phone remain open.

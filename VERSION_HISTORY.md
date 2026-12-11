@@ -358,3 +358,7 @@ Round 2.17 documentation only. Updated local PowerPoint slide 5 with three desig
 ### 2026-12-11 — Redesign the New Journal button
 
 Round 2.17 visual refinement. Home uses the original hand-drawn plus as a white template on a brown circle with an ivory edge and ochre backing. The 66 pt button depresses on touch and uses brightness feedback alone with Reduce Motion. Verified the signed device build and reviewed the rendered Home view with sample photos in an isolated iPhone simulator. Physical press behavior remains untested. [Sources](SOURCES.md#2026-12-11--redesign-the-new-journal-button) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--redesign-the-new-journal-button).
+
+### 2026-12-11 — Install build 21703
+
+Round 2.17 deployment record only. The owner requested replacing the previous phone build. Signed workspace build 21703 installed and launched. Rail math passed, visual retest pending. [Progress](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--install-build-21703) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--install-build-21703) · [Sources](SOURCES.md#2026-12-11--install-build-21703).
