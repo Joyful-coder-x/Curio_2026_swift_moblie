@@ -1870,3 +1870,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Find the earlier cover-color behavior and restore randomly arranged dominant photo colors in unused saved journal cells.
 
 **Assistant response summary (English):** Traced the November 19 proposal and browser and SwiftUI approximations, implemented stable photo-derived archive fills, verified sampling and one-to-nine-photo layouts, and installed and launched the signed build on the paired iPhone.
+
+### 2026-12-11 — Journal scroll preview
+
+**User instruction (verbatim)**
+> 在不改动我这个APP的情况下，看一下这他给提的这个方案，然后在Chat里给我一个测试，让我看一下如果使用他这个方案会什么效果。
+
+**User request summary (English):** Show the peer's scrolling suggestion interactively in chat without changing the app.
+
+**Assistant response summary (English):** Compared direct scrolling with the current 220-point rail and a longer alternative in a chat simulation, checked script syntax and left native gestures untested and app files untouched.

@@ -336,3 +336,7 @@ No external material. Compared origin heads, README.md, VERSION_HISTORY.md, lega
 ### 2026-12-11 — Fill saved journal gaps with photo colors
 
 Used the [November 19 discussion](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-11-19--color-placeholders-for-the-discover-cover), [browser center-pixel implementation](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/d5fdb73), [SwiftUI preset colors](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/981af42), the current [creator-centered slots](<prototype/round1/cuiro round1/cuiro round1/JournalView.swift>) and [collage renderer](<prototype/round1/cuiro round1/cuiro round1/PolaroidComponents.swift>). Used self-generated color fixtures for local checks. No external material was used. [Version](VERSION_HISTORY.md#2026-12-11--fill-saved-journal-gaps-with-photo-colors) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--fill-saved-journal-gaps-with-photo-colors).
+
+### 2026-12-11 — Journal scroll preview
+
+User-supplied Photos 1–3 informed the peer proposal and layout. Visualize SKILL.md and mockups.md guided the chat simulation. Internal evidence came from README.md and prototype/round1/cuiro round1/cuiro round1/JournalArt.swift. Sample photos came from prototype/round1/ui/assets/1.jpg through 3.jpg. No external code imported.
