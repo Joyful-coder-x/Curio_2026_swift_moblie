@@ -436,3 +436,7 @@ Used [Sequoia Capital’s pitch guide](https://sequoiacap.com/article/writing-a-
 ### 2026-12-11 — Switch tester accounts
 
 Used the Supabase skill, [changelog](https://supabase.com/changelog.md), [password authentication](https://supabase.com/docs/guides/auth/passwords) and [sessions](https://supabase.com/docs/guides/auth/sessions) for password sign-in and local session handling. The owner’s screenshot informed placement. Checked [tester provisioning](VERSION_HISTORY.md#2026-12-11--provision-ten-cartoon-testers), the private roster locally for count and exclusion checks, [native sources](<prototype/round1/cuiro round1/cuiro round1/>), and [profile RPC](supabase/migrations/20261206160000_curio_account_profile.sql). Used Xcode, devicectl, bundle scans and an isolated Swift mock. No secrets or external assets added. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--switch-tester-accounts)
+
+### 2026-12-11 — Everyday joy and four interface changes
+
+Used the Presentations and ImageGen skills, local Curio_Final_v2.pptx and Curio_Final_Report.pptx (lemon and staged screens), [November 19 screenshots](prototype/round1/cuiro%20round1/docs/progress/screenshots/) for the live thread, Discover and publishing form, README.md and VERSION_HISTORY.md. OpenAI ImageGen used the original yellow journal to illustrate seven contributions. No new third-party assets.
