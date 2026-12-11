@@ -29,7 +29,7 @@ Use a separately identified Supabase test project and authorized scoped account.
 
 Normal launch connects to the hosted Curio test project with a public client key. The signed-in phone keeps its email session in Keychain. Opening or returning from the background waits for the current profile, feed, member interiors and photos. The app polls again three seconds after each refresh while active and reuses complete sealed interiors between foreground checks. Pass `-CurioLocalDemo` as an Xcode launch argument to use the earlier on-device fixtures and saved files.
 
-The cloud test covers public invitations. Private invites, configured tester personas and follow management, adjacent photo layer moves, server-rendered cover collages, archive file rendering/export and TestFlight distribution are separate implementation work. After the deadline members can still read the stored journal.
+The cloud test covers public invitations, following, adjacent layer moves and ten provisioned tester personas. See the [current Debug account switcher](../README.md#current-native-app--december-11-2026). Private invites, server-rendered cover collages, archive file rendering/export and TestFlight distribution are separate implementation work. After the deadline members can still read the stored journal.
 
 To exercise real Auth, REST and Storage locally, enable anonymous Auth in the local stack and run:
 

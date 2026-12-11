@@ -210,9 +210,41 @@ final class CurioStore {
     private(set) var accountProfile: CurioAccountProfile?
     private(set) var accountChanging = false
 
+    private(set) var switchingTester = false
+#if DEBUG
+    let testerNames = (1...10).map { "tester\($0)" }
+    private(set) var savedTesters: [String] = []
+    private(set) var currentTester: String?
+
+    func switchTester(to name: String, login: (email: String, password: String)? = nil) async {
+        guard let cloud, !accountChanging, testerNames.contains(name), name != currentTester else { return }
+        switchingTester = true
+        accountChanging = true
+        syncGeneration += 1
+        defer {
+            switchingTester = false
+            accountChanging = false
+        }
+        await editQueue?.value
+        while submitting || refreshing { try? await Task.sleep(for: .milliseconds(50)) }
+        do {
+            try await cloud.switchTester(to: name, login: login)
+            if !savedTesters.contains(name) { savedTesters.append(name) }
+            resetAccountState()
+            currentTester = name
+            path = [.mine]
+        } catch {
+            notice = error.localizedDescription
+        }
+    }
+#endif
+
     func authenticate(email: String, password: String, create: Bool) async throws -> Bool {
         guard let cloud else { return false }
         let signedIn = try await cloud.authenticate(email: email, password: password, create: create)
+#if DEBUG
+        currentTester = cloud.currentTester
+#endif
         emailSignedIn = signedIn
         return signedIn
     }
@@ -227,8 +259,17 @@ final class CurioStore {
             notice = error.localizedDescription
             return
         }
-        syncGeneration += 1
         emailSignedIn = false
+        resetAccountState()
+    }
+
+    private func resetAccountState() {
+        syncGeneration += 1
+#if DEBUG
+        currentTester = nil
+#endif
+        pendingStickerMoves = [:]
+        notice = nil
         accountProfile = nil
         threads = []
         confirmedMarks = [:]
@@ -264,6 +305,10 @@ final class CurioStore {
             || ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
         cloud = demo ? nil : CurioCloud()
         emailSignedIn = cloud?.hasEmailSession ?? false
+#if DEBUG
+        savedTesters = cloud?.prepareTesters() ?? []
+        currentTester = cloud?.currentTester
+#endif
         threads = demo ? (Self.readThreads() ?? Self.fixtures()) : []
         confirmedMarks = demo ? Self.readMarks() : [:]
     }

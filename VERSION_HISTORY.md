@@ -402,3 +402,7 @@ Round 2.17 deployment record only. Built [one-step photo and decoration controls
 ### 2026-12-11 — Curio investor questions
 
 Round 2.17 documentation only. Reviewed the local deck and proposed investor questions and pilot measures. Market demand, pricing and retention remain hypotheses. No deck or product edits. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--curio-investor-questions) · [Sources](SOURCES.md#2026-12-11--curio-investor-questions).
+
+### 2026-12-11 — Switch tester accounts
+
+Round 2.17 test utility. ContentView, CurioCloud and CurioStore add ten Debug choices above Sign out. Successful switches clear account state and return to Mine. Sign out leaves remembered tester logins available on that device. Automated review blocked bulk credential transfer, so the installed build uses manual first sign-in. Signed iOS Debug and simulator Release builds passed. Confirmed 21706 installed and running, Release excludes the menu, and neither the Debug bundle nor Swift diff includes tester emails or passwords. Mocked all ten switches, mismatch and failure handling, cache reset and navigation. Physical menu taps, Keychain reuse and live account switches remain unverified. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--switch-tester-accounts) · [Sources](SOURCES.md#2026-12-11--switch-tester-accounts).

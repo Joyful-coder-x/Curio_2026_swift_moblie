@@ -7,7 +7,7 @@ struct ContentView: View {
     var body: some View {
         Group {
             if store.accountChanging {
-                ProgressView("Signing out…")
+                ProgressView(store.switchingTester ? "Switching account…" : "Signing out…")
             } else if store.usesCloud && !store.emailSignedIn {
                 CurioEmailLogin(store: store)
             } else if store.usesCloud && !store.cloudOnline {
@@ -431,6 +431,12 @@ struct MineSection: View {
 }
 
 struct SettingsAccountMenu: View {
+#if DEBUG
+    @State private var requestedTester = ""
+    @State private var showTesterLogin = false
+    @State private var email = ""
+    @State private var password = ""
+#endif
     let store: CurioStore
 
     var body: some View {
@@ -438,6 +444,31 @@ struct SettingsAccountMenu: View {
             Section("Signed in as \(store.selectedUser.name)") {
                 if store.usesCloud {
                     Text(store.cloudOnline ? "Connected to Curio Test" : "Connecting to Curio Test")
+#if DEBUG
+                    Menu {
+                        ForEach(store.testerNames, id: \.self) { name in
+                            Button {
+                                if store.savedTesters.contains(name) {
+                                    Task { await store.switchTester(to: name) }
+                                } else {
+                                    requestedTester = name
+                                    email = ""
+                                    password = ""
+                                    showTesterLogin = true
+                                }
+                            } label: {
+                                if name == store.currentTester {
+                                    Label(name, systemImage: "checkmark")
+                                } else {
+                                    Text(name)
+                                }
+                            }
+                            .disabled(name == store.currentTester)
+                        }
+                    } label: {
+                        Label("Switch Account", systemImage: "person.2")
+                    }
+#endif
                     Button("Sign out", role: .destructive) { Task { await store.signOut() } }
                 }
                 ForEach(store.usesCloud ? [] : CurioStore.users) { user in
@@ -461,6 +492,24 @@ struct SettingsAccountMenu: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Settings and account")
+#if DEBUG
+        .alert("Sign in as \(requestedTester)", isPresented: $showTesterLogin) {
+            TextField("Tester email", text: $email)
+                .keyboardType(.emailAddress)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+            SecureField("Password", text: $password)
+            Button("Cancel", role: .cancel) { password = "" }
+            Button("Sign in and remember") {
+                let login = (email.trimmingCharacters(in: .whitespacesAndNewlines), password)
+                password = ""
+                Task { await store.switchTester(to: requestedTester, login: login) }
+            }
+            .disabled(email.isEmpty || password.isEmpty)
+        } message: {
+            Text("Use only this test account. Anyone signed in to this test app on this device can switch to it later.")
+        }
+#endif
     }
 }
 

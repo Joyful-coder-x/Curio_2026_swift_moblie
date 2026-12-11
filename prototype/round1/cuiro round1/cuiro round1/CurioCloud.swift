@@ -92,6 +92,107 @@ final class CurioCloud {
         }
     }
 
+#if DEBUG
+    // Provision only on a paired test device. Never ship a roster in the app bundle.
+    private struct Tester: Codable {
+        let name: String
+        let email: String
+        let password: String
+    }
+
+    private var testerQuery: [String: Any] {
+        var query = credential
+        query[kSecAttrAccount as String] = "debug-testers"
+        return query
+    }
+
+    private func testers() -> [Tester] {
+        var query = testerQuery
+        query[kSecReturnData as String] = true
+        var item: CFTypeRef?
+        guard SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess,
+              let data = item as? Data else { return [] }
+        return (try? JSONDecoder().decode([Tester].self, from: data)) ?? []
+    }
+
+    private func saveTesters(_ entries: [Tester]) throws {
+        let data = try JSONEncoder().encode(entries)
+        let values: [String: Any] = [
+            kSecValueData as String: data,
+            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
+        ]
+        var status = SecItemUpdate(testerQuery as CFDictionary, values as CFDictionary)
+        if status == errSecItemNotFound {
+            status = SecItemAdd(testerQuery.merging(values) { _, new in new } as CFDictionary, nil)
+        }
+        guard status == errSecSuccess, testers().map(\.name) == entries.map(\.name) else { throw URLError(.cannotWriteToFile) }
+    }
+
+    func prepareTesters() -> [String] {
+        let input = URL.temporaryDirectory.appending(path: "curio-testers.json")
+        if FileManager.default.fileExists(atPath: input.path) {
+            defer { try? FileManager.default.removeItem(at: input) }
+            guard let data = try? Data(contentsOf: input),
+                  let entries = try? JSONDecoder().decode([Tester].self, from: data),
+                  entries.map(\.name) == (1...10).map({ "tester\($0)" }),
+                  Set(entries.map(\.email)).count == 10,
+                  entries.allSatisfy({ !$0.password.isEmpty && $0.email.contains("@") }) else { return [] }
+            guard (try? saveTesters(entries)) != nil else { return [] }
+            // A non-sensitive receipt lets the paired developer verify import without reading Keychain data.
+            try? Data("10".utf8).write(to: URL.temporaryDirectory.appending(path: "curio-testers.ready"))
+        }
+        return testers().map(\.name)
+    }
+
+    var currentTester: String? {
+        guard let token = session?.accessToken, let claims = try? tokenClaims(token),
+              let email = claims["email"] as? String else { return nil }
+        return testers().first { $0.email.caseInsensitiveCompare(email) == .orderedSame }?.name
+    }
+
+    private struct TesterMismatch: LocalizedError {
+        let name: String
+        var errorDescription: String? { "Those credentials don’t match \(name). Your account hasn’t changed." }
+    }
+
+    func switchTester(to name: String, login: (email: String, password: String)? = nil) async throws {
+        let previous = session?.accessToken
+        if let login {
+            let body = try JSONSerialization.data(withJSONObject: ["email": login.email, "password": login.password])
+            let data = try await request("/auth/v1/token?grant_type=password", method: "POST", body: body)
+            let next = try JSONDecoder().decode(Session.self, from: data)
+            do {
+                let profile = try await request("/rest/v1/rpc/curio_account_profile", method: "POST",
+                                                body: Data("{}".utf8), token: next.accessToken)
+                guard try JSONDecoder().decode(CurioAccountProfile.self, from: profile).name == name else {
+                    throw TesterMismatch(name: name)
+                }
+                var entries = testers().filter { $0.name != name }
+                entries.append(Tester(name: name, email: login.email, password: login.password))
+                try saveTesters(entries)
+                try persistSession(next)
+            } catch {
+                _ = try? await request("/auth/v1/logout?scope=local", method: "POST", token: next.accessToken)
+                throw error
+            }
+        } else {
+            try await signInSavedTester(name)
+        }
+        images.removeAllObjects()
+        blockedSignIn = nil
+        if let previous {
+            _ = try? await request("/auth/v1/logout?scope=local", method: "POST", token: previous)
+        }
+    }
+
+    private func signInSavedTester(_ name: String) async throws {
+        guard let tester = testers().first(where: { $0.name == name }) else {
+            throw URLError(.userAuthenticationRequired)
+        }
+        _ = try await authenticate(email: tester.email, password: tester.password, create: false)
+    }
+#endif
+
     private struct HTTPError: LocalizedError {
         let status: Int
         let body: Data
@@ -152,15 +253,22 @@ final class CurioCloud {
         try await rpc("curio_journal_interior", ["target": journal])
     }
 
-    func upload(_ data: Data) async throws -> String {
-        let session = try await activeSession()
-        let jwt = session.accessToken.split(separator: ".")
+    private func tokenClaims(_ token: String) throws -> [String: Any] {
+        let jwt = token.split(separator: ".")
         guard jwt.count == 3 else { throw URLError(.userAuthenticationRequired) }
         let encoded = jwt[1].replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
         let padded = encoded.padding(toLength: (encoded.count + 3) / 4 * 4, withPad: "=", startingAt: 0)
         guard let claims = Data(base64Encoded: padded),
-              let fields = try JSONSerialization.jsonObject(with: claims) as? [String: Any],
-              let subject = fields["sub"] as? String, let id = UUID(uuidString: subject) else {
+              let fields = try JSONSerialization.jsonObject(with: claims) as? [String: Any] else {
+            throw URLError(.userAuthenticationRequired)
+        }
+        return fields
+    }
+
+    func upload(_ data: Data) async throws -> String {
+        let session = try await activeSession()
+        let fields = try tokenClaims(session.accessToken)
+        guard let subject = fields["sub"] as? String, let id = UUID(uuidString: subject) else {
             throw URLError(.userAuthenticationRequired)
         }
         let path = "\(id.uuidString.lowercased())/\(UUID().uuidString.lowercased()).jpg"

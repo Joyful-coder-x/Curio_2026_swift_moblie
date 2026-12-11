@@ -2129,3 +2129,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Suggest the questions a Curio pitch should answer for a potential funder.
 
 **Assistant response summary (English):** Reviewed Final V2 and suggested questions about demand, repeat participation, differentiation, growth, revenue and a milestone-based funding request without editing the deck.
+
+### 2026-12-11 — Switch tester accounts
+
+**User instruction (verbatim)**
+> 这里右上角那个 Sign Out 那里，你帮我加一个 Switch Account，然后可以选择你现在建的那十个 tester。
+
+**User request summary (English):** Add a Switch Account menu above Sign out in Mine with all ten hosted testers.
+
+**Assistant response summary (English):** Installed and launched Debug build 21706 with ten choices, first-use sign-in and device-only Keychain reuse after automated review blocked bulk credential transfer, verified mocked switches and Release exclusion, and left live phone switching untested.
