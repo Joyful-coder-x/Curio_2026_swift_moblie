@@ -1852,3 +1852,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Can Codex access the running phone or simulator for live testing?
 
 **Assistant response summary (English):** Confirmed three booted simulators and one connected physical iPhone and explained live testing limits without operating the app.
+
+### 2026-12-11 — Branch test priorities
+
+**User instruction (verbatim)**
+> 呃，告诉我一下咱们现在有哪几个版本，然后有哪几个版本需要测试，分别测试什么？我记得咱们应该有三个版本，一个是把所有页都合成一个一页的那个版本，还有一个是三页的版本，还有一个是week 12的版本，对吗？
+
+**User request summary (English):** Confirm the remembered versions and identify testing priorities for each.
+
+**Assistant response summary (English):** Verified four remote branches and recommended testing the two single-home builds first, with the three-tab and Week 12 snapshots as optional comparisons.

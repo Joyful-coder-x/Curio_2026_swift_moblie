@@ -328,3 +328,7 @@ Reviewed [Matrix sync](https://matrix.org/blog/2024/10/29/matrix-2.0-is-here/) a
 ### 2026-12-11 — Live testing access
 
 Used the openai-docs skill, [Codex features](https://developers.openai.com/codex/app/features/), README.md and local Xcode simctl and devicectl listings to distinguish device visibility from app control.
+
+### 2026-12-11 — Branch test priorities
+
+No external material. Compared origin heads, README.md, VERSION_HISTORY.md, legacy-inbox-round-2.13 prototype/round1/cuiro round1/cuiro round1/CurioStore.swift, week12-peer-testing README.md and experiment/bounded-startup-feed VERSION_HISTORY.md and docs/ai-dialogue/Curio_AI_Dialogue.md.

@@ -298,3 +298,7 @@ Round 2.15 documentation-only external study. Proposed one startup summary respo
 ### 2026-12-11 — Live testing access
 
 Round 2.15 documentation only. Verified device discovery. App interaction remains untested. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--live-testing-access) · [Sources](SOURCES.md#2026-12-11--live-testing-access).
+
+### 2026-12-11 — Branch test priorities
+
+Round 2.15 documentation only. Compared four remote heads and recorded test priorities. No new runtime tests. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--branch-test-priorities) · [Sources](SOURCES.md#2026-12-11--branch-test-priorities).
