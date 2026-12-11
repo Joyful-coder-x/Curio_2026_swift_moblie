@@ -88,7 +88,9 @@ struct HomeView: View {
             TimelineView(.explicit(store.journalDeadlineUpdates)) { clock in
                 ScrollView {
                     VStack(spacing: 18) {
-                        ActiveJournals(store: store, now: clock.date)
+                        TimelineView(.periodic(from: .now, by: 1)) { tick in
+                            ActiveJournals(store: store, now: tick.date)
+                        }
                         CurioSegments(choices: DiscoverFilter.allCases, selection: Bindable(store).discoverFilter,
                                       label: "Discover source", title: \.localizedTitle)
                         invitations(at: clock.date)
@@ -195,6 +197,7 @@ private struct ActiveJournals: View {
                     LazyHStack(alignment: .top, spacing: 10) {
                         ForEach(threads) { thread in
                             let hasActivity = store.hasNewJournalActivity(thread)
+                            let colors = JournalDeadlineColors(expiresAt: thread.expiresAt, now: now)
                             Button { store.open(thread) } label: {
                                 VStack(alignment: .leading, spacing: 4) {
                                     if let cover = thread.photos.first(where: { $0.userID == thread.creatorID }) {
@@ -209,11 +212,11 @@ private struct ActiveJournals: View {
                                     Text(timerInterval: now...thread.expiresAt, countsDown: true)
                                         .font(.curio(.caption))
                                         .monospacedDigit()
-                                        .foregroundStyle(Color.curioSecondary)
                                 }
+                                .foregroundStyle(colors.caption)
                                 .padding(6)
                                 .frame(width: min(190, cardWidth), alignment: .leading)
-                                .background(Color.curioPaper, in: .rect(cornerRadius: 8))
+                                .background(colors.paper, in: .rect(cornerRadius: 8))
                                 .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(Color.curioEdge) }
                                 .overlay(alignment: .topTrailing) {
                                     if hasActivity { JournalActivityDot().padding(9) }

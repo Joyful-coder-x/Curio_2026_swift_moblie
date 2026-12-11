@@ -414,3 +414,7 @@ Round 2.17 documentation only. Updated the local 13-slide Final V2 deck with the
 ### 2026-12-11 — Journal opening date and status
 
 Round 2.17 UI refinement and session archive. CurioStore and JournalArt replace the theme label and photo count on journal interiors with a question-first header, creator, opening date and remaining minutes or Ended. Signed iPhone and simulator builds passed, as did date, countdown, layer and rail checks. Reviewed both simulator states. Verified installation and launch of 21707. Live expiry on the phone remains open. [Session archive and preview](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--journal-opening-date-and-status) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--journal-opening-date-and-status) · [Sources](SOURCES.md#2026-12-11--journal-opening-date-and-status).
+
+### 2026-12-11 — Active deadline colors
+
+Round 2.17 regression fix. The new horizontal Active row used constant cream behind a live timer. ContentView and PolaroidComponents now share the one-hour paper and caption colors. The row refreshes every second. Device and simulator builds passed. Checked 1:00:00, 30:00 and 0:35 side by side. Verified iPhone 21708 installation and launch. Live phone expiry remains unverified. [Progress](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--active-deadline-colors) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--active-deadline-colors) · [Sources](SOURCES.md#2026-12-11--active-deadline-colors).

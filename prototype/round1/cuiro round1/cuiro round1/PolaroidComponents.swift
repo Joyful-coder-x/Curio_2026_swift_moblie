@@ -2,6 +2,18 @@ import SwiftUI
 import UIKit
 import ImageIO
 
+struct JournalDeadlineColors {
+    let paper: Color
+    let caption: Color
+
+    init(expiresAt: Date, now: Date, archived: Bool = false) {
+        let progress = archived ? 1 : CurioThread.deadlineProgress(expiresAt: expiresAt, now: now)
+        paper = .deadlinePaper(progress: progress)
+        // White only reaches sufficient contrast near the dark end of the brown gradient.
+        caption = progress >= 0.85 ? .white : (progress > 0.55 ? .black : .curioInk)
+    }
+}
+
 struct ThreadPolaroid: View {
     let store: CurioStore
     let thread: CurioThread
@@ -16,11 +28,8 @@ struct ThreadPolaroid: View {
     }
 
     private func card(at now: Date) -> some View {
-        let progress = CurioThread.deadlineProgress(expiresAt: thread.expiresAt, now: now)
+        let colors = JournalDeadlineColors(expiresAt: thread.expiresAt, now: now, archived: archived)
         let status = statusText(at: now)
-        let paperColor: Color = archived ? .curioPencilBrown : .deadlinePaper(progress: progress)
-        // White only reaches sufficient contrast near the dark end of the brown gradient.
-        let captionColor: Color = archived || progress >= 0.85 ? .white : (progress > 0.55 ? .black : .curioInk)
         return VStack(alignment: .leading, spacing: 7) {
             VStack(spacing: 0) {
                 ThreadCollage(
@@ -33,7 +42,7 @@ struct ThreadPolaroid: View {
 
                 Text(thread.prompt)
                     .font(.curio(.subheadline, size: 15).italic())
-                    .foregroundStyle(captionColor)
+                    .foregroundStyle(colors.caption)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .minimumScaleFactor(0.82)
@@ -41,7 +50,7 @@ struct ThreadPolaroid: View {
                     .padding(.horizontal, 5)
             }
             .frame(width: width)
-            .background(paperColor)
+            .background(colors.paper)
             .overlay(Rectangle().stroke(Color.curioEdge, lineWidth: 1))
             .shadow(color: .black.opacity(0.06), radius: 2, y: 1)
 

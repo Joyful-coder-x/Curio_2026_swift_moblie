@@ -2165,3 +2165,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Archive what changed and which problems were resolved during this session.
 
 **Assistant response summary (English):** Recorded builds 21704, 21706 and 21707 in the [progress archive](../progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--journal-opening-date-and-status) with the simulator comparison, test results and remaining checks, and updated the three project records.
+
+### 2026-12-11 — Active deadline colors
+
+**User instruction (verbatim)**
+> 这玩意儿怎么又变回去了？这个 activity 这里。它都 one minute left 了，为什么这个 active 里头还是白色，它不应该变成棕色吗。
+
+**User request summary (English):** Investigate why the Active card remained white with 35 seconds left and restore the brown deadline cue.
+
+**Assistant response summary (English):** Replaced fixed paper with the shared one-hour gradient, reviewed three simulator states including 0:35, and installed and launched 21708 on the iPhone without observing a live phone expiry.

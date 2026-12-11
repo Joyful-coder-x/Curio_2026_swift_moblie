@@ -119,3 +119,11 @@ The owner’s December 11 decision supersedes the theme-first interior header. P
 The preview shows two separate states rendered with sample data at 318 pt content width. Swift checks passed across midnight, for the fallback, minute boundaries and expiry. Rail and layer regressions passed. Signed device and simulator builds succeeded. The connected iPhone installed and launched 1.0 (21707). Watching a live journal expire on the physical phone remains open.
 
 [Dialogue](../ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--journal-opening-date-and-status) · [Sources](../../SOURCES.md#2026-12-11--journal-opening-date-and-status) · [Version](../../VERSION_HISTORY.md#2026-12-11--journal-opening-date-and-status)
+
+## 2026-12-11 — Active deadline colors
+
+The December 9 horizontal row used fixed cream paper, even as its timer counted down. Build 21708 restores the December 4 rule. Each Active card follows its own deadline from cream to pencil brown. The question and timer switch to white near the dark end. The activity dot and thin border keep their existing meaning and color.
+
+![Simulator cards at one hour, thirty minutes and thirty-five seconds](images/active-deadline-21708.png)
+
+The three simulator fixtures show the same prompt at different deadlines. The last reproduces the reported 0:35. The signed iPhone build installed and launched. A continuous live run on the phone remains unverified.
