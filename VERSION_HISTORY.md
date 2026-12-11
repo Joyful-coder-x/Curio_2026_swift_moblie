@@ -370,3 +370,7 @@ Round 2.17 editor fix. JournalArt, CurioStore and CurioCloud enable owner-only B
 ### 2026-12-11 — Locate the Curio presentations
 
 Round 2.17 documentation only. Verified access to two local decks and read the opening slide text. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--locate-the-curio-presentations) · [Sources](SOURCES.md#2026-12-11--locate-the-curio-presentations).
+
+### 2026-12-11 — Purpose and four builds
+
+Round 2.17 documentation only. Revised the local PowerPoint purpose, flow and progress comparison. Verified package integrity, rendered slides and compared slide XML. Staged views do not verify network behavior. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--purpose-and-four-builds) · [Sources](SOURCES.md#2026-12-11--purpose-and-four-builds).

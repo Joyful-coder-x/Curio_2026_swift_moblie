@@ -400,3 +400,7 @@ Used the Supabase skill with the [changelog](https://supabase.com/changelog.md) 
 ### 2026-12-11 — Locate the Curio presentations
 
 Used the local Curio_Final_v2.pptx and Curio_Notebooks.pptx files and the [presentation record](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--final-presentation-workflow). No external material used.
+
+### 2026-12-11 — Purpose and four builds
+
+Used the Presentations skill, Curio_Notebooks.pptx, supplied Photo 1.jpg as a home reference, [notebook studies](#2026-12-11--three-notebook-examples), docs/English/Match_Me_Concept_Proposal_EN.docx section 2, README.md and VERSION_HISTORY.md. Captures used prototype/round1/cuiro round1/cuiro round1/ SwiftUI sources at 36db22e, 87cbbde, dcc9612 and 03b26fa with shared assets and prototype/round1/ui/assets/ photos. No new external assets.
