@@ -2104,3 +2104,10 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Explain the latest app's Following and “Follow 2” features and logic.
 
 **Assistant response summary (English):** Reviewed the client and migrations, distinguished list management from invitation filtering and membership, and identified the possible count meaning and accuracy limits without a live account test.
+
+### 2026-12-11 — Follower clarification
+
+**User instruction (verbatim)**
+> Follower
+
+**Assistant response summary (English):** Clarified that Follower means the reverse side of the stored relationship and that the current app has no follower count or list.

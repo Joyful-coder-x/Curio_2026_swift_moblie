@@ -390,3 +390,7 @@ Round 2.17 editor correction. Supersedes [edge-only photo controls](https://gith
 ### 2026-12-11 — Following behavior review
 
 Documentation only. Reviewed the Follow and Unfollow controls, count, directory limits, invitation filters and membership boundaries. No live account check or app changes. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--following-behavior-review) · [Sources](SOURCES.md#2026-12-11--following-behavior-review).
+
+### 2026-12-11 — Follower clarification
+
+Documentation only. The owner clarified “Follow 2” as Follower. Reviewed the reverse direction in source without live account testing. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--follower-clarification) · [Sources](SOURCES.md#2026-12-11--follower-clarification).

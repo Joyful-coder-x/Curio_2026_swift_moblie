@@ -420,3 +420,7 @@ Compared [the earlier implementation](https://github.com/Joyful-coder-x/Curio_20
 ### 2026-12-11 — Following behavior review
 
 Used the Supabase skill for backend review. No external material. Internal evidence included README.md, ContentView.swift, CurioStore.swift, CurioCloud.swift and ThreadViews.swift under prototype/round1/cuiro round1/cuiro round1, and the initial, phone_sync and following SQL migrations in supabase/migrations. Compared the 21703 baseline with current follow-related code.
+
+### 2026-12-11 — Follower clarification
+
+Same internal [Following review evidence](#2026-12-11--following-behavior-review), especially ContentView.swift and the curio.follows table. No external material.
