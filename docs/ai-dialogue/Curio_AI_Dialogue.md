@@ -2120,3 +2120,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Install and test the version with one-step layer controls.
 
 **Assistant response summary (English):** Upgraded the connected iPhone from 21703 to 21704, verified launch and the live process, and passed local layer and rail checks, with physical button interaction and two-phone sync unverified.
+
+### 2026-12-11 — Curio investor questions
+
+**User instruction (verbatim)**
+> 呃，咱们接着来改哈。你能给我提个建议，就是我假设要 pitch an idea to 这个给钱的人，我需要回答哪些问题。
+
+**User request summary (English):** Suggest the questions a Curio pitch should answer for a potential funder.
+
+**Assistant response summary (English):** Reviewed Final V2 and suggested questions about demand, repeat participation, differentiation, growth, revenue and a milestone-based funding request without editing the deck.

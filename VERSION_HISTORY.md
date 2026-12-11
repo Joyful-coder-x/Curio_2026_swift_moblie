@@ -398,3 +398,7 @@ Documentation only. The owner clarified “Follow 2” as Follower. Reviewed the
 ### 2026-12-11 — Install build 21704
 
 Round 2.17 deployment record only. Built [one-step photo and decoration controls](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/0cbb0d6) with a build-time version override. Verified signature, upgraded the connected iPhone from 21703 to 1.0 (21704), launched the app and matched its running process to the installed container. Local layer and rail checks passed. Physical control interaction and two-phone synchronization remain open. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--install-build-21704) · [Sources](SOURCES.md#2026-12-11--install-build-21704).
+
+### 2026-12-11 — Curio investor questions
+
+Round 2.17 documentation only. Reviewed the local deck and proposed investor questions and pilot measures. Market demand, pricing and retention remain hypotheses. No deck or product edits. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--curio-investor-questions) · [Sources](SOURCES.md#2026-12-11--curio-investor-questions).
