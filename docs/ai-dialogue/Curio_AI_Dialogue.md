@@ -2022,7 +2022,7 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 
 **User request summary (English):** Redesign the plus button at the bottom right of Home.
 
-**Assistant response summary (English):** Reused the hand-drawn plus in white with an ivory rim and an offset ochre backing, reviewed the simulator preview over sample photos and verified the signed build while preserving the installed phone version.
+**Assistant response summary (English):** Reused the hand-drawn plus in white with an ivory rim and an offset ochre backing, reviewed the iPhone 18 Pro Max simulator preview over sample photos and verified the signed build without a separate installation for this design task.
 
 ### 2026-12-11 — Install build 21703
 

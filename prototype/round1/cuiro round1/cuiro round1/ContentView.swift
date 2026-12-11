@@ -101,15 +101,14 @@ struct HomeView: View {
         .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { screenWidth = $0 }
         .overlay(alignment: .bottomTrailing) {
             Button { store.path.append(.create) } label: {
-                Image(systemName: "plus")
-                    .font(.system(size: 32, weight: .medium, design: .rounded))
+                Image("CurioPencilCreateNew")
+                    .renderingMode(.template)
+                    .resizable()
+                    .scaledToFit()
                     .foregroundStyle(.white)
-                    .frame(width: 66, height: 66)
-                    .background(Color.curioPencilBrown, in: Circle())
-                    .contentShape(Circle())
-                    .shadow(color: .black.opacity(0.13), radius: 4, y: 2)
+                    .frame(width: 58, height: 58)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(NewJournalButtonStyle())
             .accessibilityLabel("New journal")
             .padding(.trailing, 22)
             .padding(.bottom, 18)
@@ -147,6 +146,30 @@ struct HomeView: View {
             }
         }
         .padding(.horizontal, 22)
+    }
+}
+
+private struct NewJournalButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        let pressed = configuration.isPressed && !reduceMotion
+        return ZStack {
+            Circle()
+                .fill(Color(hex: 0xDFB150))
+                .offset(x: 1, y: 2)
+            configuration.label
+                .frame(width: 62, height: 62)
+                .background(Color.curioPencilBrown, in: Circle())
+                .overlay { Circle().strokeBorder(Color.curioCanvas, lineWidth: 2) }
+                .brightness(configuration.isPressed ? -0.06 : 0)
+                .offset(x: pressed ? 1 : -1, y: pressed ? 2 : -2)
+        }
+        .frame(width: 62, height: 62)
+        .shadow(color: Color.curioPencilBrown.opacity(configuration.isPressed ? 0.12 : 0.25), radius: 3, y: 2)
+        .frame(width: 66, height: 66)
+        .contentShape(Circle())
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }
 

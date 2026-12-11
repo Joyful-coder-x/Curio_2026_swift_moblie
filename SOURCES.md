@@ -387,7 +387,7 @@ Used the Presentations skill, the [previous presentation assets](#2026-12-11--fi
 
 ### 2026-12-11 — Redesign the New Journal button
 
-Used the [existing pencil icon and palette](docs/design/Curio_Ochre_Pencil_Icons.md), [Home view](<prototype/round1/cuiro round1/cuiro round1/ContentView.swift>) and [repository sample photographs](prototype/round1/ui/assets/) for the simulator layout review. No external materials used. [Version](VERSION_HISTORY.md#2026-12-11--redesign-the-new-journal-button) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--redesign-the-new-journal-button).
+Used the [existing pencil icon and palette](docs/design/Curio_Ochre_Pencil_Icons.md), [Home view](<prototype/round1/cuiro round1/cuiro round1/ContentView.swift>) and [repository sample photographs](prototype/round1/ui/assets/) for the simulator layout review. The button uses the alpha channel of CurioPencilCreateNew. No external materials used. [Version](VERSION_HISTORY.md#2026-12-11--redesign-the-new-journal-button) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--redesign-the-new-journal-button).
 
 ### 2026-12-11 — Install build 21703
 
