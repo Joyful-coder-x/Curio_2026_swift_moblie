@@ -406,3 +406,7 @@ Round 2.17 deployment record only. Built [one-step photo and decoration controls
 ### 2026-12-11 — Final Report next steps
 
 Round 2.18 documentation only. Edited the local Final Report slide 11 and notes. Rendered the slide and verified package changes were confined to slide 11, notes and their relationships. No new user testing or app changes. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--final-report-next-steps) · [Sources](SOURCES.md#2026-12-11--final-report-next-steps).
+
+### 2026-12-11 — Slide selection deck
+
+Round 2.18 documentation only. Local Curio_Slide_Options.pptx groups 36 alternatives from ten decks. All 36 matched their source XML and rendered pixels. Final choices remain open. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--slide-selection-deck) · [Sources](SOURCES.md#2026-12-11--slide-selection-deck).

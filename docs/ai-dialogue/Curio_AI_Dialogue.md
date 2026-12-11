@@ -2174,3 +2174,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Rebuild slide 11 around planned follower and weather testing, first-time usability and interest, custom journal styles and a possible map, distinguishing past testing with one friend.
 
 **Assistant response summary (English):** Replaced slide 11 and its speaker notes in the named local Final Report, verified all other slides were unchanged and left Final v2 untouched.
+
+### 2026-12-11 — Slide selection deck
+
+**User instruction (verbatim)**
+> 看一下这个PPT现在都有哪些版本？然后把所有版本的不同的页数，就是比如说可能版本A的第七页和版本D的B的第七页都不一样。那就把这两个七都放到这一个新的slide里。我需要一个slide有咱们现在所有的版本的有不一样的页的。这样我可以告诉你说我到底喜欢哪个版本的某一页。然后最后再去生成。等于说我需要一个新的版本，可能这个版本有个十四页或十五页，然后可能有多个open page,多个第三，就是不同版本的第三页。能懂我的需求吗？就只是copy and paste,你不要做任何内容的改动
+
+**User request summary (English):** Group all visually distinct alternatives by original slide number in a separate deck without changing content.
+
+**Assistant response summary (English):** Compared 130 slides across ten files and saved 36 editable options locally, verifying slide XML and rendered pixels against the sources.

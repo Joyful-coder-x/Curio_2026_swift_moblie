@@ -438,3 +438,7 @@ Used [the layer implementation](https://github.com/Joyful-coder-x/Curio_2026_swi
 ### 2026-12-11 — Final Report next steps
 
 Presentations skill and local Curio_Final_Report.pptx supplied the editing workflow and layout. Compared Curio_Final_v2.pptx to identify the target. Used the owner's description of prior testing and [Round 2.18 preview](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/d05f19c) for the test plan. No external assets.
+
+### 2026-12-11 — Slide selection deck
+
+Used the local Presentations skill for PowerPoint validation and rendering. Sources were Curio_Final_Report.pptx, Curio_Final_v2.pptx, Curio_Notebooks.pptx, the uploaded CURIO_Final_Presentation.pptx and six earlier copies from cp11, curio-page8-v2 and curio-v2-story (including v3 and draft 1). No external content added.
