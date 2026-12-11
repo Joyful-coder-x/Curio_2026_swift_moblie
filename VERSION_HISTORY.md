@@ -426,3 +426,11 @@ Round 2.17 device configuration and documentation only. Following explicit autho
 ### 2026-12-11 — Replace next steps and review purpose
 
 Presentation and documentation only. Replaced local V2 slide 11 using the matching editable Report slide. Verified ZIP integrity and compared all package parts, with changes confined to slide 11 and its relationships. Reviewed slide 2 wording in chat. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--replace-next-steps-and-review-purpose) · [Sources](SOURCES.md#2026-12-11--replace-next-steps-and-review-purpose).
+
+### 2026-12-11 — Explain the value of Curio to a new audience
+
+Documentation only. Reviewed the current purpose slide and proposed revised wording in chat. Audience response remains untested. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--explain-the-value-of-curio-to-a-new-audience) · [Sources](SOURCES.md#2026-12-11--explain-the-value-of-curio-to-a-new-audience).
+
+### 2026-12-11 — Curio thesis and opening hook
+
+Presentation only. Local Final V2 slide 2 now opens with a question about scrolling and includes the audience thesis. Verified the rendered layout with fallback fonts and compared all package parts. Only slide 2 changed. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--curio-thesis-and-opening-hook) · [Sources](SOURCES.md#2026-12-11--curio-thesis-and-opening-hook).

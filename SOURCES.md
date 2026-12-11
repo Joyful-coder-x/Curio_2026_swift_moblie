@@ -456,3 +456,11 @@ Used the owner’s device-specific approval, the private local tester roster, th
 ### 2026-12-11 — Replace next steps and review purpose
 
 Used both supplied screenshots, the Presentations skill, local Curio_Final_Report.pptx slide 11, Curio_Final_v2.pptx slides 2 and 11, and docs/English/Match_Me_Concept_Proposal_EN.docx sections 1–2. No external content.
+
+### 2026-12-11 — Explain the value of Curio to a new audience
+
+Used the owner's clarification and the wording on local Curio_Final_v2.pptx slide 2. No external material.
+
+### 2026-12-11 — Curio thesis and opening hook
+
+Used local Curio_Final_v2.pptx slide 2, the owner's explanation of information overload, the approved thesis in this conversation and the Presentations skill. No new external material.
