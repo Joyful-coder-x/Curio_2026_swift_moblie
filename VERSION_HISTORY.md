@@ -414,3 +414,7 @@ Round 2.18 documentation only. Local Curio_Slide_Options.pptx groups 36 alternat
 ### 2026-12-11 — Final slide selection
 
 Round 2.18 documentation only. Saved Curio_Final_Selection.pptx locally. Verified all 11 renders against the selection deck, with differences confined to the requested caption row. Original footers retained. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--final-slide-selection) · [Sources](SOURCES.md#2026-12-11--final-slide-selection).
+
+### 2026-12-11 — Followers and lessons slides
+
+Round 2.18 documentation only. Local Curio_Final_13.pptx adds a simulator capture on slide 6 and lessons on slides 9–10. Validated layout and package, rendered 13 slides and matched all ten unaffected slides. Simulator capture does not establish user testing. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--followers-and-lessons-slides) · [Sources](SOURCES.md#2026-12-11--followers-and-lessons-slides).

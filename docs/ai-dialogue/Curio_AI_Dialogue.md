@@ -2192,3 +2192,19 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Assemble the final slides in the revised order and change the experience captions.
 
 **Assistant response summary (English):** Saved the 11-slide final deck and verified that only four captions on slide 3 differed visually from the selected originals.
+
+### 2026-12-11 — Followers and lessons slides
+
+**User instruction (verbatim)**
+> 第六页，你帮我看一下，因为理论上来说新增了一个 follower的那个版本。那个帮我截一个屏，然后放在，加在第六页上。
+
+**User request summary (English):** Add the Followers build screenshot to slide six.
+
+**Assistant response summary (English):** Captured the local preview in an iPhone simulator using a temporary launch shortcut and added it as the fifth screenshot without changing the phone or repository app code.
+
+**User instruction (verbatim)**
+> 这是一些可以用左拉桑乐的信息。你帮我做一到两页 LaTeX Learn的 slide
+
+**User request summary (English):** Use the attached reflection to create one or two lessons learned slides.
+
+**Assistant response summary (English):** Added two lessons on shared edits and checking AI-assisted work, validated the 13-slide file and matched the ten unaffected slides visually.

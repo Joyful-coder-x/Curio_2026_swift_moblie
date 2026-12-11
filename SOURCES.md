@@ -446,3 +446,7 @@ Used the local Presentations skill for PowerPoint validation and rendering. Sour
 ### 2026-12-11 — Final slide selection
 
 Used local Curio_Slide_Options.pptx pages 2, 4, 10, 15, 18, 24, 23, 29, 33, 35 and 36 in order, the owner's wording and the Presentations skill for rendering and validation. No external content.
+
+### 2026-12-11 — Followers and lessons slides
+
+Used the owner's Curio_Final_Selection.pptx, attached Pasted text.txt, Presentations skill, feature/followers ContentView.swift under prototype/round1/cuiro round1/cuiro round1, docs/progress/Curio_Round_2_Implementation_2026-12-03.md, VERSION_HISTORY.md and docs/ai-dialogue/Curio_AI_Dialogue.md. The new screenshot is from a temporary simulator copy of 2.18 with demo accounts and a direct launch into Followers. No external assets.
