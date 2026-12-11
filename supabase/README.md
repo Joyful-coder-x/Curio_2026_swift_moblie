@@ -2,6 +2,12 @@
 
 The first migration implements the data model and the database-side join, deadline and read boundaries. The second adds anonymous test profiles, a public-invitation feed, authenticated photo uploads, publish/join RPCs, and revision-checked canvas edits. Both are deployed to the designated Curio test project. See the [schema specification](../docs/backend/Curio_Supabase_Schema_2026-12-03.md).
 
+## Round 2.18 preview
+
+On feature/followers, the app defaults to isolated local fixtures. Use a separate disposable backend for integration testing. Apply the branch migrations there only and provide CURIO_PREVIEW_URL and CURIO_PREVIEW_PUBLISHABLE_KEY in the preview scheme environment. Never use the presentation project. The preview rejects its default hostname. Use only a publishable key. Missing configuration falls back to local demo. The historical instructions below describe the main build.
+
+The [branch migration](migrations/20261211064023_follower_audiences.sql) adds an incoming directory and caller-specific counts. It checks current relationships for feed, invitation lookup, media access and join. Existing members keep access after unfollowing. Restricted publishing has a dedicated RPC with no public fallback. Run `python3 supabase/tests/journal_stress.py /path/to/postgres/bin` from the repository root for isolated SQL checks. It creates a temporary socket-only cluster with stand-ins for Auth and Storage.
+
 ## Start locally
 
 Use the official Supabase CLI 3.5.0 or a verified compatible version. The Apple Silicon development run used the CLI's experimental native runtime, which does not require Docker. The developer-local executable at `supabase/.tools/supabase` is ignored by Git. If using a globally installed CLI, substitute `supabase` for that path.
@@ -25,7 +31,7 @@ The native runtime downloads a bundled `psql` under its local PostgreSQL cache. 
 
 Use a separately identified Supabase test project and authorized scoped account. Verify the linked project reference and preview pending migrations before applying. Apply the migration only, then verify the remote migration history and repeat the focused checks with real test Auth sessions and HTTP downloads. The local runner is intentionally local-only. It does not provision hosted users.
 
-## Test app scope
+## Earlier test app scope
 
 Normal launch connects to the hosted Curio test project with a public client key. The signed-in phone keeps its email session in Keychain. Opening or returning from the background waits for the current profile, feed, member interiors and photos. The app polls again three seconds after each refresh while active and reuses complete sealed interiors between foreground checks. Pass `-CurioLocalDemo` as an Xcode launch argument to use the earlier on-device fixtures and saved files.
 
@@ -39,7 +45,7 @@ CURIO_TEST_PUBLISHABLE_KEY=<local-publishable-key> python3 supabase/tests/phone_
 
 For the physical acceptance test, run the same connected Xcode build on two iPhones. On phone A publish a photo invitation. On phone B open Discover, wait for that invitation, and join with a second photo. Open the journal on both, add a mark on A and a different mark on B, and check both marks and both photos after a refresh interval. Test an unjoined account separately to check that it sees the invitation cover.
 
-## Following directory (Round 2.9)
+## Historical following directory (Round 2.9)
 
 The follow directory and mutation migration `20261206150000_curio_following.sql` passed on the local test database. It has not been applied to the hosted project in this round. The directory returns only authenticated profile IDs, display names and the caller’s relationship state, with up to 50 results. Run `supabase/tests/following.sql` with local `psql` after applying the migration to verify access, search and follow/unfollow. Its fixture rows roll back.
 

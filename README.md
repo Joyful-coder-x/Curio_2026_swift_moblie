@@ -1,10 +1,16 @@
 # Curio
 
+## Round 2.18 · Curio Preview · feature/followers
+
+**Experimental, awaiting user testing.** Keep the final presentation and existing testers on main (Round 2.17). This branch uses a distinct app identifier and build 21801. It starts with local demo accounts by default. No shared database upgrade or phone installation is part of this change.
+
+Mine lists Following and Followers with Follow Back and Mutual. The Style step offers Public, Followers Only and Mutuals Only. Mine → Settings → Local weather optionally adds the daily forecast after Stay Curious. No icon or location request appears by default. [Progress and untested scenarios](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--followers-and-weather-preview) · [Isolated backend setup](supabase/README.md#round-218-preview)
+
 [Current interactive invitation layout](prototype/ui/index.html) · [Previous centered invitation](prototype/ui/past/centered-invitation/index.html) · [Archived Round One UI](prototype/ui/past/round1/index.html)
 
 [Approved typography and Xcode instructions](docs/design/Curio_Typography.md)
 
-## Current native app · December 11, 2026
+## Main baseline · December 11, 2026
 
 For this round of interaction testing, a journal stays open for one hour from publication. Participants can join and decorate during that same window. The longer session gives testers time to respond to one another and revisit the page. The earlier 12-hour concept, 10-minute demo override and proposed split windows remain part of the design history. Supabase is the selected backend for this stage, replacing the earlier Firebase plan. The hosted test database enforces one hour. The connected iPhone build uses Supabase email and password sign-in for public invitations, photo joins and shared canvas edits. Hosted profile saves were verified on December 6 with a test display name and JPEG avatar. The local demo also gives new journals one hour. See the [backend setup and test scope](supabase/README.md). Physical two-phone acceptance remains outstanding.
 

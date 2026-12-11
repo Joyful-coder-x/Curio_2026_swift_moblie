@@ -99,3 +99,15 @@ The Swift rail script passed for both counts with the edge above, touching and b
 ## 2026-12-11 — Install build 21703
 
 The owner lifted the installation hold. Signed build 21703 included [5f9fb85](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/5f9fb85) with the rail correction and updated home, plus the local ContentView.swift New Journal button styling (blob 7dab138). Xcode build, installation and launch passed. devicectl reported 1.0 (21703) and the running process matched the installed container. The build number was supplied at build time. Rail calculation tests passed. The two- and three-photo visual checks on the phone remain open.
+
+## 2026-12-11 — Followers and weather preview
+
+**Round 2.18 · feature/followers · Curio Preview 21801 · awaiting user testing.** The owner reserved main for the final presentation and existing testers. The preview uses JoyceWeek03.cuiro-round1.followers and local demo data by default. No phone installation, shared migration or main release.
+
+- Mine shows Following and Followers. Follow Back adds the reverse edge. Mutual appears only when both follow. An empty query returns the full relevant list. Cloud people search still limits nonempty queries to 50 matches.
+- Public remains the default. Followers Only checks whether the viewer follows the creator. Mutuals Only also requires the creator to follow the viewer. Leaving a follow relationship does not revoke membership. Private legacy database rows remain member-only. This expands the main build's public-only creation flow on this branch alone.
+- Mine → Settings → Local weather is off by default. After opt-in and iOS permission, the app requests an approximate location while active and sends coordinates rounded to 0.1 degrees to Open-Meteo for the local day's forecast. It stores the preference per account, not the coordinates. The heading shows no placeholder on denial or failure. The symbol represents the day's forecast, which can differ from current conditions.
+
+**Engineering checks only.** Simulator and unsigned iOS builds passed. The compiled simulator plist confirmed the preview name, bundle ID, build and reduced accuracy. Swift checks covered relationship combinations, weather codes, missing data and coordinate rounding. A fixed Berlin request returned code 80. Disposable PostgreSQL 17 checks covered 53 followers, follow-back, denied access, cover reads, join, retained membership and retries. The nine-editor regression passed. Auth and Storage tables were local stand-ins.
+
+**Untested.** No end-to-end or user acceptance run. Verify multiple accounts on separate devices against a dedicated test backend, both invitation restrictions, membership after unfollow, count refresh and search. Exercise location allow, deny, revoke, offline behavior, account changes, local midnight and narrow headers on device. Review Open-Meteo terms before commercial distribution.

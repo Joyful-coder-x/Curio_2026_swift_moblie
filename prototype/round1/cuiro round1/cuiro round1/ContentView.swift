@@ -2,7 +2,12 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var store = CurioStore()
+    @State private var weather = WeatherPreference()
     @Environment(\.scenePhase) private var scenePhase
+
+    private var weatherViewer: String {
+        store.usesCloud && !store.cloudOnline ? "" : store.selectedUserID
+    }
 
     var body: some View {
         Group {
@@ -19,6 +24,16 @@ struct ContentView: View {
                 .background(Color.curioCanvas.ignoresSafeArea())
             } else {
                 journalNavigation
+            }
+        }
+        .environment(weather)
+        .task(id: weatherViewer + (scenePhase == .active ? ".active" : ".paused")) {
+            let active = scenePhase == .active
+            weather.update(viewer: weatherViewer, active: active)
+            guard active else { return }
+            while !Task.isCancelled {
+                do { try await Task.sleep(for: .seconds(300)) } catch { return }
+                weather.refresh()
             }
         }
         .onChange(of: scenePhase) { _, phase in
@@ -61,6 +76,7 @@ struct ContentView: View {
 }
 
 struct HomeView: View {
+    @Environment(WeatherPreference.self) private var weather
     let store: CurioStore
     @Environment(\.dynamicTypeSize) private var dynamicType
     @State private var screenWidth: CGFloat = 390
@@ -68,12 +84,23 @@ struct HomeView: View {
     var body: some View {
         VStack(spacing: 8) {
             HStack {
-                Text("Stay Curious")
-                    .font(.curio(.largeTitle, size: 42))
-                    .foregroundStyle(Color.curioPencilBrown)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                HStack(spacing: 7) {
+                    Text("Stay Curious")
+                        .font(.curio(.largeTitle, size: 42))
+                        .foregroundStyle(Color.curioPencilBrown)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.65)
+                        .accessibilityAddTraits(.isHeader)
+                    if let forecast = weather.today {
+                        Image(systemName: forecast.symbol)
+                            .symbolRenderingMode(.palette)
+                            .foregroundStyle(Color.curioPencilBrown, Color(hex: 0xDFB150), Color.curioPencilBrown)
+                            .font(.system(size: 24, weight: .medium, design: .rounded))
+                            .fixedSize()
+                            .accessibilityLabel("Today: \(forecast.description). Weather by Open-Meteo.")
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 Button { store.path.append(.mine) } label: {
                     CurioPencilIcon.mine.image(size: 32)
                         .frame(width: 44, height: 44)
@@ -244,9 +271,14 @@ private struct JournalActivityDot: View {
     }
 }
 
+private enum ConnectionList: String, Identifiable, CaseIterable {
+    case following = "Following", followers = "Followers"
+    var id: String { rawValue }
+}
+
 struct MineView: View {
     let store: CurioStore
-    @State private var showsFollowing = false
+    @State private var connectionList: ConnectionList?
     private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
 
     var body: some View {
@@ -254,21 +286,29 @@ struct MineView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     MineProfileHeader(store: store)
-                    Button {
-                        showsFollowing = true
-                    } label: {
-                        HStack {
-                            Label("Following", systemImage: "person.2")
-                            Spacer()
-                            Text("\(store.followingUserIDs.count)")
-                            Image(systemName: "chevron.right")
+                    HStack(spacing: 12) {
+                        ForEach(ConnectionList.allCases) { list in
+                            let incoming = list == .followers
+                            Button { connectionList = list } label: {
+                                VStack(spacing: 4) {
+                                    Text(incoming && !store.supportsConnections ? "—" :
+                                         String(incoming ? store.followerCount : store.followingCount))
+                                        .font(.curio(.title2).bold())
+                                    Text(list.rawValue).font(.curio(.subheadline))
+                                }
+                                .foregroundStyle(Color.curioInk)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 12)
+                                .background(Color.curioPaper, in: RoundedRectangle(cornerRadius: 14))
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(incoming && !store.supportsConnections)
                         }
-                        .font(.curio(.subheadline).weight(.semibold))
-                        .foregroundStyle(Color.curioInk)
-                        .padding(14)
-                        .background(Color.curioPaper, in: RoundedRectangle(cornerRadius: 14))
                     }
-                    .buttonStyle(.plain)
+                    if !store.supportsConnections {
+                        Text("Followers and limited audiences need a server update.")
+                            .font(.curio(.caption)).foregroundStyle(Color.curioSecondary)
+                    }
                     CurioSegments(choices: MineFilter.allCases, selection: Bindable(store).mineFilter,
                                   label: "Thread role", title: { LocalizedStringKey($0.rawValue) })
                     MineSection(title: "Active", threads: store.mineThreads(saved: false, at: clock.date), store: store, archived: false, columns: columns)
@@ -283,13 +323,15 @@ struct MineView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) { SettingsAccountMenu(store: store) }
         }
-        .sheet(isPresented: $showsFollowing) {
-            FollowingListView(store: store)
+        .sheet(item: $connectionList) { list in
+            FollowingListView(list: list, store: store)
         }
     }
 }
 
-struct FollowingListView: View {
+private struct FollowingListView: View {
+    let list: ConnectionList
+    private var incoming: Bool { list == .followers }
     let store: CurioStore
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
@@ -308,16 +350,23 @@ struct FollowingListView: View {
                     if loading {
                         ProgressView()
                     } else if people.isEmpty && errorMessage == nil {
-                        Text(query.isEmpty ? "No people followed yet" : "No matching people")
+                        Text(query.isEmpty ? (incoming ? "No followers yet" : "No people followed yet") :
+                             (query.trimmingCharacters(in: .whitespacesAndNewlines).count < 2 && store.usesCloud
+                              ? "Enter at least two characters" : "No matching people"))
                     }
                     ForEach(people) { person in
                         HStack {
                             VStack(alignment: .leading) {
                                 Text(person.name).font(.curio(.headline))
+                                if person.mutual {
+                                    Label("Mutual", systemImage: "arrow.left.arrow.right")
+                                        .font(.curio(.caption)).foregroundStyle(Color.curioPencilBrown)
+                                }
                                 Text(person.id).font(.curio(.caption)).foregroundStyle(.secondary)
+                                    .lineLimit(1).truncationMode(.middle).textSelection(.enabled)
                             }
                             Spacer()
-                            Button(person.following ? "Unfollow" : "Follow") {
+                            Button(person.following ? "Unfollow" : (person.follower == true ? "Follow Back" : "Follow")) {
                                 saving = true
                                 Task {
                                     defer { saving = false }
@@ -334,9 +383,10 @@ struct FollowingListView: View {
                         }
                     }
                 }
-                .searchable(text: $query, prompt: "Name or user ID")
+                .refreshable { await load(query) }
+                .searchable(text: $query, prompt: incoming ? "Search followers" : "Find people by name or ID")
             }
-            .curioNavigationTitle("Following")
+            .curioNavigationTitle(LocalizedStringKey(list.rawValue))
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
@@ -357,7 +407,7 @@ struct FollowingListView: View {
         loading = true
         errorMessage = nil
         do {
-            let results = try await store.followingDirectory(query: currentQuery)
+            let results = try await store.followingDirectory(query: currentQuery, incoming: incoming)
             guard !Task.isCancelled, query == currentQuery else { return }
             people = results
         } catch {
@@ -431,10 +481,14 @@ struct MineSection: View {
 }
 
 struct SettingsAccountMenu: View {
+    @State private var showsWeather = false
     let store: CurioStore
 
     var body: some View {
         Menu {
+            Button { showsWeather = true } label: {
+                Label("Local weather", systemImage: "cloud.sun")
+            }
             Section("Signed in as \(store.selectedUser.name)") {
                 if store.usesCloud {
                     Text(store.cloudOnline ? "Connected to Curio Test" : "Connecting to Curio Test")
@@ -461,6 +515,7 @@ struct SettingsAccountMenu: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Settings and account")
+        .sheet(isPresented: $showsWeather) { WeatherSettings() }
     }
 }
 

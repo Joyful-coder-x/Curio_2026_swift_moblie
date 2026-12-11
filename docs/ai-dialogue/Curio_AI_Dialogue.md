@@ -2120,3 +2120,48 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Install and test the version with one-step layer controls.
 
 **Assistant response summary (English):** Upgraded the connected iPhone from 21703 to 21704, verified launch and the live process, and passed local layer and rail checks, with physical button interaction and two-phone sync unverified.
+
+### 2026-12-11 — Followers and weather preview
+
+**User instruction (verbatim)**
+> 把现有这个版本，就是新增一个副版本分支来把你现在这个 follower 的逻辑落实。
+
+**User request summary (English):** Create a separate branch from the current version and implement the follower design.
+
+**Assistant response summary (English):** Created feature/followers in a separate worktree and implemented incoming and outgoing lists, counts, follow-back, mutual indicators and relationship-based invitation audiences.
+
+### 2026-12-11 — Optional local weather
+
+**User instruction (verbatim)**
+> 在这一轮再加一个小功能，就是在 Stay Curious，就是这个 APP的左上角，加一个根据当天当地天气预报放一个图标的功能。就是在 Stay Curious的后面，比如说如果我今天这里是太阳，应该它就有一个小太阳。然后风格要和 APP统一。就是默认，如果他选择 share location的话，如果他不 share location就不动。
+
+**User request summary (English):** Add a matching daily local weather icon beside Stay Curious only when the user opts into location sharing.
+
+**Assistant response summary (English):** Added a disabled-by-default weather preference, reduced-accuracy foreground location, rounded forecast coordinates and a conditional header symbol, with permission flows still untested on device.
+
+### 2026-12-11 — Protect the presentation build
+
+**User instruction (verbatim)**
+> 我先说明，咱们现在在这个，就是 follower 和这个天气的这两个功能都不要加到 main 上，应该是一个分支。就是不影响我明天 present final 和别人用旧版本测试。
+
+**User request summary (English):** Keep both features off main so the final presentation and old-version testing are unaffected.
+
+**Assistant response summary (English):** Isolated both features in one branch with a separate app identifier and local fixtures by default, without changing the hosted database or installing on the phone.
+
+### 2026-12-11 — Preview testing status
+
+**User instruction (verbatim)**
+> 然后不要忘了log，你这是一个等于说出了新的一个版本，然后log说这个版本在加 follower 和 follower 的功能，但是还没有被测试过。
+
+**User request summary (English):** Log the new follower version and explicitly mark it as awaiting testing.
+
+**Assistant response summary (English):** Recorded Round 2.18 as an experimental preview still awaiting user, device and multiplayer testing, separately listing automated checks.
+
+### 2026-12-11 — Keep preview records current
+
+**User instruction (verbatim)**
+> 然后咱们的对话和这个就是 version log什么的都要 up to date。
+
+**User request summary (English):** Keep the dialogue, version history and related records current.
+
+**Assistant response summary (English):** Updated the branch dialogue, version history, sources, progress report and both README files, retaining the main build 21704 installation record.

@@ -17,7 +17,7 @@ struct PhotoFormView: View {
     let mode: PhotoFormMode
     @State private var prompt = ""
     @State private var draftPhotoID = UUID()
-    @State private var isPrivate = false
+    @State private var audience = JournalAudience.everyone
     @State private var selectedSymbol = "camera.macro"
     @State private var selectedColor = "orange"
     @State private var imageData: Data?
@@ -71,7 +71,7 @@ struct PhotoFormView: View {
                         store: store,
                         mode: mode,
                         prompt: $prompt,
-                        isPrivate: $isPrivate,
+                        audience: $audience,
                         appearance: $appearance,
                         showsAppearance: $showsAppearance,
                         canSubmit: submitIsArmed,
@@ -200,7 +200,7 @@ struct PhotoFormView: View {
         case .create:
             store.publish(
                 prompt: prompt,
-                isPrivate: isPrivate,
+                audience: audience,
                 symbol: selectedSymbol,
                 colorName: selectedColor,
                 imageData: imageData
@@ -280,7 +280,7 @@ struct ConfirmedPhotoForm: View {
     let store: CurioStore
     let mode: PhotoFormMode
     @Binding var prompt: String
-    @Binding var isPrivate: Bool
+    @Binding var audience: JournalAudience
     @Binding var appearance: JournalAppearanceSnapshot
     @Binding var showsAppearance: Bool
     let canSubmit: Bool
@@ -320,16 +320,18 @@ struct ConfirmedPhotoForm: View {
                 }
             } else {
                 JournalAppearanceEditor(appearance: $appearance)
-                if !store.usesCloud {
-                    Picker("Audience", selection: $isPrivate) {
-                        Text("Public").tag(false)
-                        Text("Private").tag(true)
+                Picker("Who can join?", selection: $audience) {
+                    ForEach(JournalAudience.allCases, id: \.self) { option in
+                        Text(option.title).tag(option)
                     }
-                    .pickerStyle(.segmented)
-                    Text(isPrivate ? "Followers receive it. A signed-in link holder can view." : "Delivered to every other test account.")
-                        .font(.curio(.caption))
-                        .foregroundStyle(.secondary)
                 }
+                .pickerStyle(.menu)
+                .disabled(!store.supportsConnections)
+                Text(audience == .everyone ? "Anyone signed in can see and join this invitation." :
+                     audience == .followers ? "Only people following you can see and join." :
+                     "Only people you follow who also follow you can see and join.")
+                    .font(.curio(.caption))
+                    .foregroundStyle(Color.curioSecondary)
             }
         case .join(let threadID):
             if let thread = store.thread(id: threadID) {
@@ -418,7 +420,7 @@ struct ThreadSummary: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("\(store.name(for: thread.creatorID)) · \(thread.isPrivate ? "Private" : "Public")")
+            Text("\(store.name(for: thread.creatorID)) · \(thread.audience.title)")
                 .font(.curio(.caption))
                 .foregroundStyle(.secondary)
             Text(thread.prompt)

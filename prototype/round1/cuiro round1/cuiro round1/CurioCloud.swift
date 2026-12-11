@@ -24,10 +24,11 @@ final class CurioCloud {
         let closesAt: Date
         let count: Int
         let member: Bool
+        let audience: JournalAudience
         let following: Bool
         let cover: Photo
         enum CodingKeys: String, CodingKey {
-            case id, creator, prompt, appearance, closesAt = "closes_at", count, member, following, cover
+            case id, creator, prompt, appearance, closesAt = "closes_at", count, member, following, cover, audience
         }
 
         init(from decoder: Decoder) throws {
@@ -40,6 +41,7 @@ final class CurioCloud {
             closesAt = try fields.decode(Date.self, forKey: .closesAt)
             count = try fields.decode(Int.self, forKey: .count)
             member = try fields.decode(Bool.self, forKey: .member)
+            audience = try fields.decodeIfPresent(JournalAudience.self, forKey: .audience) ?? .everyone
             following = try fields.decode(Bool.self, forKey: .following)
             cover = try fields.decode(Photo.self, forKey: .cover)
         }
@@ -48,6 +50,8 @@ final class CurioCloud {
     struct Feed: Decodable {
         let viewer: String
         let entries: [Entry]
+        let followerCount: Int?
+        let followingCount: Int?
     }
 
     struct Element: Decodable {
@@ -108,6 +112,7 @@ final class CurioCloud {
                 }
             }
             switch message {
+            case "invitation_unavailable": return "This invitation is no longer available to you."
             case "journal_closed": return "This journal has closed."
             case "journal_full": return "The last spot has already been taken."
             case "revision_conflict": return "This item changed on another device. Try again."
@@ -116,11 +121,25 @@ final class CurioCloud {
         }
     }
 
-    private let baseURL = URL(string: "https://tblnqmeofofpuargdjmh.supabase.co")!
-    private let publishableKey = "sb_publishable_zDQ0JpPPygrupn3ONI7rcA_b80cuMrP"
+    private let baseURL: URL
+    private let publishableKey: String
+
+    // This branch never defaults to the presentation backend.
+    init?() {
+        let environment = ProcessInfo.processInfo.environment
+        guard let endpoint = environment["CURIO_PREVIEW_URL"], let url = URL(string: endpoint),
+              let host = url.host, host != "tblnqmeofofpuargdjmh.supabase.co",
+              url.scheme == "https" || (url.scheme == "http" && ["localhost", "127.0.0.1"].contains(host)),
+              let key = environment["CURIO_PREVIEW_PUBLISHABLE_KEY"], key.hasPrefix("sb_publishable_") else {
+            return nil
+        }
+        baseURL = url
+        publishableKey = key
+    }
+
     private let credential: [String: Any] = [
         kSecClass as String: kSecClassGenericPassword,
-        kSecAttrService as String: "CurioSupabaseTest",
+        kSecAttrService as String: "CurioFollowersPreview",
         kSecAttrAccount as String: "email-session"
     ]
     private var session: Session?
@@ -132,7 +151,11 @@ final class CurioCloud {
         var errorDescription: String? { "Following search is not available on this test server yet." }
     }
 
-    func followingDirectory(_ query: String) async throws -> [CurioDirectoryEntry] {
+    func followingDirectory(_ query: String, incoming: Bool, supportsConnections: Bool) async throws -> [CurioDirectoryEntry] {
+        if supportsConnections {
+            return try await rpc("curio_connections", ["term": query, "incoming": incoming])
+        }
+        guard !incoming else { throw FollowingDirectoryUnavailable() }
         do {
             return try await rpc("curio_following_directory", ["term": query])
         } catch let error as HTTPError where error.status == 404 {
@@ -178,8 +201,14 @@ final class CurioCloud {
         return data
     }
 
-    func publish(prompt: String, appearance: JournalAppearanceSnapshot, photo: String) async throws -> String {
+    func publish(prompt: String, appearance: JournalAppearanceSnapshot, photo: String, audience: JournalAudience) async throws -> String {
         let theme = try JSONSerialization.jsonObject(with: JSONEncoder().encode(appearance))
+        if audience != .everyone {
+            return try await rpc("curio_publish_restricted", [
+                "operation": UUID().uuidString, "question": prompt, "theme": theme,
+                "photo": photo, "audience": audience.rawValue
+            ])
+        }
         return try await rpc("curio_phone_publish", [
             "operation": UUID().uuidString, "question": prompt, "theme": theme, "photo": photo
         ])

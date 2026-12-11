@@ -39,6 +39,8 @@ def exercise(run):
     for path in sorted((Path(__file__).resolve().parents[1] / "migrations").glob("*.sql")):
         run("psql", "-Xq", "-v", "ON_ERROR_STOP=1", "-f", str(path))
 
+    run("psql", "-Xq", "-v", "ON_ERROR_STOP=1", "-f", str(Path(__file__).with_name("follower_audiences.sql")))
+    print("Follower and audience checks passed")
     auth, profiles, marks = [[uuid4() for _ in range(10)] for _ in range(3)]
     for i in range(10):
         sql(f"""insert into auth.users values ('{auth[i]}');

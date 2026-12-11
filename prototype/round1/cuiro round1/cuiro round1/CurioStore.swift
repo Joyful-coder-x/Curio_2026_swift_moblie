@@ -17,6 +17,28 @@ struct CurioDirectoryEntry: Decodable, Identifiable {
     let id: String
     let name: String
     var following: Bool
+    var follower: Bool?
+    var mutual: Bool { following && follower == true }
+}
+
+enum JournalAudience: String, Codable, CaseIterable {
+    case everyone = "public", followers, mutuals
+
+    var title: String {
+        switch self {
+        case .everyone: "Public"
+        case .followers: "Followers Only"
+        case .mutuals: "Mutuals Only"
+        }
+    }
+
+    func allows(followsCreator: Bool, followedByCreator: Bool) -> Bool {
+        switch self {
+        case .everyone: true
+        case .followers: followsCreator
+        case .mutuals: followsCreator && followedByCreator
+        }
+    }
 }
 
 struct CurioPhoto: Codable, Identifiable, Hashable {
@@ -62,7 +84,7 @@ struct CurioThread: Codable, Identifiable, Hashable {
     let id: String
     let creatorID: String
     var prompt: String
-    var isPrivate: Bool
+    var audience: JournalAudience
     var expiresAt: Date
     var photos: [CurioPhoto]
     var messages: [CurioMessage]
@@ -78,14 +100,14 @@ struct CurioThread: Codable, Identifiable, Hashable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, creatorID, prompt, isPrivate, expiresAt, photos, messages, deliveredTo, appearance
+        case id, creatorID, prompt, audience, expiresAt, photos, messages, deliveredTo, appearance
     }
 
     init(
         id: String,
         creatorID: String,
         prompt: String,
-        isPrivate: Bool,
+        audience: JournalAudience,
         expiresAt: Date,
         photos: [CurioPhoto],
         messages: [CurioMessage],
@@ -95,7 +117,7 @@ struct CurioThread: Codable, Identifiable, Hashable {
         self.id = id
         self.creatorID = creatorID
         self.prompt = prompt
-        self.isPrivate = isPrivate
+        self.audience = audience
         self.expiresAt = expiresAt
         self.photos = photos
         self.messages = messages
@@ -108,7 +130,10 @@ struct CurioThread: Codable, Identifiable, Hashable {
         id = try container.decode(String.self, forKey: .id)
         creatorID = try container.decode(String.self, forKey: .creatorID)
         prompt = try container.decode(String.self, forKey: .prompt)
-        isPrivate = try container.decode(Bool.self, forKey: .isPrivate)
+        enum Legacy: String, CodingKey { case isPrivate }
+        let legacy = try decoder.container(keyedBy: Legacy.self)
+        audience = try container.decodeIfPresent(JournalAudience.self, forKey: .audience)
+            ?? ((try legacy.decodeIfPresent(Bool.self, forKey: .isPrivate)) == true ? .followers : .everyone)
         expiresAt = try container.decode(Date.self, forKey: .expiresAt)
         photos = try container.decode([CurioPhoto].self, forKey: .photos)
         messages = try container.decode([CurioMessage].self, forKey: .messages)
@@ -193,6 +218,12 @@ final class CurioStore {
 
     private let cloud: CurioCloud?
     private var cloudNames: [String: String] = [:]
+    private var incomingCount: Int?
+    private var outgoingCount: Int?
+    var supportsConnections: Bool { !usesCloud || incomingCount != nil }
+    var followingCount: Int { outgoingCount ?? followingUserIDs.count }
+    var followerCount: Int { incomingCount ?? (usesCloud ? 0 : localFollowers.count) }
+
     private var cloudFollowing: Set<String> = []
     private var cloudDirectoryFollows: Set<String> = []
     private var cloudFollowOverrides: [String: Bool] = [:]
@@ -234,6 +265,8 @@ final class CurioStore {
         confirmedMarks = [:]
         revisions = [:]
         cloudNames = [:]
+        incomingCount = nil
+        outgoingCount = nil
         cloudFollowing = []
         cloudDirectoryFollows = []
         cloudFollowOverrides = [:]
@@ -264,8 +297,8 @@ final class CurioStore {
             || ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
         cloud = demo ? nil : CurioCloud()
         emailSignedIn = cloud?.hasEmailSession ?? false
-        threads = demo ? (Self.readThreads() ?? Self.fixtures()) : []
-        confirmedMarks = demo ? Self.readMarks() : [:]
+        threads = cloud == nil ? (Self.readThreads() ?? Self.fixtures()) : []
+        confirmedMarks = cloud == nil ? Self.readMarks() : [:]
     }
 
     func requireFreshLaunch() {
@@ -327,7 +360,7 @@ final class CurioStore {
                                             colorName: "paper", imageData: data, acceptedAt: photo.acceptedAt))
                 }
                 var thread = CurioThread(id: entry.id, creatorID: entry.creator, prompt: entry.prompt,
-                                        isPrivate: false, expiresAt: entry.closesAt, photos: loaded,
+                                        audience: entry.audience, expiresAt: entry.closesAt, photos: loaded,
                                         messages: [], deliveredTo: [], appearance: entry.appearance)
                 thread.cloudMemberCount = entry.count
                 updated.append(thread)
@@ -341,6 +374,12 @@ final class CurioStore {
             selectedUserID = feed.viewer
             cloudMembership = Set(feed.entries.filter(\.member).map(\.id))
             cloudFollowing = Set(feed.entries.filter(\.following).map(\.creator))
+            incomingCount = feed.followerCount
+            outgoingCount = feed.followingCount
+            if supportsConnections {
+                cloudFollowOverrides.removeAll()
+                cloudDirectoryFollows.removeAll()
+            }
             rememberInitialCloudActivity(in: updated)
             threads = updated
             // A committed upload can precede its first complete member snapshot.
@@ -361,7 +400,7 @@ final class CurioStore {
     private var cloudMembership: Set<String> = []
 
     private func submitCloud(prompt: String?, journal: String?, image: Data?,
-                             appearance: JournalAppearanceSnapshot) {
+                             appearance: JournalAppearanceSnapshot, audience: JournalAudience = .everyone) {
         guard let cloud, !submitting, let image else { return }
         let submittedFrom = path
         submitting = true
@@ -374,7 +413,7 @@ final class CurioStore {
                     try await cloud.join(journal, photo: path)
                     id = journal
                 } else {
-                    id = try await cloud.publish(prompt: prompt ?? "", appearance: appearance, photo: path)
+                    id = try await cloud.publish(prompt: prompt ?? "", appearance: appearance, photo: path, audience: audience)
                 }
                 syncGeneration += 1
                 if self.path == submittedFrom, !accountChanging {
@@ -599,9 +638,23 @@ final class CurioStore {
         return [now] + Set(threads.map(\.expiresAt).filter { $0 > now }).sorted()
     }
 
+    private var localFollowers: Set<String> {
+        Set(Self.users.map(\.id).filter { id in
+            let following = localFollowOverrides[id].map { Set($0) } ?? followingByUser[id] ?? []
+            return id != selectedUserID && following.contains(selectedUserID)
+        })
+    }
+
+    private func canSeeInvitation(_ thread: CurioThread) -> Bool {
+        // The server checks both directions before returning a cloud invitation.
+        if usesCloud { return thread.audience == .everyone || followingUserIDs.contains(thread.creatorID) }
+        return thread.audience.allows(followsCreator: followingUserIDs.contains(thread.creatorID),
+                                      followedByCreator: localFollowers.contains(thread.creatorID))
+    }
+
     func discoverThreads(at now: Date = .now) -> [CurioThread] {
         threads.filter { thread in
-            guard thread.expiresAt > now, !thread.isFull, !isMember(of: thread) else { return false }
+            guard thread.expiresAt > now, !thread.isFull, !isMember(of: thread), canSeeInvitation(thread) else { return false }
             return discoverFilter == .random || followingUserIDs.contains(thread.creatorID)
         }
         .sorted { $0.latestActivityAt > $1.latestActivityAt }
@@ -617,26 +670,31 @@ final class CurioStore {
         return followingByUser[selectedUserID] ?? []
     }
 
-    func followingDirectory(query: String) async throws -> [CurioDirectoryEntry] {
+    func followingDirectory(query: String, incoming: Bool) async throws -> [CurioDirectoryEntry] {
         let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
         if let cloud {
-            let entries = try await cloud.followingDirectory(query)
+            let entries = try await cloud.followingDirectory(query, incoming: incoming, supportsConnections: supportsConnections)
             try Task.checkCancellation()
-            if query.isEmpty { cloudDirectoryFollows = Set(entries.map(\.id)) }
+            if query.isEmpty && !incoming { cloudDirectoryFollows = Set(entries.map(\.id)) }
             return entries
         }
         return Self.users.filter { user in
             guard user.id != selectedUserID else { return false }
-            if query.isEmpty { return followingUserIDs.contains(user.id) }
+            if incoming && !localFollowers.contains(user.id) { return false }
+            if query.isEmpty { return incoming || followingUserIDs.contains(user.id) }
             return user.id.caseInsensitiveCompare(query) == .orderedSame || user.name.localizedCaseInsensitiveContains(query)
-        }.map { CurioDirectoryEntry(id: $0.id, name: $0.name, following: followingUserIDs.contains($0.id)) }
+        }.map { CurioDirectoryEntry(id: $0.id, name: $0.name, following: followingUserIDs.contains($0.id), follower: localFollowers.contains($0.id)) }
     }
 
     func setFollowing(_ id: String, enabled: Bool) async throws {
         guard id != selectedUserID else { return }
         if let cloud {
+            let actor = selectedUserID
             try await cloud.setFollowing(id, enabled: enabled)
+            guard selectedUserID == actor else { return }
+            syncGeneration += 1
             cloudFollowOverrides[id] = enabled
+            await refreshCloud()
         } else {
             guard Self.users.contains(where: { $0.id == id }) else { return }
             var ids = followingUserIDs
@@ -733,14 +791,18 @@ final class CurioStore {
 
     func publish(
         prompt: String,
-        isPrivate: Bool,
+        audience: JournalAudience,
         symbol: String,
         colorName: String,
         imageData: Data?,
         appearance: JournalAppearanceSnapshot = .compatibilityDefault
     ) {
         if usesCloud {
-            submitCloud(prompt: prompt, journal: nil, image: imageData, appearance: appearance)
+            guard audience == .everyone || supportsConnections else {
+                notice = "This server cannot publish restricted invitations."
+                return
+            }
+            submitCloud(prompt: prompt, journal: nil, image: imageData, appearance: appearance, audience: audience)
             return
         }
         let id = String(UUID().uuidString.prefix(8))
@@ -749,11 +811,11 @@ final class CurioStore {
             id: id,
             creatorID: selectedUserID,
             prompt: prompt.trimmingCharacters(in: .whitespacesAndNewlines),
-            isPrivate: isPrivate,
+            audience: audience,
             expiresAt: Date().addingTimeInterval(CurioThread.roundDuration),
             photos: [CurioPhoto(id: UUID(), userID: selectedUserID, symbol: symbol, colorName: colorName, imageData: imageData)],
             messages: [],
-            deliveredTo: isPrivate ? [] : recipients,
+            deliveredTo: audience == .everyone ? recipients : [],
             appearance: appearance
         )
         var updated = threads
@@ -775,6 +837,7 @@ final class CurioStore {
         guard let index = threads.firstIndex(where: { $0.id == threadID }),
               !threads[index].isExpired,
               !threads[index].isFull,
+              canSeeInvitation(threads[index]),
               !isMember(of: threads[index]) else {
             notice = "Joining is no longer available. Your photo was not submitted."
             return
@@ -907,7 +970,7 @@ final class CurioStore {
                 id: index == 0 ? "YELLOW" : "DISCOVER-\(index + 1)",
                 creatorID: creatorID,
                 prompt: prompt,
-                isPrivate: creatorID == "H" && index % 2 == 1,
+                audience: creatorID == "H" && index % 2 == 1 ? .followers : .everyone,
                 expiresAt: Date().addingTimeInterval(index == 9 ? 45 : CurioThread.roundDuration - Double(index * 8)),
                 photos: photos,
                 messages: messages,
@@ -925,7 +988,7 @@ final class CurioStore {
         }
         result.append(
             CurioThread(
-                id: "SUNLIGHT", creatorID: "A", prompt: "What caught the sunlight?", isPrivate: false,
+                id: "SUNLIGHT", creatorID: "A", prompt: "What caught the sunlight?", audience: .everyone,
                 expiresAt: Date().addingTimeInterval(-3600), photos: archivedPhotos,
                 messages: [
                     CurioMessage(id: UUID(), userID: "B", body: "I found mine on the walk home.", sentAt: base.addingTimeInterval(220)),
