@@ -302,3 +302,7 @@ Round 2.15 documentation only. Verified device discovery. App interaction remain
 ### 2026-12-11 — Branch test priorities
 
 Round 2.15 documentation only. Compared four remote heads and recorded test priorities. No new runtime tests. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--branch-test-priorities) · [Sources](SOURCES.md#2026-12-11--branch-test-priorities).
+
+### 2026-12-11 — Fill saved journal gaps with photo colors
+
+**Round 2.16.** The owner extended the [earlier Discover proposal](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/a178b70) to saved journal covers. This supersedes the paper-colored archive vacancies. Mine samples all available photo thumbnails in the background, caches up to five common colors per photo set, and fills vacant squares in a reproducible shuffled order. Existing archives use the new rendering on display. Photo IDs, contributor counts and creator-centered placement are preserved. Verified synthetic PNG colors, invalid input, repeated runs and one through nine photo layouts. Both Xcode builds passed using the project’s existing dependency cache after the temporary checkout failed. Installed and launched on the paired iPhone. Real-account visual review remains open. [Design](docs/design/Curio_Visual_Guide.md#saved-journal-covers--december-11-2026) · [Sources](SOURCES.md#2026-12-11--fill-saved-journal-gaps-with-photo-colors) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--fill-saved-journal-gaps-with-photo-colors).

@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import ImageIO
 
 struct ThreadPolaroid: View {
     let store: CurioStore
@@ -79,6 +80,12 @@ struct ThreadPolaroid: View {
 struct ThreadCollage: View {
     let photos: [CurioPhoto?]
     var isArchived = false
+    @State private var archiveColors: [UInt] = []
+
+    private var samplePhotos: [CurioPhoto] {
+        guard isArchived, actualCount < 9 else { return [] }
+        return photos.compactMap { $0 }.filter { $0.imageData != nil }
+    }
 
     var body: some View {
         GeometryReader { geometry in
@@ -87,8 +94,7 @@ struct ThreadCollage: View {
                 ForEach(Array(displaySlots.enumerated()), id: \.offset) { index, photo in
                     CollageCell(
                         photo: photo,
-                        placeholderColor: placeholderColor(at: index),
-                        isArchived: isArchived
+                        placeholderColor: photo == nil ? placeholderColor(at: index) : .clear
                     )
                     .frame(height: cellLength(for: geometry.size.width))
                 }
@@ -97,6 +103,14 @@ struct ThreadCollage: View {
             .clipped()
         }
         .aspectRatio(1, contentMode: .fit)
+        .task(id: samplePhotos.map(\.id)) {
+            let inputs = samplePhotos.compactMap { photo in
+                photo.imageData.map { (id: photo.id, data: $0) }
+            }
+            let colors = inputs.isEmpty ? [] : await ArchivePalette.shared.colors(for: inputs)
+            guard !Task.isCancelled else { return }
+            archiveColors = colors
+        }
     }
 
     private var actualCount: Int { photos.compactMap { $0 }.count }
@@ -118,16 +132,108 @@ struct ThreadCollage: View {
     }
 
     private func placeholderColor(at index: Int) -> Color {
+        if isArchived { return archiveFill(at: index) }
         let palette = ["gold", "ochre", "rose", "green", "blue", "orange", "plum", "mint", "yellow"]
         let seed = photos.compactMap { $0?.userID.unicodeScalars.first?.value }.reduce(UInt32(index + 1), +)
         return Color.curio(palette[Int(seed) % palette.count])
+    }
+
+    private func archiveFill(at index: Int) -> Color {
+        let vacancy = photos.prefix(index).filter { $0 == nil }.count
+        if !archiveColors.isEmpty {
+            return Color(hex: archiveColors[vacancy % archiveColors.count])
+        }
+        let demoColors = photos.compactMap { $0?.colorName }
+        return demoColors.isEmpty ? Color.curioPaper : Color.curio(demoColors[vacancy % demoColors.count])
+    }
+}
+
+/// Sample immutable photo IDs once per cover, away from SwiftUI's main actor.
+actor ArchivePalette {
+    static let shared = ArchivePalette()
+    private let cache = NSCache<NSString, NSArray>()
+
+    private init() {
+        cache.countLimit = 128
+    }
+
+    func colors(for photos: [(id: UUID, data: Data)]) -> [UInt] {
+        let key = photos.map { $0.id.uuidString }.joined(separator: "-")
+        if let cached = cache.object(forKey: key as NSString) as? [UInt] { return cached }
+        var buckets: [Int: Bucket] = [:]
+        for photo in photos {
+            guard !Task.isCancelled else { return [] }
+            sample(photo.data, into: &buckets)
+        }
+
+        // Rank by area, with a stable tie break for equally common colors.
+        let ranked = buckets.sorted {
+            if $0.value.count == $1.value.count { return $0.key < $1.key }
+            return $0.value.count > $1.value.count
+        }
+        guard let largest = ranked.first?.value.count else { return [] }
+        var palette = ranked.prefix(5).filter { $0.value.count * 20 >= largest }.map { $0.value.rgb }
+
+        // Shuffle once per photo set. Swift's hashValue changes between launches.
+        var seed = key.utf8.reduce(UInt64(14695981039346656037)) { ($0 ^ UInt64($1)) &* 1099511628211 }
+        for index in palette.indices.dropFirst().reversed() {
+            seed = seed &* 6364136223846793005 &+ 1
+            palette.swapAt(index, Int((seed >> 32) % UInt64(index + 1)))
+        }
+        cache.setObject(palette as NSArray, forKey: key as NSString)
+        return palette
+    }
+
+    private struct Bucket {
+        var count = 0
+        var red = 0
+        var green = 0
+        var blue = 0
+
+        var rgb: UInt {
+            UInt((red / count) << 16 | (green / count) << 8 | (blue / count))
+        }
+    }
+
+    private func sample(_ data: Data, into buckets: inout [Int: Bucket]) {
+        let side = 32
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceThumbnailMaxPixelSize: 64,
+            kCGImageSourceCreateThumbnailWithTransform: true
+        ]
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary),
+              let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8,
+                                      bytesPerRow: side * 4, space: space,
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue |
+                                          CGBitmapInfo.byteOrder32Big.rawValue),
+              let pixels = context.data?.assumingMemoryBound(to: UInt8.self) else { return }
+
+        // Give each contribution equal weight, regardless of the original resolution.
+        context.interpolationQuality = .none
+        context.draw(image, in: CGRect(x: 0, y: 0, width: side, height: side))
+        withExtendedLifetime(context) {
+            for i in stride(from: 0, to: side * side * 4, by: 4) where pixels[i + 3] >= 250 {
+                let r = Int(pixels[i])
+                let g = Int(pixels[i + 1])
+                let b = Int(pixels[i + 2])
+                let key = (r >> 5) << 6 | (g >> 5) << 3 | (b >> 5)
+                var bucket = buckets[key, default: Bucket()]
+                bucket.count += 1
+                bucket.red += r
+                bucket.green += g
+                bucket.blue += b
+                buckets[key] = bucket
+            }
+        }
     }
 }
 
 struct CollageCell: View {
     let photo: CurioPhoto?
     let placeholderColor: Color
-    let isArchived: Bool
 
     var body: some View {
         ZStack {
@@ -145,7 +251,7 @@ struct CollageCell: View {
                         .foregroundStyle(.white.opacity(0.92))
                 }
             } else {
-                isArchived ? Color.curioPaper : placeholderColor
+                placeholderColor
             }
         }
         .clipped()

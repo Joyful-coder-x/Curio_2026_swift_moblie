@@ -35,8 +35,12 @@ Use these sRGB hex values as named colors in the Xcode asset catalog. The thread
 | Edge | `#DFD9CE` | Print outline |
 | Received | `#EDE7E0` | Incoming message bubble |
 | Sent | `#EADCE4` | Outgoing message bubble |
-| Empty | `#E9E4DC` | Unused archived photo slot |
+| Empty (historical) | `#E9E4DC` | Earlier archive placeholder, superseded December 11 |
 | Avatar | `#E3D3CB` | Author initial background |
+
+## Saved journal covers · December 11, 2026
+
+The creator’s photo occupies the center of the 3 × 3 print. Fill each unoccupied square with a solid color from up to five common colors in the contributed photos. Shuffle these colors consistently for each photo set so the cover stays recognizable across visits. Only real contributions count toward the nine places. The owner’s request supersedes the earlier neutral archive slots. Implemented and checked with synthetic images. Visual review of real saved journals remains open.
 
 ## Layout dimensions
 

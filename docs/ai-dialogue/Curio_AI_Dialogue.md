@@ -1861,3 +1861,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Confirm the remembered versions and identify testing priorities for each.
 
 **Assistant response summary (English):** Verified four remote branches and recommended testing the two single-home builds first, with the three-tab and Week 12 snapshots as optional comparisons.
+
+### 2026-12-11 — Fill saved journal gaps with photo colors
+
+**User instruction (verbatim)**
+> 咱现在这个APP还有一个问题你帮我改一下，就是现在它保存的这些 journal，咱们最早的时候不是写过一个版本是说 这个空白的区域没有给照片的区域会就是没有在别，没有参加上限到九人的情况下，空白的区域会用已有照片的，怎么说，出现的颜色比较多的那几个颜色随机填满。你还有印象这个逻辑吗？能帮我看一下在哪个版本？然后把它就是复原到现在最新的版本里吗？
+
+**User request summary (English):** Find the earlier cover-color behavior and restore randomly arranged dominant photo colors in unused saved journal cells.
+
+**Assistant response summary (English):** Traced the November 19 proposal and browser and SwiftUI approximations, implemented stable photo-derived archive fills, verified sampling and one-to-nine-photo layouts, and installed and launched the signed build on the paired iPhone.
