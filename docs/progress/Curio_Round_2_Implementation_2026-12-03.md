@@ -1,5 +1,7 @@
 # Curio Round 2 implementation checkpoint — 2026-12-03
 
+The opening sections describe the December 3 build. See [main today](../../README.md#how-a-shared-journal-works-on-main) and the dated updates below for subsequent behavior.
+
 ## Delivered in Swift
 
 - The existing Round One app remains the entry shell; opening a member thread from Home now enters a continuous collaborative journal.

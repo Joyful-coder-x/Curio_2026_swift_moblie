@@ -135,6 +135,8 @@ For this round of interaction testing, a journal stays open for one hour from pu
 
 ### Documented project checkpoints
 
+**December 11 navigation.** See the [complete milestone and branch index](docs/progress/Curio_Repository_Inventory_2026-12-09.md#分支fork-和版本) for 1.0 through main 2.17 and the separate 2.18 preview. The initial table below is the December 4 backfill.
+
 These round-based labels were assigned on December 4 to selected commits. The quoted Round 1 names are original commit subjects. The dotted labels are retrospective identifiers, not historical releases, Git tags, Xcode build numbers or a count of changes.
 
 | Checkpoint | Git evidence | Milestone |
@@ -434,3 +436,7 @@ Documentation only. Reviewed the current purpose slide and proposed revised word
 ### 2026-12-11 — Curio thesis and opening hook
 
 Presentation only. Local Final V2 slide 2 now opens with a question about scrolling and includes the audience thesis. Verified the rendered layout with fallback fonts and compared all package parts. Only slide 2 changed. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--curio-thesis-and-opening-hook) · [Sources](SOURCES.md#2026-12-11--curio-thesis-and-opening-hook).
+
+### 2026-12-11 — Audit main documentation and file coverage
+
+2.17 documentation only. Clarified the product and one-hour workflow, distinguished main from preview and experiments, reconciled the backend setup notes with the December 6 deployment record, and labeled historical guidance. Checked all 501 [file entries](docs/progress/Curio_Repository_Inventory_2026-12-09.md) against Git and reviewed local links. No runtime or hosted retest. Two-device acceptance remains open. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--audit-main-documentation-and-file-coverage) · [Sources](SOURCES.md#2026-12-11--audit-main-documentation-and-file-coverage).

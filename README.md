@@ -1,5 +1,24 @@
 # Curio
 
+Curio is a collaborative photo journal for people who want to notice everyday moments of joy and stay connected. One person shares a photo and a question such as “What made you smile today?” Friends answer with photos and decorate the same page.
+
+## Start here
+
+- [Open the iPhone project](prototype/round1/cuiro%20round1/cuiro%20round1.xcodeproj) · [Swift source](prototype/round1/cuiro%20round1/cuiro%20round1/) · [Backend and local demo](supabase/README.md)
+- [中文目录、全部文件用途和版本对照](docs/progress/Curio_Repository_Inventory_2026-12-09.md) · [Version evidence](VERSION_HISTORY.md) · [Project rules](AGENTS.md)
+- [Product decisions](docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md) · [Device checks](docs/testing/Curio_User_iPhone_Test_List.md) · [Progress](docs/progress/Curio_Round_2_Implementation_2026-12-03.md)
+
+**Main · 2.17** lives under the original `round1` path. The [2.18 preview](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/tree/feature/followers) adds follower audiences and optional weather in a separate demo. The [startup experiment](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/tree/experiment/bounded-startup-feed) tests pagination locally.
+
+## How a shared journal works on main
+
+1. Sign in and publish a photo, question and style. Publication starts one shared hour and fills the first of nine places.
+2. Visitors see the invitation cover in Discover. Following filters invitations by creator. Each new member joins with one photo. At nine people, joining closes and members can keep decorating until the deadline.
+3. Open Active to see the shared page. Online members can adjust their own photos and decorations. The app refreshes again three seconds after each refresh finishes.
+4. At the deadline the page becomes read-only. Members find it in Mine under Saved journals. The app builds the cover from member photos. Server-rendered exports remain planned.
+
+## Browser design studies
+
 [Current interactive invitation layout](prototype/ui/index.html) · [Previous centered invitation](prototype/ui/past/centered-invitation/index.html) · [Archived Round One UI](prototype/ui/past/round1/index.html)
 
 [Approved typography and Xcode instructions](docs/design/Curio_Typography.md)
@@ -19,6 +38,10 @@ The journal editor locks each photo at its original center and supports resizing
 The home screen opens with Stay Curious and a horizontal Active strip above Discover and Following. Mine is at top right. The brown New Journal button is at bottom right. [Home and journal opening update](VERSION_HISTORY.md#2026-12-11--stay-curious-and-journal-opening) [Current navigation](VERSION_HISTORY.md#2026-12-09--ship-the-ongoing-home-and-preserve-the-inbox-version) · [Previous Inbox version](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/tree/legacy-inbox-round-2.13)
 
 [Version checkpoints](VERSION_HISTORY.md#documented-project-checkpoints) · [Project lesson](docs/progress/Things_I_Learned_for_Next_Time.md)
+
+## Historical material
+
+The sections below preserve earlier plans, including Firebase, Inbox, ten-minute demos and twelve-hour sessions. Use the main rules above for current work.
 
 ## Native app snapshot before the December 4 decision
 
@@ -43,7 +66,7 @@ An iOS app concept for noticing everyday discoveries through photo invitations, 
 
 The original documents retain the previous working name Match Me. The current name is **Curio**.
 
-## Planned features
+## Historical · Planned features
 
 These are proposed features, not completed functionality. The first test focuses on one invitation → reply → journal exchange. Curio is the selected project. See the [Round One thread and journal rules](docs/design/Curio_Design_One_Pagers.md).
 
@@ -61,17 +84,17 @@ These are proposed features, not completed functionality. The first test focuses
 | Real multi-user exchange | Synchronize photos, replies, capacity and access across devices. | Technical feasibility decision; not yet implemented |
 | Large-scale stranger distribution | Distribute invitations to strangers beyond a small test group. | Future extension |
 
-## Plan and feasibility test
+## Historical · Plan and feasibility test
 
 [Curio's four-week plan](docs/plans/Four_Week_Plan.md) is written in English, with all checkpoints before Friday class.
 
 Before **Friday, November 20, 2026**, build and test a small Curio feasibility prototype in parallel with a separate Exercising Companion prototype. On November 20, compare findings with classmates and the professor and choose one project. Full implementation continues only for the selected project; the other is paused. If Curio is selected, a usable MVP is due before November 27, followed by two weeks of testing and refinement, with completion around December 20.
 
-## First prototype
+## Historical · First prototype
 
 [Four-view workflow, Firebase storage contract, SQL reference and acceptance tests](prototype/round1/README.md)
 
-## Backend assignment
+## Historical · Backend assignment
 
 [Firebase backend feasibility brief and acceptance tests](docs/backend/Firebase_Backend_Test_Brief.md) — proposed data model, callable APIs, permissions and a real multi-user exchange test; temporary business rules are explicit, with frontend and final rule design deferred.
 

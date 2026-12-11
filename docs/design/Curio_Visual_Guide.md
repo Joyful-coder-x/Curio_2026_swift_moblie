@@ -1,5 +1,8 @@
 # Curio · Color and dimensions
 
+**December 11 navigation.** Main uses Stay Curious, Active, Discover, Following and Mine. Inbox specifications below are retained for the 2.13 snapshot.
+
+
 ![Curio interface palette with twelve labeled sRGB swatches](Curio_Palette.png)
 
 ## Paper-inspired UI with hand-drawn pencil iconography

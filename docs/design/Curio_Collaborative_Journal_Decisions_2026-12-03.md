@@ -1,4 +1,7 @@
 # Curio collaborative journal — owner decisions, 2026-12-03
+
+**December 11 · main 2.17.** The [current workflow](../../README.md#how-a-shared-journal-works-on-main) uses Active (formerly Ongoing), public invitations and member-only journal interiors. Pre-rendered covers, export and account-deletion behavior below describe intended scope. The current client composes saved covers locally. Follower-only audiences are in the separate 2.18 preview.
+
 Current scope: product decisions for the collaborative journal. Read the [native checkpoint](../progress/Curio_Round_2_Implementation_2026-12-03.md) for delivery and [version history](../../VERSION_HISTORY.md) for later changes.
 
 ## Latest owner decisions — Supabase and journal lifecycle

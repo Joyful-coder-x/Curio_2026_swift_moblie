@@ -1,6 +1,6 @@
-# Curio 仓库盘点 · 2026-12-09
+# Curio 仓库盘点 · 2026-12-11
 
-本页按 `main` 的 `1ecccc0` 盘点 **496 个 Git 跟踪文件**，包括本页。当前 App 仍是 Round 2.13。本机 Finder 和 Xcode 用户状态单独标记。分类依据为 Xcode target、Swift 调用、原型引用和现行产品决策。本次做静态核对。
+本页按 `main` 的 `f9dba21` 盘点 **501 个 Git 跟踪文件**，包括本页。主线为 2.17。本机 Finder 和 Xcode 用户状态单独标记。分类依据为 Xcode target、Swift 调用、原型引用和现行产品决策。本次做静态核对。
 
 ## 各项目现在的用途
 
@@ -16,15 +16,15 @@
 ## 状态索引
 
 - **本机工具状态**（5）
-- **项目文档与参考**（18）
-- **用途待确认**（1）
+- **项目文档与参考**（20）
+- **开发检查脚本**（2）
 - **参考含旧内容**（8）
-- **历史归档**（93）
+- **历史归档**（94）
 - **设计与素材参考**（142）
 - **原生工程在用**（215）
 - **旧依赖残留**（1）
 - **当前网页原型**（1）
-- **后端维护在用**（12）
+- **后端维护在用**（13）
 
 README 现行检查点写的是 Supabase、邮箱登录和一小时。更早的段落仍描述 Firebase、12 小时以及设备内存数据。旧测试和设计文档按当时的范围阅读。原生 Asset Catalog 的标记表示资源随当前 target 管理，部分素材用于回退或旧数据渲染，逐项屏幕可达性需要运行验证。历史状态用于理解用途和时效，文件均保留。
 
@@ -32,15 +32,20 @@ README 现行检查点写的是 Supabase、邮箱登录和一小时。更早的�
 
 | 项目 | 用途和状态 |
 | --- | --- |
-| [main](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/tree/main) | 当前开发线，Round 2.13；登录连接 Supabase，公开邀请、照片加入和共享画布有历史集成证据。 |
+| [main](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/tree/main) | 当前开发线，2.17；登录连接 Supabase，公开邀请、照片加入和共享画布有历史集成证据。 |
 | [week12-peer-testing](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/tree/week12-peer-testing) | `36db22e`，第 12 周同学试用快照，Round 2.9；该快照的联网模式使用匿名会话。 |
-| [GitHub forks](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/forks) | 本次 GitHub API 返回空列表，远端列出两条分支和零个 Git tag。 |
-| 本机 worktree | 当前目录跟随 main；临时路径的 `curio-week12-peer-de85` 是同学测试快照；`curio-public-local-1b3a47c` 是旧联网版本的 detached worktree 记录，Git 已标记可清理。 |
+| [legacy-inbox-round-2.13](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/tree/legacy-inbox-round-2.13) | `87cbbde`，切换到单一首页前的 Inbox 对照版。 |
+| [experiment/bounded-startup-feed](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/tree/experiment/bounded-startup-feed) | `2965e7c`，模拟器和独立本地后端实验。首页先取摘要，Discover 和 Saved 各取最多十条，按需读详情。 |
+| [feature/followers](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/tree/feature/followers) | `6c9b976`，2.18 Preview，Build 21801。基于 21704，默认本地演示，新增粉丝、回关、互关、邀请范围和可选天气，待用户测试。 |
+| GitHub | 12 月 11 日核对到 5 条分支、0 个标签。12 月 9 日的 fork 查询为空，未重新查询。 |
 | Xcode 版本 | Marketing Version 1.0，Build 1。项目检查点见下表。 |
 
 | 检查点 | 用途 |
 | --- | --- |
-| Round 1 | 四屏邀请、照片回复、Inbox、聊天与九宫格保存；Firebase 可行性试验。 |
+| 1.0 | `f2459eb` 第一轮邀请原型检查点，该提交记录工程配置和对话。 |
+| 1.1 | `6f652a0` 加入方形裁图，更新照片提交和界面流程。 |
+| 1.2 | `efff578` 仅记录 Finder 和 Xcode 窗口状态。 |
+| 1.3 | `88d0738` 仅记录 Xcode 窗口状态。 |
 | 2.0 | 原生协作手账。 |
 | 2.1 | 手账对象编辑。 |
 | 2.2 | 整页绘画与贴纸。 |
@@ -55,8 +60,13 @@ README 现行检查点写的是 Supabase、邮箱登录和一小时。更早的�
 | 2.11 | 界面层级、发布与加入流程细化；随后验证托管资料保存。 |
 | 2.12 | 四角缩放保持对角固定。 |
 | 2.13 | 照片改回固定中心缩放，装饰保持对角固定；新增创建进度，后续修正贴纸旋转中心和拖放保存。 |
+| 2.14 | 用首页和 Ongoing 横排替代 Inbox，Mine 收纳已保存手账。 |
+| 2.15 | 打开和返回时检查成员内页和照片完整性，归档封面以创建者为中心。 |
+| 2.16 | 取照片主色填充已保存手账封面中的空格。 |
+| 2.17 | 九段滚动条，后续加入 Active 首页、逐层移动、测试账号切换、手账日期与倒计时颜色。 |
+| 2.18 预览 | 仅见上方 feature/followers 分支。 |
 
-[版本历史](../../VERSION_HISTORY.md)记录实现与验证边界。最新贴纸修复有构建及回归检查记录，实体 iPhone 安装遇到 CoreDevice 4016。双 iPhone 验收和分发仍待完成。本次盘点未重跑应用测试。
+[版本历史](../../VERSION_HISTORY.md)区分产品决定、实现与验证。主线有 21708 安装启动记录，双 iPhone 完整协作验收仍待完成。Xcode 文件中的默认值与安装时指定的构建号分开记录。
 
 ## 目录地图
 
@@ -70,7 +80,7 @@ README 现行检查点写的是 Supabase、邮箱登录和一小时。更早的�
 | `resources/journal-themes/` | 三套源素材，分别是 Botanical Scrapbook、Daily Notebook、Playful Doodle。 |
 | `resources/journal-shared/` | 共用字体、下载记录和第三方许可。 |
 | `scripts/journal-themes/` | 主题资源校验与预览生成。 |
-| `supabase/` | 当前后端配置、4 个迁移和 4 个测试文件。 |
+| `supabase/` | 当前后端配置、4 个迁移和 5 个测试文件。 |
 | `.git/` | 提交、分支和 worktree 等本机 Git 元数据；逐文件清单采用 Git 跟踪范围。 |
 
 ## 逐文件索引
@@ -81,7 +91,7 @@ README 现行检查点写的是 Supabase、邮箱登录和一小时。更早的�
 
 - [.DS_Store](../../.DS_Store) · **本机工具状态** · macOS Finder 的目录显示状态。
 - [AGENTS.md](../../AGENTS.md) · **项目文档与参考** · 仓库工作规则和 AI 留档要求。
-- [ChatGPT Image Nov 13, 2026, 09_20_49 AM.png](../../ChatGPT%20Image%20Nov%2013%2C%202026%2C%2009_20_49%20AM.png) · **用途待确认** · 根目录早期 ChatGPT 图片，未查到 Markdown 对其用途的说明。
+- [ChatGPT Image Nov 13, 2026, 09_20_49 AM.png](../../ChatGPT%20Image%20Nov%2013%2C%202026%2C%2009_20_49%20AM.png) · **历史归档** · 项目负责人确认的第一版原型图。
 - [README.md](../../README.md) · **参考含旧内容** · 项目现状、工作入口与历史背景。
 - [SOURCES.md](../../SOURCES.md) · **项目文档与参考** · 素材、参考和每次变更的证据记录。
 - [VERSION_HISTORY.md](../../VERSION_HISTORY.md) · **项目文档与参考** · 项目检查点、变更、验证和未完成事项。
@@ -169,6 +179,11 @@ README 现行检查点写的是 Supabase、邮箱登录和一小时。更早的�
 - [Things_I_Learned_for_Next_Time.md](../../docs/progress/Things_I_Learned_for_Next_Time.md) · **项目文档与参考** · 文档：Things I learned in this project to do next time。
 - [Week12_CURIO.md](../../docs/progress/Week12_CURIO.md) · **历史归档** · 文档：Week 12 Progress — CURIO。
 - [Curio_Repository_Inventory_2026-12-09.md](./Curio_Repository_Inventory_2026-12-09.md) · **项目文档与参考** · 当前主线逐文件盘点。
+
+### `docs/progress/images`
+
+- [active-deadline-21708.png](../../docs/progress/images/active-deadline-21708.png) · **项目文档与参考** · Active 卡片随时间变色的模拟器对照图。
+- [journal-header-21707.png](../../docs/progress/images/journal-header-21707.png) · **项目文档与参考** · 手账问题、日期和剩余时间的界面证据。
 
 ### `docs/research`
 
@@ -723,21 +738,21 @@ README 现行检查点写的是 Supabase、邮箱登录和一小时。更早的�
 
 ### `prototype/round1/cuiro round1/cuiro round1`
 
-- [ContentView.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/ContentView.swift) · **原生工程在用** · 应用主界面、标签导航和页面组织。
+- [ContentView.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/ContentView.swift) · **原生工程在用** · Stay Curious 首页、Active、Discover、Following、Mine 和 Debug 测试账号入口。
 - [CurioAccountViews.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/CurioAccountViews.swift) · **原生工程在用** · 登录、注册、账号资料相关界面。
 - [CurioCloud.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/CurioCloud.swift) · **原生工程在用** · Supabase 会话、网络请求和共享数据接口。
 - [CurioStore.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/CurioStore.swift) · **原生工程在用** · 状态与数据模型、本地存储、云端操作和更新协调。
 - [CurioTypography.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/CurioTypography.swift) · **原生工程在用** · 字体配置、手写标题和排版组件。
 - [JournalAppearanceViews.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/JournalAppearanceViews.swift) · **原生工程在用** · 纸张、图案和日记视觉设置界面。
-- [JournalArt.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/JournalArt.swift) · **原生工程在用** · 画布内容绘制、选中控制、贴纸及元素变换手势。
+- [JournalArt.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/JournalArt.swift) · **原生工程在用** · 邀请与手账画布、九段滚动条、元素手势及逐层移动。
 - [JournalStickerPacks.json](../../prototype/round1/cuiro%20round1/cuiro%20round1/JournalStickerPacks.json) · **原生工程在用** · 主题贴纸包索引。
 - [JournalTheme.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/JournalTheme.swift) · **原生工程在用** · 主题数据模型、配置解析及外观规则。
 - [JournalThemes.json](../../prototype/round1/cuiro%20round1/cuiro%20round1/JournalThemes.json) · **原生工程在用** · 原生手账主题配置。
-- [JournalView.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/JournalView.swift) · **原生工程在用** · 共享手账界面、编辑模式和画布工具的组织。
+- [JournalView.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/JournalView.swift) · **原生工程在用** · 手账页面、已保存封面和贡献者列表。
 - [PhotoCapture.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/PhotoCapture.swift) · **原生工程在用** · 原生相机拍照桥接。
 - [PolaroidComponents.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/PolaroidComponents.swift) · **原生工程在用** · 拍立得框、缩略图和照片拼贴组件。
 - [SquareCropView.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/SquareCropView.swift) · **原生工程在用** · 方形照片裁切和确认。
-- [ThreadViews.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/ThreadViews.swift) · **原生工程在用** · 邀请详情、回复与加入流程等线程界面。
+- [ThreadViews.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/ThreadViews.swift) · **原生工程在用** · 发布与加入表单、打开等待状态及早期对话组件。
 - [cuiro_round1App.swift](../../prototype/round1/cuiro%20round1/cuiro%20round1/cuiro_round1App.swift) · **原生工程在用** · SwiftUI 应用入口与启动配置。
 
 ### `prototype/round1/cuiro round1/cuiro round1/zh-Hans.lproj`
@@ -1022,6 +1037,11 @@ README 现行检查点写的是 Supabase、邮箱登录和一小时。更早的�
 - [swinging.svg](../../resources/journal-themes/playful-doodle/stickers/swinging.svg) · **设计与素材参考** · `swinging` 贴纸素材，供主题参考或收录。
 - [unboxing.svg](../../resources/journal-themes/playful-doodle/stickers/unboxing.svg) · **设计与素材参考** · `unboxing` 贴纸素材，供主题参考或收录。
 
+### `scripts`
+
+- [check-journal-layers.sh](../../scripts/check-journal-layers.sh) · **开发检查脚本** · 检查照片和装饰逐层移动逻辑。
+- [check-journal-rail.sh](../../scripts/check-journal-rail.sh) · **开发检查脚本** · 检查九段滚动条与可滚动范围。
+
 ### `scripts/journal-themes`
 
 - [render_and_check.py](../../scripts/journal-themes/render_and_check.py) · **设计与素材参考** · 校验主题资源并渲染设计预览。
@@ -1046,3 +1066,4 @@ README 现行检查点写的是 Supabase、邮箱登录和一小时。更早的�
 - [following.sql](../../supabase/tests/following.sql) · **后端维护在用** · 回归检查查找、关注、取消关注和权限。
 - [initial_backend.py](../../supabase/tests/initial_backend.py) · **后端维护在用** · 通过 HTTP 验证初始后端流程。
 - [phone_sync.py](../../supabase/tests/phone_sync.py) · **后端维护在用** · 通过 HTTP 验证多会话同步流程。
+- [journal_stress.py](../../supabase/tests/journal_stress.py) · **后端维护在用** · 在独立本地数据库模拟九名成员并发保存、权限冲突、删除和排序。

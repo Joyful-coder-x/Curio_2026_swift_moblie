@@ -1,4 +1,19 @@
 # Curio — owner/user physical iPhone checklist
+
+## Main 2.17 · December 11 · pending device acceptance
+
+Record both builds, accounts, time and actual results. Use two phones and separate accounts.
+
+1. Publish on A. Confirm B can find the public cover and join with one photo.
+2. Confirm both screens show two photos. Edit separate elements and check placement and order after refresh and reopening.
+3. Return from the background and record time to usable content. Check for missing photos.
+4. With nine members, check that another join is blocked while members can still decorate before expiry.
+5. At one hour, verify read-only access from Mine and disappearance from Active. Check that an unjoined account cannot read the member page.
+
+## Historical local prototype checklist
+
+The following Inbox and ten-minute cases describe the earlier local prototype.
+
 Scope: current local workflow and real-world usability, no database stress. All cases NOT RUN in this review.
 Codex in Xcode can inspect Simulator; it cannot see or operate your physical iPhone. It can prepare instructions and consume your screenshots/results. Do not delegate tactile/camera/privacy perception judgments to a simulated pass.
 

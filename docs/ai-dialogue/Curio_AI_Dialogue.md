@@ -2231,3 +2231,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Update the presentation with a personal hook and the proposed thesis.
 
 **Assistant response summary (English):** Updated local Final V2 slide 2, inspected a rendered preview and verified only slide 2 changed.
+
+### 2026-12-11 — Audit main documentation and file coverage
+
+**User instruction (verbatim)**
+> 看一下现在的 repository命里头所有东西都 up to date 什么。然后所有规则都是 up to date的吗？有没有什么就是这个APP是干什么用的？是什么逻辑？然后有哪些 version？然后每一个 version是干什么用的？有哪些 file？每一个 file是干什么用的？明不明确？
+
+**User request summary (English):** Check whether main clearly and accurately documents the product, rules, versions and role of every file.
+
+**Assistant response summary (English):** Compared main, five GitHub heads, source and records, refreshed current guidance and historical labels, and checked all 501 tracked paths against the annotated index without running the app.
