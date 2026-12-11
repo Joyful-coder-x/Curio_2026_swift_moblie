@@ -330,3 +330,7 @@ Round 2.17 fix following [installation tests](https://github.com/Joyful-coder-x/
 ### 2026-12-11 — Final presentation workflow
 
 Round 2.17 documentation only. Revised a local slide deck outside Git. Checked package integrity, renders and unchanged slide XML. Staged examples do not verify live sync. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--final-presentation-workflow) · [Sources](SOURCES.md#2026-12-11--final-presentation-workflow).
+
+### 2026-12-11 — Nine member edit stress test
+
+Round 2.17 test and documentation only. Added a disposable PostgreSQL test for concurrent journal RPCs. Three full trials passed with 1,050 independent saves and expected conflict handling. Hosted behavior and physical device latency remain untested. [Results](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--nine-member-edit-stress-test) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--nine-member-edit-stress-test) · [Sources](SOURCES.md#2026-12-11--nine-member-edit-stress-test).

@@ -360,3 +360,7 @@ The owner's Photo 1.jpg showed the two-photo mismatch. No screenshot copied into
 ### 2026-12-11 — Final presentation workflow
 
 Used the Presentations skill, supplied CURIO_Final_Presentation.pptx, README.md, VERSION_HISTORY.md, prototype/round1/cuiro round1/cuiro round1/ SwiftUI views at 1038cc5 for Simulator captures, the December 9 Ongoing prototype photos (curio-ongoing-PHOTO0, 2, 3 and 4, upstream credits unverified) and [theme study](docs/design/journal-previews/three-theme-comparison.png).
+
+### 2026-12-11 — Nine member edit stress test
+
+Used the Supabase skill and Supabase Postgres best practices 1.1.1 (MIT, lock-short-transactions.md) for isolation and transaction scope. Consulted the [Supabase changelog](https://supabase.com/changelog.md) and [database functions guide](https://supabase.com/docs/guides/database/functions) for context. Internal evidence: README.md, supabase/README.md, supabase/migrations/*.sql, supabase/tests/initial_backend.py and phone_sync.py for fixtures and RPCs, and CurioStore.swift, CurioCloud.swift and ContentView.swift under prototype/round1/cuiro round1/cuiro round1 for client refreshes and alerts. [Local test](supabase/tests/journal_stress.py).

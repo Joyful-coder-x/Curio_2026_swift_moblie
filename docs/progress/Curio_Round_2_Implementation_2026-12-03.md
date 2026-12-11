@@ -62,3 +62,20 @@ Process checks establish launch only. The growth checks supply the previous offs
 The owner's phone screenshot showed both captions above the shelf while the thumb sat between segments one and two. The earlier scale tests did not validate how the editor selected its endpoint. Round 2.17 now uses the lowest measured print edge once the last photo is laid out. Both drag and feedback use that endpoint. A fully fitting page shows all unlocked progress.
 
 Passed simulator and signed iOS builds and `sh scripts/check-journal-rail.sh`. In a synthetic 700-point viewport with a card ending at 740 and paper ending at 780, offset 40 now gives 100% of two segments instead of 50%. These numbers illustrate the regression, not measurements from the screenshot. Pending on-device check after installation: reveal both captions, confirm the thumb reaches segment two, drag back to the title, expand the shelf and repeat. Check rotated cards, two columns and a new join.
+
+## 2026-12-11 — Nine member edit stress test
+
+Round 2.17, [source a7c73c4](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/a7c73c4). Three complete runs passed on PostgreSQL 17.12. Each used a fresh socket-only local cluster, all four repository migrations, synthetic Auth identities, minimal Storage tables and nine journal members. The harness calls public.curio_phone_edit and public.curio_journal_interior as authenticated users. Each wave releases nine workers together using separate psql connections. The journal row lock serializes writes. Scheduling does not guarantee every transaction overlaps.
+
+| Scenario per run | Result in all three runs |
+|---|---|
+| Nine authors each save their own note on the same photo 30 times | All 270 saves accepted. All nine readers agreed on contents, revisions and order. Wave totals were 2.02, 2.09 and 2.01 seconds including process startup. |
+| Eight writers and one reader across ten waves | All 80 saves accepted. Each sampled payload matched its revision. Readers converged at revision 40 for those eight notes. |
+| Nine attempts to change another author's note and one nonmember attempt | All denied. Contents unchanged. |
+| Nine sessions editing one note as its owner from the same revision | One accepted and eight revision conflicts. The stored text matched the winner. |
+| Three deletes, three moves forward and three moves backward | All nine readers saw the same six remaining notes and order. A stale save could not restore a deletion. |
+| Nine same-owner delete/save contenders | One operation committed in each run. Delete won once and save won twice. Readers agreed on the outcome. |
+
+The 1,050 independent saves exclude the preliminary run, collision tests and layer operations. No hosted traffic or app changes. This checks database behavior with small text payloads. It does not measure phone latency, drawing throughput, HTTP, real Auth, Storage or the deployed schema. CurioStore sleeps three seconds between refreshes and skips applying some updates while edits are pending. Test continuous drawing, delayed refresh, offline recovery and actual alerts on multiple devices next.
+
+Reproduce with `python3 supabase/tests/journal_stress.py /path/to/postgres/bin` from the repository root. The directory must contain initdb, pg_ctl and psql. Run as a non-root user.

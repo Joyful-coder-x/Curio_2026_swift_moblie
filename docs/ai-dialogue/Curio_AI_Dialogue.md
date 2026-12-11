@@ -1949,3 +1949,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Revise slides 1, 3–5 and 7 with a photo, workflow screens, handwritten annotations, design rationale and version history.
 
 **Assistant response summary (English):** Delivered an English PowerPoint with staged native Simulator captures and verified the eight untouched slide parts.
+
+### 2026-12-11 — Nine member edit stress test
+
+**User instruction (verbatim)**
+> 你有没有办法做一个比如说是 stress test，测试如果多人在同一个日记里进行改动，会什么效果。
+
+**User request summary (English):** Stress-test concurrent changes by multiple people in one journal.
+
+**Assistant response summary (English):** Ran three full local PostgreSQL trials with nine members, verified 1,050 independent saves and conflict, ownership, deletion and ordering behavior, and documented the limits of database-only testing.
