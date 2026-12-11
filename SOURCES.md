@@ -344,3 +344,7 @@ User-supplied Photos 1–3 informed the peer proposal and layout. Visualize SKIL
 ### 2026-12-11 — Provision ten cartoon testers
 
 Used the Supabase and Supabase Postgres skills, [Auth admin account creation](https://supabase.com/docs/reference/javascript/auth-admin-createuser), [Curio phone, profile and follow migrations](supabase/migrations), and the native CurioCloud.swift and CurioAccountViews.swift in the [iOS source](<prototype/round1/cuiro round1/cuiro round1>). Temporary Swift drawing code created original numbered cartoon fixtures. Auth, REST and Storage responses verified the data. [Version](VERSION_HISTORY.md#2026-12-11--provision-ten-cartoon-testers).
+
+### 2026-12-11 — Nine segment journal rail
+
+The owner's two chat trials and selection informed the native interaction. The earlier Visualize SKILL.md and mockups.md guided rail-trials and rail-stay using prototype/round1/ui/assets/1.jpg through 9.jpg. No external code or assets added. Internal evidence included README.md, [visual guide](docs/design/Curio_Visual_Guide.md), JournalArt.swift, CurioStore.swift, ContentView.swift, CurioAccountViews.swift, ThreadViews.swift and JournalAppearanceViews.swift under prototype/round1/cuiro round1/cuiro round1, and scripts/check-journal-rail.sh. The records reminder informed the [progress report](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--nine-segment-journal-rail).

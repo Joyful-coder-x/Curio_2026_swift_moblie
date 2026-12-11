@@ -37,3 +37,9 @@
 ## Known tooling problem
 
 Normal builds work, but Xcode Preview reports package-resolution errors because existing Firebase binary archives collide with repeated downloads under DerivedData. This prevented honest delivery of newly rendered theme screenshots in this run.
+
+## 2026-12-11 — Nine segment journal rail
+
+Round 2.17 supersedes the fixed 220-point rail. The editor maps the observed offset to the brown portion of a nine-part track. Adding photos changes the scale without issuing a scroll-to-top command. Dragging from a locked gray segment is ignored. The existing toolbar, artwork colors and read-only scrolling remain in place. Actions, profile surfaces, secondary labels and outgoing bubbles now use warm tones.
+
+Passed simulator and unsigned iOS builds and `sh scripts/check-journal-rail.sh` for four heights, counts 0–10, endpoints and offset conversion. These checks cover the math only. On two devices, pause at photo three, join from the other phone, verify the same photo stays in place and the fourth segment unlocks, then drag to the new end. Repeat with nine photos, both layouts, expanded tools and VoiceOver. Device acceptance remains open.

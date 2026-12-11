@@ -949,12 +949,12 @@ extension Color {
     private static let curioPencilBrownHex: UInt = 0x79593D
     static let curioInk = Color(hex: 0x49392F)
     static let curioPlum = Color(hex: 0x59434D)
-    static let curioAction = Color(hex: 0x502653)
-    static let curioSelected = Color(hex: 0x982E50)
-    static let curioSecondary = Color(hex: 0x635866)
+    static let curioAction = curioPencilBrown
+    static let curioSelected = curioInk
+    static let curioSecondary = Color(hex: 0x69594B)
     static let curioEdge = Color(hex: 0xDFD9CE)
     static let curioReceived = Color(hex: 0xEDE7E0)
-    static let curioSent = Color(hex: 0xEADCE4)
+    static let curioSent = Color(hex: 0xEBDCC6)
     static let curioEmpty = Color(hex: 0xE9E4DC)
     static let curioAvatar = Color(hex: 0xE3D3CB)
 

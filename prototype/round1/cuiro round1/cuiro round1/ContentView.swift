@@ -364,7 +364,7 @@ struct MineProfileHeader: View {
         }
         .padding(.horizontal, 18)
         .padding(.vertical, 14)
-        .background(Color.curioPlum, in: RoundedRectangle(cornerRadius: 16))
+        .background(Color.curioAction, in: RoundedRectangle(cornerRadius: 16))
         .sheet(isPresented: $editsProfile) { CurioProfileEditor(store: store) }
     }
 }

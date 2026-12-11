@@ -314,3 +314,7 @@ Round 2.15 documentation only. Recorded a chat comparison of direct swiping and 
 ### 2026-12-11 — Provision ten cartoon testers
 
 Round 2.16 hosted test data and documentation only. Provisioned tester1 through tester10 after a collision check, with distinct passwords, illustrated avatars and varied tester-only follow relationships. Verified ten logins and 38 image downloads across ten journals, including a last-seat invitation, a full journal and a non-member interior denial. Journals retain their ordinary one-hour deadlines. Account switching was checked through Auth and source inspection, with no physical UI retest. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--provision-ten-cartoon-testers) · [References](SOURCES.md#2026-12-11--provision-ten-cartoon-testers).
+
+### 2026-12-11 — Nine segment journal rail
+
+**Round 2.17.** After the [initial preview](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/12a4ccf) and two chat trials, the owner chose nine segments to explain the apparent early stop. Replaced the fixed editor rail, aligned interface colors with pencil brown, and updated the requested records. Simulator and unsigned iOS builds and rail scale checks passed. Live joins, toolbar clearance and accessibility await device testing. [Progress](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--nine-segment-journal-rail) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--nine-segment-journal-rail) · [Sources](SOURCES.md#2026-12-11--nine-segment-journal-rail).

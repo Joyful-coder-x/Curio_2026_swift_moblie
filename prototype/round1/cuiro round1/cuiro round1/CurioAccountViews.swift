@@ -75,7 +75,7 @@ struct CurioProfileAvatar: View {
             } else {
                 Text(String(name.prefix(1)))
                     .font(.curio(.title2).bold())
-                    .foregroundStyle(Color.curioPlum)
+                    .foregroundStyle(Color.curioAction)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(Color.curioAvatar)
             }

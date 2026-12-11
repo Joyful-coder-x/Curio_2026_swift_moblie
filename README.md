@@ -4,11 +4,13 @@
 
 [Approved typography and Xcode instructions](docs/design/Curio_Typography.md)
 
-## Current native app · December 9, 2026
+## Current native app · December 11, 2026
 
 For this round of interaction testing, a journal stays open for one hour from publication. Participants can join and decorate during that same window. The longer session gives testers time to respond to one another and revisit the page. The earlier 12-hour concept, 10-minute demo override and proposed split windows remain part of the design history. Supabase is the selected backend for this stage, replacing the earlier Firebase plan. The hosted test database enforces one hour. The connected iPhone build uses Supabase email and password sign-in for public invitations, photo joins and shared canvas edits. Hosted profile saves were verified on December 6 with a test display name and JPEG avatar. The local demo also gives new journals one hour. See the [backend setup and test scope](supabase/README.md). Physical two-phone acceptance remains outstanding.
 
 The native invitation uses the photo-first layout and [three-layer UI hierarchy](docs/design/Curio_Visual_Guide.md#navigation-journal-content-and-current-action). Journal creators can select their prompt title and change only its color. Following search and follow/unfollow are implemented locally and in a tested Supabase migration. The Following migration was applied to the hosted test project on December 6. [December 6 verification](VERSION_HISTORY.md#2026-12-06--native-invitation-title-and-following)
+
+The editor’s [nine-segment rail](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--nine-segment-journal-rail) unlocks one brown segment per photo. Gray segments show remaining capacity.
 
 The journal editor locks each photo at its original center and supports resizing from all four corners. Creation shows a three-step progress bar for Photo, Question, and Style. [Interaction checkpoint](VERSION_HISTORY.md#2026-12-06--lock-photo-centers-and-show-creation-progress)
 

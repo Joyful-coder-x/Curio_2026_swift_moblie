@@ -290,7 +290,11 @@ struct JournalArtView: View {
                 }
                 .overlay(alignment: .leading) {
                     if editable {
-                        JournalScrollRail(progress: scrollRange > 0 ? scrollOffset / scrollRange : 0) { progress in
+                        JournalScrollRail(
+                            photoCount: thread.photos.count,
+                            progress: scrollRange > 0 ? scrollOffset / scrollRange : 0,
+                            canScroll: scrollRange > 0
+                        ) { progress in
                             scrollPosition.scrollTo(y: progress * scrollRange)
                         }
                         .padding(.leading, 4)
@@ -752,23 +756,56 @@ private struct JournalBackSwipeGuard: UIViewControllerRepresentable {
     }
 }
 
+struct JournalRailScale {
+    static let capacity = 9
+    let unlocked: Int
+    let travel: CGFloat
+
+    init(photoCount: Int, height: CGFloat) {
+        unlocked = min(Self.capacity, max(0, photoCount))
+        travel = max(0, height - 34) * CGFloat(unlocked) / CGFloat(Self.capacity)
+    }
+
+    func progress(at y: CGFloat) -> CGFloat {
+        travel > 0 ? min(1, max(0, (y - 17) / travel)) : 0
+    }
+}
+
 struct JournalScrollRail: View {
+    let photoCount: Int
     let progress: CGFloat
+    let canScroll: Bool
     let onScroll: (CGFloat) -> Void
     @Namespace private var railCoordinates
+    private enum Grab {
+        case locked
+        case active(CGFloat)
+    }
+    @GestureState private var grab: Grab?
+
+    private func startGrab(at y: CGFloat, thumbY: CGFloat, travel: CGFloat) -> Grab {
+        let delta = y - thumbY - 17
+        if abs(delta) <= 17 { return .active(delta) }
+        return y <= travel + 17 ? .active(0) : .locked
+    }
 
     private var clampedProgress: CGFloat { min(1, max(0, progress)) }
 
     var body: some View {
         GeometryReader { geometry in
-            let thumbSize: CGFloat = 34
-            let travel = max(1, geometry.size.height - thumbSize)
-
+            let height = max(34, geometry.size.height - geometry.safeAreaInsets.bottom - 16)
+            let scale = JournalRailScale(photoCount: photoCount, height: height)
+            let thumbY = clampedProgress * scale.travel
             ZStack(alignment: .top) {
-                Capsule()
-                    .fill(Color.curioAction.opacity(0.3))
-                    .frame(width: 8)
-                    .padding(.vertical, thumbSize / 2)
+                VStack(spacing: 0) {
+                    ForEach(0..<JournalRailScale.capacity, id: \.self) { index in
+                        Capsule()
+                            .fill(index < scale.unlocked ? Color.curioPencilBrown : Color(hex: 0xD1D1D1))
+                            .padding(.vertical, 2)
+                    }
+                }
+                .frame(width: 8, height: height - 34)
+                .padding(.vertical, 17)
 
                 Circle()
                     .fill(Color.curioAction)
@@ -778,24 +815,34 @@ struct JournalScrollRail: View {
                             .foregroundStyle(.white)
                     }
                     .overlay { Circle().strokeBorder(.white, lineWidth: 1) }
-                    .frame(width: thumbSize, height: thumbSize)
-                    .offset(y: clampedProgress * travel)
+                    .frame(width: 34, height: 34)
+                    .offset(y: thumbY)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .frame(width: 44, height: height, alignment: .top)
             .contentShape(Rectangle())
             .coordinateSpace(name: railCoordinates)
             .gesture(
                 DragGesture(minimumDistance: 0, coordinateSpace: .named(railCoordinates))
+                    .updating($grab) { value, state, _ in
+                        if state == nil {
+                            state = startGrab(at: value.startLocation.y, thumbY: thumbY, travel: scale.travel)
+                        }
+                    }
                     .onChanged { value in
-                        onScroll(min(1, max(0, (value.location.y - thumbSize / 2) / travel)))
+                        let origin = grab ?? startGrab(at: value.startLocation.y, thumbY: thumbY, travel: scale.travel)
+                        guard case let .active(grab) = origin else { return }
+                        onScroll(scale.progress(at: value.location.y - grab))
                     }
             )
+            .padding(.top, 8)
         }
-        .frame(width: 44, height: 220)
+        .frame(width: 44)
+        .disabled(!canScroll || photoCount == 0)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Journal page scroll")
-        .accessibilityValue(Double(clampedProgress).formatted(.percent.precision(.fractionLength(0))))
+        .accessibilityValue("\(min(photoCount, JournalRailScale.capacity)) of 9 unlocked, \(Double(clampedProgress).formatted(.percent.precision(.fractionLength(0))))")
         .accessibilityAdjustableAction { direction in
+            guard canScroll, photoCount > 0 else { return }
             switch direction {
             case .increment: onScroll(min(1, clampedProgress + 0.15))
             case .decrement: onScroll(max(0, clampedProgress - 0.15))

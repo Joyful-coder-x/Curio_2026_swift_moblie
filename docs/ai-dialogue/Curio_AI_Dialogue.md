@@ -1888,3 +1888,39 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Create ten numbered, sign-in-capable hosted testers with varied data and recognizable cartoon imagery, and explain access.
 
 **Assistant response summary (English):** Verified all ten email/password logins, numbered cartoon avatars, follow lists, ten public invitations and 38 downloaded cartoon images. Credentials are in a private local file outside Git. The one-hour journals close around 01:30 Eastern on December 11.
+
+### 2026-12-11 — Rail comparison (retrospective)
+
+**User instruction (verbatim)**
+> 不是，主要问题在于现有的这个拉杆。比如说你这里有三张照片，对吧？它那个拉杆可能就是滑到底的时候止，它拉杆可能只滑到一半，让人感觉它是卡住了。你帮我再做两个测试，一个是每当，就是像你现在这个版本，但是你再加一个，再加有新人进来，照片再多的时候，这个拉杆每滑动一下和这个照片上下动的这个比例会更敏感，这是一个版本。还有一个版本就是，比如说这一整页是分成大概九段，就是你的逻辑里分成九段。然后每当加一个照片的时候，这个拉杆就解锁一段，然后把不被解锁的那一段颜色划成，比如说浅灰色。还是不改APP啊，不改那个咱们的 code，只是在 chat 里生成一个试验。
+
+**User request summary (English):** Compare variable sensitivity with nine progressively unlocked segments in chat only.
+
+**Assistant response summary (English):** Demonstrated both rails with simulated joins and equal drag steps in chat without editing the app.
+
+### 2026-12-11 — Preserve reading position (retrospective)
+
+**User instruction (verbatim)**
+> 有没有办法，比如说新人加入的时候不把它刷新到顶了？这个是必须要有的吗？为什么会有这个效果。
+
+**User request summary (English):** Explain and avoid the jump to the top on joins.
+
+**Assistant response summary (English):** Identified an explicit reset in the chat demo, removed it and checked offset conversions in 56 cases.
+
+### 2026-12-11 — Nine segment journal rail
+
+**User instruction (verbatim)**
+> 我更喜欢第二个版本。然后还有一点，咱这个紫色给它改成棕色，改成咱们现在APP的色系。然后整体你看一下还有没有类似的问题，就是统一一下色系。然后把这个现在这个新的分九段的这个逻辑给落实。
+
+**User request summary (English):** Implement the second rail design and harmonize purple interface colors with the app’s browns.
+
+**Assistant response summary (English):** Implemented nine photo-based segments and brown interface colors, passed scale tests and two builds, and left live device joins unverified.
+
+### 2026-12-11 — Progress records reminder
+
+**User instruction (verbatim)**
+> 不要忘了那个这个 record dialogue 和 progress report等等。
+
+**User request summary (English):** Update the dialogue, progress report and related records.
+
+**Assistant response summary (English):** Updated the dialogue including the two earlier chat experiments, implementation report, visual guide, README, sources and version history.

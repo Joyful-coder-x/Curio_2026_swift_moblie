@@ -28,13 +28,13 @@ Use these sRGB hex values as named colors in the Xcode asset catalog. The thread
 | Canvas | `#F3F0E9` | Screen background |
 | Paper | `#FFFCF5` | New/open print frame and navigation; active frames interpolate toward Pencil brown as the deadline approaches. |
 | Ink | `#49392F` | Titles and prompt captions |
-| Plum | `#59434D` | Mine profile header |
-| Action | `#502653` | Primary buttons and filters. |
-| Selected | `#982E50` | Existing selection accents elsewhere in the interface |
-| Secondary | `#635866` | Supporting text |
+| Plum | `#59434D` | Creative plum swatch only |
+| Action | `#79593D` | Primary buttons and filters. |
+| Selected | `#49392F` | Existing selection accents elsewhere in the interface |
+| Secondary | `#69594B` | Supporting text |
 | Edge | `#DFD9CE` | Print outline |
 | Received | `#EDE7E0` | Incoming message bubble |
-| Sent | `#EADCE4` | Outgoing message bubble |
+| Sent | `#EBDCC6` | Outgoing message bubble |
 | Empty (historical) | `#E9E4DC` | Earlier archive placeholder, superseded December 11 |
 | Avatar | `#E3D3CB` | Author initial background |
 
@@ -58,7 +58,7 @@ These are measurements from the current browser prototype in CSS pixels. Use the
 | Inbox row | 55 pt print thumbnail, 12 pt gap to the title and preview, 14 pt vertical padding, 1 pt divider. Thumbnail padding 3 pt above and beside the photo, 7 pt below. |
 | Conversation | 12 pt between entries. Posted photo 118 pt square including its frame. Bubbles up to 78% of available width with 8 pt vertical and 12 pt horizontal padding. |
 | Journal detail | Three equal columns, 4 pt gaps, square tiles with 7 pt corner radii. Center the viewer’s contribution in cell five. |
-| Mine profile header | 18 pt horizontal and 14 pt vertical padding. |
+| Creative plum swatch only | 18 pt horizontal and 14 pt vertical padding. |
 | Bottom navigation | 8 pt outer padding, 13 pt label. For native controls use at least a 44 × 44 pt hit area and scale text with Dynamic Type. |
 
 The 390 pt example uses the prototype's edge-to-edge mobile viewport. Final native typography at accessibility sizes and dark-appearance colors are open design decisions.
@@ -76,3 +76,7 @@ Joining confirmation leads with the user's photo. Place the permanence copy imme
 App navigation and the editing toolbar sit on separate ivory surfaces. Plain journal paper uses contrast-aware light or dark app text. Patterned paper gives the header a solid paper backing. Explicit title colors are retained with a contrasting backing when needed, and authored notes keep their own text and paper settings. Keep the account and profile controls together in Mine when reorganizing Settings. Reserve the gear for appearance and notifications once those settings are available; prioritize pending invitations when adding the corresponding Inbox data.
 
 Use a five-second first-impression test on ivory, deep green, and dark grid paper. Ask what the page is asking, what to tap next, and whether joining is still open. Test this on-device before treating the hierarchy as validated.
+
+### Journal rail and brown controls — December 11, 2026
+
+Round 2.17 replaces the centered 220-point rail with nine equal segments above the tool shelf. Each loaded photo unlocks one pencil-brown segment. Remaining segments are light gray (#D1D1D1). The thumb maps the current scrollable distance to the unlocked length. Keep the reader’s place when photos append. The owner chose this over full-length variable sensitivity because an unexplained stop looked stuck. Brown replaces plum for interface actions and profile surfaces. User artwork retains its chosen colors.
