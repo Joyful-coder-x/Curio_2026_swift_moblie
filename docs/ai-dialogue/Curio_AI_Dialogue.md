@@ -2165,3 +2165,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Keep the dialogue, version history and related records current.
 
 **Assistant response summary (English):** Updated the branch dialogue, version history, sources, progress report and both README files, retaining the main build 21704 installation record.
+
+### 2026-12-11 — Final Report next steps
+
+**User instruction (verbatim)**
+> 你能看见咱们这个 Qro Final Report 这个PPT吗？我需要你帮我根据 Follow，就是这个最新版本的这个，做一个 What Come Next 的那一页，也就是第十一页。然后 What Come Next 就是我现在需要把 Follower 的这个东西去找人帮我测试，就是这所有和 Follow 相关的功能，和那个右上角那个小这个天气的功能，就是两个。还有一个，然后这是 Next。然后再加一个 Future，就是你直接把第十一页要推翻了。然后说 Next 要把 Follower，就是新的这个版本测试，就是这个 Next 和就是这个 Follow 和 Feature，然后。 In near future要写，我想增加更多的 notebook、journal风格，更多允许 user 去自定义，去自己 create 风格。然后考虑加 map 功能。然后需要优化 UI。然后试图让它显得更简洁、更 straightforward。然后让更多的人去测试，告诉我现在。 就是一个完全不会使的人，用它会有什么问题，需要再做更多的测试。然后并且去讨论说到底他们会不会想用这个APP，或者就是做更多的 user test。我现在只和我的一个朋友做过比较 thorough 的 user test，而且是旧版，新的版本我还没有机会和别人做过 test。
+
+**User request summary (English):** Rebuild slide 11 around planned follower and weather testing, first-time usability and interest, custom journal styles and a possible map, distinguishing past testing with one friend.
+
+**Assistant response summary (English):** Replaced slide 11 and its speaker notes in the named local Final Report, verified all other slides were unchanged and left Final v2 untouched.

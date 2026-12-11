@@ -402,3 +402,7 @@ Round 2.17 deployment record only. Built [one-step photo and decoration controls
 ### 2026-12-11 — Followers and weather preview
 
 **Round 2.18 · experimental branch only · NOT USER-TESTED.** Curio Preview 21801 builds on the [21704 baseline](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/f7826f2). The owner requested Following and Followers, follow-back and mutual status, restricted invitations and opt-in daily weather beside Stay Curious. Keep these changes on feature/followers. Main, existing phone installations and the shared test database remain outside this rollout. Simulator and unsigned device builds, local Swift and isolated SQL checks passed. No real device, interactive, hosted or multi-user acceptance testing of this version. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--followers-and-weather-preview) · [Sources](SOURCES.md#2026-12-11--followers-and-weather-preview) · [Progress](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--followers-and-weather-preview).
+
+### 2026-12-11 — Final Report next steps
+
+Round 2.18 documentation only. Edited the local Final Report slide 11 and notes. Rendered the slide and verified package changes were confined to slide 11, notes and their relationships. No new user testing or app changes. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--final-report-next-steps) · [Sources](SOURCES.md#2026-12-11--final-report-next-steps).
