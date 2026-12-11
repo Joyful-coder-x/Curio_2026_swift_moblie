@@ -366,3 +366,7 @@ Round 2.17 deployment record only. The owner requested replacing the previous ph
 ### 2026-12-11 — Shared photo layers
 
 Round 2.17 editor fix. JournalArt, CurioStore and CurioCloud enable owner-only Back and Front in shared journals and restore untouched photos between lower and upper layers on refresh. Local demo moves remain single-step. No schema change. Signed iOS and simulator builds passed. Two readers in an isolated PostgreSQL test agreed on nine photos and a sticker. Swift decoded all five order snapshots, retaining scale 1.35 and rotation 23°. Ownership, stale revision and deletion checks passed. Hosted two-phone interaction remains untested. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--shared-photo-layers) · [Sources](SOURCES.md#2026-12-11--shared-photo-layers)
+
+### 2026-12-11 — Locate the Curio presentations
+
+Round 2.17 documentation only. Verified access to two local decks and read the opening slide text. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--locate-the-curio-presentations) · [Sources](SOURCES.md#2026-12-11--locate-the-curio-presentations).

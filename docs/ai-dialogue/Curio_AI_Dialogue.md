@@ -2041,3 +2041,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Let owners change their photo’s stacking order like stickers while keeping its center locked and resizing available.
 
 **Assistant response summary (English):** Enabled shared photo Back and Front controls and preserved ordering on reload, verified device and simulator builds and local PostgreSQL and Swift checks, with live two-phone testing pending.
+
+### 2026-12-11 — Locate the Curio presentations
+
+**User instruction (verbatim)**
+> 我问个问题，你能看见另一个chat做的这个PPT吗?
+
+**User request summary (English):** Check access to the presentation created in another chat.
+
+**Assistant response summary (English):** Opened both local 13-slide Curio decks and checked the opening slide text, including the shared journal workflow.
