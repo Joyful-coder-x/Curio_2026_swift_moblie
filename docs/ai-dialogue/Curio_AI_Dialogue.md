@@ -1958,3 +1958,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Stress-test concurrent changes by multiple people in one journal.
 
 **Assistant response summary (English):** Ran three full local PostgreSQL trials with nine members, verified 1,050 independent saves and conflict, ownership, deletion and ordering behavior, and documented the limits of database-only testing.
+
+### 2026-12-11 — Measure return to app loading
+
+**User instruction (verbatim)**
+> 我现在退出APP再进来的时候，它会 loading your journals个两三秒，这个是什么原因？可以去掉吗？
+
+**User request summary (English):** Explain the two-to-three-second loading screen on reopening Curio and whether it can be removed.
+
+**Assistant response summary (English):** Traced the background reset and measured the hosted tester1 refresh sequence. The serial sample took 3.037 seconds and a concurrent comparison took 1.157 seconds, excluding image transfers and UI. Explained the difference between resuming an existing screen and launching from scratch.

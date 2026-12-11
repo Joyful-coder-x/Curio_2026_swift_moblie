@@ -334,3 +334,7 @@ Round 2.17 documentation only. Revised a local slide deck outside Git. Checked p
 ### 2026-12-11 — Nine member edit stress test
 
 Round 2.17 test and documentation only. Added a disposable PostgreSQL test for concurrent journal RPCs. Three full trials passed with 1,050 independent saves and expected conflict handling. Hosted behavior and physical device latency remain untested. [Results](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--nine-member-edit-stress-test) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--nine-member-edit-stress-test) · [Sources](SOURCES.md#2026-12-11--nine-member-edit-stress-test).
+
+### 2026-12-11 — Measure return to app loading
+
+Round 2.16 documentation-only measurement. The current foreground gate reloads member interiors, including archives. One Mac HTTP sample with 11 visible journals and four memberships spent 294 ms on the profile, 253 ms on the feed and 2489 ms on sequential interiors. The concurrent sample completed in 1157 ms with matching counts. Device startup, downloads and rendering were outside these samples. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--measure-return-to-app-loading) · [References](SOURCES.md#2026-12-11--measure-return-to-app-loading).

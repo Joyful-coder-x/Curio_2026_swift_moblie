@@ -364,3 +364,7 @@ Used the Presentations skill, supplied CURIO_Final_Presentation.pptx, README.md,
 ### 2026-12-11 — Nine member edit stress test
 
 Used the Supabase skill and Supabase Postgres best practices 1.1.1 (MIT, lock-short-transactions.md) for isolation and transaction scope. Consulted the [Supabase changelog](https://supabase.com/changelog.md) and [database functions guide](https://supabase.com/docs/guides/database/functions) for context. Internal evidence: README.md, supabase/README.md, supabase/migrations/*.sql, supabase/tests/initial_backend.py and phone_sync.py for fixtures and RPCs, and CurioStore.swift, CurioCloud.swift and ContentView.swift under prototype/round1/cuiro round1/cuiro round1 for client refreshes and alerts. [Local test](supabase/tests/journal_stress.py).
+
+### 2026-12-11 — Measure return to app loading
+
+Reviewed [ContentView.swift](<prototype/round1/cuiro round1/cuiro round1/ContentView.swift>), CurioStore.swift and CurioCloud.swift in the same target. Compared two timed reads of hosted account, feed and interior RPCs through the existing test account. No outside assets. [Version](VERSION_HISTORY.md#2026-12-11--measure-return-to-app-loading).
