@@ -350,3 +350,11 @@ Round 2.17 follow-up to [a7c73c4](https://github.com/Joyful-coder-x/Curio_2026_s
 ### 2026-12-11 — Stay Curious and journal opening
 
 Round 2.17 UI and navigation fix. Stay Curious and Active supersede the Discover heading and Ongoing label on Home. The bottom-right New Journal button grows from 52 to 66 pt with a pencil-brown background and white plus. After publishing or joining, the client previously opened the thread before the updated feed arrived. It now displays progress until a complete member snapshot arrives and offers a way home during longer waits. Real missing-thread errors remain available. Isolated Swift checks exercised slow and absent feed entries, delayed membership, failed image reads and retry, duplicate taps, successful joins, backing out and upload errors. Both Xcode builds passed. Reviewed an isolated simulator home capture and installed and launched the iPhone build. A real-account publish under slow networking remains unverified. [Sources](SOURCES.md#2026-12-11--stay-curious-and-journal-opening) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--stay-curious-and-journal-opening).
+
+### 2026-12-11 — Three notebook examples
+
+Round 2.17 documentation only. Updated local PowerPoint slide 5 with three design examples. Checked the rendered slide and compared slide parts. No native UI change. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--three-notebook-examples) · [Sources](SOURCES.md#2026-12-11--three-notebook-examples).
+
+### 2026-12-11 — Redesign the New Journal button
+
+Round 2.17 visual refinement. Home uses the original hand-drawn plus as a white template on a brown circle with an ivory edge and ochre backing. The 66 pt button depresses on touch and uses brightness feedback alone with Reduce Motion. Verified the signed device build and reviewed the rendered Home view with sample photos in an isolated iPhone simulator. Physical press behavior remains untested. [Sources](SOURCES.md#2026-12-11--redesign-the-new-journal-button) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--redesign-the-new-journal-button).

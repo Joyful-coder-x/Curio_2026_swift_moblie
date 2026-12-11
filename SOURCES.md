@@ -380,3 +380,11 @@ Two owner screenshots showed the final print visible before the thumb reached th
 ### 2026-12-11 — Stay Curious and journal opening
 
 Used the Supabase skill, [changelog](https://supabase.com/changelog.md), [observability guidance](https://supabase.com/docs/guides/observability) and [REST overview](https://supabase.com/docs/guides/api/rest) for client troubleshooting. Reviewed [ContentView.swift](<prototype/round1/cuiro round1/cuiro round1/ContentView.swift>), [CurioStore.swift](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>), [CurioCloud.swift](<prototype/round1/cuiro round1/cuiro round1/CurioCloud.swift>), [ThreadViews.swift](<prototype/round1/cuiro round1/cuiro round1/ThreadViews.swift>) and the [typography guide](docs/design/Curio_Typography.md). Verified with synthetic feed responses and a local simulator fixture. [Version](VERSION_HISTORY.md#2026-12-11--stay-curious-and-journal-opening) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--stay-curious-and-journal-opening).
+
+### 2026-12-11 — Three notebook examples
+
+Used the Presentations skill, the [previous presentation assets](#2026-12-11--final-presentation-workflow), docs/design/journal-previews/index.html, resources/journal-shared/fonts/Caveat.ttf (OFL) and resources/journal-themes/ for paper, CocoMaterial rain and puddle, Didelta, Commons 125350637 and 125619694, and sitting-reading.svg. No new external assets.
+
+### 2026-12-11 — Redesign the New Journal button
+
+Used the [existing pencil icon and palette](docs/design/Curio_Ochre_Pencil_Icons.md), [Home view](<prototype/round1/cuiro round1/cuiro round1/ContentView.swift>) and [repository sample photographs](prototype/round1/ui/assets/) for the simulator layout review. No external materials used. [Version](VERSION_HISTORY.md#2026-12-11--redesign-the-new-journal-button) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--redesign-the-new-journal-button).
