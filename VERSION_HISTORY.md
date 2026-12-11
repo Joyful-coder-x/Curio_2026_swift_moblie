@@ -310,3 +310,7 @@ Round 2.15 documentation only. Compared four remote heads and recorded test prio
 ### 2026-12-11 — Journal scroll preview
 
 Round 2.15 documentation only. Recorded a chat comparison of direct swiping and short or long editor rails. Script syntax checked. No app changes or native interaction tests. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--journal-scroll-preview) · [Sources](SOURCES.md#2026-12-11--journal-scroll-preview).
+
+### 2026-12-11 — Provision ten cartoon testers
+
+Round 2.16 hosted test data and documentation only. Provisioned tester1 through tester10 after a collision check, with distinct passwords, illustrated avatars and varied tester-only follow relationships. Verified ten logins and 38 image downloads across ten journals, including a last-seat invitation, a full journal and a non-member interior denial. Journals retain their ordinary one-hour deadlines. Account switching was checked through Auth and source inspection, with no physical UI retest. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--provision-ten-cartoon-testers) · [References](SOURCES.md#2026-12-11--provision-ten-cartoon-testers).

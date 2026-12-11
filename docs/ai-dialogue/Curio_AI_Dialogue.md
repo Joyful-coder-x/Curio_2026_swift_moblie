@@ -1879,3 +1879,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Show the peer's scrolling suggestion interactively in chat without changing the app.
 
 **Assistant response summary (English):** Compared direct scrolling with the current 220-point rail and a longer alternative in a chat simulation, checked script syntax and left native gestures untested and app files untouched.
+
+### 2026-12-11 — Provision ten cartoon testers
+
+**User instruction (verbatim)**
+> 你帮我一个忙，你在那个 Supabase，我们的 database 里，制造 tester，制造 fake tester，一到十，然后给他们一些 random 的数据。然后， 告诉我怎么可以登录成这些Tester，就是告诉我他们的登录方式，这样我可以去测试一下。然后那个Tester的 image不要用。 用卡通的，这样我能明确知道这是Tester发的照片。
+
+**User request summary (English):** Create ten numbered, sign-in-capable hosted testers with varied data and recognizable cartoon imagery, and explain access.
+
+**Assistant response summary (English):** Verified all ten email/password logins, numbered cartoon avatars, follow lists, ten public invitations and 38 downloaded cartoon images. Credentials are in a private local file outside Git. The one-hour journals close around 01:30 Eastern on December 11.

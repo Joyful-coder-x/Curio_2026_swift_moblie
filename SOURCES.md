@@ -340,3 +340,7 @@ Used the [November 19 discussion](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-11-
 ### 2026-12-11 — Journal scroll preview
 
 User-supplied Photos 1–3 informed the peer proposal and layout. Visualize SKILL.md and mockups.md guided the chat simulation. Internal evidence came from README.md and prototype/round1/cuiro round1/cuiro round1/JournalArt.swift. Sample photos came from prototype/round1/ui/assets/1.jpg through 3.jpg. No external code imported.
+
+### 2026-12-11 — Provision ten cartoon testers
+
+Used the Supabase and Supabase Postgres skills, [Auth admin account creation](https://supabase.com/docs/reference/javascript/auth-admin-createuser), [Curio phone, profile and follow migrations](supabase/migrations), and the native CurioCloud.swift and CurioAccountViews.swift in the [iOS source](<prototype/round1/cuiro round1/cuiro round1>). Temporary Swift drawing code created original numbered cartoon fixtures. Auth, REST and Storage responses verified the data. [Version](VERSION_HISTORY.md#2026-12-11--provision-ten-cartoon-testers).
