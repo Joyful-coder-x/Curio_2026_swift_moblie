@@ -5,7 +5,30 @@ source_file='prototype/round1/cuiro round1/cuiro round1/JournalArt.swift'
 {
 echo 'import Foundation'
 sed -n '/^struct JournalRailScale {/,/^}/p' "$source_file"
+sed -n '/^    private enum Grab {/,/^    }/p; /^    private func startGrab(/,/^    }/p' "$source_file"
 cat <<'SWIFT'
+for count in 1...9 {
+    let scale = JournalRailScale(photoCount: count, height: 394)
+    for position: CGFloat in [0, 0.5, 1] {
+        let thumb = position * scale.travel
+        for delta: CGFloat in [-16, 0, 16] {
+            let touch = thumb + 17 + delta
+            guard case let .active(grab) = startGrab(at: touch, thumbY: thumb, travel: scale.travel)
+                else { fatalError("Thumb rejected") }
+            precondition(abs(scale.progress(at: touch - grab) - position) < 0.001)
+        }
+        if count < 9 {
+            guard case .locked = startGrab(at: scale.travel + 37, thumbY: thumb, travel: scale.travel)
+                else { fatalError("Locked track accepted a drag") }
+            let next = JournalRailScale(photoCount: count + 1, height: 394)
+            let offset = position * CGFloat(count * 240)
+            let newRange = CGFloat((count + 1) * 240)
+            let newY = 17 + next.travel * offset / newRange
+            precondition(abs(next.progress(at: newY) * newRange - offset) < 0.001)
+        }
+    }
+}
+print("Thumb, locked track and photo growth checks passed")
 for height: CGFloat in [34, 220, 434, 741] {
     for count in 0...10 {
         let scale = JournalRailScale(photoCount: count, height: height)

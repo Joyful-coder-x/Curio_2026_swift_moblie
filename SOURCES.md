@@ -348,3 +348,7 @@ Used the Supabase and Supabase Postgres skills, [Auth admin account creation](ht
 ### 2026-12-11 — Nine segment journal rail
 
 The owner's two chat trials and selection informed the native interaction. The earlier Visualize SKILL.md and mockups.md guided rail-trials and rail-stay using prototype/round1/ui/assets/1.jpg through 9.jpg. No external code or assets added. Internal evidence included README.md, [visual guide](docs/design/Curio_Visual_Guide.md), JournalArt.swift, CurioStore.swift, ContentView.swift, CurioAccountViews.swift, ThreadViews.swift and JournalAppearanceViews.swift under prototype/round1/cuiro round1/cuiro round1, and scripts/check-journal-rail.sh. The records reminder informed the [progress report](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--nine-segment-journal-rail).
+
+### 2026-12-11 — Rail installation test
+
+No external material. Used README.md, prototype/round1/cuiro round1/cuiro round1/JournalArt.swift and CurioStore.swift for rail logic and the demo flag, scripts/check-journal-rail.sh for regression checks, and Xcode build, devicectl, simctl and process results for [installation evidence](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--rail-installation-test).

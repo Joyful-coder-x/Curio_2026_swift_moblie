@@ -43,3 +43,16 @@ Normal builds work, but Xcode Preview reports package-resolution errors because 
 Round 2.17 supersedes the fixed 220-point rail. The editor maps the observed offset to the brown portion of a nine-part track. Adding photos changes the scale without issuing a scroll-to-top command. Dragging from a locked gray segment is ignored. The existing toolbar, artwork colors and read-only scrolling remain in place. Actions, profile surfaces, secondary labels and outgoing bubbles now use warm tones.
 
 Passed simulator and unsigned iOS builds and `sh scripts/check-journal-rail.sh` for four heights, counts 0–10, endpoints and offset conversion. These checks cover the math only. On two devices, pause at photo three, join from the other phone, verify the same photo stays in place and the fourth segment unlocks, then drag to the new end. Repeat with nine photos, both layouts, expanded tools and VoiceOver. Device acceptance remains open.
+
+## 2026-12-11 — Rail installation test
+
+Tested [Round 2.17 source](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/039fdcf) with Xcode 27.0. No app code changes in this run.
+
+| Check | Observed result |
+|---|---|
+| Signed iOS build and physical iPhone 17 | Passed. Xcode built the app, devicectl installed and launched it, and two process checks showed the same running instance. |
+| iOS 27 iPhone 18 Pro Max simulator | Local demo launched with `-CurioLocalDemo` and remained running at recheck. |
+| `sh scripts/check-journal-rail.sh` | Passed. Tested the production Swift scale and grab logic for 81 thumb touches, 24 locked starts and 24 simulated growth cases, plus the previous four-height boundary tests. |
+| Visual and interaction checks | Blocked. Simulator UI was unavailable, both screenshot requests stalled and the separate iPhone 17 simulator installation stalled. Stopped those requests. |
+
+Process checks establish launch only. The growth checks supply the previous offset to the new scale. They cannot prove SwiftUI preserves it on a live update. The two-device join, touch, toolbar, color and VoiceOver checks above remain open.

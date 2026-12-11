@@ -1924,3 +1924,10 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Update the dialogue, progress report and related records.
 
 **Assistant response summary (English):** Updated the dialogue including the two earlier chat experiments, implementation report, visual guide, README, sources and version history.
+
+### 2026-12-11 — Rail installation test
+
+**User instruction (verbatim)**
+> install and test, log the test on repo
+
+**Assistant response summary (English):** Installed and verified launch on the physical iPhone, launched a simulator demo, expanded and passed Swift rail tests, and recorded unavailable visual and live-join checks in the progress report.

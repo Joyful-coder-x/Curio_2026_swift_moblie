@@ -318,3 +318,7 @@ Round 2.16 hosted test data and documentation only. Provisioned tester1 through 
 ### 2026-12-11 — Nine segment journal rail
 
 **Round 2.17.** After the [initial preview](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/12a4ccf) and two chat trials, the owner chose nine segments to explain the apparent early stop. Replaced the fixed editor rail, aligned interface colors with pencil brown, and updated the requested records. Simulator and unsigned iOS builds and rail scale checks passed. Live joins, toolbar clearance and accessibility await device testing. [Progress](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--nine-segment-journal-rail) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--nine-segment-journal-rail) · [Sources](SOURCES.md#2026-12-11--nine-segment-journal-rail).
+
+### 2026-12-11 — Rail installation test
+
+Round 2.17 tests and documentation for [039fdcf](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/039fdcf). Signed build, physical installation, phone and simulator launches and expanded Swift checks passed. Simulator captures stalled. Visual and two-device acceptance remain open. [Test report](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--rail-installation-test) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--rail-installation-test) · [Sources](SOURCES.md#2026-12-11--rail-installation-test).
