@@ -65,15 +65,20 @@ final class CurioCloud {
         let elements: [Element]
 
         var orderedMarks: [JournalMark] {
-            // The server returns layers in paint order. Untouched photos sit at zero,
-            // between elements sent to the back and those brought to the front.
-            var marks = elements.map(\.payload)
-            let placed = Set(marks.filter(\.isPhotoLayer).map(\.id))
-            let defaults = photos.filter { !placed.contains($0.id) }.map {
-                JournalMark.photoLayer(id: $0.id, owner: $0.authorID)
+            var marks = elements.enumerated().map { index, element in
+                var mark = element.payload
+                if mark.layerKey == nil {
+                    mark.layerKey = JournalLayerOrder.legacy(element.layerOrder ?? Int64(index + 1))
+                }
+                return mark
             }
-            let position = elements.firstIndex { ($0.layerOrder ?? 0) >= 0 } ?? elements.endIndex
-            marks.insert(contentsOf: defaults, at: position)
+            let placed = Set(marks.filter(\.isPhotoLayer).map(\.id))
+            for (index, photo) in photos.enumerated() where !placed.contains(photo.id) {
+                var mark = JournalMark.photoLayer(id: photo.id, owner: photo.authorID)
+                mark.layerKey = JournalLayerOrder.legacy(0) + [UInt8(index + 1)]
+                marks.append(mark)
+            }
+            marks.sort(by: JournalLayerOrder.before)
             return marks
         }
     }

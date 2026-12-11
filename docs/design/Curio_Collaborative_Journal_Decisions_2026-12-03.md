@@ -14,7 +14,8 @@ The sections below preserve the earlier decision trail. The unified window, fina
 
 ## Later owner feedback and current interpretation
 
-- December 11 — To let photos cover stickers and vice versa, shared journals now give the owner the same Back and Front actions as stickers. This supersedes the single-step rule for shared journals only. Position stays locked and the December 6 scaling rule still applies. Implemented and checked against local database fixtures. Physical device verification remains open.
+- December 11 — The owner clarified that photos must reach any layer, including between two stickers. This supersedes the earlier December 11 edge-only interpretation. Photos and decorations share Back and Forward in Select. Each tap moves one visible layer. Photo centers remain locked. Implemented and tested with Swift fixtures and local database reads. Two-phone verification remains open.
+- December 11 (superseded) — To let photos cover stickers and vice versa, shared journals now give the owner the same Back and Front actions as stickers. This supersedes the single-step rule for shared journals only. Position stays locked and the December 6 scaling rule still applies. Implemented and checked against local database fixtures. Physical device verification remains open.
 
 - December 9 — The owner approved replacing the Inbox tab with one Discover home, a horizontal Ongoing strip for open member journals, a Following filter, and Mine in the top-right position. The bottom-right New Journal action is retained. This supersedes the earlier pending Inbox direction. Implemented on main with the previous Inbox version preserved separately.
 - December 6, Round 2.13 — The sticker’s displayed center stays fixed during rotation, including after resizing or moving. This clarifies the existing center-rotation rule. Implemented and geometry-tested; physical gesture verification remains open.
@@ -33,7 +34,7 @@ This section supersedes conflicting earlier wording in this document.
 - Photo anchors are fixed: no horizontal/vertical dragging; owner may rotate and add frame/overlay decoration. No replacement, recrop, filters or pixel-content changes. Scaling has not been approved.
 - Contributors, including the creator, can add freehand ink and solid-color square or rectangular decorations. The botanical sticker collection uses transparent, white-edged plant silhouettes with softly aged colors.
 - Owners may resize their placed stickers, including finalized text stickers. Resizing preserves the artwork, text, style and original insertion order and auto-saves the instance scale.
-- New decorations appear in insertion order. Photo owners can move their selected photo to the back or front in shared journals, or by one layer in the local demo. Dragging or rotating an existing element preserves its layer order and creation time. Internal paint order determines overlaps.
+- New decorations appear in insertion order. Owners can move a photo or decoration one layer per tap in both shared and local journals. Dragging or rotating an existing element preserves its layer order and creation time. Internal paint order determines overlaps.
 - Noncontributors see ONLY styled invitation cover, not journal interior through the app. Contributors may save/share an image or PDF so an external recipient can view a read-only copy. Export does not grant in-app membership/edit rights.
 - Nine contributors including creator; one photo each are confirmed.
 - Text creation: choose a sticker style → compose → finish → immutable sticker content/style. It may then move, rotate or resize; no text/font/style replacement. Exact finalization affordance and autosave of unfinished draft are still to specify.

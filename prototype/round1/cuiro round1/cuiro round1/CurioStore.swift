@@ -390,12 +390,12 @@ final class CurioStore {
         }
     }
 
-    private func editCloud(_ mark: JournalMark, threadID: String, action: String) {
+    private func editCloud(_ mark: JournalMark, threadID: String, action: String, step: Bool? = nil) {
         guard let cloud, cloudOnline, let thread = thread(id: threadID),
               let anchor = thread.photos.first(where: { $0.userID == mark.photoOwner })?.id,
               mark.author == selectedUserID, !thread.isExpired else { return }
         let token = UUID()
-        if action == "save", confirmedMarks[threadID]?.contains(where: { $0.id == mark.id }) == true {
+        if step == nil, action == "save", confirmedMarks[threadID]?.contains(where: { $0.id == mark.id }) == true {
             switch mark.art {
             case .sticker, .botanical:
                 pendingStickerMoves[threadID, default: [:]][mark.id] = (token, mark)
@@ -419,18 +419,28 @@ final class CurioStore {
                 syncGeneration += 1
             }
             do {
+                // Resolve each tap after earlier saves, including rapid repeated taps.
+                var marks = confirmedMarks[threadID, default: []]
+                let existing = marks.firstIndex { $0.id == mark.id }
+                var outgoing = mark
+                if let forward = step {
+                    let layers = marks.filter(JournalLayerOrder.visible)
+                    guard let moved = JournalLayerOrder.moved(id: mark.id, in: layers, forward: forward) else { return }
+                    outgoing = moved
+                } else if let existing {
+                    outgoing.layerKey = marks[existing].layerKey
+                } else if JournalLayerOrder.visible(mark) {
+                    outgoing.layerKey = JournalLayerOrder.between(marks.last(where: JournalLayerOrder.visible)?.layerKey,
+                                                                 nil, id: mark.id)
+                }
                 let revision = revisions[threadID]?[mark.id] ?? 0
-                let next = try await cloud.edit(threadID, mark: mark, anchor: anchor,
+                let next = try await cloud.edit(threadID, mark: outgoing, anchor: anchor,
                                                 revision: revision, action: action)
                 revisions[threadID, default: [:]][mark.id] = next
-                var marks = confirmedMarks[threadID, default: []]
-                let existing = marks.firstIndex(where: { $0.id == mark.id })
                 if let existing { marks.remove(at: existing) }
-                switch action {
-                case "delete": break
-                case "back": marks.insert(mark, at: 0)
-                case "front": marks.append(mark)
-                default: marks.insert(mark, at: existing ?? marks.endIndex)
+                if action != "delete" {
+                    marks.append(outgoing)
+                    marks.sort(by: JournalLayerOrder.before)
                 }
                 confirmedMarks[threadID] = marks
             } catch {
@@ -491,7 +501,7 @@ final class CurioStore {
         let marks = journalMarks[thread.id, default: []]
         let placedPhotoIDs = Set(marks.filter(\.isPhotoLayer).map(\.id))
         let unplacedPhotos = thread.photos.filter { !placedPhotoIDs.contains($0.id) }
-        let layers = marks.filter { !$0.isTitleColor && (!$0.isPhotoProperty || $0.isPhotoLayer) }
+        let layers = marks.filter(JournalLayerOrder.visible)
         let defaultPhotos = unplacedPhotos.map { JournalMark.photoLayer(id: $0.id, owner: $0.userID) }
         // Older journals rendered photo-local decorations below all page decorations.
         if placedPhotoIDs.isEmpty {
@@ -501,16 +511,15 @@ final class CurioStore {
         return defaultPhotos + layers
     }
 
-    func moveOwnPhotoLayer(threadID: String, forward: Bool) {
-        guard let thread = thread(id: threadID), !thread.isExpired, isMember(of: thread),
-              let photo = thread.photos.first(where: { $0.userID == selectedUserID }) else { return }
+    func moveLayer(id: UUID, threadID: String, forward: Bool) {
+        guard let thread = thread(id: threadID), !thread.isExpired, isMember(of: thread) else { return }
+        var layers = journalLayers(for: thread)
+        guard let index = layers.firstIndex(where: { $0.id == id }),
+              layers[index].author == selectedUserID else { return }
         if usesCloud {
-            let layer = JournalMark.photoLayer(id: photo.id, owner: photo.userID)
-            editCloud(layer, threadID: threadID, action: forward ? "front" : "back")
+            editCloud(layers[index], threadID: threadID, action: "save", step: forward)
             return
         }
-        var layers = journalLayers(for: thread)
-        guard let index = layers.firstIndex(where: { $0.id == photo.id }) else { return }
         let destination = index + (forward ? 1 : -1)
         guard layers.indices.contains(destination) else { return }
         layers.swapAt(index, destination)
@@ -530,30 +539,6 @@ final class CurioStore {
         }
         mutateOwnedMark(id: id, threadID: threadID) { marks, index in
             marks.remove(at: index)
-        }
-    }
-
-    func moveMarkToFront(id: UUID, threadID: String) {
-        if usesCloud {
-            if let mark = journalMarks[threadID]?.first(where: { $0.id == id }) {
-                editCloud(mark, threadID: threadID, action: "front")
-            }
-            return
-        }
-        mutateOwnedMark(id: id, threadID: threadID) { marks, index in
-            marks.append(marks.remove(at: index))
-        }
-    }
-
-    func sendMarkToBack(id: UUID, threadID: String) {
-        if usesCloud {
-            if let mark = journalMarks[threadID]?.first(where: { $0.id == id }) {
-                editCloud(mark, threadID: threadID, action: "back")
-            }
-            return
-        }
-        mutateOwnedMark(id: id, threadID: threadID) { marks, index in
-            marks.insert(marks.remove(at: index), at: 0)
         }
     }
 
@@ -1011,5 +996,53 @@ extension Color {
         case "ochre": Color(hex: 0xAA814F)
         default: Color(hex: 0xA68B6A)
         }
+    }
+}
+
+// A shared edit can only write the owner's payload. Assign a key between the
+// new neighbors so their payloads and revisions are never touched.
+enum JournalLayerOrder {
+    static func visible(_ mark: JournalMark) -> Bool {
+        !mark.isTitleColor && (!mark.isPhotoProperty || mark.isPhotoLayer)
+    }
+
+    static func legacy(_ order: Int64) -> [UInt8] {
+        let unsigned = UInt64(bitPattern: order) ^ (1 << 63)
+        return withUnsafeBytes(of: unsigned.bigEndian) { Array($0) } + [128]
+    }
+
+    static func before(_ a: JournalMark, _ b: JournalMark) -> Bool {
+        let left = a.layerKey ?? [], right = b.layerKey ?? []
+        return left == right ? a.id.uuidString < b.id.uuidString : left.lexicographicallyPrecedes(right)
+    }
+
+    static func between(_ lower: [UInt8]?, _ upper: [UInt8]?, id: UUID) -> [UInt8] {
+        let left = lower ?? [], right = upper ?? []
+        var key: [UInt8] = []
+        var bounded = upper != nil
+        for i in 0...max(left.count, right.count) {
+            let low = i < left.count ? Int(left[i]) : 0
+            let high = bounded && i < right.count ? Int(right[i]) : 255
+            if high - low > 1 {
+                key.append(UInt8((low + high) / 2))
+                break
+            }
+            key.append(UInt8(low))
+            if low < high { bounded = false }
+        }
+        // Break ties when two participants choose the same gap concurrently.
+        return key + withUnsafeBytes(of: id.uuid) { Array($0) } + [128]
+    }
+
+    static func moved(id: UUID, in layers: [JournalMark], forward: Bool) -> JournalMark? {
+        guard let i = layers.firstIndex(where: { $0.id == id }) else { return nil }
+        let target = i + (forward ? 1 : -1)
+        guard layers.indices.contains(target) else { return nil }
+        let above = forward ? target + 1 : target
+        let below = forward ? target : target - 1
+        var mark = layers[i]
+        mark.layerKey = between(below >= 0 ? layers[below].layerKey : nil,
+                                above < layers.count ? layers[above].layerKey : nil, id: id)
+        return mark
     }
 }

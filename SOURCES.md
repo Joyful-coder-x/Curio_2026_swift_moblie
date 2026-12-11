@@ -412,3 +412,11 @@ Used the Presentations and Supabase skills, the local Curio_Final_v2.pptx design
 ### 2026-12-11 — Lessons for What I learned
 
 Used the Presentations skill to inspect local Curio_Final_v2.pptx slides 8–11. Compared README.md, VERSION_HISTORY.md, docs/ai-dialogue/Curio_AI_Dialogue.md, docs/progress/Things_I_Learned_for_Next_Time.md, docs/progress/Curio_Round_2_Implementation_2026-12-03.md and CurioStore.swift for the reflection. No external material.
+
+### 2026-12-11 — Step through journal layers
+
+Compared [the earlier implementation](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/03b26fab5a659a5829b7ade5c57d41ca97cf8fd6) with JournalArt.swift, CurioStore.swift and CurioCloud.swift in the [native target](<prototype/round1/cuiro round1/cuiro round1/>). Used scripts/check-journal-rail.sh as the model for [layer checks](scripts/check-journal-layers.sh). Reviewed Supabase and Supabase Postgres Best Practices skills for verification, supabase/migrations/20261204050903_curio_initial.sql and 20261204142627_curio_phone_sync.sql for ordering and ownership, and [journal_stress.py](supabase/tests/journal_stress.py) for isolated database fixtures. No external code or assets added. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--step-through-journal-layers)
+
+### 2026-12-11 — Following behavior review
+
+Used the Supabase skill for backend review. No external material. Internal evidence included README.md, ContentView.swift, CurioStore.swift, CurioCloud.swift and ThreadViews.swift under prototype/round1/cuiro round1/cuiro round1, and the initial, phone_sync and following SQL migrations in supabase/migrations. Compared the 21703 baseline with current follow-related code.

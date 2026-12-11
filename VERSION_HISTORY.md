@@ -382,3 +382,11 @@ Round 2.17 documentation only. Local Final V2 slide 8 explains 3/9 membership, a
 ### 2026-12-11 — Lessons for What I learned
 
 Documentation only. Checked slide 10, dialogue examples, refresh logic and recorded measurements for a text response. The local stress test and Mac HTTP comparison leave physical-device behavior open. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--lessons-for-what-i-learned) · [Sources](SOURCES.md#2026-12-11--lessons-for-what-i-learned).
+
+### 2026-12-11 — Step through journal layers
+
+Round 2.17 editor correction. Supersedes [edge-only photo controls](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/03b26fab5a659a5829b7ade5c57d41ca97cf8fd6). JournalArt shares Back and Forward for photos and decorations and reports the selected photo’s level. CurioStore queues adjacent moves. CurioCloud restores the optional order key from existing payloads, with legacy order as fallback. Old clients cannot show intermediate keys reliably. No database migration. Signed device and simulator builds passed. [Swift checks](scripts/check-journal-layers.sh) covered a photo between stickers, repeated moves, limits, reload and retained pose. Two isolated PostgreSQL readers agreed on saved keys. Live two-phone behavior remains unverified. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--step-through-journal-layers) · [Sources](SOURCES.md#2026-12-11--step-through-journal-layers)
+
+### 2026-12-11 — Following behavior review
+
+Documentation only. Reviewed the Follow and Unfollow controls, count, directory limits, invitation filters and membership boundaries. No live account check or app changes. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--following-behavior-review) · [Sources](SOURCES.md#2026-12-11--following-behavior-review).

@@ -12,7 +12,7 @@ The native invitation uses the photo-first layout and [three-layer UI hierarchy]
 
 The editor’s [nine-segment rail](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--nine-segment-journal-rail) unlocks one brown segment per photo. Gray segments show remaining capacity.
 
-The journal editor locks each photo at its original center and supports resizing from all four corners. In shared journals, select your own photo and use Back or Front to place it behind or above other artwork. The photo icon selects it even when covered. Creation shows a three-step progress bar for Photo, Question, and Style. [Interaction checkpoint](VERSION_HISTORY.md#2026-12-06--lock-photo-centers-and-show-creation-progress)
+The journal editor locks each photo at its original center and supports resizing from all four corners. In Select, use Back or Forward to move your photo or decoration one layer per tap. Layer 1 is the bottom. Use the updated app on both phones to see intermediate positions. The photo icon selects it even when covered. Creation shows a three-step progress bar for Photo, Question, and Style. [Interaction checkpoint](VERSION_HISTORY.md#2026-12-06--lock-photo-centers-and-show-creation-progress)
 
 The home screen opens with Stay Curious and a horizontal Active strip above Discover and Following. Mine is at top right. The brown New Journal button is at bottom right. [Home and journal opening update](VERSION_HISTORY.md#2026-12-11--stay-curious-and-journal-opening) [Current navigation](VERSION_HISTORY.md#2026-12-09--ship-the-ongoing-home-and-preserve-the-inbox-version) · [Previous Inbox version](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/tree/legacy-inbox-round-2.13)
 

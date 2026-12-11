@@ -22,6 +22,7 @@ struct JournalMark: Codable, Identifiable {
     var usesPageCoordinates: Bool? = nil
     var noteFormat: JournalNoteFormat? = nil
     var shapeKind: JournalShapeKind? = nil
+    var layerKey: [UInt8]? = nil
 
     var isTitleColor: Bool {
         if case .note(_, "journal-title-color", _) = art { return true }
@@ -342,8 +343,13 @@ struct JournalArtView: View {
                                 titleSelected = false
                             },
                             photoSelected: !titleSelected && selectedPhotoOwner == store.selectedUserID && selectedMarkID == nil && mode == .browse,
-                            photoMovesToEdge: store.usesCloud,
-                            onMovePhoto: { store.moveOwnPhotoLayer(threadID: thread.id, forward: $0) },
+                            photoLevel: photoLevel(in: thread),
+                            onMoveLayer: { forward in
+                                let photo = thread.photos.first { $0.userID == store.selectedUserID }
+                                if let id = selectedMarkID ?? photo?.id {
+                                    store.moveLayer(id: id, threadID: thread.id, forward: forward)
+                                }
+                            },
                             onSelectPhoto: {
                                 selectedPhotoOwner = store.selectedUserID
                                 selectedMarkID = nil
@@ -352,8 +358,6 @@ struct JournalArtView: View {
                             onAddNote: beginNote,
                             onEditNote: editSelectedNote,
                             onDelete: deleteSelectedMark,
-                            onBringFront: bringSelectedMarkToFront,
-                            onSendBack: sendSelectedMarkToBack,
                             onRecolor: recolorSelectedMark
                         )
                         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { _, top in
@@ -690,6 +694,13 @@ struct JournalArtView: View {
         draftRect = nil
     }
 
+    private func photoLevel(in thread: CurioThread) -> (number: Int, count: Int)? {
+        guard selectedPhotoOwner == store.selectedUserID, selectedMarkID == nil else { return nil }
+        let layers = store.journalLayers(for: thread)
+        guard let index = layers.firstIndex(where: { $0.isPhotoLayer && $0.author == store.selectedUserID }) else { return nil }
+        return (index + 1, layers.count)
+    }
+
     private func selectedMark(in thread: CurioThread) -> JournalMark? {
         guard let selectedMarkID else { return nil }
         return store.journalMarks[thread.id, default: []].first { $0.id == selectedMarkID }
@@ -699,16 +710,6 @@ struct JournalArtView: View {
         guard let selectedMarkID else { return }
         store.deleteMark(id: selectedMarkID, threadID: threadID)
         self.selectedMarkID = nil
-    }
-
-    private func bringSelectedMarkToFront() {
-        guard let selectedMarkID else { return }
-        store.moveMarkToFront(id: selectedMarkID, threadID: threadID)
-    }
-
-    private func sendSelectedMarkToBack() {
-        guard let selectedMarkID else { return }
-        store.sendMarkToBack(id: selectedMarkID, threadID: threadID)
     }
 
     private func recolorSelectedMark(_ color: Color) {
@@ -977,15 +978,20 @@ struct JournalToolShelf: View {
     let titleColor: Binding<Color>?
     let onSaveTitleColor: () -> Void
     let photoSelected: Bool
-    let photoMovesToEdge: Bool
-    let onMovePhoto: (Bool) -> Void
+    let photoLevel: (number: Int, count: Int)?
+    let onMoveLayer: (Bool) -> Void
     let onSelectPhoto: () -> Void
     let onAddNote: () -> Void
     let onEditNote: () -> Void
     let onDelete: () -> Void
-    let onBringFront: () -> Void
-    let onSendBack: () -> Void
     let onRecolor: (Color) -> Void
+
+    @ViewBuilder private var layerButtons: some View {
+        Button("Back", systemImage: "square.2.layers.3d.bottom.filled") { onMoveLayer(false) }
+            .accessibilityLabel("Move back one layer")
+        Button("Forward", systemImage: "square.2.layers.3d.top.filled") { onMoveLayer(true) }
+            .accessibilityLabel("Move forward one layer")
+    }
 
     var body: some View {
         VStack(spacing: 8) {
@@ -1052,8 +1058,7 @@ struct JournalToolShelf: View {
                     default:
                         EmptyView()
                     }
-                    Button("Back", systemImage: "square.2.layers.3d.bottom.filled", action: onSendBack)
-                    Button("Front", systemImage: "square.2.layers.3d.top.filled", action: onBringFront)
+                    layerButtons
                     Spacer()
                     Button("Delete", systemImage: "trash", role: .destructive, action: onDelete)
                 }
@@ -1067,13 +1072,12 @@ struct JournalToolShelf: View {
 
             if photoSelected {
                 HStack(spacing: 16) {
-                    Button(photoMovesToEdge ? "Back" : "Move Back", systemImage: "square.2.layers.3d.bottom.filled") {
-                        onMovePhoto(false)
-                    }
-                    Button(photoMovesToEdge ? "Front" : "Move Forward", systemImage: "square.2.layers.3d.top.filled") {
-                        onMovePhoto(true)
-                    }
+                    layerButtons
                     Spacer()
+                    if let photoLevel {
+                        Text("\(photoLevel.number) / \(photoLevel.count)")
+                            .accessibilityLabel("Layer \(photoLevel.number) of \(photoLevel.count)")
+                    }
                 }
                 .font(.curio(.caption))
                 .padding(.horizontal)

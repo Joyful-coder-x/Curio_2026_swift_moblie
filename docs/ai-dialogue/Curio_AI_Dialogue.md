@@ -2077,3 +2077,30 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Use slide 10 and the project dialogue to provide at least five learning points, tracking practices and engineering recommendations in each section as text only.
 
 **Assistant response summary (English):** Reviewed the local slide and project evidence for a text reflection covering synchronization, responsiveness, record keeping and future engineering practices, leaving the deck and app untouched.
+
+### 2026-12-11 — Step through journal layers
+
+**User instruction (verbatim)**
+> 不是，我是想要让这个照片儿可以置于任何层。
+
+**User request summary (English):** Allow a photo to occupy any intermediate layer.
+
+**Assistant response summary (English):** Reviewed the earlier edge-only behavior and replaced it with one-step ordering, including a tested position between two stickers.
+
+### 2026-12-11 — Reuse sticker layer controls
+
+**User instruction (verbatim)**
+> 就你看一下其他stacker这个层的这个，因为你点任何一个stacker，在select模式里头，左下角会有up and down，back或forward那两个button。然后你看一下那俩button是干嘛使的，什么逻辑，然后把它们整个这一层这一套逻辑全部加到这个M这里。
+
+**User request summary (English):** Inspect the sticker controls in Select and use the same layer controls for the photo.
+
+**Assistant response summary (English):** Found that sticker actions jumped to the extremes, unified photo and decoration controls as Back and Forward with one step per tap, and verified builds, Swift ordering and local database persistence, leaving live two-phone checks open.
+
+### 2026-12-11 — Following behavior review
+
+**User instruction (verbatim)**
+> 我问个问题，咱们现在这个APP，就是咱们现在最新版本的APP，和 following、Follow 2，整个相关的有哪些，都是什么逻辑，有哪些功能。
+
+**User request summary (English):** Explain the latest app's Following and “Follow 2” features and logic.
+
+**Assistant response summary (English):** Reviewed the client and migrations, distinguished list management from invitation filtering and membership, and identified the possible count meaning and accuracy limits without a live account test.
