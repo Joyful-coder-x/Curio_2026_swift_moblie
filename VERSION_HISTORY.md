@@ -374,3 +374,7 @@ Round 2.17 documentation only. Verified access to two local decks and read the o
 ### 2026-12-11 — Purpose and four builds
 
 Round 2.17 documentation only. Revised the local PowerPoint purpose, flow and progress comparison. Verified package integrity, rendered slides and compared slide XML. Staged views do not verify network behavior. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--purpose-and-four-builds) · [Sources](SOURCES.md#2026-12-11--purpose-and-four-builds).
+
+### 2026-12-11 — Behind the shared canvas
+
+Round 2.17 documentation only. Local Final V2 slide 8 explains 3/9 membership, account and journal records, photo storage and independent edits. Its table covers incomplete covers, sticker snapback and last-seat contention. Package, layout, reimport and visual checks passed. All twelve other slides were byte-identical. No new device testing. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--behind-the-shared-canvas) · [Sources](SOURCES.md#2026-12-11--behind-the-shared-canvas).

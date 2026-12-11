@@ -404,3 +404,7 @@ Used the local Curio_Final_v2.pptx and Curio_Notebooks.pptx files and the [prese
 ### 2026-12-11 — Purpose and four builds
 
 Used the Presentations skill, Curio_Notebooks.pptx, supplied Photo 1.jpg as a home reference, [notebook studies](#2026-12-11--three-notebook-examples), docs/English/Match_Me_Concept_Proposal_EN.docx section 2, README.md and VERSION_HISTORY.md. Captures used prototype/round1/cuiro round1/cuiro round1/ SwiftUI sources at 36db22e, 87cbbde, dcc9612 and 03b26fa with shared assets and prototype/round1/ui/assets/ photos. No new external assets.
+
+### 2026-12-11 — Behind the shared canvas
+
+Used the Presentations and Supabase skills, the local Curio_Final_v2.pptx design, [initial schema](supabase/migrations/20261204050903_curio_initial.sql), [project history](VERSION_HISTORY.md), [conversation](docs/ai-dialogue/Curio_AI_Dialogue.md), Curio’s OchrePencil icons and December 11 tester avatars for the data model and examples. No new external assets.

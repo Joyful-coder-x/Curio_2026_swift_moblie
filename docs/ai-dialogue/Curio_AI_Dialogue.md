@@ -2059,3 +2059,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Simplify the cover, explain Curio’s purpose and audience, update creation and decoration screens, add future customization and compare four versions visually.
 
 **Assistant response summary (English):** Revised slides 1–5 and 7 with staged native screenshots and a labeled notebook example, interpreted “tax” as text and verified all other slide XML stayed unchanged.
+
+### 2026-12-11 — Behind the shared canvas
+
+**User instruction (verbatim)**
+> 你看一下 Final V2 的这个版本里头的这个第八页 Behind the Shared Canvas。我需要你把它彻底重新写一遍。然后我需要你在这一页里头包含两个信息，一个信息是大概现在的逻辑是什么，我有哪些信息是以什么结构去保存的，比如说有哪些 table，然后每一个 table 里都管什么，然后保存了哪些，比如说我一个 count 包括了哪些信息，哪些设计是专门为了这个 APP 的哪些功能设计的，这是一个，就是一个大概的框架。然后再有一个是需要咱们在，尤其是我和你这段 chat 里头的对话，做过哪些修正，遇到了哪些问题怎么改的，去列一个表。这两个一共要只，你只有一个 slide，所以要挑比较重要的。然后尽量画一些图，不要过于地全是文字。
+
+**User request summary (English):** Rewrite slide 8 of Final V2 as one visual explanation of the data model and a short table of issues and fixes from this chat.
+
+**Assistant response summary (English):** Revised the local deck with three illustrated testers, five tables and three fixes, inspected the render and verified that the other twelve slides remained unchanged.
