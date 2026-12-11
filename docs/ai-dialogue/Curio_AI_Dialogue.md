@@ -2068,3 +2068,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Rewrite slide 8 of Final V2 as one visual explanation of the data model and a short table of issues and fixes from this chat.
 
 **Assistant response summary (English):** Revised the local deck with three illustrated testers, five tables and three fixes, inspected the render and verified that the other twelve slides remained unchanged.
+
+### 2026-12-11 — Lessons for What I learned
+
+**User instruction (verbatim)**
+> 你能看见咱们我现在在和另一个Chat的终端弄的这个Curo Final V2 PPT吗？然后我现在需要你看一下这个第十页What I learned。然后。 然后这里要分两个部分，一个是我在写的过程中和你的对话学到了哪些东西。你要去帮我通过 dialogue 去找，比如说一些 keyword 啊，比如说怎么来这个让 data sync 呀，怎么让 data 更快地，就是让我这 APP 打开更快呀，等等。你要帮我找个五条左右。然后还有就是，我需要你帮我总结一下我在这个这个 project 期间所用到的 keep track 的格式和方法。就是咱们现在这个 project 有哪些，就是 log file 分别负责什么。然后每一个 file 分别负责什么，然后可以解决什么问题，让这个 APP 更 smooth。 然后你还有一件事，就是通过这个现在这个APP的所有进展和这个对话等等的，你帮我找一下有没有pattern啊，或者是，就是你以一个资深的这个 software engineering，或者是 APP developer，给我一个新人一些建议，有没有我可能可以去 improve 的。把这三点写出来，不要改动APP，这个PPT只是给你一个参考，不要管它，好吗？你给我以文字的形式这三个问题回答一下，好吗？每一个问题至少给我五项。
+
+**User request summary (English):** Use slide 10 and the project dialogue to provide at least five learning points, tracking practices and engineering recommendations in each section as text only.
+
+**Assistant response summary (English):** Reviewed the local slide and project evidence for a text reflection covering synchronization, responsiveness, record keeping and future engineering practices, leaving the deck and app untouched.

@@ -408,3 +408,7 @@ Used the Presentations skill, Curio_Notebooks.pptx, supplied Photo 1.jpg as a ho
 ### 2026-12-11 — Behind the shared canvas
 
 Used the Presentations and Supabase skills, the local Curio_Final_v2.pptx design, [initial schema](supabase/migrations/20261204050903_curio_initial.sql), [project history](VERSION_HISTORY.md), [conversation](docs/ai-dialogue/Curio_AI_Dialogue.md), Curio’s OchrePencil icons and December 11 tester avatars for the data model and examples. No new external assets.
+
+### 2026-12-11 — Lessons for What I learned
+
+Used the Presentations skill to inspect local Curio_Final_v2.pptx slides 8–11. Compared README.md, VERSION_HISTORY.md, docs/ai-dialogue/Curio_AI_Dialogue.md, docs/progress/Things_I_Learned_for_Next_Time.md, docs/progress/Curio_Round_2_Implementation_2026-12-03.md and CurioStore.swift for the reflection. No external material.

@@ -378,3 +378,7 @@ Round 2.17 documentation only. Revised the local PowerPoint purpose, flow and pr
 ### 2026-12-11 — Behind the shared canvas
 
 Round 2.17 documentation only. Local Final V2 slide 8 explains 3/9 membership, account and journal records, photo storage and independent edits. Its table covers incomplete covers, sticker snapback and last-seat contention. Package, layout, reimport and visual checks passed. All twelve other slides were byte-identical. No new device testing. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--behind-the-shared-canvas) · [Sources](SOURCES.md#2026-12-11--behind-the-shared-canvas).
+
+### 2026-12-11 — Lessons for What I learned
+
+Documentation only. Checked slide 10, dialogue examples, refresh logic and recorded measurements for a text response. The local stress test and Mac HTTP comparison leave physical-device behavior open. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--lessons-for-what-i-learned) · [Sources](SOURCES.md#2026-12-11--lessons-for-what-i-learned).
