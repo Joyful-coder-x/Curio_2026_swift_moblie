@@ -7,6 +7,21 @@ echo 'import Foundation'
 sed -n '/^struct JournalRailScale {/,/^}/p' "$source_file"
 sed -n '/^    private enum Grab {/,/^    }/p; /^    private func startGrab(/,/^    }/p' "$source_file"
 cat <<'SWIFT'
+// Two photos, 40 points of paper below the caption. The old ratio was 40/80.
+let two = JournalRailScale(photoCount: 2, height: 394)
+let end = JournalRailScale.endOffset(cardBottom: 740, visibleHeight: 700, fullRange: 80)
+precondition(end == 40)
+for (offset, expected): (CGFloat, CGFloat) in [(0, 0), (20, 40), (40, 80), (60, 80)] {
+    let progress = JournalRailScale.readProgress(offset: offset, end: end, measured: true)
+    precondition(progress * two.travel == expected)
+    precondition(two.progress(at: 17 + expected) * end == min(offset, end))
+}
+let fits = JournalRailScale.endOffset(cardBottom: 680, visibleHeight: 700, fullRange: 16)
+precondition(fits == 0 && JournalRailScale.readProgress(offset: 0, end: fits, measured: true) == 1)
+precondition(JournalRailScale.endOffset(cardBottom: nil, visibleHeight: 700, fullRange: 80) == 80)
+precondition(JournalRailScale.endOffset(cardBottom: 810, visibleHeight: 700, fullRange: 80) == 80)
+precondition(JournalRailScale.endOffset(cardBottom: 740, visibleHeight: 620, fullRange: 160) == 120)
+print("Two-photo caption edge, short page and shelf checks passed")
 for count in 1...9 {
     let scale = JournalRailScale(photoCount: count, height: 394)
     for position: CGFloat in [0, 0.5, 1] {

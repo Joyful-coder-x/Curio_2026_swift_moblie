@@ -56,3 +56,9 @@ Tested [Round 2.17 source](https://github.com/Joyful-coder-x/Curio_2026_swift_mo
 | Visual and interaction checks | Blocked. Simulator UI was unavailable, both screenshot requests stalled and the separate iPhone 17 simulator installation stalled. Stopped those requests. |
 
 Process checks establish launch only. The growth checks supply the previous offset to the new scale. They cannot prove SwiftUI preserves it on a live update. The two-device join, touch, toolbar, color and VoiceOver checks above remain open.
+
+## 2026-12-11 — Photo edge rail endpoint
+
+The owner's phone screenshot showed both captions above the shelf while the thumb sat between segments one and two. The earlier scale tests did not validate how the editor selected its endpoint. Round 2.17 now uses the lowest measured print edge once the last photo is laid out. Both drag and feedback use that endpoint. A fully fitting page shows all unlocked progress.
+
+Passed simulator and signed iOS builds and `sh scripts/check-journal-rail.sh`. In a synthetic 700-point viewport with a card ending at 740 and paper ending at 780, offset 40 now gives 100% of two segments instead of 50%. These numbers illustrate the regression, not measurements from the screenshot. Pending on-device check after installation: reveal both captions, confirm the thumb reaches segment two, drag back to the title, expand the shelf and repeat. Check rotated cards, two columns and a new join.

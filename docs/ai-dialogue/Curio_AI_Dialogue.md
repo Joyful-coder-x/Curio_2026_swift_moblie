@@ -1931,3 +1931,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 > install and test, log the test on repo
 
 **Assistant response summary (English):** Installed and verified launch on the physical iPhone, launched a simulator demo, expanded and passed Swift rail tests, and recorded unavailable visual and live-join checks in the progress report.
+
+### 2026-12-11 — Photo edge rail endpoint
+
+**User instruction (verbatim)**
+> 你看现在这个截屏，两张照片，我已经看见第二张照片的底部了，所以我应该也能看见左边这个箭头的，就是左边这个箭头应该在第二个格子的底部了。
+
+**User request summary (English):** The arrow should reach the bottom of segment two when the second and final photo’s bottom is visible.
+
+**Assistant response summary (English):** Changed the editor to measure the photo card including its caption, passed Swift regression checks and simulator and signed iOS builds, and left visual verification on the phone outstanding.

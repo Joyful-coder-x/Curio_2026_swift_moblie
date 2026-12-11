@@ -352,3 +352,7 @@ The owner's two chat trials and selection informed the native interaction. The e
 ### 2026-12-11 — Rail installation test
 
 No external material. Used README.md, prototype/round1/cuiro round1/cuiro round1/JournalArt.swift and CurioStore.swift for rail logic and the demo flag, scripts/check-journal-rail.sh for regression checks, and Xcode build, devicectl, simctl and process results for [installation evidence](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--rail-installation-test).
+
+### 2026-12-11 — Photo edge rail endpoint
+
+The owner's Photo 1.jpg showed the two-photo mismatch. No screenshot copied into the repository and no external code used. Consulted README.md, docs/design/Curio_Visual_Guide.md, prototype/round1/cuiro round1/cuiro round1/JournalArt.swift and scripts/check-journal-rail.sh. [Build and regression evidence](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--photo-edge-rail-endpoint).

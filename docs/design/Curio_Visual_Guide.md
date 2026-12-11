@@ -80,3 +80,7 @@ Use a five-second first-impression test on ivory, deep green, and dark grid pape
 ### Journal rail and brown controls — December 11, 2026
 
 Round 2.17 replaces the centered 220-point rail with nine equal segments above the tool shelf. Each loaded photo unlocks one pencil-brown segment. Remaining segments are light gray (#D1D1D1). The thumb maps the current scrollable distance to the unlocked length. Keep the reader’s place when photos append. The owner chose this over full-length variable sensitivity because an unexplained stop looked stuck. Brown replaces plum for interface actions and profile surfaces. User artwork retains its chosen colors.
+
+### Photo edge rail endpoint — December 11, 2026
+
+The owner's two-photo screenshot clarifies the Round 2.17 endpoint. Once the bottom of the lowest photo print, including its white caption strip, is visible above the tools, the thumb reaches the end of the last unlocked segment. This supersedes measuring progress through trailing paper. If all prints fit at opening, show the unlocked endpoint immediately.

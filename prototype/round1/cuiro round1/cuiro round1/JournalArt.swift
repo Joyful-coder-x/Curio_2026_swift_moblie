@@ -212,6 +212,27 @@ private struct JournalPhotoBounds: PreferenceKey {
     }
 }
 
+private struct JournalScrollMetrics: Equatable {
+    let offset: CGFloat
+    let visibleHeight: CGFloat
+    let range: CGFloat
+
+    init(_ geometry: ScrollGeometry) {
+        let insets = geometry.contentInsets
+        offset = geometry.contentOffset.y + insets.top
+        visibleHeight = max(0, geometry.containerSize.height - insets.top - insets.bottom)
+        range = max(0, geometry.contentSize.height - visibleHeight)
+    }
+}
+
+private struct JournalCardEdges: PreferenceKey {
+    static let defaultValue: [UUID: CGFloat] = [:]
+
+    static func reduce(value: inout [UUID: CGFloat], nextValue: () -> [UUID: CGFloat]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, newest in newest })
+    }
+}
+
 struct JournalArtView: View {
     let store: CurioStore
     let threadID: String
@@ -235,6 +256,8 @@ struct JournalArtView: View {
     @State private var titleColorDraft = Color.curioInk
     @State private var scrollPosition = ScrollPosition(edge: .top)
     @State private var scrollRange: CGFloat = 0
+    @State private var visibleHeight: CGFloat = 0
+    @State private var cardEdges: [UUID: CGFloat] = [:]
     @State private var scrollOffset: CGFloat = 0
 
     var body: some View {
@@ -274,28 +297,31 @@ struct JournalArtView: View {
                             pageArtwork(thread: thread, editable: editable, geometry: geometry, photoBounds: bounds)
                         }
                     }
+                    .coordinateSpace(name: "journalPaper")
+                    .onPreferenceChange(JournalCardEdges.self) { cardEdges = $0 }
                 }
                 .scrollPosition($scrollPosition)
                 .scrollDisabled(editable)
                 .onScrollGeometryChange(for: CGFloat.self) { $0.containerSize.height } action: { _, height in viewportHeight = height }
-                .onScrollGeometryChange(for: CGSize.self) { geometry in
-                    CGSize(
-                        width: max(0, geometry.contentSize.height - geometry.containerSize.height
-                            + geometry.contentInsets.top + geometry.contentInsets.bottom),
-                        height: geometry.contentOffset.y + geometry.contentInsets.top
-                    )
-                } action: { _, metrics in
-                    scrollRange = metrics.width
-                    scrollOffset = metrics.height
+                .onScrollGeometryChange(for: JournalScrollMetrics.self) { JournalScrollMetrics($0) } action: { _, metrics in
+                    scrollRange = metrics.range
+                    scrollOffset = metrics.offset
+                    visibleHeight = metrics.visibleHeight
                 }
                 .overlay(alignment: .leading) {
                     if editable {
+                        // Until the final row is laid out, retain the full scroll range.
+                        let lastIsMeasured = thread.photos.last.map { cardEdges[$0.id] != nil } ?? false
+                        let bottom = lastIsMeasured ? cardEdges.values.max() : nil
+                        let end = JournalRailScale.endOffset(
+                            cardBottom: bottom, visibleHeight: visibleHeight, fullRange: scrollRange
+                        )
                         JournalScrollRail(
                             photoCount: thread.photos.count,
-                            progress: scrollRange > 0 ? scrollOffset / scrollRange : 0,
-                            canScroll: scrollRange > 0
+                            progress: JournalRailScale.readProgress(offset: scrollOffset, end: end, measured: lastIsMeasured),
+                            canScroll: end > 0
                         ) { progress in
-                            scrollPosition.scrollTo(y: progress * scrollRange)
+                            scrollPosition.scrollTo(y: progress * end)
                         }
                         .padding(.leading, 4)
                         .zIndex(1)
@@ -766,6 +792,16 @@ struct JournalRailScale {
         travel = max(0, height - 34) * CGFloat(unlocked) / CGFloat(Self.capacity)
     }
 
+    static func endOffset(cardBottom: CGFloat?, visibleHeight: CGFloat, fullRange: CGFloat) -> CGFloat {
+        guard let cardBottom, visibleHeight > 0 else { return fullRange }
+        return min(fullRange, max(0, cardBottom - visibleHeight))
+    }
+
+    static func readProgress(offset: CGFloat, end: CGFloat, measured: Bool) -> CGFloat {
+        guard end > 0 else { return measured ? 1 : 0 }
+        return min(1, max(0, offset / end))
+    }
+
     func progress(at y: CGFloat) -> CGFloat {
         travel > 0 ? min(1, max(0, (y - 17) / travel)) : 0
     }
@@ -1200,6 +1236,14 @@ struct JournalPhotoEditor: View {
                 Rectangle()
                     .fill(.white)
                     .frame(width: photoSide + 2 * edge, height: photoSide + 2 * edge + strip)
+                    .background {
+                        GeometryReader { card in
+                            Color.clear.preference(
+                                key: JournalCardEdges.self,
+                                value: [photo.id: card.frame(in: .named("journalPaper")).maxY]
+                            )
+                        }
+                    }
                     .offset(y: strip / 2)
             }
             .overlay(alignment: .bottom) {
