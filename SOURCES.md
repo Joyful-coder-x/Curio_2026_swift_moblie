@@ -324,3 +324,7 @@ Internal evidence from CurioStore.pollCloud, refreshCloud and CurioCloud.image. 
 ### 2026-12-09 — Assess a bounded startup feed
 
 Reviewed [Matrix sync](https://matrix.org/blog/2024/10/29/matrix-2.0-is-here/) and [Mastodon timelines](https://docs.joinmastodon.org/methods/timelines/) for incremental loading. [Version](VERSION_HISTORY.md#2026-12-09--assess-a-bounded-startup-feed).
+
+### 2026-12-11 — Live testing access
+
+Used the openai-docs skill, [Codex features](https://developers.openai.com/codex/app/features/), README.md and local Xcode simctl and devicectl listings to distinguish device visibility from app control.

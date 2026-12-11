@@ -1843,3 +1843,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Evaluate an account-scoped startup fetch for all ongoing cards, ten discovery cards and ten archives, followed by scroll-based loading.
 
 **Assistant response summary (English):** Compared public app designs and proposed prioritizing complete visible covers, stable discovery pagination and on-demand interiors.
+
+### 2026-12-11 — Live testing access
+
+**User instruction (verbatim)**
+> 我问你个问题，你能够通过这个 Codex来access我手机上跑的 simulation去做这个实时的测试吗？
+
+**User request summary (English):** Can Codex access the running phone or simulator for live testing?
+
+**Assistant response summary (English):** Confirmed three booted simulators and one connected physical iPhone and explained live testing limits without operating the app.
