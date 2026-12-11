@@ -1,6 +1,8 @@
 # CURIO typography
 
-Use the approved second lettering study for the four English page headings. Each original-color transparent PNG is in the PencilTitles group of Assets.xcassets. The asset names are CurioTitleHome, CurioTitleDiscover, CurioTitleInbox and CurioTitleMine. Preserve the aspect ratio, pencil grain, natural baseline and ochre dots. Each asset represents an entire word.
+December 11, 2026 — The home screen now uses the live Patrick Hand slogan “Stay Curious” in pencil brown above “Active”. This supersedes the Discover image on the home screen. Discover remains a feed filter and the compact invitation heading.
+
+Use the approved second lettering study where the four English page headings appear. Each original-color transparent PNG is in the PencilTitles group of Assets.xcassets. The asset names are CurioTitleHome, CurioTitleDiscover, CurioTitleInbox and CurioTitleMine. Preserve the aspect ratio, pencil grain, natural baseline and ochre dots. Each asset represents an entire word.
 
 Use warm ivory #FEF8EC (sRGB 254, 248, 236) to reproduce the lettering study’s paper. This is the most frequent pixel in the top 100 rows of the approved 1536 × 1024 study. The original paper has subtle variations. Transparent title exports let the existing page show through.
 

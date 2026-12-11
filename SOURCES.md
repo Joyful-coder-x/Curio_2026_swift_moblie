@@ -376,3 +376,7 @@ Used the owner’s report and the [earlier request timings](VERSION_HISTORY.md#2
 ### 2026-12-11 — Visible rail endpoint
 
 Two owner screenshots showed the final print visible before the thumb reached the unlocked limit. No images copied. Used README.md, prototype/round1/cuiro round1/cuiro round1/JournalArt.swift, the Xcode project, scripts/check-journal-rail.sh and read-only devicectl build metadata. No external code or references.
+
+### 2026-12-11 — Stay Curious and journal opening
+
+Used the Supabase skill, [changelog](https://supabase.com/changelog.md), [observability guidance](https://supabase.com/docs/guides/observability) and [REST overview](https://supabase.com/docs/guides/api/rest) for client troubleshooting. Reviewed [ContentView.swift](<prototype/round1/cuiro round1/cuiro round1/ContentView.swift>), [CurioStore.swift](<prototype/round1/cuiro round1/cuiro round1/CurioStore.swift>), [CurioCloud.swift](<prototype/round1/cuiro round1/cuiro round1/CurioCloud.swift>), [ThreadViews.swift](<prototype/round1/cuiro round1/cuiro round1/ThreadViews.swift>) and the [typography guide](docs/design/Curio_Typography.md). Verified with synthetic feed responses and a local simulator fixture. [Version](VERSION_HISTORY.md#2026-12-11--stay-curious-and-journal-opening) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--stay-curious-and-journal-opening).

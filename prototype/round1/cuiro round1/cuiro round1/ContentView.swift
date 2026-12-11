@@ -48,6 +48,7 @@ struct ContentView: View {
                         case .mine: MineView(store: store)
                         case .create: PhotoFormView(store: store, mode: .create)
                         case .join(let threadID): PhotoFormView(store: store, mode: .join(threadID))
+                        case .opening: OpeningJournalView()
                         case .thread(let threadID): ThreadView(store: store, threadID: threadID)
                         case .journal(let threadID): JournalView(store: store, threadID: threadID)
                         }
@@ -67,7 +68,11 @@ struct HomeView: View {
     var body: some View {
         VStack(spacing: 8) {
             HStack {
-                CurioPageHeading(page: .discover)
+                Text("Stay Curious")
+                    .font(.curio(.largeTitle, size: 42))
+                    .foregroundStyle(Color.curioPencilBrown)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Button { store.path.append(.mine) } label: {
                     CurioPencilIcon.mine.image(size: 32)
@@ -83,23 +88,25 @@ struct HomeView: View {
             TimelineView(.explicit(store.journalDeadlineUpdates)) { clock in
                 ScrollView {
                     VStack(spacing: 18) {
-                        OngoingJournals(store: store, now: clock.date)
+                        ActiveJournals(store: store, now: clock.date)
                         CurioSegments(choices: DiscoverFilter.allCases, selection: Bindable(store).discoverFilter,
                                       label: "Discover source", title: \.localizedTitle)
                         invitations(at: clock.date)
                     }
                     .padding(.vertical, 8)
                 }
-                .safeAreaPadding(.bottom, 72)
+                .safeAreaPadding(.bottom, 90)
             }
         }
         .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { screenWidth = $0 }
         .overlay(alignment: .bottomTrailing) {
             Button { store.path.append(.create) } label: {
-                CurioPencilIcon.createNew.image(size: 34)
-                    .frame(width: 52, height: 52)
-                    .background(Color.curioPaper, in: Circle())
-                    .overlay { Circle().strokeBorder(Color.curioEdge) }
+                Image(systemName: "plus")
+                    .font(.system(size: 32, weight: .medium, design: .rounded))
+                    .foregroundStyle(.white)
+                    .frame(width: 66, height: 66)
+                    .background(Color.curioPencilBrown, in: Circle())
+                    .contentShape(Circle())
                     .shadow(color: .black.opacity(0.13), radius: 4, y: 2)
             }
             .buttonStyle(.plain)
@@ -143,7 +150,7 @@ struct HomeView: View {
     }
 }
 
-private struct OngoingJournals: View {
+private struct ActiveJournals: View {
     let store: CurioStore
     let now: Date
     @ScaledMetric(relativeTo: .subheadline) private var cardWidth = 110.0
@@ -151,7 +158,7 @@ private struct OngoingJournals: View {
     var body: some View {
         let threads = store.ongoingThreads(at: now)
         VStack(alignment: .leading, spacing: 8) {
-            Text("Ongoing")
+            Text("Active")
                 .font(.curio(.title2))
                 .accessibilityAddTraits(.isHeader)
                 .padding(.horizontal, 22)

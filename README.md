@@ -14,7 +14,7 @@ The editor’s [nine-segment rail](docs/progress/Curio_Round_2_Implementation_20
 
 The journal editor locks each photo at its original center and supports resizing from all four corners. Creation shows a three-step progress bar for Photo, Question, and Style. [Interaction checkpoint](VERSION_HISTORY.md#2026-12-06--lock-photo-centers-and-show-creation-progress)
 
-The default Discover home includes a swipable Ongoing strip, a Following filter, and Mine in the top-right corner. New Journal is at bottom right. [Current navigation](VERSION_HISTORY.md#2026-12-09--ship-the-ongoing-home-and-preserve-the-inbox-version) · [Previous Inbox version](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/tree/legacy-inbox-round-2.13)
+The home screen opens with Stay Curious and a horizontal Active strip above Discover and Following. Mine is at top right. The brown New Journal button is at bottom right. [Home and journal opening update](VERSION_HISTORY.md#2026-12-11--stay-curious-and-journal-opening) [Current navigation](VERSION_HISTORY.md#2026-12-09--ship-the-ongoing-home-and-preserve-the-inbox-version) · [Previous Inbox version](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/tree/legacy-inbox-round-2.13)
 
 [Version checkpoints](VERSION_HISTORY.md#documented-project-checkpoints) · [Project lesson](docs/progress/Things_I_Learned_for_Next_Time.md)
 

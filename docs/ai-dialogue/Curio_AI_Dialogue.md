@@ -1996,3 +1996,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Keep the current phone build installed.
 
 **Assistant response summary (English):** Left the phone untouched after the read-only version check and did not install the new build.
+
+### 2026-12-11 — Stay Curious and journal opening
+
+**User instruction (verbatim)**
+> 那个其实改哈，都是几个小的地方要改。一个是把这个左上角这个 Discover 改成 Stay Curious 吧，就是当成一个类似 slogan 吧。然后把 ongoing 改成 joined，J-O-I-N-E-D。算了，不要 joined，就叫 Active 吧。 就是，等于说主界面的左上角最上面写 Stay Curious，然后底下写 Active。然后把右下角的这个加号变大，然后变成棕色底，白色十字。然后还有一个，我现在打开一个新的 Journey 的时候。 就是我 new一个新的journal的时候，它会显示 thread unavailable。这个是因为它信息传上去再传下来慢，还是有什么原因，能够 avoid 吗？
+
+**User request summary (English):** Use Stay Curious and Active on Home, enlarge the brown button with a white plus, and diagnose and prevent the unavailable screen after publishing.
+
+**Assistant response summary (English):** Updated Home, traced the premature navigation to a missing local snapshot, and added an opening state for publishing and joining, with isolated delayed-response checks, simulator layout review and a successful iPhone launch.

@@ -130,6 +130,7 @@ struct PhotoFormView: View {
                 JournalCreationProgress(current: !isConfirmed ? 1 : (showsAppearance ? 3 : 2))
             }
         }
+        .disabled(store.submitting)
         .curioNavigationTitle(LocalizedStringKey(modeTitle))
         .sheet(isPresented: $showsCamera, onDismiss: finishCameraCapture) {
             CameraPicker { data in
@@ -341,7 +342,11 @@ struct ConfirmedPhotoForm: View {
                 .font(.curio(.footnote))
                 .foregroundStyle(.secondary)
             Button(action: onSubmit) {
-                Text(submitTitle).frame(maxWidth: .infinity)
+                HStack {
+                    if store.submitting { ProgressView() }
+                    Text(submitTitle)
+                }
+                .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
             .tint(Color(hex: 0xDFB150))
@@ -357,9 +362,34 @@ struct ConfirmedPhotoForm: View {
     }
 
     private var submitTitle: String {
-        switch mode {
+        if store.submitting { return mode == .create ? "Publishing…" : "Joining…" }
+        return switch mode {
         case .create: "Publish invitation"
         case .join: "Add my photo"
+        }
+    }
+}
+
+struct OpeningJournalView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var takingLonger = false
+
+    var body: some View {
+        VStack(spacing: 16) {
+            ProgressView("Opening your journal…")
+            if takingLonger {
+                Text("Your photo was submitted. We’re still loading the journal.")
+                    .multilineTextAlignment(.center)
+                Button("Back to home") { dismiss() }
+                    .buttonStyle(.bordered)
+            }
+        }
+        .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .curioNavigationTitle("Journal")
+        .task {
+            try? await Task.sleep(for: .seconds(12))
+            if !Task.isCancelled { takingLonger = true }
         }
     }
 }

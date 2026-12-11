@@ -121,6 +121,7 @@ enum CurioRoute: Hashable {
     case mine
     case create
     case join(String)
+    case opening(String)
     case thread(String)
     case journal(String)
 }
@@ -342,6 +343,10 @@ final class CurioStore {
             cloudFollowing = Set(feed.entries.filter(\.following).map(\.creator))
             rememberInitialCloudActivity(in: updated)
             threads = updated
+            // A committed upload can precede its first complete member snapshot.
+            if case .opening(let id) = path.last, cloudMembership.contains(id), thread(id: id) != nil {
+                path = [.thread(id)]
+            }
             cloudOnline = true
             syncFailed = false
         } catch {
@@ -358,6 +363,7 @@ final class CurioStore {
     private func submitCloud(prompt: String?, journal: String?, image: Data?,
                              appearance: JournalAppearanceSnapshot) {
         guard let cloud, !submitting, let image else { return }
+        let submittedFrom = path
         submitting = true
         Task {
             defer { submitting = false }
@@ -371,10 +377,12 @@ final class CurioStore {
                     id = try await cloud.publish(prompt: prompt ?? "", appearance: appearance, photo: path)
                 }
                 syncGeneration += 1
+                if self.path == submittedFrom, !accountChanging {
+                    self.path = [.opening(id)]
+                }
                 while refreshing && !Task.isCancelled {
                     try? await Task.sleep(for: .milliseconds(50))
                 }
-                self.path = [.thread(id)]
                 await refreshCloud()
             } catch {
                 notice = error.localizedDescription
