@@ -342,3 +342,7 @@ Round 2.16 documentation-only measurement. The current foreground gate reloads m
 ### 2026-12-11 — Next step for returning to Curio
 
 Round 2.17 documentation only. Recorded the foreground loading delay as an open next step with proposed iPhone checks. [Report](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--next-step-for-returning-to-curio) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--next-step-for-returning-to-curio) · [Sources](SOURCES.md#2026-12-11--next-step-for-returning-to-curio).
+
+### 2026-12-11 — Visible rail endpoint
+
+Round 2.17 follow-up to [a7c73c4](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/a7c73c4). Replaced inferred viewport height for the endpoint with direct screen-edge comparison. Swift tests and isolated signed build passed. Phone version retained by request, visual behavior unverified. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--visible-rail-endpoint) · [Sources](SOURCES.md#2026-12-11--visible-rail-endpoint) · [Progress](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--visible-rail-endpoint).

@@ -372,3 +372,7 @@ Reviewed [ContentView.swift](<prototype/round1/cuiro round1/cuiro round1/Content
 ### 2026-12-11 — Next step for returning to Curio
 
 Used the owner’s report and the [earlier request timings](VERSION_HISTORY.md#2026-12-11--measure-return-to-app-loading). No external material was used. [Report](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--next-step-for-returning-to-curio).
+
+### 2026-12-11 — Visible rail endpoint
+
+Two owner screenshots showed the final print visible before the thumb reached the unlocked limit. No images copied. Used README.md, prototype/round1/cuiro round1/cuiro round1/JournalArt.swift, the Xcode project, scripts/check-journal-rail.sh and read-only devicectl build metadata. No external code or references.

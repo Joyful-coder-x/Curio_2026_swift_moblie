@@ -9,19 +9,33 @@ sed -n '/^    private enum Grab {/,/^    }/p; /^    private func startGrab(/,/^ 
 cat <<'SWIFT'
 // Two photos, 40 points of paper below the caption. The old ratio was 40/80.
 let two = JournalRailScale(photoCount: 2, height: 394)
-let end = JournalRailScale.endOffset(cardBottom: 740, visibleHeight: 700, fullRange: 80)
+let end = JournalRailScale.endOffset(cardBottom: 740, shelfTop: 700, offset: 0, fullRange: 80)
 precondition(end == 40)
 for (offset, expected): (CGFloat, CGFloat) in [(0, 0), (20, 40), (40, 80), (60, 80)] {
     let progress = JournalRailScale.readProgress(offset: offset, end: end, measured: true)
     precondition(progress * two.travel == expected)
     precondition(two.progress(at: 17 + expected) * end == min(offset, end))
 }
-let fits = JournalRailScale.endOffset(cardBottom: 680, visibleHeight: 700, fullRange: 16)
+let fits = JournalRailScale.endOffset(cardBottom: 680, shelfTop: 700, offset: 0, fullRange: 16)
 precondition(fits == 0 && JournalRailScale.readProgress(offset: 0, end: fits, measured: true) == 1)
-precondition(JournalRailScale.endOffset(cardBottom: nil, visibleHeight: 700, fullRange: 80) == 80)
-precondition(JournalRailScale.endOffset(cardBottom: 810, visibleHeight: 700, fullRange: 80) == 80)
-precondition(JournalRailScale.endOffset(cardBottom: 740, visibleHeight: 620, fullRange: 160) == 120)
+precondition(JournalRailScale.endOffset(cardBottom: nil, shelfTop: 700, offset: 0, fullRange: 80) == 80)
+precondition(JournalRailScale.endOffset(cardBottom: 810, shelfTop: 700, offset: 0, fullRange: 80) == 80)
+precondition(JournalRailScale.endOffset(cardBottom: 740, shelfTop: 620, offset: 0, fullRange: 160) == 120)
 print("Two-photo caption edge, short page and shelf checks passed")
+// Two and three prints: a visible caption must reach the last brown segment
+// even when the scroll container still reports extra space below the paper.
+for count in [2, 3] {
+    let scale = JournalRailScale(photoCount: count, height: 394)
+    let offset = CGFloat(count - 1) * 100
+    for gap: CGFloat in [-30, 0, 50] {
+        let limit = JournalRailScale.endOffset(cardBottom: 730 + gap, shelfTop: 730,
+                                               offset: offset, fullRange: offset + 100)
+        let progress = JournalRailScale.readProgress(offset: offset, end: limit, measured: true)
+        if gap <= 0 { precondition(progress * scale.travel == CGFloat(count * 40)) }
+        else { precondition(progress < 1 && limit == offset + gap) }
+    }
+}
+print("Visible caption and obscured caption checks passed for two and three prints")
 for count in 1...9 {
     let scale = JournalRailScale(photoCount: count, height: 394)
     for position: CGFloat in [0, 0.5, 1] {

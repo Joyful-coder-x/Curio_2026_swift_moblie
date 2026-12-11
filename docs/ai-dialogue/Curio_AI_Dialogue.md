@@ -1976,3 +1976,23 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Record the delay when returning to Curio as an open next step in the report and dialogue.
 
 **Assistant response summary (English):** Recorded the two-to-three-second interruption as an open issue. The next step is to test restoring the previous screen while refreshing in the background and verify responsiveness and freshness on an iPhone. [Report](../progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--next-step-for-returning-to-curio).
+
+### 2026-12-11 — Visible rail endpoint
+
+**User evidence:** Two screenshots supplied without accompanying text, showing the last caption visible in three-photo and two-photo journals.
+
+**User instruction (verbatim)**
+> 好像这个问题还是存在。
+
+**User request summary (English):** Investigate the persistent early thumb stop visible in both screenshots.
+
+**Assistant response summary (English):** Compared screen-space print and shelf edges, passed two- and three-photo calculation checks and built an isolated signed test app, with visual verification still pending.
+
+### 2026-12-11 — Keep installed version
+
+**User instruction (verbatim)**
+> 先保留手机现有版本
+
+**User request summary (English):** Keep the current phone build installed.
+
+**Assistant response summary (English):** Left the phone untouched after the read-only version check and did not install the new build.

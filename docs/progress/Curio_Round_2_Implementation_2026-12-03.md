@@ -89,3 +89,9 @@ Reproduce with `python3 supabase/tests/journal_stress.py /path/to/postgres/bin` 
 **How to verify.** On an iPhone, switch apps and return to the same journal. Check that the scroll position survives, a new contribution appears without a partial cover, and a journal that closed while away is read-only. Measure time to first interaction separately from time to fresh content. Test a cold launch separately.
 
 In one [Mac request comparison](../../VERSION_HISTORY.md#2026-12-11--measure-return-to-app-loading), sequential requests took 3.037 seconds and concurrent requests took 1.157 seconds. Both measurements excluded image downloads and screen rendering. On-device verification is pending.
+
+## 2026-12-11 — Visible rail endpoint
+
+The owner supplied two screenshots showing an early stop with two and three photos. The installed 1.0 (1) metadata cannot distinguish source revisions, so the screenshots cannot establish which fix was installed. The previous endpoint inferred available height from insets. The new calculation compares the lowest measured card edge and shelf top in global coordinates and adds the remaining distance to the current offset. It retains a range fallback while layout is pending.
+
+The Swift rail script passed for both counts with the edge above, touching and below the shelf. An isolated signed iPhone build used CURRENT_PROJECT_VERSION=21702 and omitted concurrent uncommitted work. The owner requested keeping the installed app. No device installation or visual retest. On a later test build compare both layouts, shelf expansion, drag back to the title and live joins.
