@@ -267,7 +267,8 @@ struct JournalArtView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 22) {
                         JournalPageHeader(
-                            store: store, thread: thread, titleColor: titleColorMark(in: thread)?.noteFormat?.ink?.color,
+                            store: store, thread: thread, now: clock.date,
+                            titleColor: titleColorMark(in: thread)?.noteFormat?.ink?.color,
                             titleSelected: titleSelected,
                             onSelectTitle: editable && mode == .browse && thread.creatorID == store.selectedUserID ? {
                                 selectedMarkID = nil
@@ -895,15 +896,13 @@ struct JournalScrollRail: View {
 struct JournalPageHeader: View {
     let store: CurioStore
     let thread: CurioThread
+    let now: Date
     let titleColor: Color?
     let titleSelected: Bool
     let onSelectTitle: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(thread.appearance.themeID.title)
-                .font(.curio(.caption).bold())
-                .foregroundStyle(paperInk)
             Group {
                 if let onSelectTitle {
                     Button(action: onSelectTitle) { title }
@@ -915,9 +914,18 @@ struct JournalPageHeader: View {
                 }
             }
             .accessibilityAddTraits(.isHeader)
-            Text("Started by \(store.name(for: thread.creatorID)) · \(thread.participantCount)/9 photos")
-                .font(.curio(.subheadline))
-                .foregroundStyle(paperInk)
+            let started = thread.openedAt.formatted(date: .abbreviated, time: .omitted)
+            let author = store.name(for: thread.creatorID)
+            let status = thread.minutesLeft(at: now).map { Text("\($0) min left") } ?? Text("Ended")
+            // Reserve the two-digit countdown height so the photo anchors stay put at expiry.
+            ZStack(alignment: .topLeading) {
+                Text("Started by \(author) · \(started) · 00 min left")
+                    .hidden().accessibilityHidden(true)
+                Text("Started by \(author) · \(started) · \(status)")
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .font(.curio(.subheadline))
+            .foregroundStyle(paperInk)
         }
         .padding(needsPaperStrip ? 8 : 0)
         .background(needsPaperStrip ? Color.curioCanvas : .clear, in: RoundedRectangle(cornerRadius: 5))

@@ -69,6 +69,16 @@ struct CurioThread: Codable, Identifiable, Hashable {
     var deliveredTo: Set<String>
     var appearance: JournalAppearanceSnapshot = .compatibilityDefault
 
+    // Publishing creates the founding contribution at the same instant.
+    var openedAt: Date {
+        photos.first { $0.userID == creatorID }?.acceptedAt ?? expiresAt.addingTimeInterval(-Self.roundDuration)
+    }
+
+    func minutesLeft(at now: Date) -> Int? {
+        guard now < expiresAt else { return nil }
+        return Int(ceil(expiresAt.timeIntervalSince(now) / 60))
+    }
+
     var isExpired: Bool { Date() >= expiresAt }
     var cloudMemberCount: Int? = nil
     var participantCount: Int { cloudMemberCount ?? photos.count }

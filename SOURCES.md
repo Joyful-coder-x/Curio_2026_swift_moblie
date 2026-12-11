@@ -440,3 +440,7 @@ Used the Supabase skill, [changelog](https://supabase.com/changelog.md), [passwo
 ### 2026-12-11 — Everyday joy and four interface changes
 
 Used the Presentations and ImageGen skills, local Curio_Final_v2.pptx and Curio_Final_Report.pptx (lemon and staged screens), [November 19 screenshots](prototype/round1/cuiro%20round1/docs/progress/screenshots/) for the live thread, Discover and publishing form, README.md and VERSION_HISTORY.md. OpenAI ImageGen used the original yellow journal to illustrate seven contributions. No new third-party assets.
+
+### 2026-12-11 — Journal opening date and status
+
+Internal evidence only. Used [the publish transaction](supabase/migrations/20261204050903_curio_initial.sql) to verify the founding timestamp, CurioStore.swift, JournalArt.swift and PolaroidComponents.swift in the [SwiftUI target](<prototype/round1/cuiro round1/cuiro round1/>) for timing and presentation, and [layer](scripts/check-journal-layers.sh) and [rail](scripts/check-journal-rail.sh) regressions. Xcode, a temporary Swift date harness, SwiftUI ImageRenderer with local demo data, and devicectl supplied the [archive evidence](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--journal-opening-date-and-status). Earlier builds use the linked version records. No external materials used. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--journal-opening-date-and-status)

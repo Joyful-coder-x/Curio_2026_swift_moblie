@@ -99,3 +99,23 @@ The Swift rail script passed for both counts with the edge above, touching and b
 ## 2026-12-11 — Install build 21703
 
 The owner lifted the installation hold. Signed build 21703 included [5f9fb85](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/5f9fb85) with the rail correction and updated home, plus the local ContentView.swift New Journal button styling (blob 7dab138). Xcode build, installation and launch passed. devicectl reported 1.0 (21703) and the running process matched the installed container. The build number was supplied at build time. Rail calculation tests passed. The two- and three-photo visual checks on the phone remain open.
+
+## 2026-12-11 — Journal opening date and status
+
+### What changed during this test session
+
+| Build | Problem | Result and evidence |
+| --- | --- | --- |
+| 21704 | Photos could only go to the top or bottom of a shared page. | [Back and Forward](../../VERSION_HISTORY.md#2026-12-11--step-through-journal-layers) now move one visible layer at a time. The photo center stays fixed. Local ordering and persistence checks passed. Live two-phone behavior remains open. |
+| 21706 | Testers had to sign out before choosing another persona. | [Switch Account](../../VERSION_HISTORY.md#2026-12-11--switch-tester-accounts) lists tester1 through tester10 in Debug. First use requires manual sign-in. Mock switches passed. Live switching remains open. |
+| 21707 | The theme label preceded the question and the photo count gave no date or deadline status. | The question leads the page. The byline shows the creator, local opening date and minutes left or Ended. Invitation cards keep their participation counts. |
+
+### Header behavior and verification
+
+The owner’s December 11 decision supersedes the theme-first interior header. Publishing assigns the same timestamp to the journal and its founding photo. The app uses the creator’s contribution time even when another person joins the next day. For a missing creator photo, the fallback uses the one-hour window. The countdown rounds up while active and changes to Ended at the deadline. The header reserves room for a two-digit countdown to avoid shifting the first photo when the status shortens. Existing theme artwork and title color editing remain available.
+
+![Simulator samples showing 42 min left and Ended](images/journal-header-21707.png)
+
+The preview shows two separate states rendered with sample data at 318 pt content width. Swift checks passed across midnight, for the fallback, minute boundaries and expiry. Rail and layer regressions passed. Signed device and simulator builds succeeded. The connected iPhone installed and launched 1.0 (21707). Watching a live journal expire on the physical phone remains open.
+
+[Dialogue](../ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--journal-opening-date-and-status) · [Sources](../../SOURCES.md#2026-12-11--journal-opening-date-and-status) · [Version](../../VERSION_HISTORY.md#2026-12-11--journal-opening-date-and-status)

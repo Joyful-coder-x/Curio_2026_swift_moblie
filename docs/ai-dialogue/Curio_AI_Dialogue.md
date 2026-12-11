@@ -2147,3 +2147,21 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Explain the personal motivation for Curio, keep slide 3, regenerate the collaborative journal example, remove slide 6 and add four visual feature comparisons before implementation.
 
 **Assistant response summary (English):** Rewrote slide 2 around small moments of joy, added a seven-photo illustration to slide 4, moved the iteration overview to slide 6 and placed eight screenshots on slide 7, verifying all nine unaffected slides.
+
+### 2026-12-11 — Journal opening date and status
+
+**User instruction (verbatim)**
+> 还有一个小改动，那个在这个，在一个 journal 底下，我底，就是一个 journal 底下，不是，把那个放这个这个 journal 的风格的那一段字给删掉。然后等于说第一行直接是问题，然后问题底下写 started by 谁，然后直接日期，不用把这个多少 photos 改成开启时间的日期。然后再点。然后如果这是一个正在 ongoing 的 journal，就写多少多少时间 left。如果它是一个已经关闭的，就写 ended。
+
+**User request summary (English):** Lead the journal page with the question and replace the theme and photo count with the creator, opening date and remaining time or Ended.
+
+**Assistant response summary (English):** Updated the journal header, verified date and countdown boundaries, rendered both states in the simulator and installed and launched 21707 on the iPhone, leaving physical expiry observation open.
+
+### 2026-12-11 — Archive the test session
+
+**User instruction (verbatim)**
+> 别忘了做档案log，解决了是咱们这一段改了什么。
+
+**User request summary (English):** Archive what changed and which problems were resolved during this session.
+
+**Assistant response summary (English):** Recorded builds 21704, 21706 and 21707 in the [progress archive](../progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--journal-opening-date-and-status) with the simulator comparison, test results and remaining checks, and updated the three project records.

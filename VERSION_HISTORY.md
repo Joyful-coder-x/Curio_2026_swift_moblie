@@ -410,3 +410,7 @@ Round 2.17 test utility. ContentView, CurioCloud and CurioStore add ten Debug ch
 ### 2026-12-11 — Everyday joy and four interface changes
 
 Round 2.17 documentation only. Updated the local 13-slide Final V2 deck with the founder’s motivation, an illustrated group journal and four interface comparisons. Removed the old canvas preview and moved iteration to slide 6. Package, layout, reimport and visual checks passed. Slide 3 rendered identically and nine untouched slides retained their XML. The illustration does not establish real multi-device use. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--everyday-joy-and-four-interface-changes) · [Sources](SOURCES.md#2026-12-11--everyday-joy-and-four-interface-changes).
+
+### 2026-12-11 — Journal opening date and status
+
+Round 2.17 UI refinement and session archive. CurioStore and JournalArt replace the theme label and photo count on journal interiors with a question-first header, creator, opening date and remaining minutes or Ended. Signed iPhone and simulator builds passed, as did date, countdown, layer and rail checks. Reviewed both simulator states. Verified installation and launch of 21707. Live expiry on the phone remains open. [Session archive and preview](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--journal-opening-date-and-status) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--journal-opening-date-and-status) · [Sources](SOURCES.md#2026-12-11--journal-opening-date-and-status).
