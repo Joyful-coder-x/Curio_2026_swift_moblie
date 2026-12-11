@@ -418,3 +418,7 @@ Round 2.17 UI refinement and session archive. CurioStore and JournalArt replace 
 ### 2026-12-11 — Active deadline colors
 
 Round 2.17 regression fix. The new horizontal Active row used constant cream behind a live timer. ContentView and PolaroidComponents now share the one-hour paper and caption colors. The row refreshes every second. Device and simulator builds passed. Checked 1:00:00, 30:00 and 0:35 side by side. Verified iPhone 21708 installation and launch. Live phone expiry remains unverified. [Progress](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--active-deadline-colors) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--active-deadline-colors) · [Sources](SOURCES.md#2026-12-11--active-deadline-colors).
+
+### 2026-12-11 — One-tap tester access
+
+Round 2.17 device configuration and documentation only. Following explicit authorization, provisioned tester1 through tester10 on one paired iPhone running 21708. This supersedes the first-use prompt on that device only. The Debug app emitted the import receipt after reading all ten entries back from the device-only Keychain. The temporary import file was gone and the process was running. No live switch was performed. Other devices retain first-use sign-in. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--one-tap-tester-access) · [Sources](SOURCES.md#2026-12-11--one-tap-tester-access).

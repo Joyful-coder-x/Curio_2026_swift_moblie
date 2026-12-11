@@ -2174,3 +2174,21 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Investigate why the Active card remained white with 35 seconds left and restore the brown deadline cue.
 
 **Assistant response summary (English):** Replaced fixed paper with the shared one-hour gradient, reviewed three simulator states including 0:35, and installed and launched 21708 on the iPhone without observing a live phone expiry.
+
+### 2026-12-11 — One-tap tester access
+
+**User instruction (verbatim)**
+> 还有一个，就是我前面不是让你在 Mine 的 setting 里加了一个 switch account 吗？你帮我允许我自动，能不能自动登录这次那几个 tester 的 account。就是有没有办法，比如说你直接默认填 tester 的账号，或者绕开这个 Gmail 账号的这个填写。
+
+**User request summary (English):** Let the user select a tester from Mine without manually typing the login email.
+
+**Assistant response summary (English):** Verified that the installed Debug build supports saved logins and requested device-specific approval for provisioning after the earlier automatic review rejection.
+
+### 2026-12-11 — Authorize this test phone
+
+**User instruction (verbatim)**
+> 允许导入这台 iPhone，点选即可登录
+
+**User request summary (English):** Authorize importing the ten tester logins on this iPhone for one-tap access.
+
+**Assistant response summary (English):** Provisioned the ten test logins on the authorized phone, verified the successful Keychain readback receipt and absence of the temporary import file, and left the existing account selected without exercising a live switch.

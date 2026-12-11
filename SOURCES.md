@@ -448,3 +448,7 @@ Internal evidence only. Used [the publish transaction](supabase/migrations/20261
 ### 2026-12-11 — Active deadline colors
 
 Used the two owner screenshots, the [December 4 color decision](VERSION_HISTORY.md#2026-12-04--use-pencil-brown-for-deadline-frames), [horizontal strip introduction](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/dcc9612f805a9424f6367d2fff481508f9641f74), and ContentView.swift, CurioStore.swift and PolaroidComponents.swift in the [native target](<prototype/round1/cuiro round1/cuiro round1/>). The [simulator comparison](docs/progress/images/active-deadline-21708.png) uses [repository samples 1–3](prototype/round1/ui/assets/). Xcode and devicectl verified installation and launch. No external materials used. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--active-deadline-colors)
+
+### 2026-12-11 — One-tap tester access
+
+Used the owner’s device-specific approval, the private local tester roster, the [existing switcher](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/5614b54), CurioCloud.swift, CurioStore.swift and ContentView.swift in the [app target](<prototype/round1/cuiro round1/cuiro round1/>), and devicectl before/after file and process checks. The roster and identifiers are excluded from Git. No external materials added. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--one-tap-tester-access)
