@@ -472,3 +472,7 @@ Used the Supabase skill for the documentation review and [GitHub branch refs](ht
 ### 2026-12-11 — Final PowerPoint on main
 
 Copied [Curio_Final_13.pptx](Curio_Final_13.pptx) unchanged from the approved local presentation. Its sources appear in the notes and appendix. See the [preview and lessons record](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/2dce1aa83578ab0db0e256d4b131501b61180eb7). No new external material.
+
+### 2026-12-11 — Five tester journals
+
+Used the Supabase skill, existing synthetic tester fixtures and their illustrated JPEGs, supabase/tests/phone_sync.py, CurioCloud.swift, JournalTheme.swift, JournalArt.swift and JournalStickerPacks.json for authenticated publishes, joins and individual canvas edits. No external assets.

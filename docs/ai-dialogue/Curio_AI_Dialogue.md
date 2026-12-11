@@ -2247,3 +2247,10 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 > add this final version to repo main
 
 **Assistant response summary (English):** Added the verified 13-slide PowerPoint to main and linked it from the README and inventory, leaving the Keynote file and app code untouched.
+
+### 2026-12-11 — Five tester journals
+
+**User instruction (verbatim)**
+> help me make 5 new post by any of the tester file, have 1-9 people contributing to it so I can see what it look like, have 2 note randomly fill with sticker, and text
+
+**Assistant response summary (English):** Published five hosted tester journals with 1, 3, 5, 7 and 9 contributors, verified all 25 test images and confirmed through tester1 that the three- and five-person pages each contain four stickers and two notes.

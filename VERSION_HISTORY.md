@@ -444,3 +444,7 @@ Presentation only. Local Final V2 slide 2 now opens with a question about scroll
 ### 2026-12-11 — Final PowerPoint on main
 
 2.17 documentation only. Added [the 13-slide presentation](Curio_Final_13.pptx) to the README and repository inventory. Checked ZIP integrity, slide count and byte equality with the approved export. Preview features remain on their branch. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--final-powerpoint-on-main) · [Sources](SOURCES.md#2026-12-11--final-powerpoint-on-main).
+
+### 2026-12-11 — Five tester journals
+
+2.17 hosted test data only. Verified 25 image downloads and rechecked the five tester1 feed entries, contributor counts and twelve marks after a timestamp display error. Device rendering remains unverified. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--five-tester-journals) · [Sources](SOURCES.md#2026-12-11--five-tester-journals).
