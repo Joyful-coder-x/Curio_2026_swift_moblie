@@ -356,3 +356,7 @@ No external material. Used README.md, prototype/round1/cuiro round1/cuiro round1
 ### 2026-12-11 — Photo edge rail endpoint
 
 The owner's Photo 1.jpg showed the two-photo mismatch. No screenshot copied into the repository and no external code used. Consulted README.md, docs/design/Curio_Visual_Guide.md, prototype/round1/cuiro round1/cuiro round1/JournalArt.swift and scripts/check-journal-rail.sh. [Build and regression evidence](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--photo-edge-rail-endpoint).
+
+### 2026-12-11 — Final presentation workflow
+
+Used the Presentations skill, supplied CURIO_Final_Presentation.pptx, README.md, VERSION_HISTORY.md, prototype/round1/cuiro round1/cuiro round1/ SwiftUI views at 1038cc5 for Simulator captures, the December 9 Ongoing prototype photos (curio-ongoing-PHOTO0, 2, 3 and 4, upstream credits unverified) and [theme study](docs/design/journal-previews/three-theme-comparison.png).

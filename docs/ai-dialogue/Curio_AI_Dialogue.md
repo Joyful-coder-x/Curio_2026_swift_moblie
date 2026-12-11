@@ -1940,3 +1940,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** The arrow should reach the bottom of segment two when the second and final photo’s bottom is visible.
 
 **Assistant response summary (English):** Changed the editor to measure the photo card including its caption, passed Swift regression checks and simulator and signed iOS builds, and left visual verification on the phone outstanding.
+
+### 2026-12-11 — Final presentation workflow
+
+**User instruction (verbatim)**
+> 呃，我现在需要写，就是开始做这个 final project 的一个报告。然后大概意思就是说，我需要告诉我的同学和一些帮我测试的人，lesson learned and possible next step, and basically what currently exists, what have been test, sort of like a progress, etc. 然后我需要你现在以这个 PPT 的为一个参考，去放入照片，然后纠正它的内容。然后我大概是这么一个这个想法吧。你听着，基于真正的需要，去帮我做一个，就是更新一个版本。第一页 cover 就是 hello，然后就是帮我写一个你觉得比较具有代表性的照片。 然后第二页不用管。然后第三页你需要帮我弄一下 One Invitation One Shared Journal。然后把这些 Bubble 全部换成真实的 Workflow 的照片，就是用一个新的用户从登录到 Discover，到怎么去找这个新的，就是一个完整的 Workflow。就是一个新的用户登录，然后创建一个新的日记，然后这里可以画一小箭头说 Or you can join another person's。然后，不是，一个新的用户登录自己账号，然后建一个新的。然后一个新的，包括比如说拍一张照片和这个设定 question 和设定 theme，them，T-H-E-M，和 publish，然后 other people join。然后到截止到—— 你的最后日记应该是大概什么样的，尽量用真实的截屏。你现在也有 access to 我的这个手机测试吧。然后以类似一个比较可爱的 comment 的形式，最好是偏手写风的，然后去告诉这个看这个PPT的人，比如说这个现在是十分钟截止，我们可能后面会让它十二个小时或二十四小时截止。然后又比如说，嗯，一个日记最多有九个人等等各种信息。咱们现在是一个小时，我刚看一下忘了。然后这是第三页，实际上是第三页和第四页，你看着实际上是同一个功能。 你看着怎么排版，反正用两到三页来解释到底怎么使这个APP，User Experience应该是怎样的。然后第五页讲我的设计，就是咱们在这个 progress 期间有哪些设计，比如说我尽量让它显得更 personal，更 joyful 一点，所以我选择了这个 paper，就是 pen，手写字体呀，手写的 icon 啊，然后给了更多 freedom 和贴纸和可以自定义风格等等。然后第六页先不要管它。然后第七页，把目前为止，把 round one 的版本总结一下，把 round two 的版本总结一下，和把咱们现在有的这几个版本都总结一下。然后先弄到这里，好吗？
+
+**User request summary (English):** Revise slides 1, 3–5 and 7 with a photo, workflow screens, handwritten annotations, design rationale and version history.
+
+**Assistant response summary (English):** Delivered an English PowerPoint with staged native Simulator captures and verified the eight untouched slide parts.

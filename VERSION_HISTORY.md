@@ -326,3 +326,7 @@ Round 2.17 tests and documentation for [039fdcf](https://github.com/Joyful-coder
 ### 2026-12-11 — Photo edge rail endpoint
 
 Round 2.17 fix following [installation tests](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/1038cc5). JournalArt.swift now derives the unlocked endpoint from the bottom print edge instead of trailing paper. Added short-page, two-photo and shelf regression checks. Swift tests and both Xcode builds passed. Updated build not installed or visually verified. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--photo-edge-rail-endpoint) · [Sources](SOURCES.md#2026-12-11--photo-edge-rail-endpoint) · [Progress](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--photo-edge-rail-endpoint).
+
+### 2026-12-11 — Final presentation workflow
+
+Round 2.17 documentation only. Revised a local slide deck outside Git. Checked package integrity, renders and unchanged slide XML. Staged examples do not verify live sync. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--final-presentation-workflow) · [Sources](SOURCES.md#2026-12-11--final-presentation-workflow).
