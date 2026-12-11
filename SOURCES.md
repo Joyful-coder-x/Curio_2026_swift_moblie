@@ -452,3 +452,7 @@ Used the two owner screenshots, the [December 4 color decision](VERSION_HISTORY.
 ### 2026-12-11 — One-tap tester access
 
 Used the owner’s device-specific approval, the private local tester roster, the [existing switcher](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/5614b54), CurioCloud.swift, CurioStore.swift and ContentView.swift in the [app target](<prototype/round1/cuiro round1/cuiro round1/>), and devicectl before/after file and process checks. The roster and identifiers are excluded from Git. No external materials added. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--one-tap-tester-access)
+
+### 2026-12-11 — Replace next steps and review purpose
+
+Used both supplied screenshots, the Presentations skill, local Curio_Final_Report.pptx slide 11, Curio_Final_v2.pptx slides 2 and 11, and docs/English/Match_Me_Concept_Proposal_EN.docx sections 1–2. No external content.

@@ -422,3 +422,7 @@ Round 2.17 regression fix. The new horizontal Active row used constant cream beh
 ### 2026-12-11 — One-tap tester access
 
 Round 2.17 device configuration and documentation only. Following explicit authorization, provisioned tester1 through tester10 on one paired iPhone running 21708. This supersedes the first-use prompt on that device only. The Debug app emitted the import receipt after reading all ten entries back from the device-only Keychain. The temporary import file was gone and the process was running. No live switch was performed. Other devices retain first-use sign-in. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--one-tap-tester-access) · [Sources](SOURCES.md#2026-12-11--one-tap-tester-access).
+
+### 2026-12-11 — Replace next steps and review purpose
+
+Presentation and documentation only. Replaced local V2 slide 11 using the matching editable Report slide. Verified ZIP integrity and compared all package parts, with changes confined to slide 11 and its relationships. Reviewed slide 2 wording in chat. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--replace-next-steps-and-review-purpose) · [Sources](SOURCES.md#2026-12-11--replace-next-steps-and-review-purpose).
