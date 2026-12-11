@@ -368,3 +368,7 @@ Used the Supabase skill and Supabase Postgres best practices 1.1.1 (MIT, lock-sh
 ### 2026-12-11 — Measure return to app loading
 
 Reviewed [ContentView.swift](<prototype/round1/cuiro round1/cuiro round1/ContentView.swift>), CurioStore.swift and CurioCloud.swift in the same target. Compared two timed reads of hosted account, feed and interior RPCs through the existing test account. No outside assets. [Version](VERSION_HISTORY.md#2026-12-11--measure-return-to-app-loading).
+
+### 2026-12-11 — Next step for returning to Curio
+
+Used the owner’s report and the [earlier request timings](VERSION_HISTORY.md#2026-12-11--measure-return-to-app-loading). No external material was used. [Report](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--next-step-for-returning-to-curio).

@@ -79,3 +79,13 @@ Round 2.17, [source a7c73c4](https://github.com/Joyful-coder-x/Curio_2026_swift_
 The 1,050 independent saves exclude the preliminary run, collision tests and layer operations. No hosted traffic or app changes. This checks database behavior with small text payloads. It does not measure phone latency, drawing throughput, HTTP, real Auth, Storage or the deployed schema. CurioStore sleeps three seconds between refreshes and skips applying some updates while edits are pending. Test continuous drawing, delayed refresh, offline recovery and actual alerts on multiple devices next.
 
 Reproduce with `python3 supabase/tests/journal_stress.py /path/to/postgres/bin` from the repository root. The directory must contain initdb, pg_ctl and psql. Run as a non-root user.
+
+### 2026-12-11 — Next step for returning to Curio
+
+**Open issue.** After switching apps and returning to Curio, users can spend two to three seconds on “Loading your journals…” even when their previous screen is still in memory. Curio waits for the profile, feed and every member journal’s interior, including saved journals.
+
+**Next step.** Test restoring the previous screen immediately while checking for updates in the background. Prioritize visible journals and keep each complete cover visible until its replacement is ready. Recheck access and deadlines before accepting edits.
+
+**How to verify.** On an iPhone, switch apps and return to the same journal. Check that the scroll position survives, a new contribution appears without a partial cover, and a journal that closed while away is read-only. Measure time to first interaction separately from time to fresh content. Test a cold launch separately.
+
+In one [Mac request comparison](../../VERSION_HISTORY.md#2026-12-11--measure-return-to-app-loading), sequential requests took 3.037 seconds and concurrent requests took 1.157 seconds. Both measurements excluded image downloads and screen rendering. On-device verification is pending.

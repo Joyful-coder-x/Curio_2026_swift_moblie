@@ -338,3 +338,7 @@ Round 2.17 test and documentation only. Added a disposable PostgreSQL test for c
 ### 2026-12-11 — Measure return to app loading
 
 Round 2.16 documentation-only measurement. The current foreground gate reloads member interiors, including archives. One Mac HTTP sample with 11 visible journals and four memberships spent 294 ms on the profile, 253 ms on the feed and 2489 ms on sequential interiors. The concurrent sample completed in 1157 ms with matching counts. Device startup, downloads and rendering were outside these samples. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--measure-return-to-app-loading) · [References](SOURCES.md#2026-12-11--measure-return-to-app-loading).
+
+### 2026-12-11 — Next step for returning to Curio
+
+Round 2.17 documentation only. Recorded the foreground loading delay as an open next step with proposed iPhone checks. [Report](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--next-step-for-returning-to-curio) · [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--next-step-for-returning-to-curio) · [Sources](SOURCES.md#2026-12-11--next-step-for-returning-to-curio).

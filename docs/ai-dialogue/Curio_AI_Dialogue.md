@@ -1967,3 +1967,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Explain the two-to-three-second loading screen on reopening Curio and whether it can be removed.
 
 **Assistant response summary (English):** Traced the background reset and measured the hosted tester1 refresh sequence. The serial sample took 3.037 seconds and a concurrent comparison took 1.157 seconds, excluding image transfers and UI. Explained the difference between resuming an existing screen and launching from scratch.
+
+### 2026-12-11 — Next step for returning to Curio
+
+**User instruction (verbatim)**
+> 把这个算成就是在report，在咱们的dialog里说明这个是一个next step需要解决的问题，用英文。
+
+**User request summary (English):** Record the delay when returning to Curio as an open next step in the report and dialogue.
+
+**Assistant response summary (English):** Recorded the two-to-three-second interruption as an open issue. The next step is to test restoring the previous screen while refreshing in the background and verify responsiveness and freshness on an iPhone. [Report](../progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--next-step-for-returning-to-curio).
