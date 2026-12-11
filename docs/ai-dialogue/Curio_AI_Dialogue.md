@@ -2240,3 +2240,10 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Check whether main clearly and accurately documents the product, rules, versions and role of every file.
 
 **Assistant response summary (English):** Compared main, five GitHub heads, source and records, refreshed current guidance and historical labels, and checked all 501 tracked paths against the annotated index without running the app.
+
+### 2026-12-11 — Final PowerPoint on main
+
+**User instruction (verbatim)**
+> add this final version to repo main
+
+**Assistant response summary (English):** Added the verified 13-slide PowerPoint to main and linked it from the README and inventory, leaving the Keynote file and app code untouched.

@@ -468,3 +468,7 @@ Used local Curio_Final_v2.pptx slide 2, the owner's explanation of information o
 ### 2026-12-11 — Audit main documentation and file coverage
 
 Used the Supabase skill for the documentation review and [GitHub branch refs](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/branches) for version scope. Compared AGENTS.md, README.md, VERSION_HISTORY.md, supabase/README.md, docs/design/, docs/testing/, docs/progress/, the main Xcode project, ContentView.swift, CurioStore.swift, JournalArt.swift and the two experimental branch READMEs. Verified first-round changes with Git and inventory coverage with git ls-files. No external code or assets used.
+
+### 2026-12-11 — Final PowerPoint on main
+
+Copied [Curio_Final_13.pptx](Curio_Final_13.pptx) unchanged from the approved local presentation. Its sources appear in the notes and appendix. See the [preview and lessons record](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/2dce1aa83578ab0db0e256d4b131501b61180eb7). No new external material.

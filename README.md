@@ -4,6 +4,7 @@ Curio is a collaborative photo journal for people who want to notice everyday mo
 
 ## Start here
 
+- [Final presentation (PowerPoint, 13 slides)](Curio_Final_13.pptx)
 - [Open the iPhone project](prototype/round1/cuiro%20round1/cuiro%20round1.xcodeproj) · [Swift source](prototype/round1/cuiro%20round1/cuiro%20round1/) · [Backend and local demo](supabase/README.md)
 - [中文目录、全部文件用途和版本对照](docs/progress/Curio_Repository_Inventory_2026-12-09.md) · [Version evidence](VERSION_HISTORY.md) · [Project rules](AGENTS.md)
 - [Product decisions](docs/design/Curio_Collaborative_Journal_Decisions_2026-12-03.md) · [Device checks](docs/testing/Curio_User_iPhone_Test_List.md) · [Progress](docs/progress/Curio_Round_2_Implementation_2026-12-03.md)

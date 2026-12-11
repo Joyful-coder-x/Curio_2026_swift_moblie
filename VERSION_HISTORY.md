@@ -440,3 +440,7 @@ Presentation only. Local Final V2 slide 2 now opens with a question about scroll
 ### 2026-12-11 — Audit main documentation and file coverage
 
 2.17 documentation only. Clarified the product and one-hour workflow, distinguished main from preview and experiments, reconciled the backend setup notes with the December 6 deployment record, and labeled historical guidance. Checked all 501 [file entries](docs/progress/Curio_Repository_Inventory_2026-12-09.md) against Git and reviewed local links. No runtime or hosted retest. Two-device acceptance remains open. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--audit-main-documentation-and-file-coverage) · [Sources](SOURCES.md#2026-12-11--audit-main-documentation-and-file-coverage).
+
+### 2026-12-11 — Final PowerPoint on main
+
+2.17 documentation only. Added [the 13-slide presentation](Curio_Final_13.pptx) to the README and repository inventory. Checked ZIP integrity, slide count and byte equality with the approved export. Preview features remain on their branch. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--final-powerpoint-on-main) · [Sources](SOURCES.md#2026-12-11--final-powerpoint-on-main).
