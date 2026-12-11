@@ -2111,3 +2111,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 > Follower
 
 **Assistant response summary (English):** Clarified that Follower means the reverse side of the stored relationship and that the current app has no follower count or list.
+
+### 2026-12-11 — Install build 21704
+
+**User instruction (verbatim)**
+> 那个安装测试。
+
+**User request summary (English):** Install and test the version with one-step layer controls.
+
+**Assistant response summary (English):** Upgraded the connected iPhone from 21703 to 21704, verified launch and the live process, and passed local layer and rail checks, with physical button interaction and two-phone sync unverified.

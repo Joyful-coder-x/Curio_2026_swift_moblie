@@ -424,3 +424,7 @@ Used the Supabase skill for backend review. No external material. Internal evide
 ### 2026-12-11 — Follower clarification
 
 Same internal [Following review evidence](#2026-12-11--following-behavior-review), especially ContentView.swift and the curio.follows table. No external material.
+
+### 2026-12-11 — Install build 21704
+
+Used [the layer implementation](https://github.com/Joyful-coder-x/Curio_2026_swift_moblie/commit/0cbb0d6), [layer checks](scripts/check-journal-layers.sh), [rail checks](scripts/check-journal-rail.sh), Xcode build output, codesign, plutil and devicectl installation, launch, version and process results. No external materials. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--install-build-21704)
