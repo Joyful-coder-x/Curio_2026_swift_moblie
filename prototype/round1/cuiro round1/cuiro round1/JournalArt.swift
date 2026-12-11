@@ -43,8 +43,8 @@ struct JournalMark: Codable, Identifiable {
         return isPhotoLayer || style == "photo-rotation" || style == "photo-scale" || style == "photo-transform"
     }
 
-    static func photoLayer(_ photo: CurioPhoto) -> JournalMark {
-        JournalMark(id: photo.id, photoOwner: photo.userID, author: photo.userID,
+    static func photoLayer(id: UUID, owner: String) -> JournalMark {
+        JournalMark(id: id, photoOwner: owner, author: owner,
                     art: .note(text: "", style: "photo-layer", rect: .zero))
     }
 
@@ -342,7 +342,8 @@ struct JournalArtView: View {
                                 titleSelected = false
                             },
                             photoSelected: !titleSelected && selectedPhotoOwner == store.selectedUserID && selectedMarkID == nil && mode == .browse,
-                            onMovePhoto: store.usesCloud ? nil : { store.moveOwnPhotoLayer(threadID: thread.id, forward: $0) },
+                            photoMovesToEdge: store.usesCloud,
+                            onMovePhoto: { store.moveOwnPhotoLayer(threadID: thread.id, forward: $0) },
                             onSelectPhoto: {
                                 selectedPhotoOwner = store.selectedUserID
                                 selectedMarkID = nil
@@ -976,7 +977,8 @@ struct JournalToolShelf: View {
     let titleColor: Binding<Color>?
     let onSaveTitleColor: () -> Void
     let photoSelected: Bool
-    let onMovePhoto: ((Bool) -> Void)?
+    let photoMovesToEdge: Bool
+    let onMovePhoto: (Bool) -> Void
     let onSelectPhoto: () -> Void
     let onAddNote: () -> Void
     let onEditNote: () -> Void
@@ -1065,9 +1067,11 @@ struct JournalToolShelf: View {
 
             if photoSelected {
                 HStack(spacing: 16) {
-                    if let onMovePhoto {
-                        Button("Move Back", systemImage: "square.2.layers.3d.bottom.filled") { onMovePhoto(false) }
-                        Button("Move Forward", systemImage: "square.2.layers.3d.top.filled") { onMovePhoto(true) }
+                    Button(photoMovesToEdge ? "Back" : "Move Back", systemImage: "square.2.layers.3d.bottom.filled") {
+                        onMovePhoto(false)
+                    }
+                    Button(photoMovesToEdge ? "Front" : "Move Forward", systemImage: "square.2.layers.3d.top.filled") {
+                        onMovePhoto(true)
                     }
                     Spacer()
                 }

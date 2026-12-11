@@ -392,3 +392,7 @@ Used the [existing pencil icon and palette](docs/design/Curio_Ochre_Pencil_Icons
 ### 2026-12-11 — Install build 21703
 
 No external material. Used README.md, prototype/round1/cuiro round1/cuiro round1/ContentView.swift, scripts/check-journal-rail.sh, Xcode build output and devicectl installation, version and process checks for the [installation record](docs/progress/Curio_Round_2_Implementation_2026-12-03.md#2026-12-11--install-build-21703).
+
+### 2026-12-11 — Shared photo layers
+
+Used the Supabase skill with the [changelog](https://supabase.com/changelog.md) and [database functions guide](https://supabase.com/docs/guides/database/functions.md) to review RPC usage, and Supabase Postgres Best Practices 1.1.1 (MIT, lock-short-transactions) to review the existing transaction. Checked supabase/migrations/20261204142627_curio_phone_sync.sql and supabase/migrations/20261204050903_curio_initial.sql against CurioCloud.swift, CurioStore.swift and JournalArt.swift in the [app target](<prototype/round1/cuiro round1/cuiro round1/>). Adapted [journal_stress.py](supabase/tests/journal_stress.py) for a temporary local fixture. No external code or assets copied. [Dialogue](docs/ai-dialogue/Curio_AI_Dialogue.md#2026-12-11--shared-photo-layers)

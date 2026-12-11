@@ -53,11 +53,29 @@ final class CurioCloud {
     struct Element: Decodable {
         let payload: JournalMark
         let revision: Int
+        let layerOrder: Int64?
+
+        enum CodingKeys: String, CodingKey {
+            case payload, revision, layerOrder = "layer_order"
+        }
     }
 
     struct Interior: Decodable {
         let photos: [Photo]
         let elements: [Element]
+
+        var orderedMarks: [JournalMark] {
+            // The server returns layers in paint order. Untouched photos sit at zero,
+            // between elements sent to the back and those brought to the front.
+            var marks = elements.map(\.payload)
+            let placed = Set(marks.filter(\.isPhotoLayer).map(\.id))
+            let defaults = photos.filter { !placed.contains($0.id) }.map {
+                JournalMark.photoLayer(id: $0.id, owner: $0.authorID)
+            }
+            let position = elements.firstIndex { ($0.layerOrder ?? 0) >= 0 } ?? elements.endIndex
+            marks.insert(contentsOf: defaults, at: position)
+            return marks
+        }
     }
 
     private struct Session: Codable {

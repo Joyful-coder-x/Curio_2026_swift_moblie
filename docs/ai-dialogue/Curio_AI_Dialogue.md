@@ -2032,3 +2032,12 @@ Attachment: Photo 1.jpg, showing the selected camera sticker and its four blue c
 **User request summary (English):** Install the latest version on the currently paired phone, superseding the earlier hold.
 
 **Assistant response summary (English):** Built and installed the latest workspace as 1.0 (21703), verified launch and the running process, and passed rail calculations without visually testing the phone editor.
+
+### 2026-12-11 — Shared photo layers
+
+**User instruction (verbatim)**
+> 那个加一个小功能，就是可以允许这个 picture的换 layer。就是我上传的照片位置不变的逻辑不能改动，但是它可以改大小和图层的上下。就是我可以把它往上挪，也可以往下挪。这样子可以被别的东西遮住，也可以遮住别的东西。理论上来说，其他 sticker已经有这个逻辑了。你直接确保把这个逻辑也加到就是我们的照片上就行。
+
+**User request summary (English):** Let owners change their photo’s stacking order like stickers while keeping its center locked and resizing available.
+
+**Assistant response summary (English):** Enabled shared photo Back and Front controls and preserved ordering on reload, verified device and simulator builds and local PostgreSQL and Swift checks, with live two-phone testing pending.

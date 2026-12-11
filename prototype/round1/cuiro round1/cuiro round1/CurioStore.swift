@@ -313,7 +313,7 @@ final class CurioStore {
                     let interior = try await cloud.interior(entry.id)
                     guard interior.photos.count == entry.count else { throw URLError(.cannotParseResponse) }
                     photos = interior.photos
-                    marks[entry.id] = interior.elements.map(\.payload)
+                    marks[entry.id] = interior.orderedMarks
                     nextRevisions[entry.id] = Dictionary(uniqueKeysWithValues: interior.elements.map {
                         ($0.payload.id, $0.revision)
                     })
@@ -492,7 +492,7 @@ final class CurioStore {
         let placedPhotoIDs = Set(marks.filter(\.isPhotoLayer).map(\.id))
         let unplacedPhotos = thread.photos.filter { !placedPhotoIDs.contains($0.id) }
         let layers = marks.filter { !$0.isTitleColor && (!$0.isPhotoProperty || $0.isPhotoLayer) }
-        let defaultPhotos = unplacedPhotos.map(JournalMark.photoLayer)
+        let defaultPhotos = unplacedPhotos.map { JournalMark.photoLayer(id: $0.id, owner: $0.userID) }
         // Older journals rendered photo-local decorations below all page decorations.
         if placedPhotoIDs.isEmpty {
             return defaultPhotos + layers.filter { $0.usesPageCoordinates != true }
@@ -502,9 +502,13 @@ final class CurioStore {
     }
 
     func moveOwnPhotoLayer(threadID: String, forward: Bool) {
-        guard !usesCloud else { return }
-        guard let thread = thread(id: threadID), !thread.isExpired,
+        guard let thread = thread(id: threadID), !thread.isExpired, isMember(of: thread),
               let photo = thread.photos.first(where: { $0.userID == selectedUserID }) else { return }
+        if usesCloud {
+            let layer = JournalMark.photoLayer(id: photo.id, owner: photo.userID)
+            editCloud(layer, threadID: threadID, action: forward ? "front" : "back")
+            return
+        }
         var layers = journalLayers(for: thread)
         guard let index = layers.firstIndex(where: { $0.id == photo.id }) else { return }
         let destination = index + (forward ? 1 : -1)
